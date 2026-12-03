@@ -1,0 +1,35 @@
+[project]
+name = "ppdetect"
+version = "0.1.0"
+description = "Detecting prevented-planting fields from NISAR L-band radar (Presidential SI Challenge 2027)"
+authors = [
+    { name = "Will Hinz", email = "hinzwill52@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.14.5",
+    "earthaccess>=1.0.0",
+    "fsspec>=2026.9.0",
+    "geopandas>=1.2.1",
+    "h5py>=3.16.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "odc-stac>=0.5.3",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pyproj>=3.8.0",
+    "pystac-client>=0.9.1",
+    "rasterio>=1.5.2",
+    "requests>=2.34.2",
+    "rioxarray>=0.23.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+    "tqdm>=4.70.1",
+    "xarray>=2026.9.0",
+    "xgboost>=3.4.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
