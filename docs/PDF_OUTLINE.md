@@ -44,6 +44,9 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
   L-band penetrates deeper into the canopy than C-band.
 - Why this is better than alternatives: optical needs clear skies; FSA/CDL arrive months later; commercial
   tools are closed and paid.
+- Three independent NISAR signals tell the same story (fig 8): backscatter (wet soil and canopy),
+  soil moisture (L3 product), and InSAR coherence (whether the field was disturbed by planting).
+  Combining them gives county r 0.95–0.97. Visible flood water (OPERA DSWx) does not help, which is itself a finding.
 - Creativity: cross-sensor label transfer (optical teaches radar), engineering around 6.8 GB files by streaming
   only needed chunks, grid-aligned multi-sensor stack.
 
@@ -74,7 +77,9 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 - Accuracy: county r = 0.90 (field model) / 0.94 (pixel model); acres 185k / 357k vs FSA 255k; field ROC-AUC 0.95, PR-AUC 0.56; clear-cut fields F1 0.90.
 
 ## 8. Next Steps (3 more weeks / regionals)
-- Add Sentinel-1 C-band and the second NISAR track; compare L vs C (research paper).
+- Sentinel-1 C-band vs NISAR L-band comparison (data downloading; ASF access approved Dec 2).
+- ~100-county validation across 13 NISAR frames (running).
+- Pre-season risk map from April soil moisture (signal seen, needs more counties and years).
 - Test with a crop-insurance agent or FSA county office (target-audience feedback, required for regionals).
 - Web map (county view public, field view gated).
 - Extend to 2019 using archived L-band (if available) or C-band; other states.

@@ -48,6 +48,17 @@ Source files are in `outputs/tables/`.
 8. **Most important radar features:** HV relative to neighbors on Jul 22 and in July overall; HV and HH
    relative on May 23 (`feature_importance_v3.csv`).
 
+9. **Other satellite data, same out-of-county test** (`sensor_comparison.csv`, `signal_timeline.csv`):
+   - NISAR L3 soil moisture alone: county r 0.94 (Spearman 0.98), but field PR-AUC only 0.41 (200 m is too coarse).
+   - NISAR 12-day InSAR coherence alone: county r 0.96; Apr 29→May 11 pair separates PP fields with AUC 0.81
+     (they stayed untouched while neighbors were planted).
+   - All NISAR combined (L + SM + water + coherence): county r 0.95 (Spearman 0.97), field ROC-AUC 0.955, PR-AUC 0.60.
+   - SM + coherence: county r 0.97 (Spearman 0.99).
+   - OPERA surface water (DSWx): no help (county r −0.29; field AUC ~0.5). PP fields were waterlogged, not ponded.
+   - Pre-season (data through Apr 30): soil moisture r 0.91 but unstable date to date (the plain county
+     average flips from +0.89 to −0.68 between Apr 5 and Apr 17): a risk signal, not validated.
+   - 12 counties only: these differences are not statistically significant. The ~100-county expansion is the test.
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
@@ -58,6 +69,8 @@ Source files are in `outputs/tables/`.
 - **Fig 5:** Map of P(not planted) for 56,000 corn/soy fields.
 - **Fig 6:** 20 x 20 km close-up in Dickey County: NISAR color composite and model probabilities.
 - **Fig 7:** Pipeline diagram.
+- **Fig 8:** (A) For each date, how well each NISAR signal (backscatter, soil moisture, coherence)
+  separates PP fields from planted neighbors. (B) County agreement with FSA for each combination of inputs.
 
 ## Limitations (say these out loud; judges respect it)
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
