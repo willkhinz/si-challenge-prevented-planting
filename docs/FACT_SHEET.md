@@ -101,6 +101,10 @@ Source files are in `outputs/tables/`.
    (6.8% uncorrected; EM collapses to 0%). Same counties, NISAR LLP: r 0.83, 1.4%. Radar gives the pattern; the level
    needs another source.
 
+18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 45 SD county-years, 2019/2020/2026, 2 regions):
+   county history r −0.54 (error 18.2 pts); past-years forecast r 0.83 (9.4); Sentinel-1 trained on another year's USDA map
+   + EM rate r **0.94 (6.1)**; radar pattern × average level r 0.95 (6.5). EM is best in big years, the forecast in small ones.
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
@@ -129,3 +133,8 @@ Source files are in `outputs/tables/`.
 - NISAR 2026 data is "provisional."
 - The label threshold was informed by county data; sensitivity analysis shows the result is robust.
 - Real-time use needs labels from earlier years (transfer across years), which is not yet tested.
+
+**Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
+is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
+the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
+counties. A radar model trained on a different year's USDA crop map (C) follows the true pattern closely (r 0.94).
