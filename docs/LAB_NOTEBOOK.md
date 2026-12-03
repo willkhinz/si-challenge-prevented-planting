@@ -629,9 +629,11 @@ Findings:
    In a flood year the 10 km "neighbors" are partly unplanted themselves, so "X dB below neighbors" means a different
    thing than in a normal year. Absolute backscatter (with EM) transfers better. Good in-year features ≠ good across years.
 4. 2020's county pattern is harder (r 0.41–0.56 even same-year) because counties only range 9–25%; 2019's range is 18–57%.
-5. Side note: in 2020, CDL's fallow share is about half of FSA's PP share (county r still 0.93). Many 2020 PP fields were
-   likely seeded to a cover crop and mapped as something other than fallow. CDL fallow is a good *pattern* label, not a
-   perfect *count*.
+5. Side note: CDL fallow (by acres, fields that were corn/soy/fallow the year before) undercounts FSA PP by ~9 points in
+   **both** years (2019: 25.7% vs 34.4%; 2020: 9.9% vs 18.8%), though county r is 0.99 / 0.93. Not cover crops (oats,
+   rye, wheat together < 5%). More likely partial-field PP (FSA counts the unplantable *part* of a field; CDL labels whole
+   30 m pixels by their dominant cover) and weedy unplanted ground mapped as the neighbor crop. CDL fallow is a very good
+   *pattern* label, not a complete *count*; this is also why EM-corrected radar shares land closer to FSA than CDL does.
 **Why this matters for NISAR:** the method can be trained on past years' public USDA maps and reused in a new year
 without new labels; only the overall rate needs re-estimating. That's the path to a 2026 NISAR field map without
 waiting for CDL 2026 (Feb 2027). Fig 12.
