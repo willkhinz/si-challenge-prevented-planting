@@ -21,9 +21,9 @@ PROC = ROOT / "data" / "processed"
 _fields = _aoi = _bounds = None
 
 
-def _init():
+def _init(with_fields):
     global _fields, _aoi, _bounds
-    _fields = gpd.read_file(PROC / "fields.gpkg", columns=["field_id"]).to_crs(32614)
+    _fields = gpd.read_file(PROC / "fields.gpkg", columns=["field_id"]).to_crs(32614) if with_fields else None
     counties = gpd.read_file(PROC / "study_counties.gpkg").to_crs(32614)
     _aoi = counties.union_all().buffer(200)
     _bounds = _aoi.bounds
@@ -48,13 +48,14 @@ def main():
     ap.add_argument("--track", default="033")
     ap.add_argument("--dir", default="A")
     ap.add_argument("--frame", default="025")
+    ap.add_argument("--images-only", action="store_true", help="save 20 m images; skip per-field stats")
     a = ap.parse_args()
     inv = gpd.read_file(PROC / "nisar_gcov_james_2026.gpkg")
     g = inv[(inv.track == a.track) & (inv.dir == a.dir) & (inv.frame == a.frame)].sort_values("start")
     g = g.drop_duplicates("date", keep="last")
     jobs = [(r.https, f"{r.date:%Y%m%d}_{a.track}{a.dir}{a.frame}") for r in g.itertuples()]
     print(len(jobs), "dates to process", flush=True)
-    with ProcessPoolExecutor(a.workers, initializer=_init) as ex:
+    with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(not a.images_only,)) as ex:
         futs = [ex.submit(_run, u, t) for u, t in jobs]
         for f in as_completed(futs):
             print("done", *f.result(), flush=True)

@@ -35,16 +35,19 @@ def _valid(hh, hv, mask):
     return ok
 
 
-def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame, aoi, bounds, out_dir=None, log=print):
-    """fields: GeoDataFrame in the granule CRS with integer column 'field_id' (1..N).
+def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame | None, aoi, bounds, out_dir=None, log=print):
+    """fields: GeoDataFrame in the granule CRS with integer column 'field_id' (1..N), or None to
+    only save the 20 m image (per-field stats can then be computed later from the image).
     aoi: shapely geometry (granule CRS) of the study area; bounds: (xmin, ymin, xmax, ymax)."""
     out_dir = pathlib.Path(out_dir or ROOT / "data" / "interim")
     (out_dir / "fieldstats").mkdir(parents=True, exist_ok=True)
     (out_dir / "preview").mkdir(parents=True, exist_ok=True)
     fs_path = out_dir / "fieldstats" / f"{tag}.parquet"
-    if fs_path.exists():
+    pv_path = out_dir / "preview" / f"{tag}.npz"
+    done = pv_path if fields is None else fs_path
+    if done.exists():
         log(f"{tag}: exists, skipping")
-        return fs_path
+        return done
 
     t0 = time.time()
     h5 = open_remote(url)
@@ -57,14 +60,14 @@ def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame, aoi, bounds, o
     r0 = max(0, int((gi.y[0] - ymax) / -gi.dy) // STRIP * STRIP)
     r1 = min(len(gi.y), (int((gi.y[0] - ymin) / -gi.dy) // STRIP + 1) * STRIP)
 
-    nf = int(fields.field_id.max()) + 1
+    nf = int(fields.field_id.max()) + 1 if fields is not None else 1
     acc = {k: np.zeros(nf) for k in ("n", "hh_lin", "hv_lin", "hh_db", "hv_db", "hv_db2")}
     pr_h = (r1 - r0) // PREVIEW_FACTOR
     pr_w = (c1 - c0) // PREVIEW_FACTOR
     prev_hh = np.full((pr_h, pr_w), np.nan, np.float32)
     prev_hv = np.full((pr_h, pr_w), np.nan, np.float32)
 
-    sidx = fields.sindex
+    sidx = fields.sindex if fields is not None else None
     half = gi.dx / 2
     for rs in range(r0, r1, STRIP):
         re = min(rs + STRIP, r1)
@@ -95,6 +98,8 @@ def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame, aoi, bounds, o
                 with np.errstate(all="ignore"):
                     prev[pr0 : pr0 + bh, pc0 : pc0 + bw] = np.nanmean(a, axis=(1, 3))
 
+        if fields is None:
+            continue
         # rasterize the fields that touch this strip onto the strip grid
         x_left = gi.x[cs] - half
         transform = Affine(gi.dx, 0, x_left, 0, gi.dy, y_top)
@@ -117,6 +122,18 @@ def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame, aoi, bounds, o
         acc["hv_db"] += np.bincount(fid, hv_d, minlength=nf)
         acc["hv_db2"] += np.bincount(fid, hv_d**2, minlength=nf)
 
+    np.savez_compressed(
+        pv_path,
+        hh=prev_hh.astype(np.float16),
+        hv=prev_hv.astype(np.float16),
+        x0=gi.x[c0] - half,
+        y0=gi.y[r0] + abs(gi.dy) / 2,
+        res=gi.dx * PREVIEW_FACTOR,
+        epsg=gi.epsg,
+    )
+    if fields is None:
+        log(f"{tag}: image saved, {time.time() - t0:.0f}s")
+        return pv_path
     n = acc["n"]
     keep = n > 0
     with np.errstate(all="ignore"):
@@ -132,14 +149,47 @@ def extract_granule(url: str, tag: str, fields: gpd.GeoDataFrame, aoi, bounds, o
             }
         )
     df.to_parquet(fs_path, index=False)
-    np.savez_compressed(
-        out_dir / "preview" / f"{tag}.npz",
-        hh=prev_hh.astype(np.float16),
-        hv=prev_hv.astype(np.float16),
-        x0=gi.x[c0] - half,
-        y0=gi.y[r0] + abs(gi.dy) / 2,
-        res=gi.dx * PREVIEW_FACTOR,
-        epsg=gi.epsg,
-    )
     log(f"{tag}: {len(df)} fields, {time.time() - t0:.0f}s")
     return fs_path
+
+
+def load_image(npz_path):
+    """Return (hh, hv, transform, epsg) for a saved 20 m image (linear power, float32)."""
+    z = np.load(npz_path)
+    res = float(z["res"])
+    transform = Affine(res, 0, float(z["x0"]), 0, -res, float(z["y0"]))
+    return z["hh"].astype(np.float32), z["hv"].astype(np.float32), transform, int(z["epsg"])
+
+
+def rasterize_fields(fields: gpd.GeoDataFrame, shape, transform) -> np.ndarray:
+    """Field-id raster (0 = no field). Uses pixel-center rule, so edge pixels that mix a field
+    with a road or ditch are mostly excluded. A 1-pixel inward buffer trims mixed edges further."""
+    g = fields.copy()
+    g["geometry"] = g.geometry.buffer(-abs(transform.a) / 2)
+    g = g[~g.geometry.is_empty]
+    return features.rasterize(zip(g.geometry, g.field_id), out_shape=shape, transform=transform, fill=0, dtype="int32")
+
+
+def fieldstats_from_image(npz_path, ids: np.ndarray) -> pd.DataFrame:
+    hh, hv, _, _ = load_image(npz_path)
+    ok = np.isfinite(hh) & np.isfinite(hv) & (hh > 0) & (hv > 0) & (ids > 0)
+    fid = ids[ok]
+    nf = int(ids.max()) + 1
+    hh_s, hv_s = hh[ok].astype(np.float64), hv[ok].astype(np.float64)
+    hh_d, hv_d = 10 * np.log10(hh_s), 10 * np.log10(hv_s)
+    n = np.bincount(fid, minlength=nf).astype(float)
+    sums = {k: np.bincount(fid, v, minlength=nf) for k, v in
+            {"hh_lin": hh_s, "hv_lin": hv_s, "hh_db": hh_d, "hv_db": hv_d, "hv_db2": hv_d**2}.items()}
+    keep = n > 0
+    with np.errstate(all="ignore"):
+        return pd.DataFrame(
+            {
+                "field_id": np.arange(nf)[keep],
+                "n": n[keep].astype(np.int32),
+                "hh_lin": (sums["hh_lin"] / n)[keep],
+                "hv_lin": (sums["hv_lin"] / n)[keep],
+                "hh_db": (sums["hh_db"] / n)[keep],
+                "hv_db": (sums["hv_db"] / n)[keep],
+                "hv_db_sd": np.sqrt(np.maximum(sums["hv_db2"] / n - (sums["hv_db"] / n) ** 2, 0))[keep],
+            }
+        )

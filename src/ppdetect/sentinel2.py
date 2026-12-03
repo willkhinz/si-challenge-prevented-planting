@@ -101,3 +101,29 @@ def _boa_offset(item) -> float:
         return float(off) / float(scale) if scale else 0.0
     except Exception:
         return 0.0
+
+
+def ndvi_image(items, shape, transform, epsg=32614):
+    """Mosaic one day's items onto a given grid (e.g. the NISAR 20 m grid) and return NDVI
+    as float32 with NaN where the pixel is cloudy/shadowed/missing."""
+    from odc.geo.geobox import GeoBox
+
+    gbox = GeoBox(shape, transform, f"EPSG:{epsg}")
+    ds = stac_load(
+        items,
+        bands=["red", "nir", "scl"],
+        geobox=gbox,
+        groupby="solar_day",
+        resampling={"scl": "nearest", "*": "average"},
+        fail_on_error=False,
+    )
+    red = ds.red.isel(time=0).values.astype(np.float32)
+    nir = ds.nir.isel(time=0).values.astype(np.float32)
+    scl = ds.scl.isel(time=0).values
+    offset = _boa_offset(items[0])
+    red, nir = red + offset, nir + offset
+    with np.errstate(all="ignore"):
+        ndvi = (nir - red) / (nir + red)
+    clear = np.isin(scl, list(SCL_CLEAR)) & (red > 0) & (nir > 0)
+    ndvi[~clear] = np.nan
+    return ndvi
