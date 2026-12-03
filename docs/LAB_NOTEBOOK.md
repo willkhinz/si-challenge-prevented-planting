@@ -316,3 +316,32 @@ differences between the north and south of the frame). So with only 12 counties,
 result is mostly "which counties are wetter", and single dates are unstable. Field-level separation in
 April is real but modest (AUC 0.66–0.77). **Claim for the paper:** a pre-season *risk signal* exists,
 but it is not validated. It needs more counties with spring data (frame 099D064 has some) and more years.
+
+## 2026-12-03 (overnight): NISAR L-band vs Sentinel-1 C-band
+
+**Data:** OPERA RTC-S1, tracks 034 + 136, 27 dates (Apr 14 – Oct 13), 30 m resampled to our 20 m grid.
+Each orbit covers 63–73% of the area, together 100% of fields (12+ dates per field). ASF access worked
+after Will approved the app.
+
+**Out-of-county results, 12 counties** (`sensor_comparison.csv`, fig9):
+| horizon | county r L | county r C | county r L+C | field PR-AUC L | field PR-AUC C |
+|---|---|---|---|---|---|
+| full season | **0.90** | 0.85 | 0.83 | 0.56 | **0.66** |
+| through Jun 30 | **0.86** | 0.73 | 0.86 | 0.41 | 0.25 |
+| through May 15 | **0.79** | 0.68 | 0.76 | 0.21 | 0.18 |
+| through Apr 30 | **0.77** | 0.56 | 0.71 | 0.19 | 0.12 |
+
+**Why does C win on fields but lose on counties? Circularity check.** C-band VH on Jul 2 separates the
+labels almost perfectly (AUC 0.02, i.e. 0.98 inverted), because C-band, like optical NDVI, mostly sees
+green leaves, and the labels are made from NDVI Jun 26–Jul 22. Re-running with all dates inside the
+label window removed:
+| | county r | field PR-AUC |
+|---|---|---|
+| C, no label-window dates | 0.77 (was 0.85) | 0.42 (was 0.66) |
+| L, no label-window dates | **0.91** (was 0.90) | 0.43 (was 0.56) |
+**Finding:** C-band's field advantage comes from re-measuring the label. Against the *independent*
+truth (FSA), L-band is better at every horizon, and its county skill doesn't depend on those dates.
+Physics: L-band (24 cm) penetrates canopy and senses soil wetness and stalk structure, while C-band (5.6 cm)
+mostly sees leaves. In Aug–Sep, C-band VH is *higher* on PP fields (AUC 0.72–0.84): weeds and cover crops
+are leafy at C-band scale while the planted crop senesces. L-band keeps seeing PP fields as lower all season.
+**Useful side result:** C-band VH around Jul 1 is a cloud-free way to produce the training labels.
