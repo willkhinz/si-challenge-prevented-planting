@@ -137,6 +137,9 @@ the unusual ones. A forecast from soil moisture and rainfall (B) gets small year
 counties. A radar model trained on a different year's USDA crop map (C) follows the true pattern closely (r 0.94).
 
 ## Limitations (say these out loud; judges respect it)
+- Flood-year and cross-year radar tests cover 2 South Dakota regions (15 counties) and 3 years; Sentinel-1 C-band, not NISAR.
+- With no same-year labels, the overall *level* in extreme years is not solved (forecast too low in 2019; EM too low in small years).
+- USDA's fallow map undercounts FSA by ~9 points (partial fields), so it's a pattern label, not an exact count.
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
 - 1 season. Field-level method validated only in the original 12 counties; county method on 97.
