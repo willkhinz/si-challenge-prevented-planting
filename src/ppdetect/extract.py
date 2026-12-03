@@ -172,6 +172,10 @@ def rasterize_fields(fields: gpd.GeoDataFrame, shape, transform) -> np.ndarray:
 
 def fieldstats_from_image(npz_path, ids: np.ndarray) -> pd.DataFrame:
     hh, hv, _, _ = load_image(npz_path)
+    return fieldstats_from_arrays(hh, hv, ids)
+
+
+def fieldstats_from_arrays(hh: np.ndarray, hv: np.ndarray, ids: np.ndarray) -> pd.DataFrame:
     ok = np.isfinite(hh) & np.isfinite(hv) & (hh > 0) & (hv > 0) & (ids > 0)
     fid = ids[ok]
     nf = int(ids.max()) + 1

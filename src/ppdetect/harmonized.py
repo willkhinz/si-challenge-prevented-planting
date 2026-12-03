@@ -32,9 +32,14 @@ def region_fields(r: Region):
     return meta, cell
 
 
-def _windowed(long: pd.DataFrame, cols, prefix):
+def win_for(year: int = 2026):
+    """The same seasonal windows in another year (for Sentinel-1 back-archive tests)."""
+    return {w: (a.replace("2026", str(year)), b.replace("2026", str(year))) for w, (a, b) in WIN.items()}
+
+
+def _windowed(long: pd.DataFrame, cols, prefix, year: int = 2026):
     out = {}
-    for w, (a, b) in WIN.items():
+    for w, (a, b) in win_for(year).items():
         m = (long.date >= a) & (long.date <= b)
         if m.any():
             g = long[m].groupby("field_id")
@@ -43,13 +48,13 @@ def _windowed(long: pd.DataFrame, cols, prefix):
     return pd.DataFrame(out)
 
 
-def radar_harmonized(r: Region, cell: pd.Series, source="nisar") -> pd.DataFrame:
+def radar_harmonized(r: Region, cell: pd.Series, source="nisar", year: int = 2026) -> pd.DataFrame:
     if source == "nisar":
         long = load_radar_long_region(r)
         pre = "L_"
     else:  # sentinel-1 stats saved with same column names (hh<-VV, hv<-VH)
         import re
-        d = r.interim / "s1stats"
+        d = r.interim / ("s1stats" if year == 2026 else f"s1stats_{year}")
         frames = []
         for p in sorted(d.glob("*.parquet")):
             df = pd.read_parquet(p)
@@ -61,9 +66,9 @@ def radar_harmonized(r: Region, cell: pd.Series, source="nisar") -> pd.DataFrame
     for c in ("hv_db", "hh_db"):
         long[c + "_rel"] = long[c] - long.groupby(["date", "cell"])[c].transform("median")
     long["hhhv"] = long.hh_db - long.hv_db
-    F = _windowed(long, ["hv_db", "hh_db", "hv_db_rel", "hh_db_rel", "hhhv"], pre)
-    early = long[long.date <= "2026-07-05"].groupby("field_id")
-    summer = long[(long.date >= "2026-07-06") & (long.date <= "2026-09-15")].groupby("field_id")
+    F = _windowed(long, ["hv_db", "hh_db", "hv_db_rel", "hh_db_rel", "hhhv"], pre, year)
+    early = long[long.date <= f"{year}-07-05"].groupby("field_id")
+    summer = long[(long.date >= f"{year}-07-06") & (long.date <= f"{year}-09-15")].groupby("field_id")
     F[pre + "hv_growth"] = summer.hv_db.max() - early.hv_db.min()
     F[pre + "hvrel_summer_min"] = summer.hv_db_rel.min()
     F[pre + "hvrel_summer_max"] = summer.hv_db_rel.max()

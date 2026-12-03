@@ -17,3 +17,7 @@ Recorded 2026-12-02.
 4. **Watch memory pressure** (32 GB Mac, 6 GB swap). `tools/mem_guard.sh` logs memory to `logs/mem.log`
    every 2 min and pauses (never kills) low-priority jobs below 15% free, resuming above 30%.
    Don't stack several heavy jobs at once. Stop the guard with `touch logs/STOP_MEM_GUARD`.
+5. **Keep at least 50 GB free on the Mac** (Will, 2026-12-03). Before any big download, check free space
+   (`df -g /`). Downloading scripts call `ppdetect.diskguard.require_free()` which stops the job if free space
+   would drop below 55 GB (5 GB margin). If space gets low, delete re-downloadable caches first
+   (`data/interim/s1`, `data/interim/preview`, `data/interim/s2img`) and log what was deleted.

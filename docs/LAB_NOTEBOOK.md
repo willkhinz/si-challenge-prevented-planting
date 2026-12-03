@@ -490,3 +490,28 @@ p = 1.5e-5**; average of the two: **r 0.82, MAE 0.92 pts**. The satellite adds r
 2. *Which counties?* Same-year NISAR (LLP) r 0.77, or 0.82 combined with last year's data. Past-years-only forecasting
    of the county pattern is modest (r ~0.45) and is the main open problem: it needs NISAR history (only 2026 exists).
 3. *Which fields?* Validated only in the original 12-county region.
+
+## 2026-12-03 (day): More satellites for the multi-year forecast: VIIRS greenness (negative result)
+
+Rule added (Will): keep ≥ 50 GB free on the Mac (`src/ppdetect/diskguard.py`, WORKING_AGREEMENT item 5).
+Project uses 83 GB; 161 GB free.
+
+**VIIRS VNP13A1** (NASA/NOAA, 500 m NDVI, 16-day composites starting Jun 10 – Jul 12; `scripts/36_viirs_counties.py`).
+For each cropland pixel (pixel center inside a CSB field; 1.21M pixels, 206 counties) NDVI minus that pixel's own
+2015–2026 median → county mean anomaly and share of pixels ≥ 0.2 below normal. (First run hung for 6 h on a remote
+HDF5 read with no timeout; rewrote as whole-file downloads with timeouts. Tile h12v04 has none of our cropland.)
+
+Yearly mean anomaly (composite Jun 26): 2019 −0.06 (flood year), but also 2017 −0.06, 2021 −0.08 and 2024 −0.07
+(**droughts**). Added "SMAP + VIIRS + history" to the past-years-only forecast (composites only after they exist):
+
+| mean 2019–2025 | county r (Jul 5) | r (Jul 31) |
+|---|---|---|
+| SMAP + history | **0.42** | **0.42** |
+| SMAP + VIIRS + history | 0.37 | 0.39 |
+
+**VIIRS hurts**, worst in 2019 (county r 0.19 vs 0.46; total 2.4M vs FSA 5.7M ac, SMAP + history 5.2M). Why: in the
+training years before 2019 the biggest low-greenness year was the **2017 drought**, when almost nothing went
+unplanted, so the model learned "browner than normal ≠ prevented planting." At 500 m and county scale, greenness can't
+tell *dry crops* from *no crops*. Radar and soil moisture can, because wet bare soil and dry stressed canopy look opposite.
+Lesson for the paper: optical greenness is a confounded signal; it needs a wetness signal to interpret it. VIIRS is
+kept out of the final forecast.

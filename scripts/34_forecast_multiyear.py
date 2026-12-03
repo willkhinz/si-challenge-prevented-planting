@@ -45,6 +45,20 @@ for p in sorted(SM.glob("*.parquet")):
     cs["share"] = cs["Prevented Acres"] / cs.base
     rows.append(F.join(cs, how="inner").assign(year=y))
 D = pd.concat(rows).reset_index()
+VI = ROOT / "data/processed/viirs_county.parquet"
+vi_cols = {}
+if VI.exists():  # VIIRS greenness anomalies on cropland (step 36); composite start day -> available ~16 days later
+    V = pd.read_parquet(VI)
+    V["year"] = V.year.astype(int)
+    D = D.merge(V, on=["fips", "year"], how="left")
+    vi_cols = {"Jun 10": [], "Jul 5": [c for c in V.columns if c.endswith(("_161", "_169"))],
+               "Jul 31": [c for c in V.columns if c.startswith("vi_")]}
+RN = ROOT / "data/processed/imerg_county.parquet"
+rain_cols = {}
+if RN.exists():  # IMERG Late Run rainfall (step 37), windows ending before each cutoff
+    D = D.merge(pd.read_parquet(RN), on=["fips", "year"], how="left")
+    early = ["rain_fall", "rain_mar", "rain_apr", "rain_may1", "rain_may2", "rain_heavy_spring"]
+    rain_cols = {"Jun 10": early, "Jul 5": early + ["rain_jun"], "Jul 31": early + ["rain_jun", "rain_jul"]}
 D = D[D.base >= 5000]  # counties with meaningful corn+soy area
 print("county-years:", len(D), "years:", sorted(D.year.unique()), flush=True)
 study = set(pd.read_csv(TAB / "llp_county_predictions.csv", dtype=str).iloc[:, 0])
@@ -76,25 +90,33 @@ for Y in sorted(D.year.unique()):
     tr, te = D[D.year < Y], D[D.year == Y]
     hist = tr.groupby("fips").share.mean()
     last = D[D.year == Y - 1].set_index("fips").share
+    # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
+    g = tr.groupby("fips").share
+    n_ = tr.fips.map(g.count())
+    loo = (tr.fips.map(g.sum()) - tr.share) / (n_ - 1).replace(0, np.nan)
+    trh = tr.assign(hist_share=loo.fillna(tr.share.mean()))
+    teh = te.assign(hist_share=te.fips.map(hist).fillna(hist.mean()))
     for subset in (["all", "study"] if Y == 2026 else ["all"]):
         res.append(score(te, te.fips.map(hist).fillna(hist.mean()).to_numpy(), "history (mean of past years)", Y, "-", subset))
         res.append(score(te, te.fips.map(last).fillna(hist.mean()).to_numpy(), "last year", Y, "-", subset))
         for cut, ws in CUT.items():
-            cols = [c for c in D.columns if any(c.endswith("_" + w) for w in ws) and c.startswith("sm_")]
-            pr = fit_predict(tr, te, cols)
-            res.append(score(te, pr, "SMAP forecast", Y, cut, subset))
-            colsh = cols + ["hist_share"]
-            # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
-            g = tr.groupby("fips").share
-            n_ = tr.fips.map(g.count())
-            loo = (tr.fips.map(g.sum()) - tr.share) / (n_ - 1).replace(0, np.nan)
-            trh = tr.assign(hist_share=loo.fillna(tr.share.mean()))
-            teh = te.assign(hist_share=te.fips.map(hist).fillna(hist.mean()))
-            prh = fit_predict(trh, teh, colsh)
-            res.append(score(te, prh, "SMAP + history", Y, cut, subset))
+            sm = [c for c in D.columns if any(c.endswith("_" + w) for w in ws) and c.startswith("sm_")]
+            rn, vi = rain_cols.get(cut, []), vi_cols.get(cut, [])
+            sets = {"SMAP forecast": sm, "SMAP + history": sm + ["hist_share"]}
+            if rn:
+                sets["rain + history"] = rn + ["hist_share"]
+                sets["SMAP + rain + history"] = sm + rn + ["hist_share"]
+            if vi:
+                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+            if rn and vi:
+                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+            preds = {}
+            for name, cols in sets.items():
+                preds[name] = fit_predict(trh, teh, cols)
+                res.append(score(te, preds[name], name, Y, cut, subset))
             if Y == 2026 and subset == "all":
-                keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(cutoff=cut, smap=pr, smap_hist=prh,
-                                                                                   history=te.fips.map(hist).to_numpy()))
+                keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(
+                    cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))
 R = pd.DataFrame([r for r in res if r])
 R.to_csv(TAB / "forecast_multiyear.csv", index=False)
 if keep:
