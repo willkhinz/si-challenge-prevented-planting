@@ -53,13 +53,13 @@ for c in feat:
         continue
     a = roc_auc_score(L.y[m], L[c][m])
     rows.append({"feature": c, "auc": max(a, 1 - a), "direction": "higher=unplanted" if a > 0.5 else "lower=unplanted",
-                 "kind": "neighbor-relative" if "_rel" in c else "absolute", "n": int(m.sum())})
+                 "kind": "neighbor-relative" if "rel" in c else "absolute", "n": int(m.sum())})
 A = pd.DataFrame(rows).sort_values("auc", ascending=False)
 A.to_csv(TAB / f"s1_{YEAR}_feature_auc.csv", index=False)
 print(A.head(15).round(3).to_string(index=False), flush=True)
 
 # 2) leave-one-county-out models
-sets = {"neighbor-relative": [c for c in feat if "_rel" in c], "absolute": [c for c in feat if "_rel" not in c], "all": feat}
+sets = {"neighbor-relative": [c for c in feat if "rel" in c], "absolute": [c for c in feat if "rel" not in c], "all": feat}
 counties = sorted(T.fips.unique())
 mrows, crow = [], {}
 for name, cols in sets.items():

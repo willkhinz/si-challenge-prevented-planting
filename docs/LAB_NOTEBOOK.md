@@ -576,3 +576,30 @@ Past-years-only forecast, mean over test years 2019–2025, ~195 counties:
 stand out (Mar 15 mean: 2019 115 mm, 2023 91 mm; 2024 0.3 mm). Adding it to the rain model: county r (Jul 5) 0.47 → 0.44,
 combined MAE 3.9 → 4.1. Likely because SMAP's April soil moisture already records snowmelt once it soaks in, and with 4–10
 training years each extra input adds noise. Kept out of the forecast. (Negative result, worth one line in the paper.)
+
+## 2026-12-03 (evening): Does the radar method work in a flood year? Sentinel-1, 2019 (region 171D066, 10 SD counties)
+
+NISAR only exists for 2026, so we tested the same field-vs-neighbors radar method on **Sentinel-1 C-band in 2019**, the
+record prevented-planting year (`scripts/38_s1_past_year.py`, `scripts/39_s1_2019_test.py`). OPERA RTC-S1 has been
+reprocessed back to 2017; 33 dates (tracks 034 + 136, Apr–Oct 2019). Images were reduced to per-field stats on the fly
+and never stored (≈0 GB disk).
+
+**Independent field truth for a past year:** USDA's Cropland Data Layer (CDL) 2019 marks fields that grew corn/soy in
+2018 but nothing in 2019 as class 61 "fallow/idle cropland". In this region 36% of those fields were fallow/idle, and the
+CDL fallow share per county matches FSA's PP share almost perfectly: **county r = 0.989**. So for past years we have
+field-level labels from a source that has nothing to do with radar or with our optical rule.
+
+Leave-one-county-out (train on 9 counties, predict the 10th), 36,686 fields with CDL truth:
+| features | field AUC | county r vs FSA | county MAE (pts) |
+|---|---|---|---|
+| neighbor-relative only (12) | 0.948 | **0.879** | 4.9 |
+| absolute dB only (17) | 0.949 | 0.827 | 5.4 |
+| all (29) | **0.957** | 0.852 | 5.2 |
+Best single features: lowest summer VH relative to neighbors (AUC 0.85), September VH (0.83), August VH (0.82):
+unplanted fields stay low in cross-pol backscatter all summer (no canopy), exactly the NISAR result.
+
+**Worry answered:** in 2019 more than a third of fields in a 10 km cell were unplanted, so the "neighbor median" is
+partly made of unplanted fields. The relative features still work and give the best county estimates; the median is
+still pulled toward planted fields as long as fewer than half are unplanted (true here except locally).
+Caveat: trained with *same-year* labels from other counties. Next: train on 2019 → predict **2020** (19% PP here, 9–25%
+by county) to test transfer across years.
