@@ -44,9 +44,12 @@ cen = pd.DataFrame({"x": cen.x, "y": cen.y}).reindex(cs.index)
 frame_of = T.groupby("fips").region.agg(lambda s: s.value_counts().index[0])
 
 feat = [c for c in T.columns if c.startswith(("L_", "sm", "coh", "s1_water", "hls_water"))]
+# neighbor-relative only: ~zero median in every 10 km cell, so county shares must come from flagging fields
+feat_rel = [c for c in feat if "rel" in c]
+FEATS = {"all": feat, "rel": feat_rel}
 counties = cs.index.to_numpy()
 FOLDS = 10
-LLP_VARIANTS = [("LLP", 0.0), ("LLP+opt 0.02", 0.02), ("LLP+opt 0.05", 0.05), ("LLP+opt 0.2", 0.2)]
+LLP_VARIANTS = [("LLP", 0.0, "all"), ("LLP+opt 0.05", 0.05, "all"), ("LLP rel", 0.0, "rel"), ("LLP rel+opt 0.05", 0.05, "rel")]
 rng = np.random.default_rng(0)
 perm = rng.permutation(len(counties))
 fold_of = pd.Series(perm % FOLDS, index=counties)
@@ -68,9 +71,13 @@ def summarize(name, pred_share):
     return row
 
 
+FIELD_OOF = {}
+
+
 def run(split_name, test_sets):
     """test_sets: list of arrays of held-out county fips."""
-    preds = {k: pd.Series(np.nan, index=cs.index) for k in ["optical"] + [n for n, _ in LLP_VARIANTS] + ["spatial", "frame mean"]}
+    oof = {v[0]: pd.Series(np.nan, index=T.index) for v in LLP_VARIANTS}
+    preds = {k: pd.Series(np.nan, index=cs.index) for k in ["optical"] + [v[0] for v in LLP_VARIANTS] + ["spatial", "frame mean"]}
     for test in test_sets:
         trc = np.setdiff1d(counties, test)
         tr, te = T[T.fips.isin(trc)], T[T.fips.isin(test)]
@@ -78,9 +85,11 @@ def run(split_name, test_sets):
         m = xgb_model()
         m.fit(lab[feat], lab.y)
         preds["optical"][test] = county_share(te, m.predict_proba(te[feat])[:, 1]).reindex(test).values
-        for name, lam in LLP_VARIANTS:
-            b = fit_llp(tr[feat], tr.fips, tr.acres, cs.f, tr.y if lam else None, lam=lam)
-            preds[name][test] = county_share(te, predict_llp(b, te[feat])).reindex(test).values
+        for name, lam, fs in LLP_VARIANTS:
+            b = fit_llp(tr[FEATS[fs]], tr.fips, tr.acres, cs.f, tr.y if lam else None, lam=lam)
+            pf = predict_llp(b, te[FEATS[fs]])
+            preds[name][test] = county_share(te, pf).reindex(test).values
+            oof[name][te.index] = pf
         # baselines from training counties' FSA numbers
         for c in test:
             d = np.hypot(cen.loc[trc].x - cen.loc[c].x, cen.loc[trc].y - cen.loc[c].y)
@@ -89,6 +98,7 @@ def run(split_name, test_sets):
             same = [k for k in trc if frame_of.get(k) == frame_of.get(c)]
             preds["frame mean"][c] = cs.f.loc[same].mean() if same else cs.f.loc[trc].mean()
     rows = [dict(summarize(f"{k} | {split_name}", v), split=split_name) for k, v in preds.items()]
+    FIELD_OOF[split_name] = oof
     return rows, preds
 
 
@@ -98,4 +108,18 @@ pd.DataFrame(preds).join(cs).join(frame_of.rename("frame")).to_csv(TAB / "llp_co
 r2, _ = run("leave-one-frame-out", [frame_of.index[frame_of == g].intersection(counties).to_numpy() for g in frame_of.unique()])
 out = pd.concat([out, pd.DataFrame(r2)])
 out.to_csv(TAB / "llp_results.csv", index=False)
+# field-level sanity check where the optical labels are trustworthy (original region): LLP never saw field labels
+from sklearn.metrics import average_precision_score, roc_auc_score
+o = T[["region", "fips", "NAME", "acres", "y"]].copy()
+for name, ser in FIELD_OOF["county 10-fold"].items():
+    o["p_" + name.replace(" ", "_")] = ser
+o.to_parquet(PROC / "llp_field_predictions.parquet")
+fc = []
+for name in FIELD_OOF["county 10-fold"]:
+    col = "p_" + name.replace(" ", "_")
+    for reg, g in o[o.y.notna()].groupby("region"):
+        fc.append({"model": name, "region": reg, "roc_auc": roc_auc_score(g.y, g[col]), "pr_auc": average_precision_score(g.y, g[col]), "base": g.y.mean()})
+fc = pd.DataFrame(fc)
+fc.to_csv(TAB / "llp_field_check.csv", index=False)
+print(fc.pivot_table(index="model", columns="region", values="roc_auc").round(3).to_string())
 print(out.drop(columns=["split"]).round(3).to_string(index=False))

@@ -387,3 +387,19 @@ Results, 43 counties / 5 frames (radar-only features, no coordinates):
 - Optical labels don't help once county totals are used.
 - Choice made *before* the full ~100-county run: plain LLP (λ = 0) is the main method, because it is the
   simplest and doesn't depend on the label rule that failed to transfer.
+
+**But does LLP find the right *fields*?** Check in regions where optical labels exist (LLP never saw them),
+`llp_field_check.csv`. Field ROC-AUC vs "behind" labels:
+| model | 033A025 | 070D066 | 105A025 | 105A026 | 171D066 | county r (10-fold) | LOFO r |
+|---|---|---|---|---|---|---|---|
+| LLP, all features | 0.42 | 0.50 | 0.49 | 0.46 | 0.51 | **0.71** | **0.55** |
+| LLP + optical 0.05 | 0.73 | 0.78 | 0.77 | 0.62 | 0.86 | 0.70 | 0.53 |
+| LLP, neighbor-relative features only | 0.50 | 0.39 | 0.38 | 0.48 | 0.42 | 0.21 | −0.12 |
+| LLP relative + optical 0.05 | 0.81 | 0.87 | 0.77 | 0.73 | 0.88 | 0.18 | −0.18 |
+**Finding: a trade-off.** Across 43 counties the county-level signal lives in the *absolute* wetness of
+the landscape, not in which fields stand out from neighbors. Top LLP features by gain: absolute NISAR soil moisture in July (30%),
+HH in August (9%), spring surface-water fraction from DSWx-HLS (8%), HH−HV in the planting window (8%),
+planting-window coherence (6%). LLP is therefore a **county estimator** whose field map is not meaningful.
+The anomaly-based field map worked in the original wet region (r 0.90 there) but its labels don't transfer.
+Product design that follows from this: **county estimate from LLP + within-county field ranking from the
+relative/anomaly model** (fields flagged for review, counted only up to the county estimate).
