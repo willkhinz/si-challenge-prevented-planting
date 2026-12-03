@@ -403,3 +403,9 @@ planting-window coherence (6%). LLP is therefore a **county estimator** whose fi
 The anomaly-based field map worked in the original wet region (r 0.90 there) but its labels don't transfer.
 Product design that follows from this: **county estimate from LLP + within-county field ranking from the
 relative/anomaly model** (fields flagged for review, counted only up to the county estimate).
+
+**Can late-season optical rescue the labels?** Downloaded Sentinel-2 Jul 25 – Sep 30 for the 4 new regions and
+tested "behind AND still behind / never green in Aug–Sep" rules (43 counties, label share vs FSA):
+behind only r 0.18; + still behind early Aug (rel < −0.1) r 0.41 but Spearman 0.14 (one county drives it);
++ late Aug r 0.16–0.30; + early Sep r ≈ 0; + max late NDVI < 0.6–0.75 r 0.12–0.27. **No.** Optical greenness
+can't tell a weedy or cover-cropped PP field from a late-planted crop. Confirms the move to county-proportion training.
