@@ -74,14 +74,18 @@ Source files are in `outputs/tables/`.
    - LLP's field map is not meaningful (field AUC ≈ 0.5 vs labels): it's a county estimator.
 
 12. **Forecast from past years only** (`forecast_multiyear.csv`, fig 11): SMAP L4 + FSA 2015–2025, 206 counties.
-   Yearly totals, data through Jul 5: r 0.88 ± 0.03 over 5 seeds (2019: 4.9M vs 5.7M); history baseline r −0.85.
+   Yearly totals, data through Jul 5: r 0.88 ± 0.03 over 5 seeds (8 years: 95% CI 0.48–0.98; 2019: 4.9M vs 5.7M);
+   history baseline r −0.85. Forecast vs history, county error: 3.9 vs 5.8 pts, better in 6 of 7 years (paired t p = 0.03).
    (Acres use each county's *previous-year* corn+soy base, since this year's base comes from the same FSA report.)
    County pattern 2019–2025: r 0.45 (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
-   (partial r of LLP given last year 0.42, p = 1.5e-5). LLP + county median share 2015–2025: **r 0.84**, MAE 0.99.
+   (partial r of LLP given last year 0.42, p = 1.5e-5). LLP + county median share 2015–2025: **r 0.84**, MAE 0.99 (`llp_history_blend.csv`). Both blends beat LLP alone (bootstrap
+   r gain +0.07 [0.02, 0.13] and +0.05 [0.01, 0.10]); median vs last year is not distinguishable.
    **+ NASA GPM IMERG rainfall** (Late Run, `imerg_county.parquet`): county pattern 2019–2025 r **0.48** (Jul 5, 5-seed mean ± 0.002;
    2019: 0.66); combined two-stage forecast (rain-model pattern scaled to SMAP total): MAE **3.9** pts (SMAP + history 4.3,
-   history 5.8), yearly totals still r 0.88. Seed check: `forecast_seed_check.csv`.
-13. **VIIRS greenness hurts** (negative result): county r 0.38 vs 0.42 without (5 seeds); 2019 total 1.9M vs 5.7M. Low greenness
+   history 5.8), yearly totals still r 0.88. Seed check: `forecast_seed_check.csv`. **Caution:** vs SMAP + history the rain
+   model is better in 5 of 7 test years (+0.06 r, −0.46 MAE) but not significant with 7 years (p = 0.25 / 0.14).
+13. **VIIRS greenness doesn't help** (negative result): county r 0.38 vs 0.42 without (5 seeds; worse in 5 of 7 years, p = 0.36);
+   2019 total 1.9M vs 5.7M. Low greenness
    happens in droughts (2017, 2021, 2024) too, so greenness alone can't tell "dry crops" from "no crops".
    Snowpack (NOAA SNODAS) also adds nothing (county r 0.48 -> 0.43): SMAP soil moisture already sees the meltwater.
 14. **Marshall County, SD** (FSA 16%, models 2–4%): chronic PP county (28/45/29% in 2019/20/22; long-run mean 12%); its NISAR frame starts
@@ -90,7 +94,7 @@ Source files are in `outputs/tables/`.
 
 15. **Flood year 2019 with Sentinel-1** (`s1_171D066_2019_*.csv`, fig 12A; region 171D066, 10 SD counties, 36,686 fields):
    USDA CDL 2019 fallow share vs FSA PP share, county r **0.989** (independent field truth). Leave-one-county-out radar:
-   field AUC **0.95–0.96**, county r **0.88** (neighbor-relative). Neighbor comparison still works with 36% unplanted.
+   field AUC **0.95–0.96**, county r **0.88** (neighbor-relative; 10 counties, 95% CI 0.56–0.97). Neighbor comparison still works with 36% unplanted.
 16. **Across years** (`s1_cross_<region>_*.csv`, fig 12B–C, figS_s1_070D067): train on one year, apply to the other with
    no new labels: field AUC 0.91–0.98. With EM prior-shift correction (all features), 171D066: 2020→2019 county r 0.91,
    37.9% vs FSA 34.4%; 2019→2020 r 0.32, 19.0% vs 18.8% (counties only span 9–25%). **Replicated in region 070D067**
@@ -105,6 +109,8 @@ Source files are in `outputs/tables/`.
 18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 45 SD county-years, 2019/2020/2026, 2 regions):
    county history r −0.54 (error 18.2 pts); past-years forecast r 0.82 (9.8); Sentinel-1 trained on another year's USDA map
    + EM rate r **0.94 (5.5)**; radar pattern × average level r 0.95 (6.0). EM is best in big years, the forecast in small ones.
+   **Caution:** pooled r mostly rewards getting each year's level right (region-year means alone give r 0.89). The fair
+   *pattern* number is r within each region-year (5 with spread): radar + EM 0.78 on average, forecast 0.38, history 0.34.
 
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
@@ -135,12 +141,14 @@ re-estimated from the model's own predictions.
 **Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
 is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
 the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
-counties. A radar model trained on a different year's USDA crop map (C) follows the true pattern closely (r 0.94).
+counties. A radar model trained on a different year's USDA crop map (C) gets both the year's level and, within a year,
+which counties are hit hardest (r 0.78 inside a region-year vs 0.38 for the forecast and 0.34 for history; on each panel).
 
 ## Limitations (say these out loud; judges respect it)
 - Flood-year and cross-year radar tests cover 2 South Dakota regions (15 counties) and 3 years; Sentinel-1 C-band, not NISAR.
 - With no same-year labels, the overall *level* in extreme years is not solved (forecast too low in 2019; EM too low in small years).
-- USDA's fallow map undercounts FSA by ~9 points (partial fields), so it's a pattern label, not an exact count.
+- USDA's fallow map undercounts FSA by 2–9 points by acres (9 in region 171D066, 2–3 in 070D067; `cdl_vs_fsa_level.csv`),
+  so it's a pattern label, not an exact count.
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
 - 1 season. Field-level method validated only in the original 12 counties; county method on 97.

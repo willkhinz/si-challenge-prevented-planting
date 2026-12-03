@@ -31,7 +31,10 @@ for ax, (col, title) in zip(axes, P):
         ax.scatter(d.fsa, d[col].clip(upper=lim), s=42, marker=RM[reg], color=YC[yr], edgecolor="white", lw=1.5, zorder=3)
     r = np.corrcoef(C.fsa, C[col])[0, 1]
     mae = 100 * (C[col] - C.fsa).abs().mean()
-    ax.text(0.03, 0.97, f"r {r:.2f}\nerror {mae:.1f} share pts", transform=ax.transAxes, va="top", fontsize=9.5)
+    # pooled r mostly rewards the right yearly level; the pattern score is r inside each region-year (groups with spread)
+    rw = np.mean([np.corrcoef(g.fsa, g[col])[0, 1] for _, g in C.groupby(["region", "year"]) if g.fsa.std() > 0.01 and g[col].std() > 0])
+    ax.text(0.03, 0.97, f"all dots: r {r:.2f}, error {mae:.1f} pts\nwithin a year (pattern): r {rw:.2f}", transform=ax.transAxes,
+            va="top", fontsize=9)
     ax.set_title(title, loc="left", fontsize=9.5, weight="bold")
     ax.set_xlim(-0.02, lim)
     ax.set_ylim(-0.02, lim)
@@ -44,5 +47,6 @@ h += [Line2D([], [], marker=m, ls="", color="#666", markeredgecolor="white", mar
 axes[-1].legend(handles=h, frameon=False, fontsize=8.5, loc="lower right")
 fig.tight_layout()
 fig.text(0.01, -0.05, "Each dot is a South Dakota county in one year (45 county-years). Nothing from the estimated year's FSA or USDA "
-         "data is used. For 2019 the radar model is trained on 2020; for 2020 on 2019; for 2026 on 2019 + 2020.", fontsize=8, color="#555")
+         "data is used. For 2019 the radar model is trained on 2020; for 2020 on 2019; for 2026 on 2019 + 2020.\n"
+         "'within a year' = mean correlation across counties inside each region-year that has spread (5 groups; 070D067 2026 is all ~0%).", fontsize=8, color="#555")
 fig.savefig(ROOT / "outputs/figures/fig13_no_labels.png", dpi=200, bbox_inches="tight")

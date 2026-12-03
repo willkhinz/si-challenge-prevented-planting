@@ -58,14 +58,15 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
     geography baseline that would need same-year FSA data and beats it on error.
   - Early: county signal complete by Jul 5 (r 0.79), five weeks before FSA's first release; SMAP gives r 0.73 by Jun 10.
   - Stage 4: forecast from past years only (SMAP soil moisture + IMERG satellite rainfall + FSA 2015–2025):
-    region total r 0.88 by Jul 5; county pattern r 0.48 (history 0.38), error 3.9 vs 5.8 pts (fig 11).
+    region total r 0.88 by Jul 5; county pattern r 0.48 (history 0.38), error 3.9 vs 5.8 pts (fig 11; error gain vs history
+    significant, p = 0.03; rain's extra gain is promising but not significant with 7 test years).
     Negative results worth stating: VIIRS greenness hurts (drought looks like no crops), snowpack adds nothing.
   - Stage 5: does the radar method work in a flood year? Sentinel-1 2019 (NISAR didn't exist): field AUC 0.95
     against USDA's independent 2019 fallow map, county r 0.88 vs FSA, neighbor comparison still works with
     a third of fields unplanted. Replicated in a 2nd region (AUC 0.98, county r 0.97).
   - Stage 6: no labels from the estimated year (fig 13): radar trained on a *different* year's public USDA crop map ranks
-    fields in a new year almost as well (AUC 0.91–0.98) and tracks the county pattern (r 0.94 over 45 county-years with
-    the rate re-estimated). Open problem: the overall level in extreme years (the forecast is too low, EM too low in small years).
+    fields in a new year almost as well (AUC 0.91–0.98) and tracks the county pattern (r 0.78 within region-years vs 0.38
+    for the forecast; pooled r 0.94 over 45 county-years, mostly from getting each year's level right). Open problem: the overall level in extreme years (the forecast is too low, EM too low in small years).
 - Product that follows from the evidence: county estimate (LLP) + within-county ranked "review" list of fields.
 
 ## 5. Safety

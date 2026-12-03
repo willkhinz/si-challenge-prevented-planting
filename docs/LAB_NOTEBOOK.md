@@ -751,3 +751,32 @@ only flatter VIIRS; it still lost). CSB field polygons and the cropland filter u
 estimated year, but the filter counts fallow years like crop years, so inclusion doesn't depend on being planted.
 For 2019 the radar model is trained on 2020 (a later year). LLP drops to r 0.48 when a whole NISAR frame is held out
 (now in Limitations).
+
+### Audit pass 2 (same night): data integrity, reproducibility, statistics
+**Data integrity (all OK):** IMERG cubes have no fill values, NaNs or negatives (max cell-day 189 mm; a fill-value guard was
+added anyway). An independent re-count of county rain (polygon test instead of rasterizing) matches the table (Cass 128.3 vs
+128.3 mm; Marshall 162.4 vs 162.4; Hennepin 108.2 vs 109.0, boundary approximation). All 120 VIIRS pixel files load with the
+right length, including those from the run that hung; cloudy composites (up to 76% missing) are handled by the 50-pixel
+minimum. SNODAS table complete, 0–228 mm. No NaNs in the no-label table.
+
+**Reproducibility gap fixed:** four results quoted in the notes had come from interactive one-off commands. They are now in
+`scripts/45_extra_analyses.py` with tables: `llp_history_blend.csv`, `marshall_history.csv`, `cdl_vs_fsa_level.csv`,
+`nisar_vs_s1_2026_171D066.csv`. All reproduce the quoted numbers. README pointed at a script name that doesn't exist
+(`01_fsa_prevented_planting.py` → `01_fsa_download.py`); every other script/file named in the docs exists.
+
+**New finding from C:** the CDL-vs-FSA undercount is **region-specific**: 9 points in 171D066 (25.7% vs 34.4% in 2019,
+9.9% vs 18.8% in 2020) but only 2–3 in 070D067 (52.6% vs 54.6%; 1.8% vs 4.6%). "~9 points in both years" was too general.
+
+**Statistics: claims softened where the evidence is weaker than the wording**
+- *Rain helps pick counties:* vs SMAP + history, +0.06 r and −0.46 MAE on average, better in 5 of 7 test years, but paired
+  t-test p = 0.25 (r) / 0.14 (MAE). **Promising, not significant** with 7 years. (Forecast vs county history on error IS
+  significant: 3.9 vs 5.8 pts, 6 of 7 years, p = 0.03.)
+- *VIIRS hurts:* worse in 5 of 7 years, p = 0.36 → "doesn't help". Snow: no gain (3 of 7 years better, p = 0.67).
+- *Median history beats last year as LLP's partner:* both blends beat LLP alone (bootstrap r gain +0.07 [0.02, 0.13] and
+  +0.05 [0.01, 0.10]) but median vs last year is not distinguishable (+0.02 [−0.01, +0.06]).
+- *Small-n correlations now carry 95% CIs:* 2019 flood-year county r 0.88 (n 10) [0.56, 0.97]; 070D067 r 0.98 (n 5)
+  [0.72, 1.00]; forecast yearly totals r 0.88 (n 8) [0.48, 0.98]; 2026 NISAR LLP in 171D066 r 0.83 [0.42, 0.96];
+  171D066 2019→2020 cross-year r 0.32 [−0.38, 0.79] (not significant). LLP on 97 counties r 0.77 [0.68, 0.84].
+- *Pooled r in fig 13 is mostly about each year's level:* replacing every county by its region-year mean already gives
+  pooled r 0.89 for radar + EM. The pattern score is r **within** each region-year with spread (5 groups): radar + EM 0.78,
+  radar × averaged level 0.78, forecast 0.38, history 0.34. fig13 now prints both numbers; captions/fact sheet updated.

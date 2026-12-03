@@ -68,7 +68,9 @@ def fetch(url):
             import io
 
             with h5py.File(io.BytesIO(r.content), "r") as h:
-                return h["precipitation"][0].astype(np.float32)  # (lon, lat)
+                a = h["precipitation"][0].astype(np.float32)  # (lon, lat), mm/day
+                a[a < 0] = np.nan  # fill value is -9999.9 (none found in our box 2015-2026, checked in the Dec 3 audit)
+                return a
         except Exception as err:
             print("retry", type(err).__name__, flush=True)
             time.sleep(10 * (attempt + 1))
