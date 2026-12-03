@@ -69,7 +69,7 @@ def field_ndvi_for_date(items, fields_utm, bounds_utm, epsg=32614, res=20):
     # metadata applied by odc-stac only when requested; values here are DN (reflectance * 1e4, +1000 offset
     # for newer baselines). NDVI is insensitive to a common scale but not to an additive offset, so
     # subtract the offset explicitly when present.
-    offset = _boa_offset(items[0])
+    offset = effective_offset(items[0], red)
     red = red + offset
     nir = nir + offset
     with np.errstate(all="ignore"):
@@ -91,6 +91,18 @@ def field_ndvi_for_date(items, fields_utm, bounds_utm, epsg=32614, res=20):
                 "ndvi": (s / n_clear)[keep],
             }
         )
+
+
+def effective_offset(item, red_dn: np.ndarray) -> float:
+    """The STAC metadata advertises a -1000 DN offset for processing baseline >= 04.00, but some
+    catalogs serve data with the offset already removed. Decide from the data: with the offset
+    still present, valid land pixels can't be below 1000 DN (a 1st percentile far below 1000 means
+    it's already removed)."""
+    off = _boa_offset(item)
+    v = red_dn[(red_dn > 0)]
+    if off != 0 and v.size and np.percentile(v, 1) < 900:
+        return 0.0
+    return off
 
 
 def _boa_offset(item) -> float:
@@ -120,7 +132,7 @@ def ndvi_image(items, shape, transform, epsg=32614):
     red = ds.red.isel(time=0).values.astype(np.float32)
     nir = ds.nir.isel(time=0).values.astype(np.float32)
     scl = ds.scl.isel(time=0).values
-    offset = _boa_offset(items[0])
+    offset = effective_offset(items[0], red)
     red, nir = red + offset, nir + offset
     with np.errstate(all="ignore"):
         ndvi = (nir - red) / (nir + red)

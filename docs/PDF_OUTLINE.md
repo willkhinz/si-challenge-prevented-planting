@@ -1,0 +1,86 @@
+# PDF outline: Trailblazer Track (High School)
+
+Rules: one PDF, ≤ 30 MB, **10 pages + title page**, 12-pt font or larger. Required sections are in the order below.
+Cite every SI tool used, for the project and for preparing the submission.
+Will writes the final text in his own words. This outline supplies structure, numbers, and figures.
+Numbers in [brackets] get filled from `outputs/tables/` once the pipeline finishes.
+
+Scoring guide (Trailblazer, 100 pts) → where each section earns points:
+Research Supporting Novelty 15 (tiebreak #1) · Challenge Definition & National Relevance 10 ·
+SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI Concepts 20 · Safety 10 · Video 10
+
+---
+
+## 1. Title page
+- Title: *Seeing the Fields That Never Got Planted: Detecting Prevented-Planting Cropland with NISAR L-band Radar*
+- Will Hinz, grade [__], [school]; Team Leader: [teacher name], [school]
+- Video link (no password): [__]
+
+## 2. Summary (1 page max)
+- Goal: an open, field-level tool that uses free NISAR radar to find cropland that was never planted, so
+  prevented-planting claims can be checked faster and more fairly.
+- Who's affected: farmers waiting on payments, crop-insurance adjusters, FSA county offices, taxpayers
+  (2019: 19.6M acres, about $4.2B in PP indemnities).
+- How SI helps: radar sees through the clouds of wet springs; a machine-learning model (gradient-boosted
+  trees) learns the radar "signature" of a field that never grew a crop.
+- Methods/tools: NISAR L2 GCOV (HH, HV), USDA Crop Sequence Boundaries (82,615 fields), Sentinel-2 NDVI
+  reference labels, XGBoost, leave-one-county-out validation, FSA county totals as independent truth.
+- Use: county map + per-field "please review" flags (not accusations).
+- What I learned about responsible SI: [labels can be wrong; validate against independent data; spatial
+  leakage; don't over-claim; privacy of farm-level outputs].
+
+## 3. The Objective (national challenge)
+- PP is the largest single cause of crop-insurance payouts in wet years: 2019 PP indemnities were over $4.2B
+  (CRS R46180). Corn PP was about 34% of all corn indemnities (farmdoc).
+- Verification is manual and slow. Claims depend on adjusters and farmer reports. FSA data arrives months
+  later (2026 data released Aug through Dec).
+- 2026: 3.48M PP acres nationally; ND worst (619k). The study counties: 271,851 PP acres.
+- Who benefits: farmers (faster, fairer payouts), RMA/insurers (targeted review), FSA, researchers.
+
+## 4. The Solution
+- Pipeline diagram: NISAR → stream only needed chunks → 20 m images → per-field radar time series →
+  features (HV canopy growth, HH flooding, seasonal means) → model → field probability → county totals.
+- Why radar and why L-band: canopy volume scattering (HV), soil moisture/water (HH), cloud-independent.
+  L-band penetrates deeper into the canopy than C-band.
+- Why this is better than alternatives: optical needs clear skies; FSA/CDL arrive months later; commercial
+  tools are closed and paid.
+- Creativity: cross-sensor label transfer (optical teaches radar), engineering around 6.8 GB files by streaming
+  only needed chunks, grid-aligned multi-sensor stack.
+
+## 5. Safety
+- Farm-level outputs are sensitive. Publish only county-level maps publicly. Field flags are "review"
+  suggestions, never proof of fraud. Report false-positive rate [__].
+- Data: all public; CSB polygons are not ownership parcels and have no personal info. No personal data collected.
+- Earthdata token kept outside the repo; no credentials in code.
+- Physical safety: none (no fieldwork); [if any farmer/agent interviews: consent].
+
+## 6. Research Supporting the Novel Approach
+- Lawal et al. 2021 (Remote Sensing 13:2430): Sentinel-1 C-band + Landsat flood mapping ∩ CDL fallow,
+  South Dakota 2019, **county-level** totals within 10% of FSA; relies on CDL, which publishes months later.
+- 2025 SAR study of prevented rice sowing in coastal India (insurance).
+- Commercial: PlanetWatchers, Agrograph (closed, paid); patent US10062119B2.
+- **Our differences:** (1) first use of **NISAR L-band** for U.S. PP (no published study found, as of Dec 2026);
+  (2) field-level, open-source, free; (3) independent of CDL/FSA at run time, with detection by [date];
+  (4) explicit out-of-county validation.
+
+## 7. Learning Achievements (solo)
+- What I learned: SAR physics (HH/HV, speckle, dB), HDF5 remote reads, geospatial grids/projections,
+  labeling strategy, spatial cross-validation, honest evaluation.
+- Challenges: Ohio pivot after reading FSA data; 6.8 GB files vs. disk; label ambiguity (weedy/cover-crop
+  PP fields); [others from the notebook].
+- How the Team Leader helped: [__].
+- How I verified SI outputs: blind hand-labeled sample (κ / accuracy) [__]; county check r = [__];
+  checked SI-written code by reading and testing each step (see LAB_NOTEBOOK).
+- Accuracy: [field-level PR-AUC/F1], [county r, MAE].
+
+## 8. Next Steps (3 more weeks / regionals)
+- Add Sentinel-1 C-band and the second NISAR track; compare L vs C (research paper).
+- Test with a crop-insurance agent or FSA county office (target-audience feedback, required for regionals).
+- Web map (county view public, field view gated).
+- Extend to 2019 using archived L-band (if available) or C-band; other states.
+
+## 9. References and Acknowledgements
+- Data: NASA/ISRO NISAR (ASF DAAC), USDA FSA crop acreage, USDA NASS CSB, ESA Copernicus Sentinel-2 (AWS/Element 84), Census TIGER.
+- Papers: Lawal et al. 2021; CRS R46180; others.
+- SI tools: Claude (Anthropic) used for coding, data pipeline, and analysis assistance; [any other].
+- Software: Python, xgboost, geopandas, rasterio, h5py, earthaccess, odc-stac.

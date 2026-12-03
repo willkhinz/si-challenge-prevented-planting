@@ -126,3 +126,42 @@ def s2_reference_labels(s2: pd.DataFrame) -> pd.DataFrame:
     lab[unplanted] = "unplanted"
     df["label"] = lab
     return df
+
+
+def add_neighbor_relative(long: pd.DataFrame, centroids: pd.DataFrame, cell_m: float = 10000) -> pd.DataFrame:
+    """Subtract, for every date, the median of all fields in the same cell_m x cell_m grid cell.
+
+    Why: radar brightness depends on the viewing (incidence) angle, which changes across the
+    240 km swath, and on weather on the acquisition day (rain brightens bare soil). Fields that
+    are near each other share both. Since most fields are planted, 'darker than my neighbors
+    in August' is a robust sign of no canopy, wherever the field sits in the swath.
+    centroids: DataFrame indexed by field_id with columns x, y (meters).
+    """
+    cell = (centroids.x // cell_m).astype(int).astype(str) + "_" + (centroids.y // cell_m).astype(int).astype(str)
+    long = long.join(cell.rename("cell"), on="field_id")
+    for col in ("hv_db", "hh_db"):
+        med = long.groupby(["date", "cell"])[col].transform("median")
+        long[col + "_rel"] = long[col] - med
+    return long.drop(columns="cell")
+
+
+def relative_features(long_rel: pd.DataFrame, cutoff: str | None = None) -> pd.DataFrame:
+    if cutoff is not None:
+        long_rel = long_rel[long_rel.date <= cutoff]
+    W = {"spring": ("2026-04-01", "2026-05-31"), "june": ("2026-06-01", "2026-06-30"),
+         "jul": ("2026-07-01", "2026-07-31"), "aug": ("2026-08-01", "2026-08-31"), "sep": ("2026-09-01", "2026-09-30")}
+    out = {}
+    for name, (a, b) in W.items():
+        m = (long_rel.date >= a) & (long_rel.date <= b)
+        if m.any():
+            g = long_rel[m].groupby("field_id")
+            out[f"hv_rel_{name}"] = g.hv_db_rel.mean()
+            out[f"hh_rel_{name}"] = g.hh_db_rel.mean()
+    f = pd.DataFrame(out)
+    m = (long_rel.date >= "2026-07-01") & (long_rel.date <= "2026-09-15")
+    if m.any():
+        f["hv_rel_summer_mean"] = long_rel[m].groupby("field_id").hv_db_rel.mean()
+        f["hv_rel_summer_min"] = long_rel[m].groupby("field_id").hv_db_rel.min()
+    wide = long_rel.pivot_table(index="field_id", columns="date", values="hv_db_rel")
+    wide.columns = [f"hvrel_{c:%m%d}" for c in wide.columns]
+    return f.join(wide)

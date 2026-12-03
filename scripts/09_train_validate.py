@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from ppdetect.features import load_radar_long, load_s2_long, radar_features, s2_reference_labels
+from ppdetect.features import (add_neighbor_relative, load_radar_long, load_s2_long, radar_features,
+                               relative_features, s2_reference_labels)
 from ppdetect.fsa import load_county_crop
 from ppdetect.models import baseline_rule, leave_one_county_out, metrics, xgb_model
 
@@ -28,9 +29,10 @@ PROC = ROOT / "data" / "processed"
 TAB = ROOT / "outputs" / "tables"
 TAB.mkdir(parents=True, exist_ok=True)
 
-fields = gpd.read_file(PROC / "fields.gpkg", ignore_geometry=True)
-fields = fields.set_index("field_id")
-radar = load_radar_long()
+fields_g = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+centroids = pd.DataFrame({"x": fields_g.geometry.centroid.x, "y": fields_g.geometry.centroid.y})
+fields = pd.DataFrame(fields_g.drop(columns="geometry"))
+radar = add_neighbor_relative(load_radar_long(), centroids)
 dates = sorted(radar.date.unique())
 print("radar dates:", [f"{pd.Timestamp(d):%m-%d}" for d in dates])
 
@@ -39,11 +41,11 @@ lab = s2_reference_labels(s2)
 print("label counts:\n", lab.label.value_counts(dropna=False))
 
 # --- features
-F_all = radar_features(radar)
+F_all = radar_features(radar).join(relative_features(radar))
 HIST = ["n_fallow_years", "fallow_2019", "fallow_2020"]
 F_all = F_all.join(fields[["fips", "NAME", "acres"] + HIST])
 F_all = F_all[F_all.n_px >= 20]  # need >= 20 clean 20 m pixels (~2 acres) for stable stats
-radar_cols = [c for c in F_all.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "n_px"))]
+radar_cols = [c for c in F_all.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "n_px", "hvrel_"))]
 radar_cols = [c for c in radar_cols if c != "n_px"]
 
 df = F_all.join(lab[["label", "ndvi_max_julaug"]])
@@ -112,8 +114,8 @@ for mname, sub in ce.groupby("model"):
 # --- how early? refit with radar dates up to each cutoff (field-level LOCO PR-AUC)
 early = []
 for cut in ["2026-06-20", "2026-07-01", "2026-07-12", "2026-07-25", "2026-08-16", "2026-08-28", "2026-10-31"]:
-    Fc = radar_features(radar, cutoff=cut)
-    cols = [c for c in Fc.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle"))]
+    Fc = radar_features(radar, cutoff=cut).join(relative_features(radar, cutoff=cut))
+    cols = [c for c in Fc.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "hvrel_"))]
     Lc = L[["y", "fips"]].join(Fc[cols], how="inner")
     o = leave_one_county_out(Lc[cols], Lc.y, Lc.fips)
     m = metrics(Lc.y, o)

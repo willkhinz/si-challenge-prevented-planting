@@ -1,4 +1,4 @@
-"""Step 6: Sentinel-2 NDVI images on the NISAR 20 m grid, for clear-ish days Apr 15 - Oct 15 2026.
+"""Step 6: Sentinel-2 NDVI images on the NISAR 20 m grid, for clear-ish days May 15 - Sep 30 2026.
 
 Output: data/interim/s2img/<date>.npz  (ndvi float16, NaN = cloud/shadow/missing)
 Needs one NISAR image to exist (it defines the grid).
@@ -29,7 +29,7 @@ print("grid", shape, transform, epsg, flush=True)
 
 counties = gpd.read_file(PROC / "study_counties.gpkg")
 bbox_ll = tuple(counties.to_crs(4326).total_bounds)
-items = search_items(bbox_ll, "2026-04-15", "2026-10-15", max_cloud=60)
+items = search_items(bbox_ll, "2026-05-15", "2026-09-30", max_cloud=60)
 by_day = defaultdict(list)
 for it in items:
     by_day[it.datetime.date()].append(it)
