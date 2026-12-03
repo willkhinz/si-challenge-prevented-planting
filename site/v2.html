@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Over Wet Fields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a website told as a story, one visual world at night
+   IDEA a NISAR overpass seen from above the farm: the real false-colour radar palette (magenta canopy, blue bare/wet soil)
+   PICTURE a perspective quilt of fields under a sweeping L-band swath, a few fields glowing blue where nothing was planted
+   COLOUR fixed night palette: aubergine soil #150f1f, magenta canopy #e2489a, radar blue #5b86ff, pale ink #f3edf7
+   TYPE Sora for titles and big numbers, Inter for text
+   LAYOUT full-bleed scene with the title in the dark sky corner; chapters as bands, text beside its picture; phone: title, scene, text */
+:root{color-scheme:dark;--bg:#150f1f;--bg2:#1d1529;--ink:#f3edf7;--mute:#bcb0c9;--canopy:#e2489a;--wet:#5b86ff;--line:#3a2f49}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:#a9c0ff}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-content:start;overflow:hidden;background:#100b18}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;z-index:2;max-width:700px}
+h1{font:700 clamp(38px,6vw,68px)/1.03 Sora,Inter,sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:0 0 24px;max-width:34em}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0}
+.stats div{min-width:7.5em}
+.stats b{display:block;font:700 clamp(30px,4vw,44px)/1 Sora,sans-serif;color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
+.key{position:absolute;z-index:2;right:max(5vw,16px);bottom:24px;display:flex;gap:18px;font-size:14px;color:var(--ink);flex-wrap:wrap;background:rgba(16,11,24,.88);padding:8px 14px;border-radius:8px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+h2{font:700 clamp(28px,3.6vw,44px)/1.06 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:20ch}
+h3{font:600 19px/1.3 Sora,sans-serif;margin:0 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--ink)}
+.m{color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pair figure{margin:0}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.print{background:#fff;border-radius:6px;padding:8px}
+.alt{background:var(--bg2)}
+.chap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.chap article{border-top:3px solid var(--wet);padding-top:14px}
+.chap article:nth-child(odd){border-color:var(--canopy)}
+.chap b{display:block;font:700 34px/1 Sora,sans-serif;margin:6px 0 8px}
+.chap .when{font-size:14px;color:var(--mute)}
+.chap p{font-size:15px;color:var(--mute)}
+.bars{display:grid;gap:10px;margin:18px 0}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden;position:relative}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.lim{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+ul.lim li{padding-left:18px;position:relative;color:var(--mute)}
+ul.lim li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--wet)}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.chap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.split,.split.r,footer .cols,ul.lim{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto;padding-bottom:330px}.hero svg{top:auto;height:320px}.key{left:max(5vw,16px);right:auto}}
+@media(max-width:460px){.pair,.chap{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){#sweep{display:none}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<svg id="scene" aria-hidden="true"></svg>
+<div class="in t">
+<h1>Radar can see the fields which never got planted</h1>
+<p>A high school research project using NASA-ISRO's NISAR satellite to find cropland too wet to plant in 2026, county by county, weeks before the official numbers.</p>
+<div class="stats">
+<div><b>0.77</b><span>match with FSA, 97 counties</span></div>
+<div><b>530k</b><span>acres predicted (555k reported)</span></div>
+<div><b>Jul 5</b><span>signal complete, 5 weeks early</span></div>
+</div>
+</div>
+<div class="key"><span><i style="background:var(--canopy)"></i>crop canopy</span><span><i style="background:var(--wet)"></i>wet or bare, never planted</span></div>
+</header>
+
+<section class="band">
+<div class="in split">
+<div>
+<h2>Wet springs are cloudy springs</h2>
+<p class="lead">When fields are too wet to plant by the insurance deadline, farmers file prevented planting claims. In 2019 that was a record 19.6 million acres and about $4.2 billion in payments.</p>
+<p class="m">The official county numbers come from farmer reports, and the first 2026 release was Aug 12. Optical satellites can't see through the clouds which come with wet weather, but radar can. NISAR's L-band radar (24 cm wavelength) reaches through crop leaves to stems and soil, and it covers U.S. farmland every 12 days for free.</p>
+</div>
+<div class="pair">
+<figure><img class="print" src="assets/radar_dickey.jpg" alt="NISAR colour composite of farm fields in Dickey County, ND"><p class="cap">NISAR, three dates as red, green and blue. Red/orange: canopy grew. Blue/dark: bare or wet.</p></figure>
+<figure><img class="print" src="assets/prob_dickey.png" alt="The same area with each field coloured by the probability it was never planted"><p class="cap">My model: chance each field was never planted (red = likely).</p></figure>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in split r">
+<figure class="print" style="margin:0"><img src="assets/fig2_signatures.png" alt="Radar and greenness relative to neighbors through the season"></figure>
+<div>
+<h2>Unplanted fields fall behind their neighbors</h2>
+<p>My first idea, looking for fields which never turned green, failed: only 223 fields never greened up, because weeds and cover crops grow on unplanted ground. What works is comparing every field with the corn and soybean fields in its own 10 km cell on the same date.</p>
+<p class="m">On May 23, fields which ended up unplanted were about 4 dB brighter in the radar than their neighbors- soaked soil. All summer after that they stayed 2–3 dB darker in cross-pol HV, because there was no crop canopy to scatter the signal.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Four stages, each one tested on places the model never saw</h2>
+<div class="chap">
+<article><span class="when">2026, 12 counties ND/SD</span><b>r 0.90</b><h3>Radar matches farmer reports</h3><p>56,300 fields, 18 NISAR dates. Predicted 185k acres vs FSA 255k; r 0.79 using radar only through May 31.</p></article>
+<article><span class="when">2026, 97 counties, 13 frames</span><b>r 0.77</b><h3>Scaling broke, then I fixed it</h3><p>Optical labels failed (r 0.21). Training on FSA county totals instead gave 530k vs 555k acres.</p></article>
+<article><span class="when">2015–2026, 206 counties</span><b>r 0.88</b><h3>Forecast from past years</h3><p>Soil moisture and rainfall predict the size of a bad year by Jul 5 (2019: 4.9M forecast vs 5.7M).</p></article>
+<article><span class="when">2019 flood year, Sentinel-1</span><b>0.95</b><h3>The method held up</h3><p>Field AUC against USDA's own fallow map; 0.98 in a second region.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in split">
+<div>
+<h2>L-band sees it earlier than C-band</h2>
+<p>On the same fields, NISAR's L-band beat Sentinel-1's C-band at every point in the season. The gap is biggest early, when L-band can see wet soil under young plants.</p>
+<div class="bars" id="lc"></div>
+<p class="cap">County r vs FSA, 12 counties. Pink = NISAR L-band, blue = Sentinel-1 C-band.</p>
+</div>
+<figure class="print" style="margin:0"><img src="assets/fig9_l_vs_c.png" alt="L-band vs C-band comparison through the season"></figure>
+</div>
+</section>
+
+<section class="band">
+<div class="in split r">
+<figure class="print" style="margin:0"><img src="assets/fig10_multiregion_validation.png" alt="97 counties, predicted vs FSA share for three methods"></figure>
+<div>
+<h2>Learning from county totals</h2>
+<p>At 97 counties, late-planted fields and soybeans looked just as "behind" as unplanted ones, so my optical labels stopped working. I wrote a custom XGBoost loss which learns from what share of each county went unplanted, without being told which fields.</p>
+<p class="m">That gives r 0.77 (95% CI 0.61–0.90) and an error of 1.07 share points. It ties a geography baseline which needs same-year FSA numbers from neighbors, numbers which don't exist in July. Averaging it with each county's usual share raises r to 0.84.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in split">
+<div>
+<h2>Forecasting from past years only</h2>
+<p>With NASA SMAP soil moisture, GPM IMERG rainfall and FSA data from 2015 on, a model trained only on earlier years predicted yearly totals at r 0.88 by Jul 5, and its county error was 3.9 share points vs 5.8 for "same as past years."</p>
+<p class="m">VIIRS greenness and snowpack didn't help: a field browned by drought looks like an empty field. Rainfall helped pick counties in 5 of 7 years, but that is not significant yet with only 7 test years.</p>
+</div>
+<figure class="print" style="margin:0"><img src="assets/fig11_forecast_multiyear.png" alt="Yearly prevented acres forecast vs FSA, 2019 to 2026"></figure>
+</div>
+</section>
+
+<section class="band">
+<div class="in split r">
+<figure class="print" style="margin:0"><img src="assets/fig12_s1_flood_year.png" alt="2019 flood year county results with Sentinel-1"></figure>
+<div>
+<h2>Back to the 2019 flood</h2>
+<p>NISAR only has one season, so I ran the same neighbor method on Sentinel-1 radar from 2019. USDA's crop map marks idle fields, which follow FSA's county pattern at r 0.99, so it works as field-level truth.</p>
+<p class="m">Field AUC 0.95 and county r 0.88 in 10 South Dakota counties, and 0.98 / 0.97 in a second region. A model trained on a different year still ranked counties within a year at r 0.78, vs 0.38 for the soil-moisture forecast.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in">
+<h2>What it can't do yet</h2>
+<ul class="lim">
+<li>NISAR has one season of data, still labelled "provisional."</li>
+<li>Field-level results are validated only in the first 12 counties; field-level FSA data is confidential.</li>
+<li>When a whole NISAR frame is held out, the 97-county model drops to r 0.48.</li>
+<li>The label threshold matters: r 0.76–0.91 for most thresholds, 0.53–0.77 at the loosest.</li>
+<li>Flood-year tests use Sentinel-1 in 2 regions (15 counties), so uncertainty is wide.</li>
+<li>Getting the overall level right in extreme years, with no same-year data, is unsolved.</li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="in cols">
+<div><h3>Data</h3><p>NASA/ISRO NISAR (ASF DAAC), NASA SMAP L4 and GPM IMERG, OPERA RTC-S1 and DSWx, Copernicus Sentinel-1 and -2, NASA/NOAA VIIRS, NOAA SNODAS, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage, Census TIGER.</p></div>
+<div><h3>How this was made</h3><p>Presidential SI Challenge 2027, High School Trailblazer Track, solo entry. I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page; every number was checked against the project's result tables. Field maps are shown only as a 20 km sample, since prevented planting is private farm business.</p></div>
+</div>
+</footer>
+
+<script>
+{
+const s=document.getElementById('scene');
+const lc=[["Full season",.904,.854],["Through Jun 30",.860,.730],["Through May 15",.787,.677],["Through Apr 30",.770,.557]];
+document.getElementById('lc').innerHTML=lc.map(([h,L,C])=>`<div class="bar"><span>${h}</span><div class="tr"><div class="f" style="width:${L*100}%;background:var(--canopy)"></div></div><span class="v">${L.toFixed(2)}</span></div><div class="bar"><span></span><div class="tr"><div class="f" style="width:${C*100}%;background:var(--wet)"></div></div><span class="v">${C.toFixed(2)}</span></div>`).join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const W=1600,H=900,hy=470,vx=1080;
+const cols=26,rows=16;
+let fields='';
+const rowY=j=>hy+(H+260-hy)*Math.pow(j/rows,1.9);
+const xAt=(u,y)=>vx+(u*2600-1300-vx+800)*((y-hy)/(H-hy))+0;
+const canopy=['#e2489a','#c93d86','#d9577f','#b8367a','#e8689f','#a83570'];
+for(let j=0;j<rows;j++){
+  const y0=rowY(j),y1=rowY(j+1);
+  for(let i=0;i<cols;i++){
+    const u0=i/cols,u1=(i+1)/cols,g=.004+.0025*(1-j/rows);
+    const p=[[xAt(u0+g,y0),y0+1],[xAt(u1-g,y0),y0+1],[xAt(u1-g,y1),y1-1],[xAt(u0+g,y1),y1-1]];
+    const r=rnd();let fill=canopy[Math.floor(rnd()*canopy.length)],cls='';
+    if(r<.09){fill='#5b86ff';cls=' class="wet"'}else if(r<.2){fill='#3b2a57'}
+    const op=(.35+.65*(j/rows)).toFixed(2);
+    fields+=`<polygon${cls} points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" opacity="${op}"/>`;
+  }
+}
+let stars='';for(let k=0;k<70;k++){stars+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*(hy-60)).toFixed(0)}" r="${(rnd()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`}
+const sat=`<g transform="translate(1290 150) rotate(-12)">
+<rect x="-150" y="-16" width="110" height="32" rx="3" fill="#7a8fc9"/><rect x="40" y="-16" width="110" height="32" rx="3" fill="#7a8fc9"/>
+<g stroke="#4c5f99" stroke-width="2">${[-128,-106,-84,-62,62,84,106,128].map(x=>`<line x1="${x}" y1="-16" x2="${x}" y2="16"/>`).join('')}</g>
+<rect x="-40" y="-26" width="80" height="52" rx="6" fill="#d9d2e3"/><rect x="-40" y="10" width="80" height="16" rx="4" fill="#b7aec6"/>
+<ellipse cx="0" cy="44" rx="60" ry="14" fill="#efe9f5"/><ellipse cx="0" cy="40" rx="52" ry="9" fill="#cfc6dc"/><line x1="0" y1="26" x2="0" y2="40" stroke="#efe9f5" stroke-width="4"/></g>`;
+s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+s.setAttribute('preserveAspectRatio','xMidYMax slice');
+s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0915"/><stop offset="1" stop-color="#241836"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb6ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fb6ff" stop-opacity=".05"/></linearGradient>
+<clipPath id="ground"><rect x="0" y="${hy}" width="${W}" height="${H-hy}"/></clipPath></defs>
+<rect width="${W}" height="${H}" fill="url(#sky)"/>${stars}
+<rect x="0" y="${hy}" width="${W}" height="${H-hy}" fill="#150f1f"/>
+<g clip-path="url(#ground)">${fields}</g>
+<polygon points="1290,190 760,${H} 1500,${H}" fill="url(#beam)"/>
+<g clip-path="url(#ground)"><rect id="sweep" x="700" y="${hy}" width="60" height="${H-hy}" fill="#cfe0ff" opacity=".12"><animate attributeName="x" values="700;1500;700" dur="9s" repeatCount="indefinite"/></rect></g>
+${sat}`;
+}
+</script>
+</body>
+</html>

@@ -4,8 +4,26 @@
     {
       "name": "labeling-tool",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "outputs/labeling"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "outputs/labeling"
+      ],
       "port": 8765
+    },
+    {
+      "name": "site-drafts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8770",
+        "--directory",
+        "site"
+      ],
+      "port": 8770
     }
   ]
 }

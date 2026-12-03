@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unplanted Fields Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a document to read, edited to be scanned
+   IDEA a printed research article in a remote-sensing journal: title, conclusion, plates with captions
+   PICTURE the NISAR colour composite of Dickey County beside the model's field map, as Plate 1
+   COLOUR pure white, black ink, one sober journal blue for links and figure numbers; night: near-black paper
+   TYPE Source Serif 4 for headings and text, Source Sans 3 for captions, tables and numbers
+   LAYOUT one 720px reading column, plates break out to 1100px; on a phone everything stacks in reading order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#ececea);--mute:light-dark(#555a60,#a9adb2);--rule:light-dark(#d9dbde,#2c2f33);--blue:light-dark(#1f56b5,#7fa8ff);--panel:light-dark(#f4f5f7,#1a1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.col{max-width:720px}
+header{padding:clamp(28px,5vw,64px) 0 20px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 15px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--blue);margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:16ch}
+.sub{font-size:21px;line-height:1.4;color:var(--mute);margin:0 0 22px;max-width:40ch}
+.lede{font-size:18px;line-height:1.55;margin:0;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:22px;overflow-x:auto;padding:12px 0;font:600 14px "Source Sans 3",system-ui,sans-serif;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink);flex:none}
+nav a:hover{color:var(--blue)}
+@media(max-width:900px){nav{position:static}}
+.plate{margin:28px 0 8px}
+.plate .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.plate img,figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);background:#fff}
+figcaption,.cap{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mute);margin-top:10px;max-width:80ch}
+figcaption b,.cap b{color:var(--ink)}
+.hg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border-top:2px solid var(--ink);margin:22px 0 0}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
+.nums div{padding:14px 16px 14px 0}
+.nums b{display:block;font:700 clamp(28px,4vw,40px)/1.05 "Source Serif 4",serif;letter-spacing:-.02em}
+.nums span{font:15px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--mute)}
+section{padding:34px 0 10px;border-top:1px solid var(--rule)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance;max-width:28ch}
+h3{font:600 18px/1.3 "Source Sans 3",system-ui,sans-serif;margin:22px 0 6px}
+p{margin:0 0 14px}
+figure{margin:22px 0 26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:8px 0 18px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--panel);padding:14px 16px;font:15px/1.5 "Source Sans 3",system-ui,sans-serif;margin:10px 0 20px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin:0 0 8px}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:26px 0 48px;font:15px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--mute)}
+@media(max-width:700px){.plate .pair,.two{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.lede{font-size:17px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hg">
+<div>
+<p class="kicker">Presidential SI Challenge 2027, High School Trailblazer Track</p>
+<h1>Seeing the fields that never got planted</h1>
+<p class="sub">Detecting prevented-planting cropland with NASA-ISRO NISAR L-band radar</p>
+</div>
+<div>
+<p class="lede">NISAR's radar can tell which counties had fields too wet to plant, weeks before the USDA's first numbers come out. Across 97 counties in North Dakota, South Dakota and Minnesota my 2026 estimates matched the Farm Service Agency's reports at r = 0.77, with 530,000 acres predicted against 555,000 reported, and every county was predicted by a model which never saw it.</p>
+<div class="nums">
+<div><b>0.90</b><span>county r, radar only, first 12 counties</span></div>
+<div><b>0.77</b><span>county r across 97 counties</span></div>
+<div><b>Jul 5</b><span>county signal complete, 5 weeks before FSA's Aug 12 release</span></div>
+<div><b>0.95</b><span>field AUC in the 2019 flood year (Sentinel-1)</span></div>
+</div>
+</div>
+</div></header>
+<nav><div class="wrap scroll"><a href="#problem">Problem</a><a href="#method">Method</a><a href="#first">12 counties</a><a href="#signals">NISAR signals</a><a href="#lc">L vs C band</a><a href="#scale">97 counties</a><a href="#forecast">Forecast</a><a href="#flood">Flood year</a><a href="#limits">Limits</a><a href="#credits">Data and help</a></div></nav>
+<main class="wrap">
+<div class="plate">
+<div class="pair"><img src="assets/radar_dickey.jpg" alt="NISAR L-band colour composite of a 20 by 20 km area in Dickey County, North Dakota, showing farm fields in magenta, red and blue"><img src="assets/prob_dickey.png" alt="Map of the same area with each field coloured by the model's probability it was never planted, mostly green with scattered red fields"></div>
+<p class="cap"><b>Plate 1.</b> A 20 × 20 km area of Dickey County, ND, which had the most prevented planting of my first 12 counties (FSA: 12.8% of corn and soybean acres). Left: NISAR radar from three dates (red = cross-pol HV on Jul 22, green = HV on Jun 16, blue = HH on May 23); red and orange fields grew a canopy by late July, dark and blue fields stayed bare or wet. Right: the model's probability that each field was never planted (green = planted, red = likely not planted).</p>
+</div>
+<section id="problem"><div class="col">
+<h2>Prevented planting is big, slow to count, and hidden by clouds</h2>
+<p>When a field is too wet to plant by the crop insurance "final planting date," a farmer can file a prevented planting claim. In 2019, flooding left a record 19.6 million acres unplanted in the U.S. and those claims paid about $4.2 billion (CRS R46180). In 2026 the FSA counted 3,480,888 prevented acres nationally as of Nov 5, with North Dakota the worst state at 618,767 acres.</p>
+<p>The official county numbers come from farmer reports, and the first release was Aug 12, 2026- months after planting ended. Optical satellites can't help much either, because wet springs are cloudy springs. Radar sees through clouds, and NISAR (NASA and ISRO, launched 2025) is the first free L-band radar with regular 12-day coverage over U.S. farmland.</p>
+</div></section>
+
+<section id="method"><div class="col">
+<h2>The trick is comparing each field with its neighbors</h2>
+<p>My first idea was to look for fields which never turned green. It failed: only 223 fields (7,744 acres) never greened up, against 271,851 prevented acres in the same counties. Unplanted fields don't stay bare- weeds and cover crops grow on them.</p>
+<p>What does work is comparing each field with the other corn and soybean fields in the same 10 km cell on the same date. A field which was never planted is "behind its neighbors" at the end of the planting window, and comparing with neighbors cancels out weather, soil and viewing angle which affect a whole area at once.</p>
+<h3>Pipeline</h3>
+<ul>
+<li>Stream only the needed chunks of each 6.8 GB NISAR file (about 60 GB streamed, 5.9 GB kept), onto one 20 m grid.</li>
+<li>Average radar over 82,615 USDA field outlines (56,300 corn/soybean rotation fields).</li>
+<li>Express every value relative to the median field in its 10 km cell.</li>
+<li>Train XGBoost on radar only, and test every county with a model trained on the other counties.</li>
+<li>Check against FSA county reports, which the model never sees.</li>
+</ul>
+</div></section>
+
+<section id="first">
+<h2>In 12 counties, radar alone matches farmer reports</h2>
+<div class="two">
+<div>
+<p>For the first 12 James River valley counties (ND/SD) I made field labels from Sentinel-2 on clear days (fields behind their neighbors on Jun 30 and mid-July) and taught a radar-only model to find them. Tested county by county, its predicted share matched FSA at r = 0.90 (95% CI 0.69–0.98). The field model predicted 185,000 acres and a pixel model 357,000; FSA's 255,000 falls between them, since FSA counts parts of fields.</p>
+<p>On May 23, fields which ended up unplanted were about 4 dB brighter in HV and 3.5 dB brighter in HH than their neighbors- the radar was seeing soaked soil during planting. Using radar only through May 31 already gives county r = 0.79; by Jul 11 it is 0.88.</p>
+</div>
+<figure><img src="assets/fig3_county_validation.png" alt="Scatter of predicted versus FSA prevented acres for 12 counties"><figcaption><b>Figure 3.</b> Predicted vs FSA prevented acres; each county predicted by a model which never saw it.</figcaption></figure>
+</div>
+<figure><img src="assets/fig2_signatures.png" alt="Radar and optical values relative to neighbors over the season for on-time and behind fields"><figcaption><b>Figure 2.</b> Median radar and greenness relative to 10 km neighbors. Fields which ended up unplanted light up on May 23 and stay 2–3 dB darker in HV all summer.</figcaption></figure>
+</section>
+
+<section id="signals">
+<h2>Three NISAR products tell the same story</h2>
+<div class="col">
+<p>Besides backscatter, NISAR also produces soil moisture and 12-day interferometric coherence, which measures how much the ground changed between two passes. Coherence catches the planting itself: on the Apr 29 → May 11 pair it separates prevented fields from planted neighbors with AUC 0.81, because nobody drove a planter over them. Soil moisture plus coherence matched FSA at r = 0.97. OPERA surface water maps did not help (r = −0.29)- the fields were waterlogged, not ponded.</p>
+<p class="note">With 12 counties these differences between inputs are not statistically significant, which is why I scaled up (below).</p>
+</div>
+<figure><img src="assets/fig8_signal_timeline.png" alt="How well each NISAR signal separates prevented fields on each date"><figcaption><b>Figure 8.</b> (A) For each date, how well backscatter, soil moisture and coherence separate prevented fields from planted neighbors. (B) County agreement with FSA for each combination.</figcaption></figure>
+</section>
+
+<section id="lc">
+<h2>L-band sees it earlier than C-band</h2>
+<div class="two">
+<div>
+<p>Sentinel-1's C-band radar (5.5 cm) mostly sees leaves; NISAR's L-band (24 cm) reaches stems and soil. On the same fields and the same test, L-band was ahead at every point in the season.</p>
+<p class="cap">C-band does score a higher field PR-AUC (0.66 vs 0.56), but only because C-band on Jul 2 nearly copies the optical label it was trained on. With the label dates removed, L is ahead there too.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Data through</th><th class="n">L-band (NISAR)</th><th class="n">C-band (Sentinel-1)</th></tr></thead><tbody>
+<tr><td>Full season</td><td class="n">0.90</td><td class="n">0.85</td></tr>
+<tr><td>Jun 30</td><td class="n">0.86</td><td class="n">0.73</td></tr>
+<tr><td>May 15</td><td class="n">0.79</td><td class="n">0.68</td></tr>
+<tr><td>Apr 30</td><td class="n">0.77</td><td class="n">0.56</td></tr>
+</tbody></table><p class="cap">County r vs FSA, 12 counties.</p></div>
+</div>
+</section>
+
+<section id="scale">
+<h2>At 97 counties my first method broke, so I trained on county totals</h2>
+<div class="col">
+<p>I expanded to 97 counties across 13 NISAR frames and 293,513 fields. The optical "behind neighbors" labels stopped working (county r = 0.21, 1.66 million acres predicted vs 555,000): in new areas late-planted fields and soybeans look just as far behind.</p>
+<p>So I switched to training on what I trust: FSA's county totals. I wrote a custom XGBoost loss for "learning from label proportions" (LLP), which only tells the model what share of each training county was unplanted, not which fields. Tested on held-out counties it gives r = 0.77 (95% CI 0.61–0.90), an error of 1.07 share points, and 530,000 vs 555,000 acres. That ties a geography baseline (r = 0.76) which needs same-year FSA data from neighboring counties- data which doesn't exist in July. Averaging LLP with each county's median share from 2015–2025 raises r to 0.84.</p>
+</div>
+<figure><img src="assets/fig10_multiregion_validation.png" alt="Predicted vs FSA share for 97 counties under three methods"><figcaption><b>Figure 10.</b> 97 held-out counties: the optical-label method, LLP, and the geography baseline. When a whole NISAR frame is held out, LLP drops to r = 0.48, so part of its skill comes from neighboring counties imaged on the same dates.</figcaption></figure>
+</section>
+
+<section id="forecast">
+<h2>Past years can forecast a bad year, but not yet which counties</h2>
+<div class="col">
+<p>A real early warning can't use same-year FSA numbers, so I tested learning only from earlier years: NASA SMAP soil moisture, NASA GPM IMERG satellite rainfall and FSA county data from 2015 onward, for all 206 counties of ND, SD and MN. For each test year the model only saw earlier years.</p>
+<p>With data through Jul 5, predicted yearly totals followed FSA at r = 0.88 (8 years, 95% CI 0.48–0.98); 2019 was forecast at 4.9 million acres vs 5.7 million reported. The county error was 3.9 share points vs 5.8 for "same as past years," better in 6 of 7 test years (p = 0.03). Rainfall helped pick counties in 5 of 7 years, but with only 7 years that is not statistically significant yet. VIIRS greenness and SNODAS snowpack did not help: a brown field in a drought looks like an empty field.</p>
+</div>
+<figure><img src="assets/fig11_forecast_multiyear.png" alt="Bar chart of yearly prevented acres, FSA vs forecast vs history, and county correlation per year"><figcaption><b>Figure 11.</b> (A) Yearly prevented acres in ND+SD+MN: FSA vs the forecast vs the average of past years. (B) County correlation per year.</figcaption></figure>
+</section>
+
+<section id="flood">
+<h2>The method held up in the 2019 flood year</h2>
+<div class="col">
+<p>NISAR only has one season, so I tested the same neighbor method on Sentinel-1 for 2019, the record year. USDA's Cropland Data Layer marks fields as "fallow/idle," which gives independent field-level truth; it follows FSA's county pattern at r = 0.99. In 10 South Dakota counties the radar model scored field AUC 0.95 and county r = 0.88 (95% CI 0.56–0.97); in a second region it scored 0.98 and 0.97.</p>
+<p>A model trained on one year still ranked fields in another year well (AUC 0.91–0.98). The overall rate has to be re-estimated- trained on 2020 and applied to 2019, it estimated 37.9% unplanted vs FSA's 34.4%. With no labels from the year being estimated, the radar model ranked counties within a year at r = 0.78 on average, vs 0.38 for the soil-moisture forecast and 0.34 for county history.</p>
+</div>
+<figure><img src="assets/fig12_s1_flood_year.png" alt="County scatter plots for the 2019 flood year and cross-year tests"><figcaption><b>Figure 12.</b> 2019 tested county by county (A), and models trained on one year applied to the other with no new labels (B, C).</figcaption></figure>
+<figure><img src="assets/fig13_no_labels.png" alt="Four scatter plots comparing estimates with no labels from the estimated year"><figcaption><b>Figure 13.</b> Estimates with no labels from the estimated year: county history, the forecast, radar trained on another year's USDA map, and radar with an averaged level.</figcaption></figure>
+</section>
+
+<section id="limits"><div class="col">
+<h2>What this can't do yet</h2>
+<ul>
+<li>One NISAR season. Field-level results are validated only in the first 12 counties; the county method on 97. NISAR 2026 data is still "provisional."</li>
+<li>My field labels are an optical proxy. Field-level FSA data is confidential; USDA's 2026 crop map (early 2027) will allow a direct field check.</li>
+<li>The label threshold matters: r stays 0.76–0.91 for thresholds −0.20 to −0.35 but drops to 0.53–0.77 at −0.15.</li>
+<li>The flood-year and cross-year tests use Sentinel-1 C-band in 2 South Dakota regions (15 counties); correlations over 5–10 counties have wide uncertainty.</li>
+<li>With no same-year labels, getting the overall level right in extreme years is unsolved.</li>
+<li>Field-level maps of private farms are sensitive. I only show a 20 km sample here, and I think a public tool should show counties and keep field maps for agencies.</li>
+</ul>
+</div></section>
+
+<section id="credits"><div class="col">
+<h2>Data, tools and help</h2>
+<p>Data: NASA/ISRO NISAR (ASF DAAC), NASA SMAP L4, NASA GPM IMERG (GES DISC), OPERA RTC-S1 and DSWx, Copernicus Sentinel-1 and Sentinel-2, NASA/NOAA VIIRS, NOAA SNODAS (NSIDC), USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage data, Census TIGER county boundaries. Software: Python, XGBoost, GeoPandas, rasterio, h5py, earthaccess.</p>
+<p>AI use: I used Claude (Anthropic) as an assistant for writing code, building the data pipeline, checking the analysis and drafting this page. Every number here was checked against the project's result tables, and the full lab notebook records each decision.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Seeing the Fields That Never Got Planted. Presidential SI Challenge 2027, High School Trailblazer Track, solo entry. All results tested on counties the model never saw unless noted.</div></footer>
+</body>
+</html>

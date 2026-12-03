@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prevented Planting Claim Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an evidence ledger for judges who want to check every claim
+   IDEA an inspector's claim ledger in a planning office: ruled rows, a verdict stamped in the margin
+   PICTURE the ledger table itself, with a strength meter per claim and the figure behind each one folded under it
+   COLOUR stone #e7e4df ground, black ink, brick #c8371e for strong verdicts and the tally, white panels; night #171513
+   TYPE Schibsted Grotesk 700 for titles and verdicts, Schibsted Grotesk for text
+   LAYOUT title and verdict tally across the top, filters, then the full-width ledger; phone: each row becomes a stacked card */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111010,#efece7);--mute:light-dark(#5c5853,#aaa49c);--rule:light-dark(#cfcac2,#3a3631);--brick:light-dark(#c8371e,#ef6a50);--soft:light-dark(#f4f2ee,#2a2723)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(26px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font:700 clamp(32px,4.6vw,52px)/1.05 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.head p{margin:0;max-width:60ch}
+.tally{background:var(--panel);border-top:4px solid var(--ink);padding:16px 18px}
+.tally h2{font:700 16px/1.3 "Schibsted Grotesk",sans-serif;margin:0 0 10px}
+.trow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.trow .t{height:12px;background:var(--soft)}
+.trow .t i{display:block;height:100%}
+.trow .c{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:500 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:22px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.filters button:focus-visible,summary:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.ledger{background:var(--panel);border-top:4px solid var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--rule)}
+th{font:700 14px "Schibsted Grotesk",sans-serif;border-bottom:2px solid var(--ink);background:var(--panel)}
+td.topic{font-size:14px;color:var(--mute);white-space:nowrap}
+td.claim{font-weight:500;max-width:26em}
+td.ev{font-size:15px}
+td.ev b{font-variant-numeric:tabular-nums}
+td.cav{font-size:14px;color:var(--mute);max-width:22em}
+.verdict{font:700 15px "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.pips{display:flex;gap:3px;margin-top:6px}
+.pips i{width:14px;height:6px;background:var(--rule)}
+.v-strong .verdict{color:var(--brick)}.v-strong .pips i{background:var(--brick)}
+.v-moderate .pips i:nth-child(-n+2){background:var(--ink)}
+.v-promising .pips i:first-child{background:var(--mute)}
+.v-negative .verdict{color:var(--mute)}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:14px;color:var(--brick);min-height:28px}
+details img{margin-top:8px;border:1px solid var(--rule);background:#fff}
+tr[hidden]{display:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cols h2{font:700 22px/1.2 "Schibsted Grotesk",sans-serif;margin:0 0 10px;text-wrap:balance}
+.cols p,.cols li{font-size:15px}
+.cols ul{padding-left:1.1em;margin:0}
+.cols li{margin-bottom:8px}
+.alt{background:var(--panel)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){table{font-size:14px}thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{display:block;border:0;padding:4px 12px;max-width:none}td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}td.topic::before{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="in head">
+<div>
+<h1>Every claim in my prevented-planting project, with its evidence</h1>
+<p>I used NASA-ISRO's NISAR radar to find cropland which was too wet to plant in 2026, and checked it against the Farm Service Agency's county reports. This ledger lists each result, the number behind it, how strong I think the evidence is, and what could make it wrong. Open any row to see its figure.</p>
+</div>
+<div class="tally" id="tally"><h2>How strong the evidence is</h2></div>
+</div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="in">
+<div class="filters" role="group" aria-label="Filter claims by topic" id="filters"></div>
+<div class="ledger scroll"><table><thead><tr><th>Topic</th><th>Claim</th><th>Evidence</th><th>Verdict</th><th>What could make it wrong</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="font-size:14px;color:var(--mute);margin-top:10px">"r" is the correlation between my estimate and FSA's county share, with every county predicted by a model which never saw it. AUC measures how well field scores separate unplanted from planted fields (0.5 = guessing, 1 = perfect).</p>
+</div>
+</main>
+
+<section class="band alt">
+<div class="in cols">
+<div>
+<h2>How the work was checked</h2>
+<p>I re-checked the whole project three times before writing this. That found and fixed real problems: the forecast had been using each year's final crop acreage, which a forecaster wouldn't have in July (yearly r went from 0.91 to 0.88); one figure showed the wrong region after two test regions overwrote each other's files; and a few claims were stronger than the statistics allowed, so they are marked "promising" here instead.</p>
+</div>
+<div>
+<h2>What would change my conclusions</h2>
+<ul>
+<li>USDA's 2026 crop map (early 2027) will give a direct field-level check of the 2026 maps.</li>
+<li>FSA's December and final January 2026 numbers may shift county shares.</li>
+<li>More NISAR seasons would let the forecast learn from L-band history instead of Sentinel-1.</li>
+</ul>
+</div>
+<div>
+<h2>Privacy</h2>
+<p>Prevented planting claims are private farm business. I only show field-level predictions as a 20 km sample, and I think a public tool should show counties and keep field maps for agencies like FSA and RMA.</p>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="in">
+<p>Presidential SI Challenge 2027, High School Trailblazer Track, solo entry. Data: NASA/ISRO NISAR (ASF DAAC), NASA SMAP L4 and GPM IMERG, OPERA RTC-S1 and DSWx, Copernicus Sentinel-1 and -2, NASA/NOAA VIIRS, NOAA SNODAS, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage, Census TIGER.</p>
+<p>I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page. Every number here comes from the project's result tables.</p>
+</div>
+</footer>
+
+<script>
+{
+const V={strong:['Strong','v-strong'],moderate:['Moderate','v-moderate'],promising:['Promising, not significant','v-promising'],negative:['Negative result','v-negative']};
+const R=[
+['2026, 12 counties','A radar-only model matches FSA county shares.','r <b>0.90</b> (95% CI 0.69–0.98), 12 counties; 185k acres predicted vs 255k reported','strong','Only 12 counties. Training labels are an optical proxy; r drops to 0.53–0.77 at the loosest label threshold.','fig3_county_validation.png'],
+['2026, 12 counties','Radar sees soaked soil during planting.','On May 23 future-unplanted fields were about <b>+4 dB</b> (HV) and <b>+3.5 dB</b> (HH) brighter than neighbors, then 2–3 dB darker all summer','strong','Measured in one region and one season.','fig2_signatures.png'],
+['2026, 12 counties','The county signal exists early in the season.','r <b>0.79</b> with radar through May 31; <b>0.88</b> by Jul 11; FSA’s first release was Aug 12','moderate','Same 12 counties; same-year labels were used for training.','fig4_time_to_detect.png'],
+['2026, 12 counties','InSAR coherence catches the planting operation itself.','Apr 29 → May 11 pair separates unplanted fields at AUC <b>0.81</b>; soil moisture + coherence county r <b>0.97</b>','moderate','With 12 counties the differences between inputs are not statistically significant.','fig8_signal_timeline.png'],
+['2026, 12 counties','Visible standing water does not identify the fields.','OPERA DSWx surface water: county r <b>−0.29</b>, field AUC about 0.5','negative','The fields were waterlogged, not ponded; water maps may matter in other regions.','fig8_signal_timeline.png'],
+['2026, 12 counties','NISAR L-band beats Sentinel-1 C-band at every horizon.','County r L vs C: <b>0.90</b> vs 0.85 (full), <b>0.86</b> vs 0.73 (Jun 30), <b>0.79</b> vs 0.68 (May 15), <b>0.77</b> vs 0.56 (Apr 30)','moderate','12 counties; C-band’s higher field PR-AUC comes from copying the optical label on Jul 2.','fig9_l_vs_c.png'],
+['2026, 97 counties','My first labelling rule does not scale.','Optical "behind neighbors" labels: county r <b>0.21</b>, 1.66M acres predicted vs 555k','negative','Late-planted fields and soybeans look just as far behind in new regions.','fig10_multiregion_validation.png'],
+['2026, 97 counties','Learning from county totals works at scale.','r <b>0.77</b> (95% CI 0.61–0.90), error 1.07 share points, 530k vs 555k acres; ties a baseline which needs same-year FSA data (0.76)','strong','Holding out a whole NISAR frame drops r to 0.48; the field map from this model is not meaningful.','fig10_multiregion_validation.png'],
+['2026, 97 counties','Adding each county’s usual share helps.','Average with the 2015–2025 median: r <b>0.84</b>; gain +0.07 (bootstrap 95% CI 0.02–0.13)','moderate','Median and last-year priors can’t be told apart (difference CI −0.01 to +0.06).',''],
+['Forecast 2015–2026','Past years can forecast the size of a bad year.','Yearly totals r <b>0.88</b> by Jul 5 (8 years, 95% CI 0.48–0.98); 2019 forecast 4.9M vs 5.7M acres','moderate','Only 8 test years; acres use the previous year’s crop base.','fig11_forecast_multiyear.png'],
+['Forecast 2015–2026','The forecast beats "same as past years" on county error.','<b>3.9</b> vs 5.8 share points, better in 6 of 7 years (paired t p = 0.03)','moderate','Which counties is still hard: county r 0.48 vs 0.38.','fig11_forecast_multiyear.png'],
+['Forecast 2015–2026','Satellite rainfall helps pick counties.','+0.06 county r and −0.46 points error vs soil moisture alone; better in <b>5 of 7</b> years','promising','p = 0.25: with 7 test years this could be chance.','fig11_forecast_multiyear.png'],
+['Forecast 2015–2026','VIIRS greenness and snowpack don’t help.','Greenness: r 0.38 vs 0.42, worse in 5 of 7 years; 2019 total 1.9M vs 5.7M. Snow: no gain','negative','A drought-browned field looks like an empty one to greenness.',''],
+['2019 flood year','The neighbor method works in a record flood year.','Sentinel-1 vs USDA’s fallow map: field AUC <b>0.95</b>, county r <b>0.88</b> (95% CI 0.56–0.97), 10 SD counties; 0.98 and 0.97 in a second region','strong','C-band, not NISAR; 15 counties total; USDA’s map counts 2–9 points fewer acres than FSA.','fig12_s1_flood_year.png'],
+['2019 flood year','A model trained in one year ranks fields in another.','Field AUC <b>0.91–0.98</b> across years; trained on 2020, it estimated 2019 at 37.9% vs FSA 34.4%','moderate','The overall rate has to be re-estimated and is too low in extreme shifts (41% vs 55%).','fig12_s1_flood_year.png'],
+['2019 flood year','With no labels from that year, radar still ranks counties.','Within-year county r: radar <b>0.78</b>, soil-moisture forecast 0.38, county history 0.34 (5 region-years)','moderate','Only 5 region-years with 5–10 counties each; pooled r (0.94) mostly reflects the yearly level.','fig13_no_labels.png'],
+['2026, 97 counties','The one big miss (Marshall County, SD) has an explanation.','FSA 16% vs models 2–4%: a chronic pothole-flooding county (28% in 2019, 45% in 2020); its NISAR frame starts Jun 21, after spring ponding','promising','An explanation, not a tested fix; ponds covered under 2% of field area.','']
+];
+const tb=document.getElementById('rows'),topics=['All',...new Set(R.map(r=>r[0]))];
+tb.innerHTML=R.map(([t,c,e,v,k,f])=>`<tr class="${V[v][1]}" data-t="${t}"><td class="topic" data-l="Topic">${t}</td><td class="claim" data-l="Claim">${c}${f?`<details><summary>Show the figure</summary><img loading="lazy" src="assets/${f}" alt="Figure for: ${c.replace(/"/g,'&quot;')}"></details>`:''}</td><td class="ev" data-l="Evidence">${e}</td><td data-l="Verdict"><span class="verdict">${V[v][0]}</span><span class="pips"><i></i><i></i><i></i></span></td><td class="cav" data-l="What could make it wrong">${k}</td></tr>`).join('');
+const fl=document.getElementById('filters');
+fl.innerHTML=topics.map((t,i)=>`<button aria-pressed="${i===0}" data-t="${t}">${t}</button>`).join('');
+fl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;tb.querySelectorAll('tr').forEach(r=>{r.hidden=!(t==='All'||r.dataset.t===t)})});
+const cnt=k=>R.filter(r=>r[3]===k).length,mx=Math.max(...Object.keys(V).map(cnt));
+const col={strong:'var(--brick)',moderate:'var(--ink)',promising:'var(--mute)',negative:'var(--rule)'};
+document.getElementById('tally').innerHTML+=Object.keys(V).map(k=>`<div class="trow"><span>${V[k][0].split(',')[0]}</span><div class="t"><i style="width:${cnt(k)/mx*100}%;background:${col[k]}"></i></div><span class="c">${cnt(k)}</span></div>`).join('')+`<p style="font-size:14px;color:var(--mute);margin:10px 0 0">${R.length} claims. Negative results are kept: they show what doesn't work.</p>`;
+}
+</script>
+</body>
+</html>
