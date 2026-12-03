@@ -54,7 +54,9 @@ def radar_harmonized(r: Region, cell: pd.Series, source="nisar", year: int = 202
         pre = "L_"
     else:  # sentinel-1 stats saved with same column names (hh<-VV, hv<-VH)
         import re
-        d = r.interim / ("s1stats" if year == 2026 else f"s1stats_{year}")
+        d = r.interim / f"s1stats_{year}"
+        if not d.exists():
+            d = r.interim / "s1stats"  # original 2026 runs (scripts/21)
         frames = []
         for p in sorted(d.glob("*.parquet")):
             df = pd.read_parquet(p)

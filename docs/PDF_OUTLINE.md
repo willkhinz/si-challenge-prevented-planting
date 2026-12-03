@@ -57,7 +57,12 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
     XGBoost loss): r 0.77, 1.1 share-point error, 530k predicted vs 555k FSA acres (fig 10B). That ties a
     geography baseline that would need same-year FSA data and beats it on error.
   - Early: county signal complete by Jul 5 (r 0.79), five weeks before FSA's first release; SMAP gives r 0.73 by Jun 10.
-  - [Stage 4, if results hold: trained on past years only (SMAP + FSA 2015–2025) → forecast 2026.]
+  - Stage 4: forecast from past years only (SMAP soil moisture + IMERG satellite rainfall + FSA 2015–2025):
+    region total r 0.91 by Jul 5; county pattern r 0.47 (history 0.38), error 3.9 vs 5.8 pts (fig 11).
+    Negative results worth stating: VIIRS greenness hurts (drought looks like no crops), snowpack adds nothing.
+  - Stage 5: does the radar method work in a flood year? Sentinel-1 2019 (NISAR didn't exist): field AUC 0.95
+    against USDA's independent 2019 fallow map, county r 0.88 vs FSA, neighbor comparison still works with
+    a third of fields unplanted. [Cross-year 2019 → 2020 transfer: pending.]
 - Product that follows from the evidence: county estimate (LLP) + within-county ranked "review" list of fields.
 
 ## 5. Safety
@@ -89,14 +94,15 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 ## 8. Next Steps (3 more weeks / regionals)
 - Sentinel-1 C-band vs NISAR L-band: done (L-band ahead at every horizon; fig 9).
 - ~100-county validation: done (fig 10).
-- Why Marshall County SD (16% PP) is missed by every input.
+- Marshall County SD: explained (chronic pothole flooding before NISAR's first Jun 21 image; partial-field ponds).
 - Pre-season risk map from April soil moisture (signal seen, needs more counties and years).
 - Test with a crop-insurance agent or FSA county office (target-audience feedback, required for regionals).
 - Web map (county view public, field view gated).
-- Extend to 2019 using archived L-band (if available) or C-band; other states.
+- 2019 with C-band: done (Stage 5). Next: train on past years' USDA fallow maps → apply to 2026; other states.
 
 ## 9. References and Acknowledgements
-- Data: NASA/ISRO NISAR (ASF DAAC), USDA FSA crop acreage, USDA NASS CSB, ESA Copernicus Sentinel-2 (AWS/Element 84), Census TIGER.
+- Data: NASA/ISRO NISAR (ASF DAAC), NASA SMAP L4, NASA GPM IMERG (GES DISC), OPERA RTC-S1 & DSWx, NASA/NOAA VIIRS VNP13A1,
+  NOAA SNODAS (NSIDC), USDA NASS Cropland Data Layer, USDA FSA crop acreage, USDA NASS CSB, ESA Copernicus Sentinel-2 (AWS/Element 84), Census TIGER.
 - Papers: Lawal et al. 2021; CRS R46180; others.
 - SI tools: Claude (Anthropic) used for coding, data pipeline, and analysis assistance; [any other].
 - Software: Python, xgboost, geopandas, rasterio, h5py, earthaccess, odc-stac.

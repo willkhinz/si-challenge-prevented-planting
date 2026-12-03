@@ -1,0 +1,96 @@
+"""Step 41: train on one year, predict a different year (Sentinel-1, one region). The honest test of whether a radar
+model learned in a past flood year can be reused in a later year with no new labels.
+
+usage: uv run python scripts/41_s1_cross_year.py 171D066 --train 2019 --test 2020
+Fields for year Y: CSB fields whose CDL in Y-1 was corn, soybeans or fallow/idle (1, 5, 61).
+Field truth for Y: CDL Y class 61 = not planted (1), CDL Y corn/soy = planted (0), else left out of field scores.
+County truth: FSA final corn+soy PP share in Y. County estimate = acre-weighted mean probability over all fields.
+Compared with a same-year model (leave-one-county-out inside the test year), which needs that year's labels.
+Output: outputs/tables/s1_cross_<train>_to_<test>.csv (+ _counties.csv)
+"""
+import argparse
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from scipy import stats
+from sklearn.metrics import roc_auc_score
+
+from ppdetect.fsa import load_county_crop
+from ppdetect.harmonized import radar_harmonized
+from ppdetect.labels_v2 import cell_of
+from ppdetect.region import Region
+
+ap = argparse.ArgumentParser()
+ap.add_argument("tag")
+ap.add_argument("--train", default="2019")
+ap.add_argument("--test", type=int, default=2020)
+a = ap.parse_args()
+r = Region(a.tag)
+FG = r.fields()
+FG = FG.to_crs(FG.estimate_utm_crs())
+
+
+def table(year):
+    cdl = FG[[f"CDL{year - 1}", f"CDL{year}"]].apply(pd.to_numeric, errors="coerce")
+    keep = cdl[f"CDL{year - 1}"].isin([1, 5, 61]).to_numpy()
+    fg = FG[keep].set_index("field_id")
+    now = cdl[f"CDL{year}"].to_numpy()[keep]
+    y = pd.Series(np.where(now == 61, 1.0, np.where(np.isin(now, [1, 5]), 0.0, np.nan)), index=fg.index)
+    cell = cell_of(pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y}, index=fg.index))
+    F = radar_harmonized(r, cell, "s1", year)
+    F.columns = [c[2:] for c in F.columns]  # drop "C_"
+    return F.join(fg[["fips", "NAME", "acres"]], how="inner").join(y.rename("y"))
+
+
+train_years = [int(x) for x in a.train.split(",")]
+TR = pd.concat([table(y) for y in train_years])
+TE = table(a.test)
+print(f"train {train_years}: {len(TR):,} fields ({TR.y.mean():.1%} fallow); test {a.test}: {len(TE):,} ({TE.y.mean():.1%})", flush=True)
+feat = [c for c in TR.columns if c not in ("fips", "NAME", "acres", "y") and c in TE.columns]
+sets = {"neighbor-relative": [c for c in feat if "rel" in c], "absolute": [c for c in feat if "rel" not in c], "all": feat}
+fsa = load_county_crop(a.test)
+cs = fsa[fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+fsa_share = (cs["Prevented Acres"] / cs.sum(axis=1))
+
+
+def model():
+    return xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+                             reg_lambda=5.0, n_jobs=6, eval_metric="logloss")
+
+
+rows, C = [], pd.DataFrame(index=sorted(TE.fips.unique()))
+ok = TE.y.notna()
+for name, cols in sets.items():
+    # (a) cross-year: fit on the training year(s), apply unchanged
+    m = model().fit(TR.loc[TR.y.notna(), cols], TR.y[TR.y.notna()])
+    p_cross = pd.Series(m.predict_proba(TE[cols])[:, 1], index=TE.index)
+    # (b) same-year reference: leave-one-county-out inside the test year (needs that year's labels)
+    p_same = pd.Series(np.nan, index=TE.index)
+    for f in C.index:
+        tr = TE[(TE.fips != f) & ok]
+        p_same[TE.fips == f] = model().fit(tr[cols], tr.y).predict_proba(TE.loc[TE.fips == f, cols])[:, 1]
+    for kind, p in (("cross-year", p_cross), ("same-year LOCO", p_same)):
+        share = TE.assign(p=p).groupby("fips").apply(lambda g: np.average(g.p, weights=g.acres), include_groups=False)
+        C[f"{name} | {kind}"] = share
+        f_ = fsa_share.reindex(share.index)
+        rows.append({"features": name, "training": kind, "field_auc": roc_auc_score(TE.y[ok], p[ok]),
+                     "county_r": stats.pearsonr(share, f_)[0], "county_mae_pts": 100 * (share - f_).abs().mean(),
+                     "pred_share_total": float(np.average(share, weights=TE.groupby("fips").acres.sum().reindex(share.index))),
+                     "fsa_share_total": float(cs["Prevented Acres"].reindex(share.index).sum() / cs.reindex(share.index).sum().sum())})
+C["cdl_share"] = TE.groupby("fips").apply(lambda g: np.average(g.y == 1, weights=g.acres), include_groups=False)
+C["fsa_share"] = fsa_share.reindex(C.index)
+C["name"] = TE.groupby("fips").NAME.first()
+R = pd.DataFrame(rows)
+tag = f"{a.train.replace(',', '+')}_to_{a.test}"
+R.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}.csv", index=False)
+C.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}_counties.csv")
+pd.set_option("display.width", 200)
+print(R.round(3).to_string(index=False))
+print("CDL vs FSA county r:", round(stats.pearsonr(C.cdl_share, C.fsa_share)[0], 3))
+print(C.round(3).to_string())
