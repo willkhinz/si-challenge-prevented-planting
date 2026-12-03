@@ -1,7 +1,8 @@
 """Step 42 (fig12): the radar method in the 2019 flood year (Sentinel-1, region 171D066, 10 SD counties).
 A: county share of corn+soy fields predicted unplanted (leave-one-county-out, neighbor-relative radar features)
    vs FSA prevented-planting share; USDA CDL 2019 fallow share shown as the independent reference.
-B: if the cross-year table exists: same for a model trained on 2019 and applied to 2020 unchanged.
+B, C: cross-year: trained on one year, applied to the other unchanged (all features; unplanted rate re-estimated
+   from the predictions with EM prior-shift correction, Saerens et al. 2002).
 """
 import pathlib
 
@@ -15,11 +16,13 @@ from scipy import stats
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TAB = ROOT / "outputs/tables"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-X = TAB / "s1_cross_2019_to_2020_counties.csv"
-panels = [("A  2019 flood year: leave-one-county-out", pd.read_csv(TAB / "s1_2019_counties.csv"), "neighbor-relative")]
-if X.exists():
-    panels.append(("B  Trained on 2019, applied to 2020 unchanged", pd.read_csv(X), "neighbor-relative | cross-year"))
-fig, axes = plt.subplots(1, len(panels), figsize=(5.6 * len(panels), 5), squeeze=False)
+panels = [("A  2019, leave-one-county-out", pd.read_csv(TAB / "s1_2019_counties.csv"), "neighbor-relative")]
+for a_, b_ in ((2019, 2020), (2020, 2019)):
+    X = TAB / f"s1_cross_{a_}_to_{b_}_counties.csv"
+    if X.exists():
+        panels.append((f"{'BC'[len(panels) - 1]}  Trained on {a_}, applied to {b_} (no {b_} labels)", pd.read_csv(X),
+                       "all | cross-year + EM prior shift"))
+fig, axes = plt.subplots(1, len(panels), figsize=(5.2 * len(panels), 5), squeeze=False)
 for ax, (title, C, col) in zip(axes[0], panels):
     lim = max(C.fsa_share.max(), C[col].max(), C.cdl_share.max()) * 1.1
     ax.plot([0, lim], [0, lim], color="#bbb", lw=1, zorder=0)
@@ -37,7 +40,9 @@ for ax, (title, C, col) in zip(axes[0], panels):
     ax.set_title(title, loc="left", fontsize=10, weight="bold")
     ax.grid(color="#eee")
     ax.set_axisbelow(True)
-fig.text(0.01, -0.03, "Each dot is a South Dakota county (region 171D066). Radar: OPERA RTC-S1 (Sentinel-1 C-band), field backscatter\n"
-         "relative to the median of fields in the same 10 km cell; model trained on CDL fallow/idle labels.", fontsize=8, color="#555")
 fig.tight_layout()
+fig.text(0.01, -0.06, "Each dot is a South Dakota county (region 171D066). Radar: OPERA RTC-S1 (Sentinel-1 C-band) field backscatter; "
+         "A uses only features relative to the median of fields in the same 10 km cell, B and C use relative + absolute.\n"
+         "Models are trained on USDA Cropland Data Layer fallow/idle labels. B, C: the new year's unplanted rate is re-estimated "
+         "from the model's own predictions (EM prior-shift correction, Saerens et al. 2002).", fontsize=8, color="#555")
 fig.savefig(ROOT / "outputs/figures/fig12_s1_flood_year.png", dpi=200, bbox_inches="tight")

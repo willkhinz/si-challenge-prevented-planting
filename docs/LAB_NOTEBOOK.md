@@ -603,3 +603,35 @@ partly made of unplanted fields. The relative features still work and give the b
 still pulled toward planted fields as long as fewer than half are unplanted (true here except locally).
 Caveat: trained with *same-year* labels from other counties. Next: train on 2019 → predict **2020** (19% PP here, 9–25%
 by county) to test transfer across years.
+
+### Across years: train on 2019 → predict 2020, and the reverse (Sentinel-1, 171D066; `scripts/41_s1_cross_year.py`)
+2020: 41,806 fields, CDL fallow 17.8%; FSA corn+soy PP 18.8% (counties 9–25%, a narrow range).
+Fields for year Y: CDL Y−1 ∈ {corn, soy, fallow}. Model fit on one year, applied unchanged to the other. Compared with a
+same-year leave-one-county-out model (needs that year's labels). "EM" = prior-shift correction (Saerens et al. 2002):
+the new year's unplanted rate is re-estimated from the model's own predictions, then each field's odds are rescaled.
+
+| direction | features | field AUC | county r vs FSA | MAE pts | predicted / FSA share |
+|---|---|---|---|---|---|
+| 2019 → 2020 | all, no correction | 0.956 | 0.24 | 5.3 | 22.1% / 18.8% |
+| 2019 → 2020 | all + EM | 0.956 | 0.41 | 4.6 | 15.6% / 18.8% |
+| 2019 → 2020 | absolute + EM | 0.955 | **0.50** | **3.8** | **18.5% / 18.8%** |
+| 2019 → 2020 | neighbor-relative + EM | 0.927 | 0.01 | 6.3 | 23.4% / 18.8% |
+| 2020 same-year LOCO | all | 0.977 | 0.56 | 4.3 | 14.6% / 18.8% |
+| 2020 → 2019 | all + EM | 0.928 | **0.90** | 4.7 | **35.3% / 34.4%** |
+| 2020 → 2019 | absolute + EM | 0.919 | 0.92 | 8.1 | 39.9% / 34.4% |
+| 2019 same-year LOCO | all | 0.956 | 0.85 | 5.2 | 33.9% / 34.4% |
+
+Findings:
+1. **Field ranking transfers across years** (AUC 0.92–0.96 trained on the *other* year vs 0.95–0.98 same-year).
+2. **The county level needs the rate corrected**: a model trained in a 36% year over-predicts a 19% year (and vice versa).
+   EM prior-shift fixes most of it with *no labels from the new year* (2019: 35.3% vs 34.4%; 2020 absolute: 18.5% vs 18.8%).
+3. **Neighbor-relative features don't transfer across years** (r ≈ 0 for 2019 → 2020), though they're best within a year.
+   In a flood year the 10 km "neighbors" are partly unplanted themselves, so "X dB below neighbors" means a different
+   thing than in a normal year. Absolute backscatter (with EM) transfers better. Good in-year features ≠ good across years.
+4. 2020's county pattern is harder (r 0.41–0.56 even same-year) because counties only range 9–25%; 2019's range is 18–57%.
+5. Side note: in 2020, CDL's fallow share is about half of FSA's PP share (county r still 0.93). Many 2020 PP fields were
+   likely seeded to a cover crop and mapped as something other than fallow. CDL fallow is a good *pattern* label, not a
+   perfect *count*.
+**Why this matters for NISAR:** the method can be trained on past years' public USDA maps and reused in a new year
+without new labels; only the overall rate needs re-estimating. That's the path to a 2026 NISAR field map without
+waiting for CDL 2026 (Feb 2027). Fig 12.

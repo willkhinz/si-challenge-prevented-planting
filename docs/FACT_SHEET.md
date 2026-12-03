@@ -87,6 +87,13 @@ Source files are in `outputs/tables/`.
    Jun 21 (after spring ponding); Sentinel-1 saw it ~1.5 times in the planting window; optical water shows the most
    spring ponding in the frame (1.6% of field area vs 0.1–0.5%).
 
+15. **Flood year 2019 with Sentinel-1** (`s1_2019_*.csv`, fig 12A; region 171D066, 10 SD counties, 36,686 fields):
+   USDA CDL 2019 fallow share vs FSA PP share, county r **0.989** (independent field truth). Leave-one-county-out radar:
+   field AUC **0.95–0.96**, county r **0.88** (neighbor-relative). Neighbor comparison still works with 36% unplanted.
+16. **Across years** (`s1_cross_*.csv`, fig 12B–C): train on one year, apply to the other with no new labels: field AUC
+   0.92–0.96. With EM prior-shift correction: 2020→2019 county r 0.90, 35.3% vs FSA 34.4%; 2019→2020 (absolute features)
+   18.5% vs 18.8%, r 0.50. Neighbor-relative features don't transfer across years (meaning depends on the year's PP rate).
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.

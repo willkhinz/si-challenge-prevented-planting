@@ -75,12 +75,27 @@ for name, cols in sets.items():
     for f in C.index:
         tr = TE[(TE.fips != f) & ok]
         p_same[TE.fips == f] = model().fit(tr[cols], tr.y).predict_proba(TE.loc[TE.fips == f, cols])[:, 1]
-    for kind, p in (("cross-year", p_cross), ("same-year LOCO", p_same)):
+    # (c) cross-year + prior-shift correction (Saerens et al. 2002): re-estimate the test year's unplanted rate from
+    #     the model's own predictions with EM, then rescale each field's odds. Uses no test-year labels.
+    pi_tr = float(TR.y[TR.y.notna()].mean())
+    pi = pi_tr
+    for _ in range(100):
+        odds = p_cross / (1 - p_cross) * (pi / (1 - pi)) / (pi_tr / (1 - pi_tr))
+        p_em = odds / (1 + odds)
+        pi_new = float(np.average(p_em, weights=TE.acres))
+        if abs(pi_new - pi) < 1e-5:
+            break
+        pi = pi_new
+    # (d) classify and count: share of acres with p > 0.5
+    p_cc = (p_cross > 0.5).astype(float)
+    for kind, p in (("cross-year", p_cross), ("cross-year + EM prior shift", p_em), ("cross-year, classify & count", p_cc),
+                    ("same-year LOCO", p_same)):
         share = TE.assign(p=p).groupby("fips").apply(lambda g: np.average(g.p, weights=g.acres), include_groups=False)
         C[f"{name} | {kind}"] = share
         f_ = fsa_share.reindex(share.index)
+        cdl_ = TE.groupby("fips").apply(lambda g: np.average(g.y == 1, weights=g.acres), include_groups=False).reindex(share.index)
         rows.append({"features": name, "training": kind, "field_auc": roc_auc_score(TE.y[ok], p[ok]),
-                     "county_r": stats.pearsonr(share, f_)[0], "county_mae_pts": 100 * (share - f_).abs().mean(),
+                     "county_r": stats.pearsonr(share, f_)[0], "county_r_vs_cdl": stats.pearsonr(share, cdl_)[0], "county_mae_pts": 100 * (share - f_).abs().mean(),
                      "pred_share_total": float(np.average(share, weights=TE.groupby("fips").acres.sum().reindex(share.index))),
                      "fsa_share_total": float(cs["Prevented Acres"].reindex(share.index).sum() / cs.reindex(share.index).sum().sum())})
 C["cdl_share"] = TE.groupby("fips").apply(lambda g: np.average(g.y == 1, weights=g.acres), include_groups=False)
