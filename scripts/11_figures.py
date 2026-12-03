@@ -168,17 +168,7 @@ for a in axs:
 fig.suptitle(f"20 x 20 km close-up, {top['county']} County ND (FSA: {top.fsa_share:.1%} of corn+soy acres prevented)", fontsize=10)
 fig.savefig(FIG / "fig6_radar_change.png", bbox_inches="tight"); plt.close(fig)
 
-# ---- fig7 pipeline diagram
-steps = ["NISAR L-band radar\n18 dates, 7 GB files\n(stream only needed chunks)", "20 m images on one grid\n+ Sentinel-2 NDVI\n(same grid)",
-         "82,615 USDA field outlines\n(56,300 corn/soy rotation)", "Per-field time series\n'vs. my 10 km neighbors'",
-         "Optical labels on clear days\n(behind neighbors on Jun 30\n& mid-July)", "Radar-only XGBoost\n107 features\n(no clouds needed)",
-         "Checked on counties it never saw\nvs FSA farmer reports\nr = 0.90"]
-fig, ax = plt.subplots(figsize=(14, 2.6))
-ax.set_xlim(0, len(steps)); ax.set_ylim(0, 1); ax.set_axis_off()
-for i, s in enumerate(steps):
-    ax.add_patch(FancyBboxPatch((i + 0.05, 0.15), 0.85, 0.7, boxstyle="round,pad=0.02", fc="#e3f2fd" if i != 4 else "#fff3e0", ec="#1565c0"))
-    ax.text(i + 0.475, 0.5, s, ha="center", va="center", fontsize=8)
-    if i < len(steps) - 1:
-        ax.annotate("", (i + 1.05, 0.5), (i + 0.92, 0.5), arrowprops=dict(arrowstyle="->", color="#1565c0"))
-fig.savefig(FIG / "fig7_pipeline.png", bbox_inches="tight"); plt.close(fig)
+# ---- fig7 pipeline diagram: see scripts/11b_fig7_pipeline.py (labels wrapped to fit their boxes)
+import runpy
+runpy.run_path(str(pathlib.Path(__file__).with_name("11b_fig7_pipeline.py")))
 print("figures written to", FIG)
