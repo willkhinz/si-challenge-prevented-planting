@@ -65,6 +65,14 @@ Source files are in `outputs/tables/`.
    nearly copies the optical label (AUC 0.98 inverted). With label-window dates removed: C county r 0.77 /
    PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43.
 
+11. **Scaling to 97 counties / 13 frames / 293,513 fields** (`llp_results.csv`, `multiregion_results.csv`, fig 10):
+   - Optical-label model: county r 0.21, predicted 1.66M acres vs FSA 555k. **Doesn't transfer.**
+   - LLP (learned from other counties' FSA totals): r **0.77** (CI 0.61–0.90), Spearman 0.86, MAE 1.07 share
+     points, acres r 0.89, 530k vs 555k acres. Leave-one-frame-out r 0.48.
+   - Geography baseline (neighbors' same-year FSA): r 0.76, Spearman 0.89, MAE 1.39, acres r 0.81. Not available in real time.
+   - Top LLP inputs: July soil moisture (absolute), August HH, spring DSWx water fraction, planting-window HH−HV and coherence.
+   - LLP's field map is not meaningful (field AUC ≈ 0.5 vs labels): it's a county estimator.
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
@@ -80,11 +88,14 @@ Source files are in `outputs/tables/`.
 - **Fig 9:** NISAR L-band vs Sentinel-1 C-band. (A) Cross-pol backscatter vs neighbors on each date. C-band
   nearly copies the optical label in early July, then flips (weeds and cover crops look leafy). (B) County
   agreement with FSA at four horizons: L-band is ahead at every one.
+- **Fig 10:** 97 held-out counties: predicted vs FSA PP share for the optical-label method, LLP, and the
+  geography baseline.
 
 ## Limitations (say these out loud; judges respect it)
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
-- 12 counties and 1 season; wide confidence interval.
+- 1 season. Field-level method validated only in the original 12 counties; county method on 97.
+- The field-label rule did not transfer to new regions (late planting and crop mix look the same to optical).
 - NISAR 2026 data is "provisional."
 - The label threshold was informed by county data; sensitivity analysis shows the result is robust.
 - Real-time use needs labels from earlier years (transfer across years), which is not yet tested.

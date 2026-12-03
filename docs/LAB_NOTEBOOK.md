@@ -409,3 +409,33 @@ tested "behind AND still behind / never green in Aug–Sep" rules (43 counties, 
 behind only r 0.18; + still behind early Aug (rel < −0.1) r 0.41 but Spearman 0.14 (one county drives it);
 + late Aug r 0.16–0.30; + early Sep r ≈ 0; + max late NDVI < 0.6–0.75 r 0.12–0.27. **No.** Optical greenness
 can't tell a weedy or cover-cropped PP field from a late-planted crop. Confirms the move to county-proportion training.
+
+## 2026-12-03 (early morning): Full expansion: 97 counties, 13 NISAR frames, 293,513 corn/soy fields
+
+All 12 new frames processed (radar 9 dates each, Jun 19 – Oct 14; Sentinel-2 label windows; NISAR soil
+moisture; OPERA water; NISAR coherence). Frame 027D064 got no usable Sentinel-2 labels (clouds), which only
+matters for the optical-label method. FSA total corn+soy PP in these counties: 555,126 acres.
+
+County-grouped 10-fold (`multiregion_results.csv`, `llp_results.csv`, fig10):
+| method | county r (95% CI) | Spearman | MAE (share pts) | acres r | predicted total | leave-one-frame-out r |
+|---|---|---|---|---|---|---|
+| optical-label model, best feature set | 0.20–0.21 | 0.38–0.44 | 5.2 | 0.33 | 1.6M (3× too high) | 0.00 |
+| optical labels themselves (teacher) | 0.28 | 0.45 | | | | |
+| **LLP (radar + SM + coherence + water, FSA county totals)** | **0.77 (0.61–0.90)** | 0.86 | **1.07** | **0.89** | **530k** | 0.48 |
+| LLP + optical 0.05 | 0.77 | 0.86 | 1.23 | 0.88 | 582k | 0.41 |
+| LLP, relative features only | 0.56 | 0.77 | 1.47 | 0.78 | 538k | 0.14 |
+| spatial baseline (IDW of other counties' FSA) | 0.76 (0.69–0.84) | 0.89 | 1.39 | 0.81 | 544k | 0.49 |
+| frame-mean baseline | 0.49 | 0.65 | 1.59 | 0.67 | | −0.55 |
+| average of LLP and spatial | 0.80 | 0.90 | 1.21 | 0.89 | | |
+
+**Reading it honestly:**
+- The optical-label method that worked in 12 counties (r 0.90) **does not scale** (r 0.21). Reported as a
+  negative result with its cause (see above).
+- LLP ties the geography baseline on correlation and beats it on error (1.07 vs 1.39 pts) and on acres (0.89 vs 0.81).
+  The baseline squeezes every county into 0–5% and can't find the extreme counties; LLP spans the real range (fig10).
+- The geography baseline is **not available in practice**: it needs neighbors' same-year FSA numbers, which are
+  released at the same moment as the county's own. LLP needs only satellite data at prediction time (once trained).
+- Both miss the same counties (error correlation 0.82), especially Marshall SD (FSA 16.0%; LLP 2.8%, spatial 4.4%).
+- Hybrid field flags (`hybrid_flags_check.csv`): in the original region, 35% of flagged fields carry the
+  optical label and 43% of labeled fields are flagged. Elsewhere the labels themselves are unreliable, so this can't be scored.
+- Untested: training on one year and predicting the next (only one NISAR season exists so far).

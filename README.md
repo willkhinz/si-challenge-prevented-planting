@@ -29,7 +29,11 @@ frequent repeat coverage over U.S. farmland. This project asks:
   coherence raises county agreement to **r = 0.95–0.97** and the field map's PR-AUC from 0.56 to 0.60.
   Coherence catches the planting operation itself (fields left untouched while neighbors were planted).
   Visible standing water (OPERA DSWx) does *not* identify the fields (r = −0.29). See `outputs/figures/fig8_signal_timeline.png`.
-- Expansion to ~100 counties across 13 NISAR frames is in progress (`scripts/20`, `25`).
+- **Scaling test, 97 counties / 13 NISAR frames / 293k fields:** the optical-label method does *not* transfer
+  (county r 0.21; "behind neighbors" also catches late planting and soybeans). Training directly on FSA county
+  totals ("learning from label proportions", `scripts/29_llp.py`) gives **r 0.77, error 1.1 share points,
+  530k predicted vs 555k FSA acres** on held-out counties. That matches a geography baseline that would need
+  same-year FSA data (r 0.76) and beats it on error. See `outputs/figures/fig10_multiregion_validation.png`.
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
 
 ## Repo layout

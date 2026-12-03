@@ -122,4 +122,22 @@ for name in FIELD_OOF["county 10-fold"]:
 fc = pd.DataFrame(fc)
 fc.to_csv(TAB / "llp_field_check.csv", index=False)
 print(fc.pivot_table(index="model", columns="region", values="roc_auc").round(3).to_string())
+
+# Hybrid product: county total from LLP (all features); within each county, flag fields in order of the
+# relative-feature ranker (LLP rel+opt) until flagged acres reach the LLP estimate. Score flags where labels are good.
+o["flag"] = 0
+for fips, g in o.groupby("fips"):
+    target = (g.acres * g.p_LLP).sum()
+    order = g.sort_values("p_LLP_rel+opt_0.05", ascending=False)
+    k = int(np.searchsorted(order.acres.cumsum().to_numpy(), target)) + 1
+    o.loc[order.index[:k], "flag"] = 1
+o.to_parquet(PROC / "llp_field_predictions.parquet")
+hy = []
+for reg, g in o[o.y.notna()].groupby("region"):
+    tp = ((g.flag == 1) & (g.y == 1)).sum()
+    hy.append({"region": reg, "flagged": int(g.flag.sum()), "labeled_behind": int(g.y.sum()),
+               "precision_vs_label": tp / max(g.flag.sum(), 1), "recall_vs_label": tp / max(g.y.sum(), 1)})
+hy = pd.DataFrame(hy)
+hy.to_csv(TAB / "hybrid_flags_check.csv", index=False)
+print(hy.round(3).to_string(index=False))
 print(out.drop(columns=["split"]).round(3).to_string(index=False))
