@@ -14,8 +14,8 @@ Radar sees through clouds and responds strongly to standing water, bare soil, an
 canopy. NISAR (NASA-ISRO, launched 2025) is the first free L-band radar mission with
 frequent repeat coverage over U.S. farmland. This project asks:
 
-> Can NISAR L-band time series identify cropland fields that were never planted in the wet
-> 2026 season (NW Ohio), and do field-level detections add up to the official FSA
+> Can NISAR L-band time series identify cropland fields that were never planted in the
+> 2026 season (James River valley, ND/SD), and do the detections add up to the official FSA
 > county prevented-planting totals?
 
 ## Results so far (2026 season, 12 James River valley counties, ND/SD)
