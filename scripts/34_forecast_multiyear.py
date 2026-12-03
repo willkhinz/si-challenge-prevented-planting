@@ -114,6 +114,12 @@ for Y in sorted(D.year.unique()):
             for name, cols in sets.items():
                 preds[name] = fit_predict(trh, teh, cols)
                 res.append(score(te, preds[name], name, Y, cut, subset))
+            if "SMAP + rain + history" in preds:
+                # two-stage: county PATTERN from the rain model, region TOTAL from SMAP + history
+                pat, tot = preds["SMAP + rain + history"], preds["SMAP + history"]
+                k = (tot * te.base).sum() / max((pat * te.base).sum(), 1.0)
+                preds["combined (rain pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain pattern, SMAP total)"], "combined (rain pattern, SMAP total)", Y, cut, subset))
             if Y == 2026 and subset == "all":
                 keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(
                     cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))

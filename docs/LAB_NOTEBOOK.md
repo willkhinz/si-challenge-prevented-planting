@@ -515,3 +515,58 @@ unplanted, so the model learned "browner than normal ≠ prevented planting." At
 tell *dry crops* from *no crops*. Radar and soil moisture can, because wet bare soil and dry stressed canopy look opposite.
 Lesson for the paper: optical greenness is a confounded signal; it needs a wetness signal to interpret it. VIIRS is
 kept out of the final forecast.
+
+### Marshall County, SD (FSA 16%, every model ~2–4%): explained (mostly)
+- **Chronic PP county** (prairie-pothole country, NE South Dakota): corn+soy PP share 30% (2019), 47% (2020), 32% (2022),
+  10–13% (2023–24), 1% (2021, 2025). So 2026's 16% is normal *for Marshall*; the "history" baseline (mean ~13%) gets it,
+  "last year" (1.3%) and every satellite model don't.
+- **No early radar:** frame 105A025's first NISAR date is **Jun 21** (first coherence pair Jun 21→Jul 3), after spring
+  ponding, when planting is already decided. Sentinel-1 saw Marshall in the planting window only **1.5 times** on average
+  vs 7–9 times for most neighbors (edge of the orbits).
+- **Optical water did see it:** HLS spring water fraction per field: Marshall **0.016** (highest in the frame; others 0.001–0.005);
+  share of fields with any water pixel 5.1% (others 0.9–2.9%).
+- But ponds covered <2% of field area while FSA PP was 16%: in pothole country a pond blocks access to much more of a field
+  than its own area (and FSA allows PP on parts of fields). Field-average features undercount this.
+- Ideas: a "pond-adjacent area" feature (cropland within ~100 m of spring water); a county history prior (the forecast's
+  "SMAP + history" already does this).
+
+### Same-year NISAR (LLP) + county history: which prior works best? (97 counties, 2026)
+| estimate | county r | MAE (pts) | total (FSA 555k ac) |
+|---|---|---|---|
+| LLP (satellite) | 0.77 | 1.07 | 530k |
+| last year's FSA share | 0.77 | 1.04 | 322k |
+| median share 2015–2025 | 0.78 | 1.14 | 450k |
+| mean share 2015–2025 | 0.69 | 3.04 | 1,292k (inflated by 2019–20) |
+| (LLP + last year)/2 | 0.82 | 0.92 | 426k |
+| **(LLP + median history)/2** | **0.84** | 0.99 | 490k |
+| (LLP + last + median)/3 | 0.84 | 0.92 | 434k |
+Median beats mean because a county's "normal" year is better described without the two disaster years. The
+satellite carries most of the *total* (priors underestimate 2026's total); priors fix the county *pattern*.
+Note: equal-weight averages, no fitting (a 10-fold fitted stack gives r 0.82, not better).
+
+## 2026-12-03 (afternoon): Satellite rainfall (NASA GPM IMERG) helps pick the counties
+
+`scripts/37_imerg_counties.py`: IMERG **Late Run** daily rainfall (0.1°, out ~14 h after each day, so a forecaster
+really could have used it; the Final Run lags ~3.5 months and doesn't exist yet for 2026). OPeNDAP subset of just our
+3-state box (~40 KB/day; 244 days × 12 years). County totals: previous fall (Sep–Nov), Mar, Apr, May 1–20,
+May 21–Jun 10, Jun 11–Jul 5, Jul 6–31, plus heavy-rain days (≥ 25 mm) Apr 1–Jun 10. Sanity: fall 2019 = 284 mm
+(about twice normal), which set up 2020's prevented planting.
+(Needed approving "NASA GESDISC DATA ARCHIVE" in Earthdata, done under Will's standing permission.)
+
+Past-years-only forecast, mean over test years 2019–2025, ~195 counties:
+| model | county r (Jun 10 / Jul 5 / Jul 31) | MAE pts (Jul 5) | yearly totals r (Jul 5) |
+|---|---|---|---|
+| history (mean of past years) | 0.38 | 5.8 | — |
+| SMAP + history | 0.45 / 0.42 / 0.42 | 4.4 | **0.91** |
+| SMAP + rain + history | **0.48 / 0.47 / 0.48** | 4.5 | 0.61 |
+| rain + history (no SMAP) | 0.21 | 7.2 | −0.23 |
+| **combined: rain-model pattern × SMAP total** | **0.48 / 0.47 / 0.48** | **3.9** | **0.91** |
+
+- Rainfall improves *which counties* (2019: 0.46 → 0.66; 2023: 0.36 → 0.59; 2022: 0.64 → 0.71) but by itself
+  is weak, and adding it makes the *yearly total* worse (with only 4–10 training years, raw rain amounts push the
+  whole-year level around). So the two models do different jobs: SMAP + history sets the size of the year,
+  the rain model distributes it across counties. Pearson r doesn't change when you rescale, so the combined
+  model keeps the rain model's county r and the SMAP model's totals, and has the lowest error (MAE 3.9).
+- Still fails in **2021** (drought year, only 92k ac PP: almost nothing to find) and is behind the history baseline
+  in 2025–2026 (small PP years).
+- fig11 updated: panel A totals = combined, panel B = combined vs SMAP-only vs history.
