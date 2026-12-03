@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Website Drafts Review</title>
 <style>
-/* VOICE work: a private review board for five drafts
+/* VOICE work: a private review board for the website drafts
    IDEA a designer's wall of printouts: every draft pinned at the same scale, live and scrollable
-   PICTURE five live frames side by side at laptop or phone width
+   PICTURE four live frames side by side at laptop or phone width
    COLOUR graphite wall #1b1c1f, white frames, one blue for the active control
    TYPE system UI
-   LAYOUT controls row, then a grid of frames (5 across on wide screens, 1 on a phone); compare mode shows two large */
+   LAYOUT controls row, then a grid of frames (4 across on wide screens, 1 on a phone); compare mode shows two large */
 :root{color-scheme:dark;--bg:#1b1c1f;--panel:#26282c;--ink:#f1f2f4;--mute:#a6abb3;--rule:#3a3d43;--b:#5b9bff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -23,7 +23,7 @@ header p{margin:0;color:var(--mute);max-width:60ch}
 .seg button{background:transparent;color:var(--ink);border:0;padding:0 14px;min-height:40px;font:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--b);color:#08101f;font-weight:600}
 select{font:16px system-ui;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;min-height:40px;padding:0 8px}
-.grid{display:grid;gap:14px;padding:10px max(3vw,14px) 30px;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
+.grid{display:grid;gap:14px;padding:10px max(3vw,14px) 30px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .card h2{font-size:15px;margin:0}
 .card p{margin:0;color:var(--mute);font-size:13px;min-height:2.6em}
@@ -31,36 +31,37 @@ select{font:16px system-ui;background:var(--panel);color:var(--ink);border:1px s
 .frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
 .card a{color:var(--b);font-size:14px}
 .hidden{display:none}
-@media(max-width:1100px){.grid{--cols:3}}
+@media(max-width:1100px){.grid{--cols:2}}
+.old{padding:0 max(3vw,14px) 30px;color:var(--mute);font-size:14px}.old a{color:var(--b);margin-right:12px}
 @media(max-width:760px){.grid{--cols:1!important}}
 </style>
 </head>
 <body>
 <header>
 <div>
-<h1>Five website drafts, side by side</h1>
+<h1>Four website drafts, side by side</h1>
 <p>Temporary review link for the SI Challenge display site. Each frame is the live page; scroll inside it, or open it full size.</p>
 </div>
 <div class="ctl">
 <div class="seg" role="group" aria-label="Device width"><button id="w-lap" aria-pressed="true">Laptop</button><button id="w-ph" aria-pressed="false">Phone</button></div>
-<div class="seg" role="group" aria-label="Layout"><button id="l-all" aria-pressed="true">All five</button><button id="l-two" aria-pressed="false">Compare two</button></div>
+<div class="seg" role="group" aria-label="Layout"><button id="l-all" aria-pressed="true">All four</button><button id="l-two" aria-pressed="false">Compare two</button></div>
 <select id="a" aria-label="First draft" class="hidden"></select><select id="b" aria-label="Second draft" class="hidden"></select>
 </div>
 </header>
 <main class="grid" id="grid"></main>
+<p class="old">Earlier drafts (replaced): <a href="archive/v1.html">1. Research paper</a><a href="archive/v2.html">2. Radar story</a><a href="archive/v3.html">3. Interactive explorer</a><a href="archive/v4.html">4. Science-fair board</a><a href="archive/v5.html">5. Claim ledger</a></p>
 <script>
 {
-const V=[['v1.html','1. Research paper','Journal-style article: conclusion first, figures as plates.'],
-['v2.html','2. Radar story','Night radar scene, then the project told in four stages.'],
-['v3.html','3. Interactive explorer','Season slider and live charts from the result tables.'],
-['v4.html','4. Science-fair board','Tri-fold poster layout, prints landscape.'],
-['v5.html','5. Claim ledger','Every claim with evidence, strength and caveats.']];
+const V=[['product.html','A. Product page','Apple-style launch page: scroll wipes the radar into the model, every caveat footnoted.'],
+['atlas.html','B. County atlas','Drag a line across the map to swap FSA reports for radar estimates; 2026 and 2019.'],
+['season.html','C. Season, pass by pass','Long read dated by radar pass, with a season ribbon and live charts.'],
+['deck.html','D. Slide deck','17 claim-and-evidence slides for the video: arrows, overview (O), cue notes (N), prints.',1]];
 const g=document.getElementById('grid'),A=document.getElementById('a'),B=document.getElementById('b');
-g.innerHTML=V.map(([f,t,d],i)=>`<section class="card" data-i="${i}"><h2>${t}</h2><p>${d}</p><div class="frame"><iframe src="${f}" title="${t}" loading="lazy"></iframe></div><a href="${f}" target="_blank" rel="noopener">Open full page</a></section>`).join('');
+g.innerHTML=V.map(([f,t,d,dk],i)=>`<section class="card" data-i="${i}"><h2>${t}</h2><p>${d}</p><div class="frame"${dk?' data-deck="1"':''}><iframe src="${f}" title="${t}" loading="lazy"></iframe></div><a href="${f}" target="_blank" rel="noopener">Open full page</a></section>`).join('');
 A.innerHTML=B.innerHTML=V.map(([f,t],i)=>`<option value="${i}">${t}</option>`).join('');B.value=1;
 let vw=1280,vh=2200,two=false;
-const fit=()=>{document.querySelectorAll('.frame').forEach(fr=>{const w=fr.clientWidth,s=w/vw,ifr=fr.firstElementChild;ifr.style.width=vw+'px';ifr.style.height=vh+'px';ifr.style.transform=`scale(${s})`;fr.style.height=Math.round(vh*s)+'px'})};
-const layout=()=>{const cards=[...g.children];cards.forEach(c=>c.classList.toggle('hidden',two&&![A.value,B.value].includes(c.dataset.i)));g.style.setProperty('--cols',two?2:(vw<800?5:5));A.classList.toggle('hidden',!two);B.classList.toggle('hidden',!two);fit()};
+const fit=()=>{document.querySelectorAll('.frame').forEach(fr=>{const w=fr.clientWidth,s=w/vw,ifr=fr.firstElementChild,h=fr.dataset.deck?Math.round(vw*9/16)+90:vh;ifr.style.width=vw+'px';ifr.style.height=h+'px';ifr.style.transform=`scale(${s})`;fr.style.height=Math.round(h*s)+'px'})};
+const layout=()=>{const cards=[...g.children];cards.forEach(c=>c.classList.toggle('hidden',two&&![A.value,B.value].includes(c.dataset.i)));two?g.style.setProperty('--cols',2):g.style.removeProperty('--cols');A.classList.toggle('hidden',!two);B.classList.toggle('hidden',!two);fit()};
 const ro=new ResizeObserver(fit);ro.observe(g);
 const press=(on,off)=>{on.setAttribute('aria-pressed','true');off.setAttribute('aria-pressed','false')};
 document.getElementById('w-lap').onclick=e=>{vw=1280;vh=2200;press(e.target,document.getElementById('w-ph'));fit()};

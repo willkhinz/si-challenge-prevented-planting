@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prevented Planting Atlas: reported vs radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a county atlas: the map is the argument, the words are the legend
+   IDEA   the FSA county report and the radar estimate printed on one sheet, with a line you drag to swap between them
+   PICTURE three Northern Plains states, 97 counties shaded in water blues, a straw-yellow outline on the county you pick
+   COLOUR overcast #e9eef2, card #fbfcfd, ink #14212b, slate #566572; water ramp #cce3fd→#0e3d7e (prevented planting is a
+          wet-ground problem, so its share is drawn in water); straw #e0a526 only for the selected county
+   TYPE   Big Shoulders Display (Midwestern civic lettering) for titles and numerals; Public Sans (the U.S. government's
+          typeface, as on FSA and USDA pages) for everything else
+   LAYOUT map 2/3, sticky side panel 1/3; below, every county as a reported-vs-estimate row which also drives the map
+   SIGNATURE the swipe line: FSA on the left of it, radar on the right */
+:root{--sky:#e9eef2;--card:#fbfcfd;--ink:#14212b;--slate:#566572;--rule:#cfd8df;--straw:#e0a526;--hatch:#c3ccd4;
+--c0:#cce3fd;--c1:#9dc8f7;--c2:#6aabf1;--c3:#338ced;--c4:#2370cd;--c5:#1757ac;--c6:#0e3d7e;
+--disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--body:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:#1757ac}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:9}
+header.top{max-width:1440px;margin:0 auto;padding:22px max(2.5vw,14px) 8px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+.eyebrow{font:600 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin:0 0 6px}
+h1{font:800 clamp(40px,5.4vw,76px)/.92 var(--disp);letter-spacing:.005em;margin:0;text-transform:uppercase}
+.modes{display:inline-flex;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px;gap:4px}
+.modes button{font:600 14px/1 var(--body);border:0;background:transparent;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.layout{max-width:1440px;margin:0 auto;padding:10px max(2.5vw,14px) 28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:18px;align-items:start}
+.mapcard{background:var(--card);border-radius:14px;border:1px solid var(--rule);padding:12px;position:relative}
+.mapwrap{position:relative;touch-action:pan-y}
+.mapwrap svg{display:block;width:100%;height:auto}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+.box{background:var(--card);border-radius:14px;border:1px solid var(--rule);padding:18px 20px}
+.box h2{font:800 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.lede{color:var(--slate)}
+.side-tag{position:absolute;top:22px;font:800 18px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;background:rgba(251,252,253,.92);padding:6px 10px;border-radius:6px;pointer-events:none}
+.side-tag.l{left:22px}.side-tag.r{right:22px}
+.side-tag small{display:block;font:500 12px/1.2 var(--body);text-transform:none;letter-spacing:0;color:var(--slate);margin-top:3px}
+.knob{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:flex;justify-content:center;outline:none}
+.knob::before{content:"";width:3px;height:100%;background:var(--ink);box-shadow:0 0 0 1px #fff}
+.knob span{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--body);box-shadow:0 0 0 3px #fff}
+.knob:focus-visible span{box-shadow:0 0 0 3px var(--straw)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .12s}
+.tip b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 4px 2px;font-size:13px;color:var(--slate)}
+.ramp{display:flex}.ramp i{display:block;width:42px;height:12px}
+.ramp-lab{display:flex;font-size:12px;font-variant-numeric:tabular-nums}.ramp-lab span{width:42px;text-align:left;transform:translateX(-50%)}
+.ramp-lab span:first-child{transform:none}
+.sw{display:inline-block;width:16px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--hatch);background:repeating-linear-gradient(45deg,#f4f6f8 0 3px,var(--hatch) 3px 4px)}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums div b{display:block;font:800 clamp(34px,3.2vw,46px)/1 var(--disp);font-variant-numeric:tabular-nums}
+.nums div span{font-size:13px;color:var(--slate);line-height:1.35;display:block;margin-top:4px}
+.sel .name{font:800 30px/1 var(--disp);text-transform:uppercase;margin:0 0 2px}
+.sel .meta{font-size:13px;color:var(--slate);margin:0 0 12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pair div{border-top:3px solid var(--ink);padding-top:6px}
+.pair div.est{border-top-color:var(--c4)}
+.pair b{display:block;font:800 40px/1 var(--disp);font-variant-numeric:tabular-nums}
+.pair span{font-size:13px;color:var(--slate)}
+.empty{color:var(--slate);font-size:15px}
+.linkbtn{font:inherit;color:#1757ac;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+/* county list */
+.listsec{max-width:1440px;margin:0 auto;padding:0 max(2.5vw,14px) 30px}
+.listhead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin:10px 0 12px}
+.listhead h2{font:800 clamp(30px,3vw,40px)/1 var(--disp);text-transform:uppercase;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.ctl select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px solid var(--rule);background:var(--card);padding:0 8px}
+.dkey{display:flex;gap:16px;font-size:13px;color:var(--slate);align-items:center}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.dot.f{background:var(--card);border:2.5px solid var(--ink)}.dot.e{background:var(--c4)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid #e3e9ee;font-size:14px}
+th{font-weight:600;color:var(--slate);font-size:13px;background:#f3f6f8}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:#fff7e3}
+tbody tr:focus-visible{outline:3px solid var(--straw);outline-offset:-3px}
+td.bar{width:38%;min-width:140px}
+.track{position:relative;height:16px}
+.track::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#e3e9ee}
+.track .ln{position:absolute;top:7px;height:2px;background:var(--slate)}
+.track .p{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.track .p.f{background:var(--card);border:2.5px solid var(--ink);z-index:1}
+.track .p.e{background:var(--c4)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--slate);font-variant-numeric:tabular-nums}
+.notes{max-width:1440px;margin:0 auto;padding:10px max(2.5vw,14px) 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.notes h3{font:800 22px/1.05 var(--disp);text-transform:uppercase;margin:0 0 8px}
+.notes p{margin:0;font-size:15px;color:#2c3a45}
+footer{max-width:1440px;margin:0 auto;padding:0 max(2.5vw,14px) 40px;font-size:13px;color:var(--slate)}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){td.fr,th.fr,td.st,th.st{display:none}.side-tag{font-size:14px;top:16px}.side-tag small{display:none}.side-tag.l{left:14px}.side-tag.r{right:14px}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the county list</a>
+<header class="top">
+<div><p class="eyebrow">Prevented planting atlas · North Dakota, South Dakota, Minnesota</p>
+<h1>Reported vs. radar,<br>county by county</h1></div>
+<div class="modes" role="group" aria-label="Year and satellite">
+<button id="m26" aria-pressed="true">2026 · NISAR · 97 counties</button><button id="m19" aria-pressed="false">2019 flood · Sentinel-1 · 39 counties</button>
+</div>
+</header>
+
+<div class="layout">
+<section class="mapcard" aria-label="Map comparing reported and estimated prevented planting">
+<div class="mapwrap" id="mapwrap">
+<svg id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">County map: left of the line, FSA reported share; right of the line, radar estimate</title>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4f6f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c3ccd4" stroke-width="1.4"/></pattern>
+<clipPath id="clipL"><rect id="clipLr" x="0" y="0" width="500" height="2000"/></clipPath><clipPath id="clipR"><rect id="clipRr" x="500" y="0" width="1000" height="2000"/></clipPath></defs>
+<g id="gL" clip-path="url(#clipL)"></g><g id="gR" clip-path="url(#clipR)"></g>
+<g id="gFrames" fill="none" stroke="#14212b" stroke-width="1.6" stroke-dasharray="6 4" style="display:none"></g>
+<g id="gStates" fill="none" stroke="#14212b" stroke-width="1.6"></g>
+<g id="gHit" fill="transparent"></g>
+<path id="selp" fill="none" stroke="#e0a526" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>
+</svg>
+<div class="side-tag l" id="tagL">FSA reported<small>what farmers filed</small></div>
+<div class="side-tag r" id="tagR">NISAR estimate<small>radar only, county held out</small></div>
+<div class="knob" id="knob" tabindex="0" role="slider" aria-label="Comparison line position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true">⇆</span></div>
+<div class="tip" id="tip" role="status"></div>
+</div>
+<div class="legend">
+<span id="legT">Share of corn + soybean acres not planted</span>
+<span><span class="ramp" id="ramp"></span><span class="ramp-lab" id="rampl"></span></span>
+<span><span class="sw"></span>not in this test</span>
+<label class="chk"><input type="checkbox" id="frames"> Show NISAR frames</label>
+</div>
+</section>
+
+<aside class="side">
+<div class="box">
+<p class="lede" id="intro">Drag the line across the map. Left of it, each county is shaded by the share of its corn and soybean acres which farmers reported to the Farm Service Agency as prevented from planting in 2026. Right of it, the same share estimated from NISAR radar by a model which never saw that county's report.</p>
+<div class="nums" id="nums"></div>
+</div>
+<div class="box sel" id="sel" aria-live="polite"><p class="empty">Click a county on the map or in the list below to see its numbers.</p></div>
+</aside>
+</div>
+
+<section class="listsec" id="list" aria-labelledby="lh">
+<div class="listhead">
+<h2 id="lh">Every county</h2>
+<div class="dkey"><span><i class="dot f"></i>FSA reported</span><span><i class="dot e"></i><span id="ekey">NISAR estimate</span></span></div>
+<div class="ctl">
+<label>Sort <select id="sort"><option value="fsa">Largest reported share</option><option value="miss">Biggest miss</option><option value="name">Name</option></select></label>
+<label>State <select id="stf"><option value="">All</option><option>ND</option><option>SD</option><option>MN</option></select></label>
+</div>
+</div>
+<table><thead><tr><th>County</th><th class="st">State</th><th class="fr" id="frh">NISAR frame</th><th class="n">FSA</th><th class="n" id="eh">Estimate</th><th class="bar"><div class="axis" id="axis"></div></th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<section class="notes" aria-label="Reading notes">
+<div><h3>Why the frames matter</h3><p>NISAR images the ground in long strips, and I processed it frame by frame (13 frames here). The county model learns from other counties' FSA totals. When a whole frame is held out instead of one county, r drops from 0.77 to 0.48, so part of the skill comes from neighboring counties imaged on the same dates. Tick "Show NISAR frames" to see them.</p></div>
+<div><h3>The biggest miss</h3><p><button class="linkbtn" data-go="46091">Marshall County, SD</button>: FSA 16.0%, NISAR 2.8%. It is a chronic prevented-planting county (28%, 45% and 29% in 2019, 2020 and 2022), and its NISAR frame only starts on Jun 21, after the spring ponding was over. The radar never saw the wettest weeks.</p></div>
+<div><h3>The flood year</h3><p>NISAR launched in 2025, so the 2019 view uses Sentinel-1 C-band radar in three regions. Each region's model was tested one county at a time, and USDA's crop map gave field-level truth. Counties ran from 4% to 69% unplanted, and the radar's county pattern matched FSA at r 0.88 to 0.98.</p></div>
+</section>
+<footer>
+<p>Shares are of corn and soybean acres (FSA crop acreage data, 2026 as of Nov 5; 2019 final). County outlines: U.S. Census Bureau, simplified. Data: NASA/ISRO NISAR, Copernicus Sentinel-1, OPERA, NASA SMAP, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA. Presidential SI Challenge 2027, High School Trailblazer Track. I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page; every number was checked against the project's result tables.</p>
+</footer>
+
+<script src="assets/atlas.js"></script>
+<script>
+{
+const A=window.PP_ATLAS,NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const svg=$('map');svg.setAttribute('viewBox',`0 0 ${A.w} ${A.h}`);
+const RAMP=['--c0','--c1','--c2','--c3','--c4','--c5','--c6'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const MODES={
+ n26:{key:'n26',est:'nisar',estName:'NISAR estimate',estSub:'radar only, county held out',cuts:[.005,.01,.02,.04,.08,.12],axisMax:.16,frameLabel:'NISAR frame',
+  intro:"Drag the line across the map. Left of it, each county is shaded by the share of its corn and soybean acres which farmers reported to the Farm Service Agency as prevented from planting in 2026. Right of it, the same share estimated from NISAR radar by a model which never saw that county's report."},
+ s19:{key:'s19',est:'radar',estName:'Sentinel-1 estimate',estSub:'radar only, county held out',cuts:[.05,.1,.2,.3,.4,.5],axisMax:.7,frameLabel:'Region',
+  intro:"2019, the record flood year. Left of the line: the share of corn and soybean acres reported to FSA as prevented from planting. Right of it: the share estimated from Sentinel-1 radar (NISAR wasn't flying yet), each county predicted by a model trained on the other counties in its region."}};
+let mode=MODES.n26,sel=null,split=.5;
+const pct=v=>(v*100).toFixed(v<.1&&v>0?1:v===0?0:1)+'%';
+const bin=v=>{let i=0;while(i<mode.cuts.length&&v>=mode.cuts[i])i++;return i};
+const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+// layers
+const L=$('gL'),R=$('gR'),H=$('gHit');
+const pl=[],pr=[];
+A.counties.forEach((c,i)=>{const a=mk('path',{d:c.d,stroke:'#fff','stroke-width':.8}),b=a.cloneNode();L.appendChild(a);R.appendChild(b);pl.push(a);pr.push(b);
+ const h=mk('path',{d:c.d});h.dataset.i=i;H.appendChild(h)});
+A.states.forEach(s=>$('gStates').appendChild(mk('path',{d:s.d})));
+A.frames.forEach(f=>$('gFrames').appendChild(mk('path',{d:f.d})));
+const paint=()=>{A.counties.forEach((c,i)=>{const d=c[mode.key];
+  pl[i].setAttribute('fill',d?RAMP[bin(d.fsa)]:'url(#hatch)');pr[i].setAttribute('fill',d?RAMP[bin(d[mode.est])]:'url(#hatch)')})};
+// legend
+const legend=()=>{$('ramp').innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join('');
+ $('rampl').innerHTML=['0',...mode.cuts.map(v=>(v*100)+'%')].map(t=>`<span>${t}</span>`).join('')};
+// summary numbers, computed from the data on the page
+const corr=(x,y)=>{const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2}return sxy/Math.sqrt(sxx*syy)};
+const nums=()=>{const C=A.counties.filter(c=>c[mode.key]);
+ if(mode.key==='n26'){const f=C.map(c=>c.n26.fsa),e=C.map(c=>c.n26.nisar),ac=C.reduce((s,c)=>s+c.n26.nisar*c.n26.acres,0),fa=C.reduce((s,c)=>s+c.n26.fsa*c.n26.acres,0);
+  $('nums').innerHTML=`<div><b>${corr(f,e).toFixed(2)}</b><span>correlation with FSA across ${C.length} counties</span></div><div><b>${Math.round(ac/1e3)}k</b><span>acres estimated unplanted</span></div><div><b>${Math.round(fa/1e3)}k</b><span>acres FSA reported</span></div>`}
+ else{const by={};C.forEach(c=>{(by[c.s19.region]??=[]).push(c)});
+  $('nums').innerHTML=Object.entries(by).map(([k,v])=>`<div><b>${corr(v.map(c=>c.s19.fsa),v.map(c=>c.s19.radar)).toFixed(2)}</b><span>r in region ${k} (${v.length} counties)</span></div>`).join('')}};
+// selection card
+const show=i=>{sel=i;const c=A.counties[i],d=c[mode.key];$('selp').setAttribute('d',c.d);
+ document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));
+ if(!d){$('sel').innerHTML=`<p class="name">${c.name}</p><p class="meta">${c.st} · not in this test</p><p class="empty">This county was outside the ${mode.key==='n26'?'97 counties I ran NISAR on':'three Sentinel-1 regions'}.</p>`;return}
+ const diff=(d[mode.est]-d.fsa)*100;
+ $('sel').innerHTML=`<p class="name">${c.name} County</p><p class="meta">${c.st} · ${mode.key==='n26'?'NISAR frame '+d.frame+' · '+Math.round(d.acres/1e3)+'k corn + soybean acres':'Sentinel-1 region '+d.region}</p>
+ <div class="pair"><div><b>${pct(d.fsa)}</b><span>FSA reported</span></div><div class="est"><b>${pct(d[mode.est])}</b><span>${mode.estName}</span></div></div>
+ <p style="margin-top:12px;font-size:14px;color:var(--slate)">The estimate is ${Math.abs(diff).toFixed(1)} points ${diff>=0?'above':'below'} the report.${mode.key==='n26'?` About ${Math.round(Math.abs(d.nisar-d.fsa)*d.acres).toLocaleString()} acres apart.`:` USDA's crop map: ${pct(d.cdl)} fallow.`}</p>`};
+// table
+const table=()=>{const k=mode.key,st=$('stf').value,s=$('sort').value;
+ let rows=A.counties.map((c,i)=>({c,i,d:c[k]})).filter(r=>r.d&&(!st||r.c.st===st));
+ rows.sort(s==='name'?(a,b)=>a.c.name.localeCompare(b.c.name):s==='miss'?(a,b)=>Math.abs(b.d[mode.est]-b.d.fsa)-Math.abs(a.d[mode.est]-a.d.fsa):(a,b)=>b.d.fsa-a.d.fsa);
+ const X=v=>Math.min(100,v/mode.axisMax*100);
+ $('axis').innerHTML=[0,.25,.5,.75,1].map(t=>`<span>${Math.round(t*mode.axisMax*100)}%</span>`).join('');
+ $('frh').textContent=mode.frameLabel;$('eh').textContent=mode.key==='n26'?'NISAR':'Sentinel-1';$('ekey').textContent=mode.estName;
+ $('tb').innerHTML=rows.map(({c,i,d})=>{const a=X(d.fsa),b=X(d[mode.est]);
+  return `<tr data-i="${i}" tabindex="0" aria-label="${c.name} ${c.st}: FSA ${pct(d.fsa)}, estimate ${pct(d[mode.est])}"><td>${c.name}</td><td class="st">${c.st}</td><td class="fr">${d.frame||d.region}</td><td class="n">${pct(d.fsa)}</td><td class="n">${pct(d[mode.est])}</td>
+  <td class="bar"><div class="track"><i class="ln" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></i><i class="p e" style="left:${b}%"></i><i class="p f" style="left:${a}%"></i></div></td></tr>`}).join('');
+ if(sel!=null)document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('on',+r.dataset.i===sel))};
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){show(+r.dataset.i);$('mapwrap').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+$('tb').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){e.preventDefault();show(+e.target.dataset.i)}});
+$('tb').addEventListener('mouseover',e=>{const r=e.target.closest('tr');if(r)$('selp').setAttribute('d',A.counties[+r.dataset.i].d)});
+$('tb').addEventListener('mouseleave',()=>$('selp').setAttribute('d',sel!=null?A.counties[sel].d:''));
+$('sort').onchange=$('stf').onchange=table;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=A.counties.findIndex(c=>c.fips===b.dataset.go);if(mode.key!=='n26')setMode('n26');show(i);$('mapwrap').scrollIntoView({block:'center'})});
+// hover + click on map
+const wrap=$('mapwrap'),tip=$('tip');
+H.addEventListener('pointermove',e=>{const i=e.target.dataset.i;if(i==null)return;const c=A.counties[i],d=c[mode.key],r=wrap.getBoundingClientRect();
+ tip.innerHTML=d?`<b>${c.name}, ${c.st}</b><br>FSA ${pct(d.fsa)} · ${mode.key==='n26'?'NISAR':'Sentinel-1'} ${pct(d[mode.est])}`:`<b>${c.name}, ${c.st}</b><br>not in this test`;
+ tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1});
+H.addEventListener('pointerleave',()=>tip.style.opacity=0);
+H.addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null)show(+i)});
+// swipe line
+const knob=$('knob');
+const setSplit=v=>{split=Math.max(0,Math.min(1,v));const x=split*A.w;$('clipLr').setAttribute('width',x);$('clipRr').setAttribute('x',x);
+ knob.style.left=(split*100)+'%';knob.setAttribute('aria-valuenow',Math.round(split*100));
+ $('tagL').style.opacity=split<.18?0:1;$('tagR').style.opacity=split>.82?0:1};
+let drag=false;
+knob.addEventListener('pointerdown',e=>{drag=true;knob.setPointerCapture(e.pointerId)});
+knob.addEventListener('pointermove',e=>{if(!drag)return;const r=wrap.getBoundingClientRect();setSplit((e.clientX-r.left)/r.width)});
+knob.addEventListener('pointerup',()=>drag=false);
+knob.addEventListener('keydown',e=>{const st={ArrowLeft:-.05,ArrowRight:.05,ArrowDown:-.05,ArrowUp:.05}[e.key];if(st){e.preventDefault();setSplit(split+st)}if(e.key==='Home'){e.preventDefault();setSplit(0)}if(e.key==='End'){e.preventDefault();setSplit(1)}});
+$('frames').onchange=e=>$('gFrames').style.display=e.target.checked?'':'none';
+// modes
+const setMode=k=>{mode=MODES[k];$('m26').setAttribute('aria-pressed',k==='n26');$('m19').setAttribute('aria-pressed',k==='s19');
+ $('tagR').innerHTML=`${mode.estName}<small>${mode.estSub}</small>`;$('intro').textContent=mode.intro;
+ $('frames').parentElement.style.visibility=k==='n26'?'visible':'hidden';if(k!=='n26'){$('frames').checked=false;$('gFrames').style.display='none'}
+ paint();legend();nums();table();if(sel!=null)show(sel)};
+$('m26').onclick=()=>setMode('n26');$('m19').onclick=()=>setMode('s19');
+setSplit(.5);setMode('n26');
+}
+</script>
+</body>
+</html>

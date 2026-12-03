@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 2026 season, pass by pass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a long read told in the order the radar saw it: every section is dated
+   IDEA   the season itself is the table of contents
+   PICTURE a thin season ribbon pinned to the top: Mar to Oct, 18 NISAR pass ticks, the planting deadline, Jul 5 and Aug 12;
+          a marker slides along it as you read
+   COLOUR paper #ffffff, ink #16181d, grey #5f6670, rules #e4e6ea; ribbon #10223a; data series from the validated
+          palette: L-band / estimate #257de0, C-band / history #f47230, FSA in ink
+   TYPE   Bricolage Grotesque for headlines, Literata for reading, IBM Plex Mono for dates and axes
+   LAYOUT one 680px reading column, dates hanging in the left margin on wide screens, charts break out to 920px
+   SIGNATURE the season ribbon */
+:root{--paper:#fff;--ink:#16181d;--grey:#5f6670;--rule:#e4e6ea;--band:#10223a;--l:#257de0;--c:#f47230;--wash:#f4f6f9;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--read:Literata,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 var(--read);overflow-x:clip}
+a{color:var(--l)}
+:focus-visible{outline:3px solid var(--l);outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:99}
+/* ribbon */
+.ribbon{position:sticky;top:0;z-index:20;background:var(--band);color:#dfe7f2;font:500 11px/1 var(--mono);padding:10px max(3vw,14px) 8px}
+.rb{position:relative;height:46px;max-width:1180px;margin:0 auto}
+.rb .track{position:absolute;left:0;right:0;top:24px;height:2px;background:#3a4f6b}
+.rb .mo{position:absolute;top:0;color:#8ea2bd;letter-spacing:.04em}
+.rb .tk{position:absolute;top:18px;width:2px;height:14px;background:#a9bcd6;margin-left:-1px;border-radius:1px}
+.rb .dl{position:absolute;top:18px;height:14px;background:rgba(244,114,48,.35);border-left:1px solid var(--c);border-right:1px solid var(--c)}
+.rb a.key{position:absolute;top:34px;transform:translateX(-50%);color:#dfe7f2;text-decoration:none;white-space:nowrap;padding:2px 3px;border-radius:3px}
+.rb a.key::before{content:"";position:absolute;left:50%;top:-12px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fff}
+.rb a.key:hover{background:#21385a}
+.rb .now{position:absolute;top:12px;width:0;transition:left .45s cubic-bezier(.3,.7,.2,1)}
+.rb .now::before{content:"";position:absolute;left:-7px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--l);box-shadow:0 0 0 3px var(--band),0 0 0 5px var(--l)}
+.rb .now span{position:absolute;left:12px;top:-12px;background:var(--l);color:#fff;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.rb .now.flip span{left:auto;right:12px}
+.rb .lg{position:absolute;right:0;top:0;color:#8ea2bd}
+@media(max-width:700px){.rb a.key{display:none}.rb .lg{display:none}.rb{height:38px}}
+/* article */
+article{padding:0 max(4vw,18px)}
+.col{max-width:680px;margin:0 auto}
+.wide{max-width:920px;margin:28px auto}
+header.lead{max-width:920px;margin:0 auto;padding:clamp(48px,8vw,96px) 0 24px}
+.kick{font:500 13px/1.2 var(--mono);letter-spacing:.06em;color:var(--grey);text-transform:uppercase;margin:0 0 18px}
+h1{font:800 clamp(42px,7vw,88px)/.98 var(--disp);letter-spacing:-.035em;margin:0;max-width:14ch;font-variation-settings:"opsz" 96}
+.dek{font:400 clamp(20px,2.2vw,25px)/1.45 var(--read);color:#2d323a;max-width:36em;margin:22px 0 0}
+.by{font:400 14px/1.4 var(--mono);color:var(--grey);margin-top:24px}
+section.d{position:relative;padding:28px 0 8px;border-top:1px solid var(--rule)}
+.date{font:500 13px/1.3 var(--mono);color:var(--l);letter-spacing:.02em;margin:0 0 6px}
+@media(min-width:1180px){.date{position:absolute;left:calc(50% - 340px - 170px);width:150px;text-align:right;top:36px}}
+h2{font:700 clamp(28px,3.4vw,38px)/1.08 var(--disp);letter-spacing:-.02em;margin:0 0 16px;font-variation-settings:"opsz" 48}
+p{margin:0 0 1.1em}
+.pull{font:700 clamp(30px,4vw,44px)/1.05 var(--disp);letter-spacing:-.025em;margin:28px 0;padding-left:18px;border-left:5px solid var(--l)}
+.pull span{display:block;font:400 15px/1.45 var(--read);color:var(--grey);letter-spacing:0;margin-top:8px}
+/* charts */
+figure{margin:0}
+.chart{background:var(--paper);position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);font-size:12px;fill:var(--grey)}
+.chart .lab{font-family:var(--disp);font-size:14px;font-weight:700}
+.ctitle{font:700 19px/1.25 var(--disp);margin:0 0 4px;letter-spacing:-.01em}
+.csub{font:400 15px/1.45 var(--read);color:var(--grey);margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px/1.3 var(--mono);color:var(--ink);margin:0 0 6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:4px;margin-right:6px}
+.legend i.dot{width:10px;height:10px;border-radius:50%;vertical-align:0}
+figcaption{font:400 14px/1.5 var(--read);color:var(--grey);margin-top:8px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:400 13px/1.45 var(--mono);padding:7px 9px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 14px));z-index:5}
+.tip b{font-weight:500}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tbl{width:100%;border-collapse:collapse;font:400 15px/1.4 var(--read);margin:8px 0 18px}
+.tbl th,.tbl td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule)}
+.tbl th{font:500 12px/1.3 var(--mono);color:var(--grey);text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--ink)}
+.tbl .n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl td.w{font-weight:600}
+details{margin:6px 0 0;font-size:15px}
+details summary{cursor:pointer;color:var(--l);font:500 13px/1.6 var(--mono)}
+.limits li{margin-bottom:.7em}
+footer{max-width:680px;margin:40px auto 0;padding:20px 0 60px;border-top:1px solid var(--rule);font-size:14px;color:var(--grey)}
+@media(prefers-reduced-motion:reduce){.rb .now{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the article</a>
+<div class="ribbon" aria-label="Season timeline: where this section falls in 2026">
+<div class="rb" id="rb"><div class="track"></div><span class="lg">▮ NISAR pass</span><div class="now" id="now"><span id="nowl">Before the season</span></div></div>
+</div>
+
+<article id="start">
+<header class="lead">
+<p class="kick">NISAR · North Dakota and South Dakota · 2026</p>
+<h1>The 2026 season, pass by pass</h1>
+<p class="dek">A new radar satellite went over the same fields every 12 days. This is what it saw in the fields which were too wet to plant, told in the order it saw it.</p>
+<p class="by">[Your name] · Presidential SI Challenge 2027, High School Trailblazer Track</p>
+</header>
+
+<section class="d" data-date="2026-03-01" data-label="Before the season">
+<div class="col">
+<h2>The question</h2>
+<p>When a spring is too wet to plant, farmers with crop insurance can file a prevented-planting claim instead of planting late. In 2019, the worst year on record, 19.6 million acres went unplanted in the U.S., about $4.2 billion in claims (CRS R46180). The Farm Service Agency publishes county totals, but the first 2026 numbers came out on Aug 12, months after planting ended.</p>
+<p>I wanted to know if NISAR, the new NASA-ISRO radar satellite, could see those fields during the season, and whether the fields it found add up to FSA's county numbers.</p>
+</div>
+</section>
+
+<section class="d" id="s-mar12" data-date="2026-03-12" data-label="Mar 12 · pass 1">
+<div class="col">
+<p class="date">Mar 12 · pass 1 of 18</p>
+<h2>The first pass</h2>
+<p>NISAR's L-band radar has a 24 cm wavelength. It sees through clouds and crop leaves to stems and soil, day or night, and it images the same ground every 12 days. That matters because wet springs are cloudy springs, and optical satellites miss the weeks which matter most.</p>
+<p>Each pass over my first 12 counties (10 in North Dakota, 2 in South Dakota) is a 6.8 GB file. Instead of downloading all 18, I streamed only the chunks over the study area onto one 20 m grid: about 60 GB read, 5.9 GB kept. Then I averaged the radar over USDA field outlines, which gave 56,300 corn and soybean fields.</p>
+</div>
+</section>
+
+<section class="d" id="s-may11" data-date="2026-05-11" data-label="Apr 29 → May 11">
+<div class="col">
+<p class="date">Apr 29 → May 11 · passes 5–6</p>
+<h2>The neighbors get planted</h2>
+<p>Planting disturbs the soil, which changes how the radar echo lines up from one pass to the next (coherence). Between Apr 29 and May 11, the fields my labels mark as unplanted kept their coherence while their neighbors lost it. That one pair of passes separates them with an AUC of 0.81, where 0.5 would be a coin flip.</p>
+</div>
+</section>
+
+<section class="d" id="s-may23" data-date="2026-05-23" data-label="May 23 · pass 7">
+<div class="col">
+<p class="date">May 23 · pass 7</p>
+<h2>Soaked fields light up</h2>
+<p>On May 23 the fields which never got planted were about 4 dB brighter than their neighbors in HV and 3.5 dB brighter in HH. Wet soil reflects more radar, so the satellite was seeing the water in the ground.</p>
+<p>Every number here is relative: I compare each field with the median field in its 10 km cell. The neighbors share the same rain, the same soil and the same viewing angle on the same day, so subtracting them cancels most of what isn't about planting.</p>
+</div>
+<figure class="wide chart" id="cA">
+<p class="ctitle">How well each pass tells unplanted fields from their neighbors</p>
+<p class="csub">Above 0.5, the unplanted fields were brighter than their neighbors (wet soil); below 0.5, darker (less crop). The further from 0.5, the clearer the difference.</p>
+<div class="legend"><span><i style="background:var(--l)"></i>NISAR L-band (HV)</span><span><i style="background:var(--c)"></i>Sentinel-1 C-band (VH)</span></div>
+<svg viewBox="0 0 920 340" role="img" aria-label="Line chart of field-level AUC by date for L-band and C-band"></svg>
+<div class="tip"></div>
+<figcaption>Field-level ROC-AUC of cross-polarized backscatter relative to neighbors, first 12 counties, labels from Sentinel-2 (see Jun 30). <details><summary>Show the numbers</summary><div id="tA"></div></details></figcaption>
+</figure>
+</section>
+
+<section class="d" id="s-jun10" data-date="2026-06-02" data-label="Final planting dates">
+<div class="col">
+<p class="date">May 25 – Jun 10</p>
+<h2>The final planting dates</h2>
+<p>In North Dakota and South Dakota the final planting dates fall at the end of May for corn and around Jun 10 for soybeans. A field still unplanted after that can be claimed.</p>
+<p>My first idea was to look for fields which stayed bare all summer. It failed.</p>
+<p class="pull">223 fields<span>never greened up all summer (7,744 acres), against 271,851 prevented-planting acres FSA reported in the same 12 counties. Unplanted fields don't stay bare: weeds and cover crops grow.</span></p>
+</div>
+</section>
+
+<section class="d" id="s-jun30" data-date="2026-06-30" data-label="Jun 30 · clearest optical day">
+<div class="col">
+<p class="date">Jun 30 · clearest Sentinel-2 day</p>
+<h2>Behind the neighbors</h2>
+<p>What works is "behind the neighbors". On Jun 30, one of the clearest Sentinel-2 days, some fields were about 0.4 NDVI behind the fields around them. I used that as my label: 3,092 of 53,335 corn and soybean fields (5.8%). It is an optical proxy, not field-level truth, because FSA's field records are confidential.</p>
+<p>Then I trained a model on radar only, so the optical label never enters the estimate itself, and tested it one county at a time: each county is predicted by a model which never saw it.</p>
+</div>
+</section>
+
+<section class="d" id="s-jul5" data-date="2026-07-05" data-label="Jul 5 · county signal complete">
+<div class="col">
+<p class="date">Jul 5 · passes 1–10</p>
+<h2>The county signal is complete</h2>
+<p>With radar only through May 31, the 12-county estimate already matched FSA at r 0.79; by Jun 29 it was 0.86. Across 97 counties the county model reached r 0.79 with data through Jul 5, as good as with the whole season. That is five weeks before FSA's first release.</p>
+</div>
+<figure class="wide chart" id="cB">
+<p class="ctitle">How early the county estimate is ready</p>
+<p class="csub">Correlation with FSA's county shares when the model only gets radar up to each date.</p>
+<div class="legend"><span><i style="background:var(--l)"></i>12 counties, field model</span><span><i style="background:var(--c)"></i>97 counties, county model</span></div>
+<svg viewBox="0 0 920 300" role="img" aria-label="Line chart of county correlation by data cutoff date"></svg>
+<div class="tip"></div>
+<figcaption>Out-of-county r; the 97-county model uses NISAR and OPERA inputs. <details><summary>Show the numbers</summary><div id="tB"></div></details></figcaption>
+</figure>
+</section>
+
+<section class="d" id="s-jul22" data-date="2026-07-22" data-label="Jul 22 · pass 12">
+<div class="col">
+<p class="date">Jul 22 · pass 12</p>
+<h2>The most useful pass</h2>
+<p>The single most useful input was HV relative to the neighbors on Jul 22. By then planted corn and soybeans had full canopies, and the unplanted fields were 2–3 dB darker in HV even with weeds on them. In the chart above, that is the L-band line's lowest point.</p>
+<p>The optical difference fades in August as weeds and cover crops catch up in greenness. The radar difference doesn't: L-band responds to the volume of stems and leaves, not just their color.</p>
+</div>
+</section>
+
+<section class="d" id="s-aug12" data-date="2026-08-12" data-label="Aug 12 · FSA's first numbers">
+<div class="col">
+<p class="date">Aug 12 · FSA's first release</p>
+<h2>The official numbers arrive</h2>
+<p>In the first 12 counties, the radar estimate matched FSA's county shares at r 0.90 (95% interval 0.69–0.98). By acres it undercounted: 185k predicted vs 255k reported.</p>
+<p>Scaling up to 97 counties across 13 NISAR frames broke my labels. The optical rule gave r 0.21 and 1.66 million acres against 555k: late planting and a different crop mix look the same to an optical satellite in new places. So I switched to learning from county totals. The model sees other counties' FSA shares and learns which radar patterns add up to them, which gave r 0.77 and 530k vs 555k acres.</p>
+</div>
+<figure class="wide chart" id="cC">
+<p class="ctitle">97 counties, each estimated without its own FSA number</p>
+<p class="csub">Share of corn and soybean acres not planted. On the dashed line the estimate equals the report.</p>
+<svg viewBox="0 0 920 440" role="img" aria-label="Scatter plot of NISAR estimate against FSA reported share for 97 counties"></svg>
+<div class="tip"></div>
+<figcaption>FSA 2026 data as of Nov 5. The farthest point below the line is Marshall County, SD, whose NISAR frame only starts on Jun 21, after its spring ponding. <details><summary>Show the numbers</summary><div id="tC"></div></details></figcaption>
+</figure>
+</section>
+
+<section class="d" id="s-oct14" data-date="2026-10-14" data-label="Oct 14 · pass 18">
+<div class="col">
+<p class="date">Oct 14 · pass 18</p>
+<h2>The last pass, and the longer wave</h2>
+<p>I ran the same method with Sentinel-1's C-band radar (5.6 cm) for comparison. L-band was ahead at every point in the season, and the gap was largest early, which is when an estimate is most useful.</p>
+<table class="tbl"><thead><tr><th>Data through</th><th class="n">NISAR L-band</th><th class="n">Sentinel-1 C-band</th></tr></thead>
+<tbody><tr><td>Apr 30</td><td class="n w">0.77</td><td class="n">0.56</td></tr><tr><td>May 15</td><td class="n w">0.79</td><td class="n">0.68</td></tr><tr><td>Jun 30</td><td class="n w">0.86</td><td class="n">0.73</td></tr><tr><td>Full season</td><td class="n w">0.90</td><td class="n">0.85</td></tr></tbody></table>
+<p>County correlation with FSA, 12 counties. C-band does score higher on single fields, but only because its Jul 2 pass nearly copies the optical label; with the label dates removed, its county r falls to 0.77 against L-band's 0.91.</p>
+</div>
+</section>
+
+<section class="d" id="s-before" data-date="after" data-label="2015–2025 · earlier years">
+<div class="col">
+<p class="date">2015 – 2025</p>
+<h2>Could it have been forecast?</h2>
+<p>NISAR only has one season, so I tested two more questions with older data. The first is forecasting. I used NASA SMAP soil moisture, NASA GPM IMERG rainfall and FSA data since 2015 for all 206 counties of ND, SD and MN, and predicted each year only from the years before it.</p>
+</div>
+<figure class="wide chart" id="cD">
+<p class="ctitle">Prevented-planting acres in ND, SD and MN, corn and soybeans</p>
+<p class="csub">Each year forecast with data through Jul 5 of that year, trained only on earlier years.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>FSA reported</span><span><i style="background:var(--l)"></i>Forecast (soil moisture and rain)</span><span><i style="background:var(--c)"></i>Average of past years</span></div>
+<svg viewBox="0 0 920 320" role="img" aria-label="Line chart of yearly prevented-planting acres: FSA, forecast and history, 2019 to 2026"></svg>
+<div class="tip"></div>
+<figcaption>Yearly totals follow FSA at r 0.88 (8 years, 95% interval 0.48–0.98). <details><summary>Show the numbers</summary><div id="tD"></div></details></figcaption>
+</figure>
+<div class="col">
+<p>The size of a bad year can be seen coming: 2019 was forecast at 4.9 million acres against 5.7 million reported. Which counties get hit is harder. The county pattern only reaches r 0.48, and the county error is 3.9 share points against 5.8 for "same as past years".</p>
+</div>
+</section>
+
+<section class="d" id="s-2019" data-date="after" data-label="2019 · the flood year">
+<div class="col">
+<p class="date">2019 · the flood year</p>
+<h2>Testing it on the worst year</h2>
+<p>NISAR launched in 2025, so I ran the method on Sentinel-1 radar in 2019, with USDA's crop map as field-level truth, in three regions covering 39 South Dakota and Minnesota counties. Field AUC was 0.95 to 0.99, and the county pattern matched FSA at r 0.88 to 0.98, even where more than half the cropland went unplanted.</p>
+<p>A model trained in one year still worked in another (field AUC 0.91 to 0.98), once every crop counted as "planted" in training. Before that fix, the 2019 model flagged spring wheat and oats in 2020: they are cut in July, so they look unplanted to late-summer radar. They were 45% of the falsely flagged acres in the three worst counties.</p>
+<p class="pull">0.81 vs 0.42<span>how well the radar ranked counties inside a year with no labels from that year, against the soil-moisture and rainfall forecast. Averaged over the 7 region-years with real spread between counties.</span></p>
+</div>
+</section>
+
+<section class="d" data-date="after" data-label="What I can't claim yet">
+<div class="col">
+<h2>What I can't claim yet</h2>
+<ul class="limits">
+<li>One NISAR season, and NASA still labels 2026 data "provisional".</li>
+<li>Field-level results were checked only in the first 12 counties, against an optical label, not field-level truth. The result holds for label thresholds −0.20 to −0.35 (r 0.76–0.91) and weakens at −0.15.</li>
+<li>Holding out a whole NISAR frame drops the 97-county r from 0.77 to 0.48: part of the skill comes from neighboring counties imaged on the same dates.</li>
+<li>The flood-year and cross-year tests use Sentinel-1 C-band in 3 regions, not NISAR. USDA's fallow map counts 1–9 points less than FSA, so it is a pattern check, not an exact count.</li>
+<li>FSA's 2026 numbers are the Nov 5 data; FSA finalizes them in January 2027. USDA's 2026 crop map (early 2027) will give a field-level check.</li>
+</ul>
+</div>
+</section>
+</article>
+<footer>
+<p>Data: NASA/ISRO NISAR, NASA SMAP and GPM IMERG, Copernicus Sentinel-1 and -2, OPERA, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage. I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page; every number was checked against the project's result tables.</p>
+</footer>
+
+<script src="assets/data.js"></script>
+<script>
+{
+const D=window.PP_DATA,NS='http://www.w3.org/2000/svg',CS=getComputedStyle(document.documentElement),col=v=>CS.getPropertyValue(v).trim();
+const L=col('--l'),C=col('--c'),INK=col('--ink'),RULE=col('--rule'),GREY=col('--grey');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0=Date.UTC(2026,2,1),T1=Date.UTC(2026,10,1),tx=d=>(Date.parse(d)-T0)/(T1-T0);
+const fmtD=d=>new Date(Date.parse(d)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+// ---------- ribbon ----------
+const rb=document.getElementById('rb');
+['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'].forEach((m,i)=>{const s=document.createElement('span');s.className='mo';s.textContent=m;s.style.left=tx(`2026-${String(i+3).padStart(2,'0')}-01`)*100+'%';rb.appendChild(s)});
+const dl=document.createElement('span');dl.className='dl';dl.style.left=tx('2026-05-25')*100+'%';dl.style.width=(tx('2026-06-10')-tx('2026-05-25'))*100+'%';dl.title='Final planting dates';rb.appendChild(dl);
+D.passes.forEach(p=>{const s=document.createElement('span');s.className='tk';s.style.left=tx(p)*100+'%';s.title='NISAR pass '+fmtD(p);rb.appendChild(s)});
+[['2026-06-02','#s-jun10','planting deadlines'],['2026-07-05','#s-jul5','Jul 5 ready'],['2026-08-12','#s-aug12','Aug 12 FSA']].forEach(([d,h,t])=>{const a=document.createElement('a');a.className='key';a.href=h;a.textContent=t;a.style.left=tx(d)*100+'%';rb.appendChild(a)});
+const now=document.getElementById('now'),nowl=document.getElementById('nowl');
+const secs=[...document.querySelectorAll('section.d')];
+const place=s=>{const d=s.dataset.date,x=d==='after'?1:tx(d);now.style.left=Math.max(0,Math.min(1,x))*100+'%';now.classList.toggle('flip',x>.7);nowl.textContent=s.dataset.label};
+let cur=null;const pick=()=>{let best=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.4)best=s}if(best!==cur){cur=best;place(best)}};
+addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});pick();
+// ---------- chart helpers ----------
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const e=el('text',{x,y,...a},p);e.textContent=s;return e};
+const frame=(id,W,H,m)=>{const fig=document.getElementById(id),svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');return{fig,svg,tip,W,H,m,iw:W-m.l-m.r,ih:H-m.t-m.b}};
+const showTip=(f,html,vx,vy)=>{const r=f.svg.getBoundingClientRect(),fr=f.fig.getBoundingClientRect(),k=r.width/f.W;f.tip.innerHTML=html;f.tip.style.left=(r.left-fr.left+vx*k)+'px';f.tip.style.top=(r.top-fr.top+vy*k)+'px';f.tip.style.opacity=1};
+const hideTip=f=>f.tip.style.opacity=0;
+const yGrid=(f,g,ticks,y,fmt)=>ticks.forEach(t=>{el('line',{x1:f.m.l,x2:f.W-f.m.r,y1:y(t),y2:y(t),stroke:RULE},g);txt(g,f.m.l-8,y(t)+4,fmt(t),{'text-anchor':'end'})});
+const table=(id,head,rows)=>document.getElementById(id).innerHTML=`<table class="tbl"><thead><tr>${head.map((h,i)=>`<th${i?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const line=(g,pts,c)=>{el('path',{d:'M'+pts.map(p=>p.join(',')).join('L'),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},g);pts.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:4.5,fill:c,stroke:'#fff','stroke-width':2},g))};
+// ---------- chart A: L vs C by pass ----------
+{const f=frame('cA',920,340,{l:44,r:120,t:14,b:34}),g=el('g',{},f.svg);
+ const x=d=>f.m.l+tx(d)*f.iw,y=v=>f.m.t+(1-v)*f.ih;
+ yGrid(f,g,[0,.25,.5,.75,1],y,t=>t.toFixed(2));
+ el('line',{x1:f.m.l,x2:f.W-f.m.r,y1:y(.5),y2:y(.5),stroke:GREY,'stroke-dasharray':'4 4'},g);
+ txt(g,f.W-f.m.r+8,y(.5)+4,'no difference');txt(g,f.W-f.m.r+8,y(.9),'brighter');txt(g,f.W-f.m.r+8,y(.1),'darker');
+ ['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'].forEach((m,i)=>txt(g,x(`2026-${String(i+3).padStart(2,'0')}-01`),f.H-10,m));
+ const S={L:D.lvc_timeline.filter(r=>r.sensor.startsWith('NISAR')),C:D.lvc_timeline.filter(r=>r.sensor.startsWith('Sentinel'))};
+ line(g,S.C.map(r=>[x(r.date),y(r.auc)]),C);line(g,S.L.map(r=>[x(r.date),y(r.auc)]),L);
+ const m23=S.L.find(r=>r.date==='2026-05-23'),j22=S.L.find(r=>r.date==='2026-07-22');
+ txt(g,x(m23.date)-8,y(m23.auc)-10,'May 23: soaked',{class:'lab',fill:L,'text-anchor':'end'});
+ txt(g,x(j22.date)+10,y(j22.auc)+18,'Jul 22: less crop',{class:'lab',fill:L});
+ const lastL=S.L.at(-1),lastC=S.C.at(-1);
+ txt(g,x(lastL.date)+8,y(lastL.auc)+4,'L-band',{class:'lab',fill:L});txt(g,x(lastC.date)+8,y(lastC.auc)+4,'C-band',{class:'lab',fill:C});
+ const hair=el('line',{y1:f.m.t,y2:f.H-f.m.b,stroke:INK,'stroke-width':1,opacity:0},g);
+ const hit=el('rect',{x:f.m.l,y:f.m.t,width:f.iw,height:f.ih,fill:'transparent'},f.svg);
+ const near=(arr,t)=>arr.reduce((a,b)=>Math.abs(Date.parse(b.date)-t)<Math.abs(Date.parse(a.date)-t)?b:a);
+ hit.addEventListener('pointermove',e=>{const r=f.svg.getBoundingClientRect(),vx=(e.clientX-r.left)*f.W/r.width,t=T0+(vx-f.m.l)/f.iw*(T1-T0);
+  const a=near(S.L,t),b=near(S.C,t);hair.setAttribute('x1',x(a.date));hair.setAttribute('x2',x(a.date));hair.setAttribute('opacity',.35);
+  showTip(f,`<b>${fmtD(a.date)}</b> <i style="background:${L}"></i>L ${a.auc.toFixed(2)}<br><b>${fmtD(b.date)}</b> <i style="background:${C}"></i>C ${b.auc.toFixed(2)}`,x(a.date),Math.min(y(a.auc),y(b.auc)))});
+ hit.addEventListener('pointerleave',()=>{hideTip(f);hair.setAttribute('opacity',0)});
+ table('tA',['Date','Sensor','AUC'],D.lvc_timeline.map(r=>[fmtD(r.date),r.sensor,r.auc.toFixed(2)]))}
+// ---------- chart B: how early ----------
+{const f=frame('cB',920,300,{l:44,r:120,t:14,b:34}),g=el('g',{},f.svg);
+ const x=d=>f.m.l+tx(d)*f.iw,y=v=>f.m.t+(1-(v-.4)/.6)*f.ih;
+ yGrid(f,g,[.4,.6,.8,1],y,t=>t.toFixed(1));
+ ['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'].forEach((m,i)=>txt(g,x(`2026-${String(i+3).padStart(2,'0')}-01`),f.H-10,m));
+ const fsa=x('2026-08-12');el('line',{x1:fsa,x2:fsa,y1:f.m.t,y2:f.H-f.m.b,stroke:INK,'stroke-dasharray':'3 4'},g);txt(g,fsa+6,f.m.t+12,'FSA first release, Aug 12',{fill:INK});
+ const mon={Jun:'06',Jul:'07',Oct:'10'},d97=r=>{const [m,dd]=r.cutoff.split(' ');return `2026-${mon[m]}-${dd.padStart(2,'0')}`};
+ const A=D.early12.map(r=>({d:r.cutoff,r:r.r,n:'12 counties'})),B=D.early97.map(r=>({d:d97(r),r:r.r,n:'97 counties'}));
+ line(g,B.map(p=>[x(p.d),y(p.r)]),C);line(g,A.map(p=>[x(p.d),y(p.r)]),L);
+ txt(g,x(A.at(-1).d)+10,y(A.at(-1).r)+4,'12 counties',{class:'lab',fill:L});txt(g,x(B.at(-1).d)+10,y(B.at(-1).r)+4,'97 counties',{class:'lab',fill:C});
+ const pts=[...A.map(p=>({...p,c:L})),...B.map(p=>({...p,c:C}))];
+ pts.forEach(p=>{const h=el('circle',{cx:x(p.d),cy:y(p.r),r:14,fill:'transparent'},f.svg);
+  h.addEventListener('pointerenter',()=>showTip(f,`<i style="background:${p.c}"></i><b>${p.n}</b><br>data through ${fmtD(p.d)}: r ${p.r.toFixed(2)}`,x(p.d),y(p.r)));h.addEventListener('pointerleave',()=>hideTip(f))});
+ table('tB',['Data through','Model','County r'],pts.map(p=>[fmtD(p.d),p.n,p.r.toFixed(2)]))}
+// ---------- chart C: 97-county scatter ----------
+{const f=frame('cC',920,440,{l:56,r:250,t:14,b:44}),g=el('g',{},f.svg);
+ const M=.17,s=Math.min(f.iw,f.ih),x=v=>f.m.l+v/M*s,y=v=>f.m.t+f.ih-v/M*s;
+ [0,.04,.08,.12,.16].forEach(t=>{el('line',{x1:x(0),x2:x(M),y1:y(t),y2:y(t),stroke:RULE},g);el('line',{x1:x(t),x2:x(t),y1:y(0),y2:y(M),stroke:RULE},g);txt(g,x(0)-8,y(t)+4,(t*100)+'%',{'text-anchor':'end'});txt(g,x(t),y(0)+18,(t*100)+'%',{'text-anchor':'middle'})});
+ el('line',{x1:x(0),y1:y(0),x2:x(M),y2:y(M),stroke:GREY,'stroke-dasharray':'5 5'},g);
+ txt(g,x(M/2),f.H-6,'FSA reported share',{'text-anchor':'middle'});
+ txt(g,0,0,'NISAR estimate',{transform:`translate(14 ${y(M/2)}) rotate(-90)`,'text-anchor':'middle'});
+ const P=D.counties;
+ P.forEach(c=>{const ci=el('circle',{cx:x(c.fsa),cy:y(c.nisar),r:5,fill:L,stroke:'#fff','stroke-width':1.5},g);
+  const h=el('circle',{cx:x(c.fsa),cy:y(c.nisar),r:11,fill:'transparent'},f.svg);
+  h.addEventListener('pointerenter',()=>{ci.setAttribute('r',7);showTip(f,`<b>${c.name}</b><br>FSA ${(c.fsa*100).toFixed(1)}% · NISAR ${(c.nisar*100).toFixed(1)}%`,x(c.fsa),y(c.nisar))});
+  h.addEventListener('pointerleave',()=>{ci.setAttribute('r',5);hideTip(f)})});
+ [['Marshall SD',8,4,'start'],['Dickey ND',8,-6,'start'],['Ramsey ND',8,4,'start']].forEach(([n,dx,dy,a])=>{const c=P.find(p=>p.name===n);if(c)txt(g,x(c.fsa)+dx,y(c.nisar)+dy,n,{class:'lab',fill:INK,'text-anchor':a})});
+ const n=P.length,mx=P.reduce((a,c)=>a+c.fsa,0)/n,my=P.reduce((a,c)=>a+c.nisar,0)/n;let sxy=0,sxx=0,syy=0;P.forEach(c=>{sxy+=(c.fsa-mx)*(c.nisar-my);sxx+=(c.fsa-mx)**2;syy+=(c.nisar-my)**2});
+ const r=sxy/Math.sqrt(sxx*syy),ac=P.reduce((a,c)=>a+c.nisar*c.acres,0),fa=P.reduce((a,c)=>a+c.fsa*c.acres,0);
+ const k=x(M)+40;txt(g,k,f.m.t+40,'r '+r.toFixed(2),{class:'lab',fill:INK,style:'font-size:34px'});txt(g,k,f.m.t+62,`${n} counties, 13 frames`);
+ txt(g,k,f.m.t+120,`${Math.round(ac/1e3)}k vs ${Math.round(fa/1e3)}k`,{class:'lab',fill:INK,style:'font-size:28px'});txt(g,k,f.m.t+142,'acres estimated vs reported');
+ table('tC',['County','FSA','NISAR'],[...P].sort((a,b)=>b.fsa-a.fsa).map(c=>[c.name,(c.fsa*100).toFixed(1)+'%',(c.nisar*100).toFixed(1)+'%']))}
+// ---------- chart D: forecast by year ----------
+{const f=frame('cD',920,320,{l:52,r:140,t:14,b:34}),g=el('g',{},f.svg);
+ const Y=D.forecast,n=Y.length,x=i=>f.m.l+i/(n-1)*f.iw,y=v=>f.m.t+(1-v/6)*f.ih;
+ yGrid(f,g,[0,2,4,6],y,t=>t+'M');Y.forEach((r,i)=>txt(g,x(i),f.H-10,r.year,{'text-anchor':'middle'}));
+ const S=[['history',C,'Past years'],['forecast',L,'Forecast'],['fsa',INK,'FSA']];
+ S.forEach(([k,c])=>line(g,Y.map((r,i)=>[x(i),y(r[k])]),c));
+ const ends=S.map(([k,c,lab])=>({k,c,lab,v:y(Y.at(-1)[k])})).sort((a,b)=>a.v-b.v);ends.forEach((e,i)=>{if(i&&e.v-ends[i-1].v<16)e.v=ends[i-1].v+16});
+ ends.forEach(e=>txt(g,x(n-1)+12,e.v+4,e.lab,{class:'lab',fill:e.c}));
+ const hair=el('line',{y1:f.m.t,y2:f.H-f.m.b,stroke:INK,opacity:0},g),hit=el('rect',{x:f.m.l-20,y:f.m.t,width:f.iw+40,height:f.ih,fill:'transparent'},f.svg);
+ hit.addEventListener('pointermove',e=>{const r=f.svg.getBoundingClientRect(),vx=(e.clientX-r.left)*f.W/r.width,i=Math.max(0,Math.min(n-1,Math.round((vx-f.m.l)/f.iw*(n-1)))),d=Y[i];
+  hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('opacity',.3);
+  showTip(f,`<b>${d.year}</b><br><i style="background:${INK}"></i>FSA ${d.fsa.toFixed(2)}M<br><i style="background:${L}"></i>Forecast ${d.forecast.toFixed(2)}M<br><i style="background:${C}"></i>Past years ${d.history.toFixed(2)}M`,x(i),Math.min(y(d.fsa),y(d.forecast),y(d.history)))});
+ hit.addEventListener('pointerleave',()=>{hideTip(f);hair.setAttribute('opacity',0)});
+ table('tD',['Year','FSA','Forecast','Past years'],Y.map(d=>[d.year,d.fsa.toFixed(2)+'M',d.forecast.toFixed(2)+'M',d.history.toFixed(2)+'M']))}
+}
+</script>
+</body>
+</html>

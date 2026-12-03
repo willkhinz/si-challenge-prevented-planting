@@ -89,15 +89,15 @@ footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px
 <p class="m">The official county numbers come from farmer reports, and the first 2026 release was Aug 12. Optical satellites can't see through the clouds which come with wet weather, but radar can. NISAR's L-band radar (24 cm wavelength) reaches through crop leaves to stems and soil, and it covers U.S. farmland every 12 days for free.</p>
 </div>
 <div class="pair">
-<figure><img class="print" src="assets/radar_dickey.jpg" alt="NISAR colour composite of farm fields in Dickey County, ND"><p class="cap">NISAR, three dates as red, green and blue. Red/orange: canopy grew. Blue/dark: bare or wet.</p></figure>
-<figure><img class="print" src="assets/prob_dickey.png" alt="The same area with each field coloured by the probability it was never planted"><p class="cap">My model: chance each field was never planted (red = likely).</p></figure>
+<figure><img class="print" src="../assets/radar_dickey.jpg" alt="NISAR colour composite of farm fields in Dickey County, ND"><p class="cap">NISAR, three dates as red, green and blue. Red/orange: canopy grew. Blue/dark: bare or wet.</p></figure>
+<figure><img class="print" src="../assets/prob_dickey.png" alt="The same area with each field coloured by the probability it was never planted"><p class="cap">My model: chance each field was never planted (red = likely).</p></figure>
 </div>
 </div>
 </section>
 
 <section class="band alt">
 <div class="in split r">
-<figure class="print" style="margin:0"><img src="assets/fig2_signatures.png" alt="Radar and greenness relative to neighbors through the season"></figure>
+<figure class="print" style="margin:0"><img src="../assets/fig2_signatures.png" alt="Radar and greenness relative to neighbors through the season"></figure>
 <div>
 <h2>Unplanted fields fall behind their neighbors</h2>
 <p>My first idea, looking for fields which never turned green, failed: only 223 fields never greened up, because weeds and cover crops grow on unplanted ground. What works is comparing every field with the corn and soybean fields in its own 10 km cell on the same date.</p>
@@ -126,13 +126,13 @@ footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px
 <div class="bars" id="lc"></div>
 <p class="cap">County r vs FSA, 12 counties. Pink = NISAR L-band, blue = Sentinel-1 C-band.</p>
 </div>
-<figure class="print" style="margin:0"><img src="assets/fig9_l_vs_c.png" alt="L-band vs C-band comparison through the season"></figure>
+<figure class="print" style="margin:0"><img src="../assets/fig9_l_vs_c.png" alt="L-band vs C-band comparison through the season"></figure>
 </div>
 </section>
 
 <section class="band">
 <div class="in split r">
-<figure class="print" style="margin:0"><img src="assets/fig10_multiregion_validation.png" alt="97 counties, predicted vs FSA share for three methods"></figure>
+<figure class="print" style="margin:0"><img src="../assets/fig10_multiregion_validation.png" alt="97 counties, predicted vs FSA share for three methods"></figure>
 <div>
 <h2>Learning from county totals</h2>
 <p>At 97 counties, late-planted fields and soybeans looked just as "behind" as unplanted ones, so my optical labels stopped working. I wrote a custom XGBoost loss which learns from what share of each county went unplanted, without being told which fields.</p>
@@ -148,13 +148,13 @@ footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px
 <p>With NASA SMAP soil moisture, GPM IMERG rainfall and FSA data from 2015 on, a model trained only on earlier years predicted yearly totals at r 0.88 by Jul 5, and its county error was 3.9 share points vs 5.8 for "same as past years."</p>
 <p class="m">VIIRS greenness and snowpack didn't help: a field browned by drought looks like an empty field. Rainfall helped pick counties in 5 of 7 years, but that is not significant yet with only 7 test years.</p>
 </div>
-<figure class="print" style="margin:0"><img src="assets/fig11_forecast_multiyear.png" alt="Yearly prevented acres forecast vs FSA, 2019 to 2026"></figure>
+<figure class="print" style="margin:0"><img src="../assets/fig11_forecast_multiyear.png" alt="Yearly prevented acres forecast vs FSA, 2019 to 2026"></figure>
 </div>
 </section>
 
 <section class="band">
 <div class="in split r">
-<figure class="print" style="margin:0"><img src="assets/fig12_s1_flood_year.png" alt="2019 flood year county results with Sentinel-1"></figure>
+<figure class="print" style="margin:0"><img src="../assets/fig12_s1_flood_year.png" alt="2019 flood year county results with Sentinel-1"></figure>
 <div>
 <h2>Back to the 2019 flood</h2>
 <p>NISAR only has one season, so I ran the same neighbor method on Sentinel-1 radar from 2019. USDA's crop map marks idle fields, which follow FSA's county pattern at r 0.99, so it works as field-level truth.</p>

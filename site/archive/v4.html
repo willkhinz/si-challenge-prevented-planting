@@ -92,15 +92,15 @@ footer{max-width:1400px;margin:14px auto 0;font-size:14px;color:var(--mute)}
 
 <section class="panel centre">
 <div class="pair">
-<figure style="margin:0"><img class="fig" src="assets/radar_dickey.jpg" alt="NISAR colour composite of Dickey County fields"><p class="cap">NISAR, Dickey County ND, 20 × 20 km. Red/orange = canopy grew; blue/dark = bare or wet.</p></figure>
-<figure style="margin:0"><img class="fig" src="assets/prob_dickey.png" alt="Model probability each field was never planted"><p class="cap">My model: chance each field was never planted (red = likely).</p></figure>
+<figure style="margin:0"><img class="fig" src="../assets/radar_dickey.jpg" alt="NISAR colour composite of Dickey County fields"><p class="cap">NISAR, Dickey County ND, 20 × 20 km. Red/orange = canopy grew; blue/dark = bare or wet.</p></figure>
+<figure style="margin:0"><img class="fig" src="../assets/prob_dickey.png" alt="Model probability each field was never planted"><p class="cap">My model: chance each field was never planted (red = likely).</p></figure>
 </div>
 <div class="big">
 <b class="red">0.90</b><span>county r vs FSA in the first 12 counties, radar only (95% CI 0.69–0.98); 185k acres predicted vs 255k reported</span>
 <b>0.77</b><span>county r across 97 counties and 13 NISAR frames, trained on county totals; 530k vs 555k acres</span>
 <b>Jul 5</b><span>when the county signal is complete, five weeks before FSA's first release</span>
 </div>
-<figure style="margin:0"><img class="fig" src="assets/fig10_multiregion_validation.png" alt="97 counties: three methods compared with FSA"><p class="cap">97 held-out counties. My first labels failed at this scale (r 0.21); learning from county totals fixed it.</p></figure>
+<figure style="margin:0"><img class="fig" src="../assets/fig10_multiregion_validation.png" alt="97 counties: three methods compared with FSA"><p class="cap">97 held-out counties. My first labels failed at this scale (r 0.21); learning from county totals fixed it.</p></figure>
 <div>
 <h2>L-band sees it before C-band</h2>
 <table class="tbl"><thead><tr><th>Data through</th><th class="n">NISAR L-band</th><th class="n">Sentinel-1 C-band</th></tr></thead>
@@ -114,7 +114,7 @@ footer{max-width:1400px;margin:14px auto 0;font-size:14px;color:var(--mute)}
 <p>Soil moisture (NASA SMAP), rainfall (NASA GPM IMERG) and FSA data from 2015 on, for all 206 counties of ND, SD and MN. Each year was predicted only from earlier years.</p>
 </div>
 <div class="big"><b class="red">0.88</b><span>yearly totals vs FSA by Jul 5 (8 years); 2019 forecast 4.9M vs 5.7M acres</span></div>
-<img class="fig" src="assets/fig11_forecast_multiyear.png" alt="Forecast vs FSA by year">
+<img class="fig" src="../assets/fig11_forecast_multiyear.png" alt="Forecast vs FSA by year">
 <div>
 <h2>The 2019 flood year</h2>
 <p>NISAR has one season, so I tested the same method with Sentinel-1 in 2019. USDA's crop map gave field-level truth.</p>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seeing the fields that never got planted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product launch page for a science project: short declarative headlines, every number footnoted
+   IDEA   present the radar model the way a hardware maker presents a new device
+   PICTURE black hero with the radar scene; scrolling wipes the radar into the model's answer
+   COLOUR #000 / #f5f5f7 / #fff sections, ink #1d1d1f, grey #6e6e73, link blue #0066cc (#2997ff on black);
+          the only colour beyond that comes from the radar composite itself: canopy pink #ff375f, purple #bf5af2, wet-soil blue #0a84ff
+   TYPE   system UI (SF Pro on Apple devices), Inter elsewhere; 600 weight, tight tracking at display sizes, 17px body
+   LAYOUT sticky frosted local nav, full-bleed alternating sections, highlights carousel, bento grid, compare table,
+          numbered footnotes for every caveat
+   SIGNATURE scroll-scrubbed wipe from NISAR radar to model probability */
+:root{--black:#000;--off:#f5f5f7;--white:#fff;--ink:#1d1d1f;--grey:#6e6e73;--grey-d:#86868b;--link:#0066cc;--link-d:#2997ff;--btn:#0071e3;--canopy:#ff375f;--wet:#0a84ff;
+--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:400 17px/1.47 var(--sf);letter-spacing:-.022em;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}.skip:focus{left:8px}
+sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
+
+/* local nav */
+.lnav{position:sticky;top:0;z-index:50;height:52px;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.lnav .in{max-width:1024px;margin:0 auto;height:100%;display:flex;align-items:center;gap:20px;padding:0 22px}
+.lnav .ttl{font-size:21px;font-weight:600;letter-spacing:.011em;margin-right:auto;color:var(--ink);white-space:nowrap}
+.lnav nav{display:flex;gap:22px;font-size:12px;letter-spacing:-.01em}
+.lnav nav a{color:var(--ink);opacity:.8}.lnav nav a:hover{opacity:1;text-decoration:none;color:var(--link)}
+.pill{display:inline-block;background:var(--btn);color:#fff;border-radius:980px;padding:4px 11px;font-size:12px;font-weight:400;white-space:nowrap}
+.pill:hover{text-decoration:none;background:#0077ed}
+@media(max-width:833px){.lnav nav{display:none}.lnav .ttl{font-size:19px}}
+
+/* sections */
+.sec{padding:clamp(72px,11vw,140px) 22px}
+.dark{background:var(--black);color:#f5f5f7}
+.off{background:var(--off)}
+.wrap{max-width:980px;margin:0 auto}
+.wide{max-width:1260px;margin:0 auto}
+.eyebrow{font-size:clamp(19px,1.8vw,21px);font-weight:600;letter-spacing:.011em;margin:0 0 8px}
+.h1{font-size:clamp(44px,8vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.h2{font-size:clamp(36px,5.6vw,64px);line-height:1.06;font-weight:600;letter-spacing:-.009em;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:clamp(19px,2vw,24px);line-height:1.33;font-weight:500;letter-spacing:.009em;color:var(--grey);max-width:760px;margin:0}
+.dark .lede{color:var(--grey-d)}
+.lede b{color:var(--ink);font-weight:600}.dark .lede b{color:#f5f5f7}
+.ctas{display:flex;gap:28px;justify-content:center;margin-top:24px;font-size:19px}
+.dark a{color:var(--link-d)}
+.chev::after{content:" ›";font-size:1.1em}
+.center{text-align:center}.center .lede{margin:0 auto}
+
+/* hero */
+.hero{padding-top:clamp(56px,8vw,96px);padding-bottom:0;text-align:center}
+.hero .eyebrow{color:var(--canopy)}
+.hero .lede{margin:18px auto 0}
+.hero .shot{max-width:620px;margin:clamp(40px,6vw,72px) auto 0;position:relative}
+.hero .shot img{width:100%;border-radius:22px 22px 0 0}
+.hero .shot::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,#000)}
+
+/* scrub (signature) */
+.scrub{position:relative;height:260vh;background:#000;color:#f5f5f7}
+.scrub .stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1180px;margin:0 auto;padding:0 22px}
+.scrub .copy{position:relative;min-height:15em}
+.scrub .copy p{position:absolute;inset:0 0 auto 0;margin:0;font-size:clamp(24px,3vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.005em;transition:opacity .5s,transform .5s}
+.scrub .copy p span{display:block;font-size:17px;line-height:1.47;font-weight:400;color:var(--grey-d);margin-top:16px;letter-spacing:-.022em}
+.scrub .copy p.off-step{opacity:0;transform:translateY(16px)}
+.stage{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#111;max-height:calc(100vh - 120px);margin-left:auto;width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .b{clip-path:inset(0 0 0 var(--cut,100%))}
+.stage .line{position:absolute;top:0;bottom:0;left:var(--cut,100%);width:2px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.7);opacity:var(--lo,0)}
+.stage .tag{position:absolute;bottom:14px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:980px;padding:5px 11px;letter-spacing:0}
+.stage .tl{left:14px}.stage .tr{right:14px}
+@media(max-width:833px){.scrub{height:auto}.scrub .stick{position:static;height:auto;grid-template-columns:1fr;padding:56px 22px}.scrub .copy{min-height:0}.scrub .copy p{position:static;margin-bottom:28px}.scrub .copy p.off-step{opacity:1;transform:none}.stage{max-height:none}}
+
+/* highlights carousel */
+.hl-head{display:flex;justify-content:space-between;align-items:end;gap:20px;max-width:1260px;margin:0 auto 32px;padding:0 22px}
+.hl-head .h2{margin:0}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(22px,calc((100vw - 1260px)/2 + 22px)) 8px;scrollbar-width:none;scroll-padding:0 max(22px,calc((100vw - 1260px)/2 + 22px))}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(280px,30vw,372px);height:clamp(470px,44vw,560px);border-radius:28px;background:#fff;scroll-snap-align:start;padding:32px 30px;display:flex;flex-direction:column;gap:18px;overflow:hidden;position:relative}
+.card.blk{background:#000;color:#f5f5f7}
+.card h3{font-size:clamp(21px,2vw,24px);line-height:1.17;font-weight:600;margin:0;letter-spacing:.009em}
+.card h3 em{font-style:normal;color:var(--grey)}
+.card.blk h3 em{color:var(--grey-d)}
+.card .vis{margin-top:auto}
+.card .num{font-size:clamp(64px,7vw,96px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.card .cap{font-size:14px;line-height:1.43;color:var(--grey);margin:6px 0 0;letter-spacing:-.016em}
+.card.blk .cap{color:var(--grey-d)}
+.rail-ctl{display:flex;gap:14px;justify-content:flex-end;max-width:1260px;margin:22px auto 0;padding:0 22px}
+.rail-ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#e8e8ed;color:#333;font-size:22px;line-height:1;cursor:pointer}
+.rail-ctl button:hover{background:#dcdce1}
+.rail-ctl button:disabled{opacity:.4;cursor:default}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.tile{background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:6px}
+.tile .k{font-size:17px;font-weight:600;color:var(--ink)}
+.tile .big{font-size:clamp(56px,7vw,96px);line-height:1;font-weight:700;letter-spacing:-.03em;margin:6px 0 4px}
+.tile .mid{font-size:clamp(36px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.tile p{margin:0;color:var(--grey);font-size:17px}
+.grad{background:linear-gradient(100deg,var(--canopy) 0%,#bf5af2 50%,var(--wet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t2{grid-column:span 2}.r2{grid-row:span 2}.t3{grid-column:1/-1}
+.tile.fig{padding:clamp(16px,2vw,28px)}
+.tile.fig img{border-radius:12px}
+@media(max-width:833px){.bento{grid-template-columns:minmax(0,1fr)}.t2,.t3{grid-column:auto}.r2{grid-row:auto}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
+.how h3{font-size:21px;line-height:1.19;font-weight:600;margin:14px 0 8px}
+.how p{margin:0;color:var(--grey);font-size:17px}
+.how svg{width:56px;height:56px}
+@media(max-width:833px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:56px;text-align:center}
+.cmp .col{padding:0 clamp(8px,3vw,40px)}
+.cmp .col+.col{border-left:1px solid #d2d2d7}
+.cmp .glyph{height:120px;display:grid;place-items:center;margin-bottom:18px}
+.cmp h3{font-size:clamp(24px,3vw,32px);font-weight:600;margin:0;letter-spacing:.004em}
+.cmp .sub{color:var(--grey);margin:4px 0 0;font-size:17px}
+.cmp dl{margin:36px 0 0}
+.cmp dt{font-size:14px;color:var(--grey);margin-top:28px;letter-spacing:-.016em}
+.cmp dd{margin:2px 0 0;font-size:clamp(36px,4.4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.cmp .win dd{color:var(--ink)}
+.cmp .lose dd{color:var(--grey)}
+.cmp-note{margin:48px auto 0;max-width:640px;text-align:center;color:var(--grey);font-size:14px}
+
+/* split section */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+.stats{display:grid;gap:28px}
+.stats div b{display:block;font-size:clamp(40px,4.6vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.stats div span{color:var(--grey);font-size:17px}
+.dark .stats div span{color:var(--grey-d)}
+.panel{background:#fff;border-radius:22px;padding:14px}
+.dark .panel{background:#fff}
+@media(max-width:833px){.split{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:clamp(32px,4vw,56px);margin-top:56px}
+.stack .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:833px){.stack .stats{grid-template-columns:minmax(0,1fr)}}
+
+/* footnotes + footer */
+.fn{background:var(--off);padding:40px 22px 20px;font-size:12px;line-height:1.33;color:var(--grey);letter-spacing:-.01em}
+.fn ol{max-width:980px;margin:0 auto;padding-left:1.3em}
+.fn li{margin-bottom:10px;padding-left:4px}
+.fn li:target{background:#fff6d6;border-radius:4px}
+.foot{background:var(--off);padding:0 22px 40px;font-size:12px;color:var(--grey);letter-spacing:-.01em}
+.foot .wrap{border-top:1px solid #d2d2d7;padding-top:16px;display:grid;gap:8px}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-reveal]{opacity:1;transform:none;transition:none}.scrub .copy p{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav"><div class="in">
+<span class="ttl">NISAR Prevented Planting</span>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#compare">L vs C</a><a href="#tests">Tests</a><a href="#footnotes">Limits</a></nav>
+<a class="pill" href="#results">See results</a>
+</div></header>
+
+<main id="main">
+<section class="sec dark hero" id="overview">
+<p class="eyebrow">NISAR L-band radar · 2026 season</p>
+<h1 class="h1">Seeing the fields that<br>never got planted.</h1>
+<p class="lede">A radar model which estimates how much of each county's cropland went unplanted, <b>by early July</b>, five weeks before the Farm Service Agency's first numbers.<sup><a href="#fn1">1</a></sup></p>
+<div class="ctas"><a class="chev" href="#how">How it works</a><a class="chev" href="#results">See the results</a></div>
+<div class="shot"><img src="assets/radar_dickey.jpg" alt="NISAR radar colour composite of farm fields in Dickey County, North Dakota, 20 by 20 km" width="845" height="845"></div>
+</section>
+
+<section class="scrub" id="scrub" aria-label="From radar to model answer">
+<div class="stick">
+<div class="copy" aria-live="polite">
+<p data-step="0">This is what NISAR sees.<span>20 × 20 km of Dickey County, North Dakota, 2026. Red shows leafy canopy on Jul 22 and blue shows wet ground on May 23, so pink and purple fields grew a crop and deep blue fields stayed wet and bare.</span></p>
+<p data-step="1" class="off-step">And this is the model's answer.<span>The chance each corn or soybean field was never planted: green is unlikely, red is likely. The model only saw radar, and it was scored on counties it never trained on.</span></p>
+</div>
+<div class="stage" id="stage">
+<img class="a" src="assets/radar_dickey.jpg" alt="NISAR radar composite" width="845" height="845">
+<img class="b" src="assets/prob_dickey.png" alt="Model probability each field was never planted" width="845" height="845">
+<div class="line"></div>
+<span class="tag tl" id="tagl">NISAR radar</span><span class="tag tr" id="tagr" style="opacity:0">Model probability</span>
+</div>
+</div>
+</section>
+
+<section class="sec off" aria-labelledby="hl" style="padding-left:0;padding-right:0">
+<div class="hl-head"><h2 class="h2" id="hl" data-reveal>Get the highlights.</h2></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Highlights, scroll sideways">
+<article class="card blk"><h3>Sees through the clouds <em>which come with every wet spring.</em></h3>
+<div class="vis"><svg viewBox="0 0 312 210" role="img" aria-label="Optical light is blocked by cloud; L-band radar with a 24 cm wavelength passes through">
+<g fill="#2c2c2e"><circle cx="90" cy="70" r="34"/><circle cx="135" cy="56" r="42"/><circle cx="185" cy="72" r="32"/><rect x="60" y="70" width="160" height="34" rx="17"/></g>
+<path d="M14 20 L66 70" stroke="#86868b" stroke-width="3" stroke-dasharray="4 6"/><text x="12" y="14" fill="#86868b" font-size="13">optical</text>
+<path id="w" d="M250 10 C262 30 238 50 250 70 S262 110 250 130 S238 170 250 190" fill="none" stroke="#ff375f" stroke-width="4"/>
+<text x="218" y="206" fill="#ff375f" font-size="13" font-weight="600">L-band, 24 cm</text>
+<rect x="0" y="196" width="200" height="3" fill="#3a3a3c"/></svg></div>
+<p class="cap">NISAR images the same fields every 12 days, day or night, through cloud and crop leaves.</p></article>
+
+<article class="card"><h3>Unplanted fields don't stay bare. <em>Weeds and cover crops grow.</em></h3>
+<div class="vis"><div class="num">223</div><p class="cap">fields (7,744 acres) never greened up all summer, against 271,851 prevented-planting acres FSA reported in the same 12 counties. "Still bare" was the wrong test.</p></div></article>
+
+<article class="card"><h3>So I compared every field <em>with its neighbors.</em></h3>
+<div class="vis"><svg viewBox="0 0 312 230" role="img" aria-label="A grid of fields; the centre field is compared with the median of fields in its 10 km cell">
+<g id="g"></g>
+<text x="0" y="224" font-size="13" fill="#6e6e73">May 23: +4 dB (soaked). July: 2–3 dB darker.</text></svg></div>
+<p class="cap">The median field in each 10 km cell sets the baseline, which cancels weather and viewing angle.</p></article>
+
+<article class="card blk"><h3>Five weeks <em>ahead of the official count.</em></h3>
+<div class="vis"><svg viewBox="0 0 312 120" role="img" aria-label="Timeline: county estimate complete July 5, FSA first numbers August 12">
+<line x1="10" y1="60" x2="302" y2="60" stroke="#3a3a3c" stroke-width="2"/>
+<line x1="70" y1="60" x2="246" y2="60" stroke="#ff375f" stroke-width="4"/>
+<circle cx="70" cy="60" r="8" fill="#ff375f"/><circle cx="246" cy="60" r="8" fill="#f5f5f7"/>
+<text x="70" y="36" fill="#ff375f" font-size="15" font-weight="600" text-anchor="middle">Jul 5</text><text x="70" y="94" fill="#86868b" font-size="12" text-anchor="middle">radar estimate</text>
+<text x="246" y="36" fill="#f5f5f7" font-size="15" font-weight="600" text-anchor="middle">Aug 12</text><text x="246" y="94" fill="#86868b" font-size="12" text-anchor="middle">FSA first release</text></svg></div>
+<p class="cap">With radar through Jul 5 the 97-county estimate matched FSA at r 0.79, as well as the full season did.</p></article>
+
+<article class="card"><h3>97 counties, <em>13 NISAR frames, three states.</em></h3>
+<div class="vis"><svg id="mini" viewBox="0 0 1000 674" role="img" aria-label="Map of North Dakota, South Dakota and Minnesota counties; the 97 tested counties are shaded"></svg></div>
+<p class="cap">293,513 fields in North Dakota, South Dakota and Minnesota. Predicted 530k unplanted acres; FSA reported 555k.</p></article>
+
+<article class="card blk"><h3>Tested in the 2019 flood year, <em>with a different satellite.</em></h3>
+<div class="vis"><div class="num grad" style="font-size:clamp(48px,5vw,68px)">0.95–0.99</div><p class="cap">field-level score (ROC-AUC) with Sentinel-1 radar in 39 SD and MN counties, checked against USDA's crop map. NISAR wasn't flying in 2019.<sup><a href="#fn5">5</a></sup></p></div></article>
+</div>
+<div class="rail-ctl"><button id="prev" aria-label="Previous highlight">‹</button><button id="next" aria-label="Next highlight">›</button></div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+<div class="wrap center">
+<p class="eyebrow" style="color:var(--wet)">How it works</p>
+<h2 class="h2" id="how-h" data-reveal>From 60 GB of radar<br>to one number per county.</h2>
+<p class="lede">Each step was built to be checked: every county is predicted by a model which never saw it.</p>
+</div>
+<div class="wrap how">
+<div data-reveal><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#f5f5f7"/><path d="M14 30c4-8 8 8 12 0s8 8 12 0 6 4 6 4" stroke="#0a84ff" stroke-width="3" fill="none"/></svg>
+<h3>Stream only what's needed.</h3><p>18 NISAR passes, Mar 12 to Oct 14. From each 6.8 GB file I read just the chunks over the study area, onto one 20 m grid.</p></div>
+<div data-reveal><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#f5f5f7"/><g fill="none" stroke="#0a84ff" stroke-width="2.5"><rect x="14" y="14" width="12" height="12"/><rect x="30" y="14" width="12" height="12"/><rect x="14" y="30" width="12" height="12"/><rect x="30" y="30" width="12" height="12" fill="#0a84ff"/></g></svg>
+<h3>Average over real fields.</h3><p>USDA field outlines turn pixels into 56,300 corn and soybean fields in the first 12 counties.</p></div>
+<div data-reveal><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#f5f5f7"/><circle cx="28" cy="28" r="12" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="28" cy="28" r="4" fill="#0a84ff"/></svg>
+<h3>Compare with the neighbors.</h3><p>Each field minus the median field in its 10 km cell. Unplanted fields were wetter in May and less leafy all summer.</p></div>
+<div data-reveal><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#f5f5f7"/><path d="M16 38l8-9 6 5 10-14" stroke="#0a84ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Add up and test.</h3><p>A gradient-boosted model scores each field. County shares are checked against FSA, one held-out county at a time.</p></div>
+</div>
+</section>
+
+<section class="sec off" id="results" aria-labelledby="res-h">
+<div class="wrap center">
+<p class="eyebrow" style="color:var(--canopy)">Results</p>
+<h2 class="h2" id="res-h" data-reveal>County totals that<br>match the official count.</h2>
+<p class="lede">Compared with USDA Farm Service Agency county reports for corn and soybeans in 2026.<sup><a href="#fn6">6</a></sup></p>
+<div class="bento" style="text-align:left">
+<div class="tile r2" data-reveal><span class="k">First 12 counties, radar only</span><div class="big grad">0.90</div><p>correlation with FSA's county shares, each county held out from training.<sup><a href="#fn1">1</a></sup> 95% interval 0.69–0.98.</p></div>
+<div class="tile t2" data-reveal><span class="k">Acres, same 12 counties</span><div class="mid">185k <span style="color:var(--grey);font-weight:600">vs</span> 255k</div><p>predicted vs reported. The field model undercounts; a pixel-level model overcounts (357k). FSA falls between them.</p></div>
+<div class="tile" data-reveal><span class="k">Field level</span><div class="mid">0.95</div><p>ROC-AUC for telling unplanted fields from planted ones.<sup><a href="#fn2">2</a></sup></p></div>
+<div class="tile" data-reveal><span class="k">Early warning, 12 counties</span><div class="mid">0.79</div><p>county correlation with radar only through May 31.</p></div>
+<div class="tile t2" data-reveal><span class="k">Scaled up: 97 counties, 13 frames</span><div class="mid">0.77</div><p>correlation with FSA across 97 held-out counties, and 530k unplanted acres predicted vs 555k reported. My first field labels failed at this scale (r 0.21); learning from other counties' FSA totals fixed it.<sup><a href="#fn3">3</a></sup></p></div>
+<div class="tile" data-reveal><span class="k">Ahead of FSA</span><div class="mid">Jul 5</div><p>97-county estimate complete (r 0.79). FSA's first release: Aug 12.</p></div>
+<div class="tile t3 fig" data-reveal><img src="assets/fig10_multiregion_validation.png" alt="Scatter plots: predicted vs FSA prevented-planting share for 97 held-out counties, for three methods" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="compare" aria-labelledby="cmp-h">
+<div class="wrap center">
+<p class="eyebrow" style="color:var(--wet)">Compare</p>
+<h2 class="h2" id="cmp-h" data-reveal>L-band sees it sooner.</h2>
+<p class="lede">The same method with NISAR's L-band and with Sentinel-1's C-band, scored on the same 12 counties at four points in the season.</p>
+</div>
+<div class="wrap cmp" data-reveal>
+<div class="col win"><div class="glyph"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><path d="M8 60 C23 20 38 20 53 60 S83 100 98 60 S113 40 118 50" fill="none" stroke="#ff375f" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h3>NISAR</h3><p class="sub">L-band, 24 cm wavelength</p>
+<dl><dt>Full season</dt><dd>0.90</dd><dt>Data through Jun 30</dt><dd>0.86</dd><dt>Through May 15</dt><dd>0.79</dd><dt>Through Apr 30</dt><dd>0.77</dd></dl></div>
+<div class="col lose"><div class="glyph"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><path d="M8 60 C11 50 14 50 17 60 S23 70 26 60 S32 50 35 60 S41 70 44 60 S50 50 53 60 S59 70 62 60 S68 50 71 60 S77 70 80 60 S86 50 89 60 S95 70 98 60 S104 50 107 60 S113 70 116 60" fill="none" stroke="#86868b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h3>Sentinel-1</h3><p class="sub">C-band, 5.6 cm wavelength</p>
+<dl><dt>Full season</dt><dd>0.85</dd><dt>Data through Jun 30</dt><dd>0.73</dd><dt>Through May 15</dt><dd>0.68</dd><dt>Through Apr 30</dt><dd>0.56</dd></dl></div>
+</div>
+<p class="cmp-note">County correlation with FSA. Longer waves pass through leaves to stems and soil, so L-band reads soaked ground earlier in the season.<sup><a href="#fn4">4</a></sup></p>
+</section>
+
+<section class="sec off" id="forecast" aria-labelledby="fc-h">
+<div class="wrap">
+<div class="center"><p class="eyebrow" style="color:var(--canopy)">Forecasting</p>
+<h2 class="h2" id="fc-h" data-reveal>Past years warn<br>how big a bad year will be.</h2>
+<p class="lede">NASA SMAP soil moisture, GPM IMERG rainfall and FSA data from 2015 on, for all 206 counties of ND, SD and MN. Each year is predicted only from the years before it.</p></div>
+<div class="stack">
+<div class="stats" data-reveal>
+<div><b>0.88</b><span>correlation of yearly totals with FSA, data through Jul 5 (8 years).<sup><a href="#fn7">7</a></sup></span></div>
+<div><b>4.9M <span style="color:var(--grey)">vs</span> 5.7M</b><span>acres forecast vs reported in 2019.</span></div>
+<div><b>3.9 <span style="color:var(--grey)">vs</span> 5.8</b><span>county error in share points, forecast vs "same as past years". Better in 6 of 7 test years.</span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig11_forecast_multiyear.png" alt="Yearly prevented-planting totals: FSA, forecast and history; county correlation by year" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="tests" aria-labelledby="t-h">
+<div class="wrap">
+<div class="center"><p class="eyebrow" style="color:var(--canopy)">Stress test</p>
+<h2 class="h2" id="t-h" data-reveal>Then the flood year.</h2>
+<p class="lede">In 2019, <b>19.6 million acres</b> went unplanted in the U.S., about $4.2 billion in claims (CRS R46180). NISAR wasn't flying yet, so I ran the same method on Sentinel-1 radar, with USDA's crop map as field-level truth.</p></div>
+<div class="stack">
+<div class="stats" data-reveal>
+<div><b>0.88–0.98</b><span>county correlation with FSA in three regions, 39 SD and MN counties.<sup><a href="#fn5">5</a></sup></span></div>
+<div><b>0.91–0.98</b><span>field ROC-AUC with a model trained on a different year and no new labels.</span></div>
+<div><b>0.81 <span style="color:var(--grey-d)">vs</span> 0.42</b><span>ranking counties inside a year with no labels from that year: radar vs the soil-moisture and rainfall forecast.<sup><a href="#fn8">8</a></sup></span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig12_s1_flood_year.png" alt="2019 flood year with Sentinel-1: predicted vs FSA county shares, and models moved between years" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="c-h">
+<div class="wrap center">
+<h2 class="h2" id="c-h" data-reveal>What it adds up to.</h2>
+<p class="lede">NISAR can estimate prevented planting county by county by early July, weeks before official numbers. L-band was ahead of C-band at every point in the season. Learning from county totals worked where hand-made labels failed. Past years forecast how big a bad year will be; which counties get hit is still the hard part.</p>
+</div>
+</section>
+</main>
+
+<section class="fn" id="footnotes" aria-label="Footnotes and limits">
+<ol>
+<li id="fn1">Out-of-sample: each county is predicted by a model trained on the other counties. One NISAR season (2026); NISAR data for 2026 is still labeled "provisional". With 12 counties the 95% interval on r is wide (0.69–0.98).</li>
+<li id="fn2">Field labels are an optical proxy ("behind the neighbors" in Sentinel-2 greenness at the end of the planting window), not field-level truth; FSA's field records are confidential. The result holds for label thresholds −0.20 to −0.35 (r 0.76–0.91) and weakens at −0.15 (r 0.53–0.77). Field-level results were checked only in the first 12 counties.</li>
+<li id="fn3">The 97-county model drops from r 0.77 to 0.48 when a whole NISAR frame is held out: part of its skill comes from neighboring counties imaged on the same dates. Its field map is not meaningful; it is a county estimator.</li>
+<li id="fn4">C-band has the higher field PR-AUC (0.66 vs 0.56), but only because C-band on Jul 2 nearly copies the optical label. With the label-window dates removed, county r is 0.77 (C) vs 0.91 (L).</li>
+<li id="fn5">Sentinel-1 C-band, not NISAR, in 3 regions and 3 years. USDA's fallow map counts 1–9 points less than FSA, so it is used for the pattern, not the exact count. Models moved from the flood year to a dry year flag small grains (cut in July) as unplanted unless every crop counts as "planted" in training.</li>
+<li id="fn6">FSA 2026 numbers are the Nov 5 data (released Nov 10). FSA updates monthly and finalizes in January 2027.</li>
+<li id="fn7">Only 8 years: 95% interval 0.48–0.98. The county pattern is harder (r 0.48 with rainfall, 0.38 for history). Rainfall's gain over soil moisture alone is not significant with 7 test years.</li>
+<li id="fn8">Correlation inside each region-year, averaged over the 7 region-years with real spread between counties (sd above 1 point). History alone: 0.33. In two of three regions 2026 was close to 0% everywhere, so there was no pattern to score.</li>
+</ol>
+</section>
+<footer class="foot"><div class="wrap">
+<p style="margin:0">Presidential SI Challenge 2027 · High School Trailblazer Track · solo entry.</p>
+<p style="margin:0">Data: NASA/ISRO NISAR, NASA SMAP and GPM IMERG, Copernicus Sentinel-1 and -2, OPERA, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage. I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page; every number was checked against the project's result tables.</p>
+</div></footer>
+
+<script src="assets/atlas.js"></script>
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+// scrub: radar wipes into the model's answer
+const sc=document.getElementById('scrub'),st=document.getElementById('stage'),steps=sc.querySelectorAll('[data-step]'),tagr=document.getElementById('tagr'),tagl=document.getElementById('tagl');
+const narrow=matchMedia('(max-width:833px)');
+let ticking=false;
+const scrub=()=>{ticking=false;
+  if(narrow.matches||reduce){st.style.setProperty('--cut','50%');st.style.setProperty('--lo',1);tagr.style.opacity=1;tagl.style.opacity=1;steps.forEach(s=>s.classList.remove('off-step'));return}
+  const r=sc.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));
+  const w=Math.min(1,Math.max(0,(p-.25)/.5));
+  st.style.setProperty('--cut',(100-w*100)+'%');st.style.setProperty('--lo',w>0&&w<1?1:0);tagr.style.opacity=w>.15?1:0;tagl.style.opacity=w<.85?1:0;
+  steps.forEach(s=>s.classList.toggle('off-step',(+s.dataset.step===1)!==(w>.5)));
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scrub)}},{passive:true});
+addEventListener('resize',scrub);scrub();
+
+// carousel
+const rail=document.getElementById('rail'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const step=()=>rail.querySelector('.card').getBoundingClientRect().width+20;
+pv.onclick=()=>rail.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+nx.onclick=()=>rail.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+const btns=()=>{pv.disabled=rail.scrollLeft<4;nx.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4};
+rail.addEventListener('scroll',btns,{passive:true});btns();
+
+// neighbor grid card
+const g=document.getElementById('g');let h='';
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){const c=i===2&&j===2;h+=`<rect x="${36+j*48}" y="${4+i*40}" width="44" height="36" rx="5" fill="${c?'#0a84ff':(i+j)%3?'#d2d2d7':'#c7c7cc'}"/>`}
+g.innerHTML=h+'<rect x="34" y="2" width="244" height="202" rx="8" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/>';
+
+// mini map card
+const A=window.PP_ATLAS,m=document.getElementById('mini');
+if(A){m.innerHTML=A.counties.map(c=>`<path d="${c.d}" fill="${c.n26?'#0a84ff':'#e8e8ed'}" stroke="#fff" stroke-width="1.2"/>`).join('')+A.states.map(s=>`<path d="${s.d}" fill="none" stroke="#1d1d1f" stroke-width="2"/>`).join('')}
+}
+</script>
+</body>
+</html>
