@@ -30,6 +30,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("tag")
 ap.add_argument("--train", default="2019")
 ap.add_argument("--test", type=int, default=2020)
+ap.add_argument("--neg-all-crops", action="store_true", help="any planted crop in CDL Y counts as planted (not only corn/soy)")
 a = ap.parse_args()
 r = Region(a.tag)
 FG = r.fields()
@@ -37,11 +38,13 @@ FG = FG.to_crs(FG.estimate_utm_crs())
 
 
 def table(year):
-    cdl = FG[[f"CDL{year - 1}", f"CDL{year}"]].apply(pd.to_numeric, errors="coerce")
+    have = f"CDL{year}" in FG.columns  # CDL for the newest year comes out the following February
+    cdl = FG[[f"CDL{year - 1}"] + ([f"CDL{year}"] if have else [])].apply(pd.to_numeric, errors="coerce")
     keep = cdl[f"CDL{year - 1}"].isin([1, 5, 61]).to_numpy()
     fg = FG[keep].set_index("field_id")
-    now = cdl[f"CDL{year}"].to_numpy()[keep]
-    y = pd.Series(np.where(now == 61, 1.0, np.where(np.isin(now, [1, 5]), 0.0, np.nan)), index=fg.index)
+    now = cdl[f"CDL{year}"].to_numpy()[keep] if have else np.full(keep.sum(), -1)
+    planted = ((now >= 1) & (now <= 60) & (now != 61)) | (now >= 200) if a.neg_all_crops else np.isin(now, [1, 5])
+    y = pd.Series(np.where(now == 61, 1.0, np.where(planted, 0.0, np.nan)), index=fg.index)
     cell = cell_of(pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y}, index=fg.index))
     F = radar_harmonized(r, cell, "s1", year)
     F.columns = [c[2:] for c in F.columns]  # drop "C_"
@@ -52,6 +55,7 @@ train_years = [int(x) for x in a.train.split(",")]
 TR = pd.concat([table(y) for y in train_years])
 TE = table(a.test)
 print(f"train {train_years}: {len(TR):,} fields ({TR.y.mean():.1%} fallow); test {a.test}: {len(TE):,} ({TE.y.mean():.1%})", flush=True)
+LAB = bool(TE.y.notna().any())  # does the test year have CDL labels?
 feat = [c for c in TR.columns if c not in ("fips", "NAME", "acres", "y") and c in TE.columns]
 sets = {"neighbor-relative": [c for c in feat if "rel" in c], "absolute": [c for c in feat if "rel" not in c], "all": feat}
 fsa = load_county_crop(a.test)
@@ -72,7 +76,7 @@ for name, cols in sets.items():
     p_cross = pd.Series(m.predict_proba(TE[cols])[:, 1], index=TE.index)
     # (b) same-year reference: leave-one-county-out inside the test year (needs that year's labels)
     p_same = pd.Series(np.nan, index=TE.index)
-    for f in C.index:
+    for f in (C.index if LAB else []):
         tr = TE[(TE.fips != f) & ok]
         p_same[TE.fips == f] = model().fit(tr[cols], tr.y).predict_proba(TE.loc[TE.fips == f, cols])[:, 1]
     # (c) cross-year + prior-shift correction (Saerens et al. 2002): re-estimate the test year's unplanted rate from
@@ -88,24 +92,28 @@ for name, cols in sets.items():
         pi = pi_new
     # (d) classify and count: share of acres with p > 0.5
     p_cc = (p_cross > 0.5).astype(float)
-    for kind, p in (("cross-year", p_cross), ("cross-year + EM prior shift", p_em), ("cross-year, classify & count", p_cc),
-                    ("same-year LOCO", p_same)):
+    if name == "all":
+        TE.assign(p_cross=p_cross, p_em=p_em)[["fips", "acres", "p_cross", "p_em"]].to_parquet(
+            ROOT / f"data/processed/s1_field_pred_{a.tag}_{a.train.replace(',', '+')}_to_{a.test}{'_allcrops' if a.neg_all_crops else ''}.parquet")
+    kinds = [("cross-year", p_cross), ("cross-year + EM prior shift", p_em), ("cross-year, classify & count", p_cc)]
+    for kind, p in kinds + ([("same-year LOCO", p_same)] if LAB else []):
         share = TE.assign(p=p).groupby("fips").apply(lambda g: np.average(g.p, weights=g.acres), include_groups=False)
         C[f"{name} | {kind}"] = share
         f_ = fsa_share.reindex(share.index)
         cdl_ = TE.groupby("fips").apply(lambda g: np.average(g.y == 1, weights=g.acres), include_groups=False).reindex(share.index)
-        rows.append({"features": name, "training": kind, "field_auc": roc_auc_score(TE.y[ok], p[ok]),
-                     "county_r": stats.pearsonr(share, f_)[0], "county_r_vs_cdl": stats.pearsonr(share, cdl_)[0], "county_mae_pts": 100 * (share - f_).abs().mean(),
+        rows.append({"features": name, "training": kind, "field_auc": roc_auc_score(TE.y[ok], p[ok]) if LAB else np.nan,
+                     "county_r": stats.pearsonr(share, f_)[0], "county_r_vs_cdl": stats.pearsonr(share, cdl_)[0] if LAB else np.nan, "county_mae_pts": 100 * (share - f_).abs().mean(),
                      "pred_share_total": float(np.average(share, weights=TE.groupby("fips").acres.sum().reindex(share.index))),
                      "fsa_share_total": float(cs["Prevented Acres"].reindex(share.index).sum() / cs.reindex(share.index).sum().sum())})
 C["cdl_share"] = TE.groupby("fips").apply(lambda g: np.average(g.y == 1, weights=g.acres), include_groups=False)
 C["fsa_share"] = fsa_share.reindex(C.index)
 C["name"] = TE.groupby("fips").NAME.first()
 R = pd.DataFrame(rows)
-tag = f"{a.train.replace(',', '+')}_to_{a.test}"
+tag = f"{a.train.replace(',', '+')}_to_{a.test}" + ("_allcrops" if a.neg_all_crops else "")
 R.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}.csv", index=False)
 C.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}_counties.csv")
 pd.set_option("display.width", 200)
 print(R.round(3).to_string(index=False))
-print("CDL vs FSA county r:", round(stats.pearsonr(C.cdl_share, C.fsa_share)[0], 3))
+if LAB:
+    print("CDL vs FSA county r:", round(stats.pearsonr(C.cdl_share, C.fsa_share)[0], 3))
 print(C.round(3).to_string())

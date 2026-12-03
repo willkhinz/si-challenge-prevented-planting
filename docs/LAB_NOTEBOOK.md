@@ -637,3 +637,28 @@ Findings:
 **Why this matters for NISAR:** the method can be trained on past years' public USDA maps and reused in a new year
 without new labels; only the overall rate needs re-estimating. That's the path to a 2026 NISAR field map without
 waiting for CDL 2026 (Feb 2027). Fig 12.
+
+### Past years → 2026: a near-zero year is the hard case (Sentinel-1, 171D066)
+2026 here: FSA corn+soy PP **2.2%** (counties 0–5.4%). Model trained on 2019 + 2020 CDL labels, applied to 2026 S1 (27 dates,
+S1A + S1C). No 2026 CDL yet (out Feb 2027), so only county scores.
+
+| 2026, 10 SD counties | county r | MAE pts | predicted share |
+|---|---|---|---|
+| NISAR LLP (same-year; trained on *other counties'* 2026 FSA) | **0.83** | 1.1 | 1.4% |
+| spatial baseline (needs same-year FSA nearby) | 0.97 | 0.8 | 1.7% |
+| S1 2019+2020 → 2026, labels corn/soy vs fallow, all + EM | 0.16 | 3.7 | 5.0% |
+| S1 2019+2020 → 2026, **all crops = planted**, all, uncorrected | **0.70** | 5.2 | 6.8% |
+| same, classify & count | 0.25 | 1.6 | 2.5% |
+| same, + EM | 0.56 | 1.6 | 0.0% (EM collapses) |
+
+- With labels "fallow vs corn/soy", a model trained in flood years flags ~3% of acres as unplanted in a dry year
+  (false alarms swamp a 2% signal). Not explained by fallow history (fields fallow in 2025: p 0.18, but only 61 fields).
+- Counting **all planted crops** (wheat, oats, sunflower, …) as "planted" in the training labels fixes much of the
+  *pattern*: 2026 county r 0.45 → 0.70; also 2019 → 2020: county r with EM 0.41 → 0.72; 2020 same-year LOCO 0.56 → 0.83.
+  The model had never seen what a small-grain field looks like in July–Sept (harvested early, low cross-pol), so it
+  called them unplanted.
+- The **overall rate** is the weak point of past-year transfer: EM prior-shift is unstable at the extremes (2026 → 0%;
+  2019 → 2020 all-crops → 4.7% vs 18.8%), and classify & count under-estimates big years.
+- **Design conclusion (same as the forecast):** radar is best at the *pattern* (which counties, which fields); the
+  *level* should come from a source built for it (SMAP + rain forecast, or same-year NISAR LLP / FSA).
+- To do (Feb 2027): when CDL 2026 is released, score 2026 fields and check which crops the false alarms were.

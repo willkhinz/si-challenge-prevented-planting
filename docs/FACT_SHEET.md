@@ -94,6 +94,11 @@ Source files are in `outputs/tables/`.
    0.92–0.96. With EM prior-shift correction: 2020→2019 county r 0.90, 35.3% vs FSA 34.4%; 2019→2020 (absolute features)
    18.5% vs 18.8%, r 0.50. Neighbor-relative features don't transfer across years (meaning depends on the year's PP rate).
 
+17. **Past years → 2026 (near-zero year, FSA 2.2%)** (`s1_cross_2019+2020_to_2026*.csv`): S1 model trained on 2019+2020
+   with all crops as "planted": county r 0.70 (vs 0.45 with corn/soy-only labels), but the overall rate is off
+   (6.8% uncorrected; EM collapses to 0%). Same counties, NISAR LLP: r 0.83, 1.4%. Radar gives the pattern; the level
+   needs another source.
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
