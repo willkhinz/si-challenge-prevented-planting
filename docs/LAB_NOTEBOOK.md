@@ -662,3 +662,22 @@ S1A + S1C). No 2026 CDL yet (out Feb 2027), so only county scores.
 - **Design conclusion (same as the forecast):** radar is best at the *pattern* (which counties, which fields); the
   *level* should come from a source built for it (SMAP + rain forecast, or same-year NISAR LLP / FSA).
 - To do (Feb 2027): when CDL 2026 is released, score 2026 fields and check which crops the false alarms were.
+
+### Replication in a second region: 070D067 (Turner, Yankton, Hutchinson, Bon Homme, Clay SD)
+Same scripts, 63 (2019) and 58 (2020) Sentinel-1 dates. 2019: 54.6% PP (43–69% by county), 2020: 4.6%.
+| test | features | field AUC | county r | predicted / FSA share |
+|---|---|---|---|---|
+| 2019 leave-one-county-out | neighbor-relative | 0.977 | 0.98 | MAE 2.2 pts |
+| 2019 leave-one-county-out | all | 0.986 | 0.97 | MAE 2.8 pts |
+| 2019 → 2020 | all + EM | 0.980 | 0.91 | 2.6% / 4.6% (uncorrected 14.2%) |
+| 2019 → 2020 | absolute + EM | 0.976 | 0.93 | 4.1% / 4.6% |
+| 2020 → 2019 | all + EM | 0.947 | 0.95 | 41.2% / 54.6% (uncorrected 21.7%) |
+CDL fallow vs FSA county r: 0.994 (2019), 0.952 (2020).
+
+**What replicates across both regions:** (1) flood-year field AUC 0.95–0.99 vs CDL; (2) field ranking transfers across
+years (AUC 0.92–0.98); (3) county pattern transfers when the year has real spread (r 0.90–0.95 in 3 of 4 cross-year
+tests; the exception is 171D066 2020, counties 9–25%); (4) EM prior-shift moves the level most of the way but not all
+the way for extreme shifts (3% ↔ 55%).
+**What does not replicate:** "neighbor-relative features don't transfer across years" was true in 171D066 (r ≈ 0) but
+not here (r 0.83–0.89). Downgrade it to "less reliable across years than absolute + relative together". Default
+recommendation: **all features + EM**.
