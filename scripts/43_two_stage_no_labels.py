@@ -12,6 +12,7 @@ Caveat: for 2019 the radar model is trained on 2020 (a later year); 2020 and 202
 Output: outputs/tables/two_stage_counties.csv, two_stage_summary.csv
 """
 import pathlib
+import re
 
 import numpy as np
 import pandas as pd
@@ -20,11 +21,10 @@ from scipy import stats
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TAB = ROOT / "outputs/tables"
 CUT = "Jul 31"  # radar uses the whole summer, so compare with the forecast made with data through Jul 31
-RUNS = [("171D066", "2020", 2019), ("171D066", "2019", 2020), ("171D066", "2019+2020", 2026),
-        ("070D067", "2020", 2019), ("070D067", "2019", 2020)]
-extra = ROOT / "data/processed/s1_field_pred_070D067_2019+2020_to_2026_allcrops.parquet"
-if extra.exists():
-    RUNS.append(("070D067", "2019+2020", 2026))
+RUNS = []  # every saved cross-year run with all-crops labels: s1_field_pred_<region>_<train>_to_<test>_allcrops.parquet
+for f in sorted((ROOT / "data/processed").glob("s1_field_pred_*_to_*_allcrops.parquet")):
+    m = re.match(r"s1_field_pred_(\w+?)_([\d+]+)_to_(\d{4})_allcrops", f.stem)
+    RUNS.append((m.group(1), m.group(2), int(m.group(3))))
 FC = pd.read_csv(TAB / "forecast_county_preds.csv", dtype={"fips": str})
 FC = FC[FC.cutoff == CUT].set_index(["fips", "year"])
 fc_col = "combined_(rain_pattern,_SMAP_total)"
