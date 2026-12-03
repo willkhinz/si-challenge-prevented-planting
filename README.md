@@ -34,6 +34,8 @@ frequent repeat coverage over U.S. farmland. This project asks:
   totals ("learning from label proportions", `scripts/29_llp.py`) gives **r 0.77, error 1.1 share points,
   530k predicted vs 555k FSA acres** on held-out counties. That matches a geography baseline that would need
   same-year FSA data (r 0.76) and beats it on error. See `outputs/figures/fig10_multiregion_validation.png`.
+- **Forecast from past years only** (SMAP + FSA 2015–2025, all 206 ND/SD/MN counties): predicted yearly PP totals
+  track FSA with r 0.91 across 2019–2026 using data through Jul 5 (2019: 5.2M predicted vs 5.7M actual). See `fig11`.
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
 
 ## Repo layout

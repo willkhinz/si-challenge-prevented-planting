@@ -73,6 +73,11 @@ Source files are in `outputs/tables/`.
    - Top LLP inputs: July soil moisture (absolute), August HH, spring DSWx water fraction, planting-window HH−HV and coherence.
    - LLP's field map is not meaningful (field AUC ≈ 0.5 vs labels): it's a county estimator.
 
+12. **Forecast from past years only** (`forecast_multiyear.csv`, fig 11): SMAP L4 + FSA 2015–2025, 206 counties.
+   Yearly totals, data through Jul 5: r 0.91 vs FSA (2019 5.2M vs 5.7M); history baseline r −0.87.
+   County pattern 2019–2025: r 0.45 (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
+   (partial r of LLP given last year 0.42, p = 1.5e-5).
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
@@ -90,6 +95,8 @@ Source files are in `outputs/tables/`.
   agreement with FSA at four horizons: L-band is ahead at every one.
 - **Fig 10:** 97 held-out counties: predicted vs FSA PP share for the optical-label method, LLP, and the
   geography baseline.
+- **Fig 11:** Forecasting from past years only. (A) Yearly PP totals in ND+SD+MN: FSA vs a forecast made with
+  data through Jul 5 vs the average of past years. (B) County-level correlation per year.
 
 ## Limitations (say these out loud; judges respect it)
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.

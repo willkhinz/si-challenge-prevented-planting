@@ -464,3 +464,29 @@ planting-window wetness, which 12 of 13 NISAR frames lack. 61 days (Apr 1 – Ju
   the signal exists*. A real early-warning system must learn from **past years**, which is tested next with SMAP
   (archive since 2015) + FSA county data 2015–2025 (downloaded; ND/SD/MN corn+soy PP ranges from 92k ac in 2021
   to 5.7M ac in 2019).
+
+## 2026-12-03 (morning): A real forecast test: learn from past years only
+
+Real early warning can't use same-year FSA numbers. So: NASA SMAP L4 soil moisture for **all 206 counties of
+ND/SD/MN, 2015–2026** (`scripts/33_smap_counties.py`; Apr–Jul, every 4th day; root zone, root-zone percentile vs.
+climatology, surface) + FSA final county acreage for every year (`scripts/01`; corn+soy PP in the 3 states ranges
+from 92k ac in 2021 to 5.7M in 2019). `scripts/34_forecast_multiyear.py`: for each test year, train **only on earlier years**.
+
+**Yearly totals (fig11A), data through Jul 5:** forecast vs FSA, 2019–2026, r **0.91**, mean miss 0.62M ac
+(2019: 5.2M vs 5.7M; 2020: 3.1 vs 4.5; 2021: 0.3 vs 0.1; 2022: 4.3 vs 2.8; 2026: 0.47 vs 0.68).
+History baseline (average of past years): r −0.87 (always a year behind). Through Jun 10: r 0.48 (2019 missed:
+the wetness that stopped planting came later in June).
+
+**Which counties (fig11B), mean over 2019–2025:** SMAP + history r 0.42–0.45 vs history 0.38 and last year 0.37;
+MAE 4.4 vs 5.8 / 7.6 share pts. Strong in wet years (2020: 0.70 vs 0.15; 2022: 0.64 vs 0.30), weak in dry
+years (2021: −0.06; 2024: 0.31). 2026: 0.50 (history 0.58).
+
+**Same-year NISAR model vs. last year's FSA (97 study counties, 2026):** last year's share alone gets r 0.77 (MAE 1.04),
+the same as LLP (0.77 / 1.07). But they carry different information: partial r(LLP, FSA | last year) = **0.42,
+p = 1.5e-5**; average of the two: **r 0.82, MAE 0.92 pts**. The satellite adds real information beyond persistence.
+
+**What this means for the paper:**
+1. *Is this a big PP year, and roughly how big?* SMAP + past FSA answers it by early July, a month before FSA (fig11A).
+2. *Which counties?* Same-year NISAR (LLP) r 0.77, or 0.82 combined with last year's data. Past-years-only forecasting
+   of the county pattern is modest (r ~0.45) and is the main open problem: it needs NISAR history (only 2026 exists).
+3. *Which fields?* Validated only in the original 12-county region.
