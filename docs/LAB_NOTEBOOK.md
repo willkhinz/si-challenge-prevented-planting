@@ -345,3 +345,24 @@ Physics: L-band (24 cm) penetrates canopy and senses soil wetness and stalk stru
 mostly sees leaves. In Aug–Sep, C-band VH is *higher* on PP fields (AUC 0.72–0.84): weeds and cover crops
 are leafy at C-band scale while the planted crop senesces. L-band keeps seeing PP fields as lower all season.
 **Useful side result:** C-band VH around Jul 1 is a cloud-free way to produce the training labels.
+
+## 2026-12-03 (overnight): The expansion breaks the labels, and why
+
+**First multi-region run (5 of 13 frames, 43 counties):** radar still reproduces the optical labels
+(field ROC-AUC 0.93), but county agreement with FSA collapses: r ≈ 0 for every feature set, and
+**the optical labels themselves only reach r = 0.17**. The problem is the labels, not the radar.
+- Label share by region vs FSA: original 4.5% vs 5.1% (r 0.81); 070D066 8.8% vs 1.7%; 105A025 8.9% vs 2.8%;
+  171D066 7.7% vs 1.6% (Clark SD 13.5% labeled vs FSA 2.5%; Beadle 12.2% vs 1.2%; Clay and Norman MN about 10% vs 0%).
+- **Cause 1, crop mix:** the label compares each field with the median of *all* corn+soy neighbors. On Jun 30,
+  soybeans are far behind corn, more so further north. Fields expected to be soybeans (alternating
+  rotation) were labeled "behind" 11.6% of the time vs corn 3.3%. Comparing within the same expected crop
+  fixes the rate (2.6% / 6.2%) but not the county correlation (r 0.16).
+- **Cause 2, "behind" ≠ "not planted":** late planting, replanting, hail and drought also delay canopy. In the
+  wet James River valley these were mostly PP; in SD (Clark, Beadle, Spink) mostly not.
+- In the original region, behind fields green up by August (median max NDVI 0.81): cover crops and weeds look
+  like crops to optical sensors. L-band keeps them below neighbors through Sep–Oct (AUC 0.15–0.25), so radar
+  may separate them where optical can't.
+**Lesson for the paper:** a label rule tuned in one region did not transfer. Good thing we tested on
+~100 counties before claiming anything.
+**Next:** (1) Aug–Sep Sentinel-2 for the new regions; (2) learn from FSA county proportions directly
+("learning from label proportions") with county-held-out validation, with the optical labels as an auxiliary signal.

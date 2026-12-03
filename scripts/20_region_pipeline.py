@@ -137,14 +137,14 @@ def step_stats(r: Region):
     print(r.tag, "field stats:", len(list(r.fieldstats_dir.glob("*.parquet"))), "dates", flush=True)
 
 
-def step_s2(r: Region, threads=6):
+def step_s2(r: Region, threads=6, start="2026-06-24", end="2026-07-24"):
     from ppdetect.extract import load_image
     from ppdetect.sentinel2 import ndvi_image, search_items
 
     hh, _, transform, epsg = load_image(r.images()[0])
     shape = hh.shape
     bbox_ll = tuple(r.counties().to_crs(4326).total_bounds)
-    items = search_items(bbox_ll, "2026-06-24", "2026-07-24", max_cloud=60)  # label windows only
+    items = search_items(bbox_ll, start, end, max_cloud=60)  # default: label windows only
     by_day = defaultdict(list)
     for it in items:
         by_day[it.datetime.date()].append(it)
@@ -199,10 +199,13 @@ if __name__ == "__main__":
     ap.add_argument("tag")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--steps", default="counties,fields,radar,stats,s2,s2stats")
+    ap.add_argument("--s2-start", default="2026-06-24")
+    ap.add_argument("--s2-end", default="2026-07-24")
+    ap.add_argument("--s2-threads", type=int, default=6)
     a = ap.parse_args()
     r = Region(a.tag)
     for step in a.steps.split(","):
         t = time.time()
         {"counties": lambda: step_counties(r), "fields": lambda: step_fields(r), "radar": lambda: step_radar(r, a.workers),
-         "stats": lambda: step_stats(r), "s2": lambda: step_s2(r), "s2stats": lambda: step_s2stats(r)}[step]()
+         "stats": lambda: step_stats(r), "s2": lambda: step_s2(r, a.s2_threads, a.s2_start, a.s2_end), "s2stats": lambda: step_s2stats(r)}[step]()
         print(f"[{r.tag}] {step} finished in {time.time() - t:.0f}s", flush=True)
