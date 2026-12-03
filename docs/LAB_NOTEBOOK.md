@@ -292,3 +292,13 @@ Sensor comparison with coherence added (same test):
   SM + COH (r 0.97, Spearman 0.99). Still only 12 counties; the expansion will test this properly.
 
 **Sentinel-1:** Will approved the ASF app on 2026-12-02; access test returns data. Download running.
+
+**fig8 (signal timeline, `scripts/27_signal_timeline.py`):** field-level AUC of each neighbor-relative
+NISAR signal on every date. What it shows:
+- **HV backscatter already separates the future-PP fields in late March–April (AUC 0.78–0.80)**, before
+  planting even starts. Those fields were wetter than their neighbors from the start of the season.
+  Caveat to check: early-spring frozen ground/snowmelt could affect this. Next, test whether a model
+  that only uses data through Apr 30 predicts county PP share (a "pre-season risk" map).
+- Planting window: coherence peaks (Apr 29→May 11, 0.81), then HV and soil moisture peak (May 23, 0.86/0.76).
+- After July, every signal flips below 0.5 (PP fields lower than planted neighbors), because planted
+  fields grow a canopy. The interpretation (weeds or cover crop vs. crop canopy) is a hypothesis.
