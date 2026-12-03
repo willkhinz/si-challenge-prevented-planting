@@ -59,6 +59,12 @@ Source files are in `outputs/tables/`.
      average flips from +0.89 to −0.68 between Apr 5 and Apr 17): a risk signal, not validated.
    - 12 counties only: these differences are not statistically significant. The ~100-county expansion is the test.
 
+10. **L-band (NISAR) vs C-band (Sentinel-1)** (`sensor_comparison.csv`, `l_vs_c_timeline.csv`, fig 9):
+   county r vs FSA, L vs C: full season 0.90 vs 0.85; through Jun 30 0.86 vs 0.73; through May 15 0.79 vs 0.68;
+   through Apr 30 0.77 vs 0.56. C has the higher field PR-AUC (0.66 vs 0.56), but only because C-band VH on Jul 2
+   nearly copies the optical label (AUC 0.98 inverted). With label-window dates removed: C county r 0.77 /
+   PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43.
+
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
@@ -71,6 +77,9 @@ Source files are in `outputs/tables/`.
 - **Fig 7:** Pipeline diagram.
 - **Fig 8:** (A) For each date, how well each NISAR signal (backscatter, soil moisture, coherence)
   separates PP fields from planted neighbors. (B) County agreement with FSA for each combination of inputs.
+- **Fig 9:** NISAR L-band vs Sentinel-1 C-band. (A) Cross-pol backscatter vs neighbors on each date. C-band
+  nearly copies the optical label in early July, then flips (weeds and cover crops look leafy). (B) County
+  agreement with FSA at four horizons: L-band is ahead at every one.
 
 ## Limitations (say these out loud; judges respect it)
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
