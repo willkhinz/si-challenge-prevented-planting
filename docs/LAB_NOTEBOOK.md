@@ -366,3 +366,24 @@ are leafy at C-band scale while the planted crop senesces. L-band keeps seeing P
 ~100 counties before claiming anything.
 **Next:** (1) Aug–Sep Sentinel-2 for the new regions; (2) learn from FSA county proportions directly
 ("learning from label proportions") with county-held-out validation, with the optical labels as an auxiliary signal.
+
+**Learning from label proportions (LLP), `src/ppdetect/llp.py`, `scripts/29_llp.py`.** Instead of field labels,
+train on what we actually trust: FSA's county share. The model gives every field a probability; a county's
+predicted share is the acre-weighted mean; the loss compares that with FSA's share (binomial loss, a custom
+XGBoost objective). Held-out counties' FSA numbers are never used. First try diverged (predicted 0 acres):
+the Newton step per field was huge because each field's own curvature is tiny. Fixed with a per-field share
+of the county curvature, so when all fields in a county agree the step is exactly the logit shift that moves
+the county to its target.
+
+Results, 43 counties / 5 frames (radar-only features, no coordinates):
+| model | county r, 10-fold (95% CI) | Spearman | MAE (share pts) | acres r | leave-one-frame-out r |
+|---|---|---|---|---|---|
+| optical-label model (old method) | −0.07 | −0.14 | 5.6 | 0.08 | −0.27 |
+| **LLP (FSA county totals only)** | **0.71 (0.56–0.86)** | **0.81** | **2.0** | **0.84** | **0.55** |
+| LLP + optical labels (λ 0.02 / 0.05 / 0.2) | 0.71 / 0.70 / 0.50 | | | | 0.55 / 0.53 / 0.30 |
+| spatial baseline (IDW of neighbor counties' FSA) | 0.61 | 0.75 | 2.5 | 0.63 | 0.38 |
+| frame-mean baseline | 0.06 | | | | −0.40 |
+- LLP beats the geography-only baseline, and on frames it never saw (0.55 vs 0.38), so it uses the radar.
+- Optical labels don't help once county totals are used.
+- Choice made *before* the full ~100-county run: plain LLP (λ = 0) is the main method, because it is the
+  simplest and doesn't depend on the label rule that failed to transfer.
