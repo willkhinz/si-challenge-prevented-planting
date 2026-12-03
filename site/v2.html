@@ -113,7 +113,7 @@ footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px
 <article><span class="when">2026, 12 counties ND/SD</span><b>r 0.90</b><h3>Radar matches farmer reports</h3><p>56,300 fields, 18 NISAR dates. Predicted 185k acres vs FSA 255k; r 0.79 using radar only through May 31.</p></article>
 <article><span class="when">2026, 97 counties, 13 frames</span><b>r 0.77</b><h3>Scaling broke, then I fixed it</h3><p>Optical labels failed (r 0.21). Training on FSA county totals instead gave 530k vs 555k acres.</p></article>
 <article><span class="when">2015–2026, 206 counties</span><b>r 0.88</b><h3>Forecast from past years</h3><p>Soil moisture and rainfall predict the size of a bad year by Jul 5 (2019: 4.9M forecast vs 5.7M).</p></article>
-<article><span class="when">2019 flood year, Sentinel-1</span><b>0.95</b><h3>The method held up</h3><p>Field AUC against USDA's own fallow map; 0.98 in a second region.</p></article>
+<article><span class="when">2019 flood year, Sentinel-1</span><b>0.95</b><h3>The method held up</h3><p>Field AUC against USDA's own fallow map; 0.98–0.99 in two more regions.</p></article>
 </div>
 </div>
 </section>
@@ -158,7 +158,7 @@ footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px
 <div>
 <h2>Back to the 2019 flood</h2>
 <p>NISAR only has one season, so I ran the same neighbor method on Sentinel-1 radar from 2019. USDA's crop map marks idle fields, which follow FSA's county pattern at r 0.99, so it works as field-level truth.</p>
-<p class="m">Field AUC 0.95 and county r 0.88 in 10 South Dakota counties, and 0.98 / 0.97 in a second region. A model trained on a different year still ranked counties within a year at r 0.78, vs 0.38 for the soil-moisture forecast.</p>
+<p class="m">Field AUC 0.95 and county r 0.88 in 10 South Dakota counties, then 0.98 / 0.97 and 0.99 / 0.96 in two more regions. A model trained on a different year still ranked counties within a year at r 0.81, vs 0.42 for the soil-moisture forecast.</p>
 </div>
 </div>
 </section>

@@ -802,3 +802,58 @@ minimum. SNODAS table complete, 0–228 mm. No NaNs in the no-label table.
 - **FSA release:** 2019 and 2015–2025 use final January releases; 2026 uses Nov 5 data. Added a pre-deadline step: rerun
   the 2026 validations when FSA's December update posts (~Dec 10), with the exact steps, to the PDF outline.
 - **Git:** 164 tracked files, largest 3 MB; data/ and logs/ ignored; no token anywhere.
+
+## 2026-12-03 (afternoon): Third Sentinel-1 region, 105A024 (16 MN + 8 SD counties)
+Same scripts (38 → 39, 41, 42, 43), Sentinel-1 tracks 063 + 136: 33 (2019), 32 (2020) and 27 (2026) date/track combos,
+per-field stats only (≈0 GB). Bigger than the first two regions together: 24 counties, 91,684 fields with CDL truth in 2019.
+FSA corn+soy PP: 2019 **16.7%** (counties 4–38%), 2020 **1.3%** (0–11%), 2026 **0.1%** (0–1%). So this region adds a
+moderate flood year, not another extreme one, and mostly Minnesota counties.
+
+| test | features | field AUC | county r | MAE pts | predicted / FSA |
+|---|---|---|---|---|---|
+| 2019 leave-one-county-out | neighbor-relative | 0.984 | 0.95 | 3.3 | |
+| 2019 leave-one-county-out | all | 0.989 | 0.96 | 2.9 | |
+| 2019 → 2020, corn/soy vs fallow labels | all + EM | 0.983 | 0.63 | 5.4 | 6.4% / 1.3% |
+| 2019 → 2020, **all crops = planted** | all + EM | 0.970 | **0.85** | **1.2** | 0.4% / 1.3% |
+| 2020 → 2019, corn/soy vs fallow labels | all + EM | 0.955 | 0.94 | 4.3 | 13.1% / 16.7% (uncorrected 5.6%) |
+| 2020 → 2019, all crops = planted | all + EM | 0.951 | 0.94 | 5.6 | 11.7% / 16.7% |
+| 2019 + 2020 → 2026, all crops = planted | all + EM | – | (0.70) | 0.2 | 0.0% / 0.1% |
+CDL fallow vs FSA county r: 0.985 (2019), 0.90 (2020). By acres CDL fallow is 14.1% vs FSA 16.7% (2019) and 0.5% vs
+1.3% (2020): a 1–3 point undercount like 070D067, not the 9 points of 171D066 (`cdl_vs_fsa_level.csv`).
+Figure: `figS_s1_105A024.png` (step 42 now names only the counties farthest from the 1:1 line when there are more than 12,
+and its caption names the states from the FIPS codes; it said "South Dakota" for every region).
+
+**What replicates (now 3 regions, 39 counties; 171D066 / 070D067 / 105A024):** flood-year field AUC 0.95–0.96 / 0.98–0.99 /
+0.98–0.99 and county r 0.85–0.88 / 0.97–0.98 / 0.95–0.96 (leave-one-county-out, neighbor-relative or all features); field
+ranking transfers across years (AUC 0.95–0.98 here); the county pattern transfers *into* the flood year (2020 → 2019 r 0.94
+here, 0.91 and 0.95 elsewhere); EM moves the level most of the way, but in 2 of 3 regions it stays short of the flood
+year (13.1% vs 16.7% here; 41% vs 55% in 070D067; 171D066 overshoots slightly, 37.9% vs 34.4%).
+
+**Why corn/soy-vs-fallow labels over-flag a dry year, now with evidence:** 2019 → 2020 over-predicts three SD counties
+(Grant 19% vs FSA 3%, Codington 19% vs 11%, Deuel 16% vs 2%). Of the acres flagged unplanted there, **45% grew small
+grains in 2020** (spring wheat 32%, oats 11%, rye and winter wheat 2%) and only 16% were actually fallow (CDL 2020;
+`s1_false_alarm_crops_105A024.csv`, step 45 E). In the other 21 counties small grains are 23% of flagged acres and early-harvest
+vegetables (dry beans, sweet corn, peas) another 14%. Small grains are cut in July, so they look unplanted to the late-summer
+radar. Labelling every planted crop as "planted" fixes it (r 0.63 → 0.85, level 6.4% → 0.4%). This confirms the
+171D066 guess ("the model had never seen a small-grain field in July–Sept") with field truth instead of a hunch.
+
+**2026 here is a non-test for pattern:** county shares 0–1% (sd 0.3 pts). Every method gets the level (0.0–0.6% vs 0.1%);
+the r values (0.6–0.8) come from three SD counties at ~1% and are not counted as a pattern score. Steps 44 and 45 now use
+one rule for this: score a region-year's pattern only if FSA county shares vary (sd > 1 point). 070D067 2026 (0–0.13%)
+and 105A024 2026 fall below it; `nisar_vs_s1_2026_<region>.csv` is written only for 171D066.
+
+**No-label comparison (step 43, fig 13) with the third region:** 9 region-years, 117 county-years, 7 with spread.
+| r / MAE pts | 105A024 2019 (17%) | 105A024 2020 (1.3%) | 105A024 2026 (0.1%) | pooled (117) | within a year (7 groups) |
+|---|---|---|---|---|---|
+| history | 0.28 / 17.4 | 0.35 / 2.9 | 0.53 / 2.0 | −0.15 / 11.6 | 0.33 |
+| forecast alone | 0.07 / 8.3 | **0.95** / 1.2 | 0.74 / 0.2 | 0.80 / 5.7 | 0.42 |
+| radar + EM | 0.94 / 5.6 | 0.85 / 1.2 | 0.70 / 0.2 | 0.95 / 3.5 | **0.81** |
+| radar pattern × forecast level | 0.95 / **2.9** | 0.62 / 1.6 | 0.68 / 0.2 | 0.89 / 4.4 | |
+| radar pattern × avg(forecast, EM) level | 0.95 / 3.8 | 0.62 / 1.4 | 0.68 / 0.1 | **0.96 / 3.4** | 0.78 |
+- **105A024 2019 is the case the two-stage design was built for:** the forecast's level was about right (the region was
+  not the extreme tail), radar supplied the pattern, and the product beat both parts (14.6% vs 16.7%, MAE 2.9).
+- The forecast alone picked 2020's pattern here (r 0.95): the high counties were SD counties with a PP history.
+- Earlier conclusions hold: radar gives the within-year pattern (0.81 vs 0.42 forecast, 0.33 history); the level in
+  extreme years is the open problem.
+- **Careful with the pooled MAE:** 5.5 → 3.5 is mostly composition. 105A024 adds 72 county-years, mostly low-share years
+  where every method's error is small. It is not an improvement of the method.

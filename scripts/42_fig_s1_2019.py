@@ -33,18 +33,34 @@ for ax, (title, C, col) in zip(axes[0], panels):
                label=f"Sentinel-1 radar model (r {stats.pearsonr(C.fsa_share, C[col])[0]:.2f})")
     ax.scatter(C.fsa_share, C.cdl_share, s=40, marker="s", color="#888888", edgecolor="white", lw=2, zorder=2,
                label=f"USDA cropland map, fallow share (r {stats.pearsonr(C.fsa_share, C.cdl_share)[0]:.2f})")
-    for _, r in C.iterrows():
-        ax.annotate(r["name"], (r.fsa_share, r[col]), xytext=(5, 3), textcoords="offset points", fontsize=7.5, color="#444")
+    # up to 12 counties: name them all; more than that: name up to 8 of those farthest from the 1:1 line,
+    # skipping a dot that sits within 5% of the axis of a name already placed (names would pile up)
+    err = (C[col] - C.fsa_share).abs()
+    show, placed = (C.index, None) if len(C) <= 12 else (err.sort_values(ascending=False).index, [])
+    for i in show:
+        r = C.loc[i]
+        if placed is not None:
+            if len(placed) == 8 or any(abs(r.fsa_share - x) < 0.05 * lim and abs(r[col] - y) < 0.05 * lim for x, y in placed):
+                continue
+            placed.append((r.fsa_share, r[col]))
+        right = r.fsa_share > 0.8 * lim  # near the right edge: put the name on the left of the dot
+        ax.annotate(r["name"], (r.fsa_share, r[col]), xytext=(-5 if right else 5, 3), textcoords="offset points",
+                    ha="right" if right else "left", fontsize=7.5, color="#444")
     ax.set_xlim(0, lim)
     ax.set_ylim(0, lim)
     ax.set_xlabel("FSA prevented-planting share (corn + soy)")
     ax.set_ylabel("Estimated unplanted share")
-    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax.legend(frameon=False, fontsize=8.5, loc="best")
     ax.set_title(title, loc="left", fontsize=10, weight="bold")
     ax.grid(color="#eee")
     ax.set_axisbelow(True)
 fig.tight_layout()
-fig.text(0.01, -0.06, f"Each dot is a South Dakota county (region {TAG}). Radar: OPERA RTC-S1 (Sentinel-1 C-band) field backscatter; "
+STATES = {"46": "South Dakota", "27": "Minnesota", "38": "North Dakota"}
+C0 = panels[0][1]
+fp = C0[C0.columns[0]].astype(str).str.zfill(5).str[:2]
+states = " or ".join(STATES.get(k, k) for k in sorted(fp.unique(), key=lambda k: -(fp == k).sum()))
+named = "" if len(C0) <= 12 else " Only some of the counties farthest from the 1:1 line are named."
+fig.text(0.01, -0.06, f"Each dot is a {states} county (region {TAG}, {len(C0)} counties).{named} Radar: OPERA RTC-S1 (Sentinel-1 C-band) field backscatter; "
          "A uses only features relative to the median of fields in the same 10 km cell, B and C use relative + absolute.\n"
          "Models are trained on USDA Cropland Data Layer fallow/idle labels. B, C: the new year's unplanted rate is re-estimated "
          "from the model's own predictions (EM prior-shift correction, Saerens et al. 2002).", fontsize=8, color="#555")

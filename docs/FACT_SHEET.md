@@ -96,22 +96,30 @@ Source files are in `outputs/tables/`.
 15. **Flood year 2019 with Sentinel-1** (`s1_171D066_2019_*.csv`, fig 12A; region 171D066, 10 SD counties, 36,686 fields):
    USDA CDL 2019 fallow share vs FSA PP share, county r **0.989** (independent field truth). Leave-one-county-out radar:
    field AUC **0.95–0.96**, county r **0.88** (neighbor-relative; 10 counties, 95% CI 0.56–0.97). Neighbor comparison still works with 36% unplanted.
+   Replicated in two more regions: 070D067 (5 SD counties, 55% PP) AUC 0.98–0.99, r 0.97–0.98; **105A024** (16 MN + 8 SD
+   counties, 91,684 fields, 17% PP) AUC 0.98–0.99, r **0.95–0.96** (CDL vs FSA r 0.985; `s1_105A024_2019_*.csv`, figS_s1_105A024).
 16. **Across years** (`s1_cross_<region>_*.csv`, fig 12B–C, figS_s1_070D067): train on one year, apply to the other with
    no new labels: field AUC 0.91–0.98. With EM prior-shift correction (all features), 171D066: 2020→2019 county r 0.91,
    37.9% vs FSA 34.4%; 2019→2020 r 0.32, 19.0% vs 18.8% (counties only span 9–25%). **Replicated in region 070D067**
    (5 SD counties, 2019 PP 55%): flood-year field AUC 0.98–0.99, county r 0.97; 2019→2020 r 0.91 (3.8% vs FSA 4.6%);
-   2020→2019 r 0.95 (41% vs 55%: EM helps but under-corrects extreme shifts). Neighbor-relative transfer: poor in
-   171D066, fine in 070D067 (use all features).
+   2020→2019 r 0.95 (41% vs 55%: EM helps but under-corrects extreme shifts). **Third region 105A024:** 2020→2019 r 0.94
+   (13.1% vs 16.7%); 2019→2020 r 0.63 (6.4% vs 1.3%) with corn/soy-vs-fallow labels, **r 0.85 (0.4% vs 1.3%) with all crops
+   as "planted"**. Why: 45% of the acres falsely flagged in the three worst counties grew small grains in 2020 (cut in July,
+   so they look unplanted to late-summer radar; `s1_false_alarm_crops_105A024.csv`). Neighbor-relative transfer: poor in
+   171D066, fine in 070D067 and 105A024 (use all features).
 17. **Past years → 2026 (near-zero year, FSA 2.2%)** (`s1_cross_171D066_2019+2020_to_2026*.csv`): S1 model trained on 2019+2020
    with all crops as "planted": county r 0.70 (vs 0.45 with corn/soy-only labels), but the overall rate is off
    (6.8% uncorrected; EM collapses to 0%). Same counties, NISAR LLP: r 0.83, 1.4%. Radar gives the pattern; the level
-   needs another source.
+   needs another source. Regions 070D067 and 105A024 have FSA 2026 near 0% (0–0.1% and 0–1%): every method gets the level
+   (0.0–0.6%), and there is no pattern to score (county sd < 1 point).
 
-18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 45 SD county-years, 2019/2020/2026, 2 regions):
-   county history r −0.54 (error 18.2 pts); past-years forecast r 0.82 (9.8); Sentinel-1 trained on another year's USDA map
-   + EM rate r **0.94 (5.5)**; radar pattern × average level r 0.95 (6.0). EM is best in big years, the forecast in small ones.
-   **Caution:** pooled r mostly rewards getting each year's level right (region-year means alone give r 0.89). The fair
-   *pattern* number is r within each region-year (5 with spread): radar + EM 0.78 on average, forecast 0.38, history 0.34.
+18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 117 county-years in SD/MN, 2019/2020/2026, 3 regions):
+   county history r −0.15 (error 11.6 pts); past-years forecast r 0.80 (5.7); Sentinel-1 trained on another year's USDA map
+   + EM rate r **0.95 (3.5)**; radar pattern × average level r 0.96 (3.4). EM is best in big years, the forecast in small ones;
+   in 105A024 2019, where the forecast's level was about right, radar pattern × forecast level was best (14.6% vs 16.7%, error 2.9).
+   **Caution:** pooled r mostly rewards getting each year's level right, and the pooled error dropped from 5.5 to 3.5 mostly
+   because the third region adds 72 low-share county-years. The fair *pattern* number is r within each region-year (7 with
+   spread, sd > 1 pt): radar + EM **0.81** on average, forecast 0.42, history 0.33.
 
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
@@ -140,15 +148,16 @@ though it counts about 9 points less here), which is why we can use it as field-
 re-estimated from the model's own predictions.
 
 **Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
-is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
+is a South Dakota or Minnesota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
 the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
 counties. A radar model trained on a different year's USDA crop map (C) gets the level roughly right in big years (too low
-in small ones) and, within a year, picks out which counties are hit hardest (r 0.78 inside a region-year vs 0.38 for the forecast and 0.34 for history; on each panel).
+in small ones) and, within a year, picks out which counties are hit hardest (r 0.81 inside a region-year vs 0.42 for the forecast and 0.33 for history; on each panel).
 
 ## Limitations (say these out loud; judges respect it)
-- Flood-year and cross-year radar tests cover 2 South Dakota regions (15 counties) and 3 years; Sentinel-1 C-band, not NISAR.
+- Flood-year and cross-year radar tests cover 3 regions in SD and MN (39 counties) and 3 years; Sentinel-1 C-band, not NISAR.
+  2026 is near 0% in two of the three regions, so the near-zero-year *pattern* is tested in only one (171D066).
 - With no same-year labels, the overall *level* in extreme years is not solved (forecast too low in 2019; EM too low in small years).
-- USDA's fallow map undercounts FSA by 2–9 points by acres (9 in region 171D066, 2–3 in 070D067; `cdl_vs_fsa_level.csv`),
+- USDA's fallow map undercounts FSA by 1–9 points by acres (9 in region 171D066, 2–3 in 070D067, 1–3 in 105A024; `cdl_vs_fsa_level.csv`),
   so it's a pattern label, not an exact count.
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
@@ -157,7 +166,7 @@ in small ones) and, within a year, picks out which counties are hit hardest (r 0
 - NISAR 2026 data is "provisional."
 - The label threshold was informed by county data; the result holds for thresholds −0.20 to −0.35 (r 0.76–0.91) but
   weakens at −0.15 (r 0.53–0.77).
-- Transfer across years is tested only with Sentinel-1 C-band in 2 SD regions (NISAR has one season so far).
+- Transfer across years is tested only with Sentinel-1 C-band in 3 regions (NISAR has one season so far).
 - The NISAR county model (LLP) drops from r 0.77 to 0.48 when a whole NISAR frame is held out: part of its skill comes
   from neighboring counties imaged on the same dates.
 - Correlations over 5–10 counties are fragile: the same forecast's r for one 10-county region-year moved from 0.61 to 0.31

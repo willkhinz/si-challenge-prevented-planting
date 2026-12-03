@@ -117,7 +117,7 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 
 <section class="card">
 <h2>With no labels from that year, radar still ranks counties</h2>
-<p>Correlation across counties inside each region-year (2 South Dakota regions). Radar = Sentinel-1 trained on a different year's USDA crop map.</p>
+<p>Correlation across counties inside each region-year (3 regions in South Dakota and Minnesota). Radar = Sentinel-1 trained on a different year's USDA crop map.</p>
 <div class="scroll"><table id="nl"></table></div>
 <p class="note" style="margin-top:10px">070D067 in 2026 is left out of the mean: FSA reported about 0% in every county, so there was no pattern to find.</p>
 </section>
@@ -199,7 +199,7 @@ const corr=(a,b)=>{const n=a.length,ma=a.reduce((p,q)=>p+q)/n,mb=b.reduce((p,q)=
 const g={};D.nolabel.forEach(r=>{(g[r.region+' '+r.year]??=[]).push(r)});
 const rows=Object.entries(g).map(([k,v])=>{const f=v.map(r=>r.fsa),sd=Math.sqrt(f.reduce((p,q)=>p+(q-f.reduce((a,b)=>a+b)/f.length)**2,0)/f.length);return{k,n:v.length,ok:sd>.01,r:['radar','forecast','history'].map(m=>corr(f,v.map(r=>r[m])))}});
 const used=rows.filter(r=>r.ok),mean=i=>used.reduce((p,r)=>p+r.r[i],0)/used.length;
-$('nl').innerHTML=`<thead><tr><th>Region, year</th><th class="n">Counties</th><th class="n">Radar</th><th class="n">Forecast</th><th class="n">History</th></tr></thead><tbody>`+rows.map(r=>`<tr${r.ok?'':' style="opacity:.5"'}><td>${r.k}</td><td class="n">${r.n}</td>${r.r.map(v=>`<td class="n">${isFinite(v)?v.toFixed(2):'n/a'}</td>`).join('')}</tr>`).join('')+`<tr class="mean"><td>Mean (5 with spread)</td><td></td>${[0,1,2].map(i=>`<td class="n">${mean(i).toFixed(2)}</td>`).join('')}</tr></tbody>`;
+$('nl').innerHTML=`<thead><tr><th>Region, year</th><th class="n">Counties</th><th class="n">Radar</th><th class="n">Forecast</th><th class="n">History</th></tr></thead><tbody>`+rows.map(r=>`<tr${r.ok?'':' style="opacity:.5"'}><td>${r.k}</td><td class="n">${r.n}</td>${r.r.map(v=>`<td class="n">${isFinite(v)?v.toFixed(2):'n/a'}</td>`).join('')}</tr>`).join('')+`<tr class="mean"><td>Mean (${used.length} with spread)</td><td></td>${[0,1,2].map(i=>`<td class="n">${mean(i).toFixed(2)}</td>`).join('')}</tr></tbody>`;
 }
 </script>
 </body>

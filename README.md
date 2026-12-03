@@ -41,13 +41,14 @@ First study area (2026 season, 12 James River valley counties, ND/SD), then 97 c
   5 of 7 test years, but with 7 years that is not statistically significant, p = 0.25). VIIRS greenness and SNODAS snowpack
   do not help (greenness can't tell drought from unplanted land). See `fig11`.
 - **Flood-year test with Sentinel-1 (2019, before NISAR existed)**: against USDA's independent 2019 fallow map, the
-  field-vs-neighbors radar method scores field AUC 0.95 and county r 0.88 vs FSA (10 counties; 95% CI 0.56–0.97). A model trained on one year ranks
+  field-vs-neighbors radar method scores field AUC 0.95 and county r 0.88 vs FSA (10 counties; 95% CI 0.56–0.97), replicated in
+  two more regions (5 SD counties: AUC 0.98, r 0.97; 24 MN/SD counties: AUC 0.99, r 0.96). A model trained on one year ranks
   fields in another year almost as well (AUC 0.91–0.98); the overall rate needs re-estimating (2020 → 2019: 37.9%
   predicted vs 34.4% FSA). In a near-zero year (2026 here, 2.2%) past-year models over-flag, so radar supplies the
   pattern and soil moisture / same-year NISAR supplies the level. See `fig12`.
-- **No labels from the estimated year** (45 SD county-years, `fig13`): a radar model trained on a *different* year's USDA
-  map ranks counties within a year at r 0.78 on average, vs 0.38 for the soil-moisture/rain forecast and 0.34 for county
-  history. Getting the year's overall *level* right in extreme years is the open problem.
+- **No labels from the estimated year** (117 SD/MN county-years, `fig13`): a radar model trained on a *different* year's USDA
+  map ranks counties within a year at r 0.81 on average, vs 0.42 for the soil-moisture/rain forecast and 0.33 for county
+  history. Training labels must count every planted crop as "planted": small grains, cut in July, otherwise look unplanted. Getting the year's overall *level* right in extreme years is the open problem.
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
 
 ## Repo layout
@@ -67,7 +68,8 @@ uv run python scripts/01_fsa_download.py
 # ... see docs/LAB_NOTEBOOK.md for the full sequence. Newer steps:
 # 33 SMAP counties, 34 multi-year forecast (SEED=n for the seed check), 36 VIIRS, 37 IMERG rain, 40 SNODAS snow,
 # 38 Sentinel-1 for a past year, 39 flood-year test, 41 cross-year test, 43 no-label estimate, 45 small analyses,
-# 35/42/44 figures 11-13
+# 35/42/44 figures 11-13 (42 <region> for each Sentinel-1 region; 41 takes --train 2019,2020 for two years),
+# 46 website draft assets (site/assets/, site/v3.html)
 ```
 
 NISAR access needs a free NASA Earthdata login (token in `~/.earthdata_token`). Downloads stop themselves if the

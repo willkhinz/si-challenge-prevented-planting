@@ -162,8 +162,8 @@ footer{border-top:2px solid var(--ink);margin-top:40px;padding:26px 0 48px;font:
 <section id="flood">
 <h2>The method held up in the 2019 flood year</h2>
 <div class="col">
-<p>NISAR only has one season, so I tested the same neighbor method on Sentinel-1 for 2019, the record year. USDA's Cropland Data Layer marks fields as "fallow/idle," which gives independent field-level truth; it follows FSA's county pattern at r = 0.99. In 10 South Dakota counties the radar model scored field AUC 0.95 and county r = 0.88 (95% CI 0.56–0.97); in a second region it scored 0.98 and 0.97.</p>
-<p>A model trained on one year still ranked fields in another year well (AUC 0.91–0.98). The overall rate has to be re-estimated- trained on 2020 and applied to 2019, it estimated 37.9% unplanted vs FSA's 34.4%. With no labels from the year being estimated, the radar model ranked counties within a year at r = 0.78 on average, vs 0.38 for the soil-moisture forecast and 0.34 for county history.</p>
+<p>NISAR only has one season, so I tested the same neighbor method on Sentinel-1 for 2019, the record year. USDA's Cropland Data Layer marks fields as "fallow/idle," which gives independent field-level truth; it follows FSA's county pattern at r = 0.99. In 10 South Dakota counties the radar model scored field AUC 0.95 and county r = 0.88 (95% CI 0.56–0.97); in two more regions it scored 0.98 and 0.97 (5 South Dakota counties) and 0.99 and 0.96 (24 Minnesota and South Dakota counties).</p>
+<p>A model trained on one year still ranked fields in another year well (AUC 0.91–0.98). The overall rate has to be re-estimated- trained on 2020 and applied to 2019, it estimated 37.9% unplanted vs FSA's 34.4%. With no labels from the year being estimated, the radar model ranked counties within a year at r = 0.81 on average, vs 0.42 for the soil-moisture forecast and 0.33 for county history. The training labels have to count every planted crop as "planted"- otherwise wheat and oats, which are cut in July, look unplanted to the radar.</p>
 </div>
 <figure><img src="assets/fig12_s1_flood_year.png" alt="County scatter plots for the 2019 flood year and cross-year tests"><figcaption><b>Figure 12.</b> 2019 tested county by county (A), and models trained on one year applied to the other with no new labels (B, C).</figcaption></figure>
 <figure><img src="assets/fig13_no_labels.png" alt="Four scatter plots comparing estimates with no labels from the estimated year"><figcaption><b>Figure 13.</b> Estimates with no labels from the estimated year: county history, the forecast, radar trained on another year's USDA map, and radar with an averaged level.</figcaption></figure>
@@ -175,7 +175,7 @@ footer{border-top:2px solid var(--ink);margin-top:40px;padding:26px 0 48px;font:
 <li>One NISAR season. Field-level results are validated only in the first 12 counties; the county method on 97. NISAR 2026 data is still "provisional."</li>
 <li>My field labels are an optical proxy. Field-level FSA data is confidential; USDA's 2026 crop map (early 2027) will allow a direct field check.</li>
 <li>The label threshold matters: r stays 0.76–0.91 for thresholds −0.20 to −0.35 but drops to 0.53–0.77 at −0.15.</li>
-<li>The flood-year and cross-year tests use Sentinel-1 C-band in 2 South Dakota regions (15 counties); correlations over 5–10 counties have wide uncertainty.</li>
+<li>The flood-year and cross-year tests use Sentinel-1 C-band in 3 regions of South Dakota and Minnesota (39 counties); correlations over 5–10 counties have wide uncertainty.</li>
 <li>With no same-year labels, getting the overall level right in extreme years is unsolved.</li>
 <li>Field-level maps of private farms are sensitive. I only show a 20 km sample here, and I think a public tool should show counties and keep field maps for agencies.</li>
 </ul>
