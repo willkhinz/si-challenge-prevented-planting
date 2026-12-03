@@ -189,3 +189,36 @@ fields weren't in training and got pushed to "unplanted."
 - The optical labels are a proxy, not field-level truth. FSA field-level data is confidential.
   CDL 2026 (expected early 2027) will give a field-level "fallow/idle" check for the paper and regionals.
 - NISAR data is "provisional" (calibrated, not fully validated).
+
+---
+
+## 2026-12-02 (late night, cont.): Early detection, pixel model, blind labeling tool
+
+**County-level "how early?" (v3, radar dates up to each cutoff, out-of-county):**
+| radar data through | # dates | county r vs FSA | Spearman |
+|---|---|---|---|
+| May 31 | 7 | 0.79 | 0.82 |
+| Jun 17 | 9 | 0.79 | 0.85 |
+| Jun 29 | 10 | 0.86 | 0.91 |
+| Jul 11 | 11 | 0.88 | 0.87 |
+| Oct 31 (all) | 18 | 0.90 | 0.86 |
+- Why so early? On **May 23** (mid planting window), fields that later went unplanted were about +4 dB
+  brighter in HV and +3.5 dB brighter in HH than their neighbors. At L-band that is waterlogged or
+  ponded soil. So radar saw the *cause* (soaked fields) before the outcome (no crop).
+- Caveat: labels come from this season's optical data. A real-time system needs labels from a past year
+  or another region (next step: transfer across years).
+- FSA's first 2026 acreage file was released Aug 12, 2026.
+
+**Pixel-level model (20 m, same labels per pixel), to catch partial-field PP:**
+- 26.3M corn/soy-rotation pixels; 9.1% of pixels are "behind" (vs 5.8% of whole fields). Partial
+  fields are real.
+- County share **r = 0.94 (Spearman 0.94)** vs FSA. Pixel F1 0.42, ROC-AUC 0.92 (out-of-county).
+- But acres are **over**estimated: 357k predicted vs 255k FSA. The pixel labels also count wet patches
+  inside fields that were planted (later drowned crop, which FSA counts as planted or failed, not PP).
+- **Field-level undercounts (185k), pixel-level overcounts (357k), FSA = 255k.** Report both as a range.
+  Field-level is better for "which fields to review"; pixel-level is better for ranking counties.
+
+**Blind labeling tool:** 150 corn/soy fields, stratified by model score (the labeler doesn't see it),
+true-color Sentinel-2 with neighbors on Jun 30 / Jul 18 / Aug 7 / Aug 27. Run it with
+`python3 -m http.server 8765 --directory outputs/labeling`, then export the JSON and run
+`scripts/15_score_blind_labels.py`. **Will must do the labeling himself** (it's the independent human check).
