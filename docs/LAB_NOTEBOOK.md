@@ -439,3 +439,15 @@ County-grouped 10-fold (`multiregion_results.csv`, `llp_results.csv`, fig10):
 - Hybrid field flags (`hybrid_flags_check.csv`): in the original region, 35% of flagged fields carry the
   optical label and 43% of labeled fields are flagged. Elsewhere the labels themselves are unreliable, so this can't be scored.
 - Untested: training on one year and predicting the next (only one NISAR season exists so far).
+
+**New satellite: NASA SMAP L4 soil moisture** (`scripts/31_smap.py`; 9 km, daily, model + satellite assimilation;
+root zone, surface, and root-zone *percentile vs. that location's own climatology*). Every frame gets
+planting-window wetness, which 12 of 13 NISAR frames lack. 61 days (Apr 1 – Jul 31, every 2nd day), 296,744 fields, 2,923 SMAP cells.
+| model (97 counties) | county r (10-fold) | Spearman | MAE | LOFO r |
+|---|---|---|---|---|
+| LLP, NISAR + OPERA (as before) | 0.77 | 0.86 | 1.07 | 0.48 |
+| LLP + SMAP | 0.75 | 0.87 | 1.06 | 0.38 |
+| SMAP only | 0.70 | 0.85 | 1.14 | 0.36 |
+- SMAP alone is a strong county predictor. NISAR adds a bit on top (0.77 vs 0.70), but adding SMAP to NISAR doesn't help.
+- **Marshall SD (FSA 16%) is missed by every input** (LLP 2.8%, SMAP 2.1%). Its PP is mostly corn (28k of 34k ac).
+  Not a coverage problem: all fields have data. Unexplained outlier, to look into (local flooding? reporting?).

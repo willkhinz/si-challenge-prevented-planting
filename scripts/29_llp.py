@@ -44,12 +44,29 @@ cen = pd.DataFrame({"x": cen.x, "y": cen.y}).reindex(cs.index)
 frame_of = T.groupby("fips").region.agg(lambda s: s.value_counts().index[0])
 
 feat = [c for c in T.columns if c.startswith(("L_", "sm", "coh", "s1_water", "hls_water"))]
+# NASA SMAP L4 (9 km, daily, all frames incl. the planting window): windowed means per field
+SMAP_WIN = {"apr": ("20260401", "20260430"), "may1": ("20260501", "20260520"), "may2": ("20260521", "20260610"),
+            "jun": ("20260611", "20260705"), "jul": ("20260706", "20260731")}
+smap_feat = []
+sp = PROC / "smap_fields.parquet"
+if sp.exists():
+    S = pd.read_parquet(sp)
+    W = {}
+    for v in ("sm_rootzone_pctl", "sm_rootzone", "sm_surface"):
+        for w, (a, b) in SMAP_WIN.items():
+            cols_ = [c for c in S.columns if c.startswith(v + "_2") and a <= c[-8:] <= b]
+            W[f"smap_{v}_{w}"] = S[cols_].mean(axis=1)
+    T = T.join(pd.DataFrame(W))
+    smap_feat = list(W)
+    print("SMAP features:", len(smap_feat), "coverage", round(float(T[smap_feat[0]].notna().mean()), 3), flush=True)
 # neighbor-relative only: ~zero median in every 10 km cell, so county shares must come from flagging fields
 feat_rel = [c for c in feat if "rel" in c]
-FEATS = {"all": feat, "rel": feat_rel}
+FEATS = {"all": feat, "rel": feat_rel, "all+smap": feat + smap_feat, "smap": smap_feat}
 counties = cs.index.to_numpy()
 FOLDS = 10
-LLP_VARIANTS = [("LLP", 0.0, "all"), ("LLP+opt 0.05", 0.05, "all"), ("LLP rel", 0.0, "rel"), ("LLP rel+opt 0.05", 0.05, "rel")]
+LLP_VARIANTS = [("LLP", 0.0, "all"), ("LLP rel+opt 0.05", 0.05, "rel")]
+if (PROC / "smap_fields.parquet").exists():
+    LLP_VARIANTS += [("LLP+SMAP", 0.0, "all+smap"), ("SMAP only", 0.0, "smap")]
 rng = np.random.default_rng(0)
 perm = rng.permutation(len(counties))
 fold_of = pd.Series(perm % FOLDS, index=counties)
