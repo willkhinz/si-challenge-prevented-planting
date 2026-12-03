@@ -90,3 +90,39 @@ create *reference* labels for confident cases only (clearly planted vs. clearly 
 The radar model learns from those, and is then checked against FSA county totals, which come
 from farmer reports rather than satellites. That makes FSA an independent check.
 Clear Sentinel-2 days with under 10% cloud: Jul 16, 18, 31; Aug 2, 6, 7, 22, 27; Sep 4, 13.
+
+---
+
+## 2026-12-02 (night): Fields, pipeline design, radar streaming
+
+**Fields:** 205,399 CSB polygons fall in the 12 counties. Kept **82,615 actively farmed fields
+(4.07M acres)**. A field was kept if it was annual cropland (or fallow/idle cropland) in at least 7 of
+the 8 years 2018–2025, grew a real annual crop in at least 5 of those years, and is at least 10 acres.
+- Why: pasture, hay, wetlands and CRP grass are "unplanted" every year. Leaving them in would swamp the signal.
+- 2025 crop mix: soybeans 1.91M ac, corn 1.54M, spring wheat 0.31M, then sunflower, dry beans, oats, canola.
+- Coverage check: FSA reports about 3.85M ac of corn+soy planted plus 0.26M PP in these counties.
+  The field set covers most of the annual cropland.
+- Interesting: 25,380 of these fields were mapped "fallow/idle" in 2020 (another wet year in ND) and
+  5,665 in 2019. Some fields flood again and again. That's recorded as an optional "history" feature,
+  tested separately so the main model is radar-only.
+
+**Pipeline redesign (decoupling):** the radar step now saves a 20 m image for each date (HH and HV,
+linear power, float16). Per-field statistics are computed afterwards. Sentinel-2 NDVI is loaded onto
+**the exact same 20 m grid**, so radar and optical pixels line up 1:1.
+- Benefits: we can redo fields or labels without re-streaming about 50 GB from NASA, and later try
+  pixel-level models for the paper.
+
+**Streaming speed:** 6 parallel workers at about 8 MB/s each (network-bound, low CPU).
+
+**Validation design (decided before seeing any results):**
+1. Field level: Sentinel-2 reference labels for confident cases only:
+   - planted: max clear NDVI Jul–Aug ≥ 0.65
+   - unplanted: max NDVI Jun 15–Jul 31 ≤ 0.35, max NDVI in Aug ≤ 0.45, and at least 3 clear looks
+   - Scored with **leave-one-county-out** cross-validation, so every score is on a county the model never saw.
+2. County level: predicted unplanted acres vs **FSA prevented-planted acres** (farmer-reported).
+3. Baselines to beat: (a) a no-learning rule, "HV grew less than 3 dB" means unplanted;
+   (b) field history only (past fallow years).
+4. "How early could we know?": refit using only radar dates up to Jun 20, Jul 1, Jul 12, Jul 25,
+   Aug 16, Aug 28.
+5. Planned: a blind hand-labeled sample by Will (stratified, about 150 fields) to check both the
+   reference labels and the radar model.
