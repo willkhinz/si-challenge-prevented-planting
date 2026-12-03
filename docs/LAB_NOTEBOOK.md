@@ -267,6 +267,28 @@ confirming the mechanism. (Later dates flip sign, likely because the retrieval r
   is best for field maps. Combined gives both.
 - With 12 counties these differences aren't significant. The expansion decides.
 
-**Interferometric coherence (NISAR GUNW, 20 m, 18 twelve-day pairs):** being extracted. Idea: planting
+**Interferometric coherence (NISAR GUNW, 20 m, 18 twelve-day pairs, track 033A):** Idea: planting
 and tillage scramble the surface (coherence drops), so a field that skipped planting should show a
-different coherence history than its neighbors.
+different coherence history than its neighbors. Result: neighbor-relative coherence, AUC per pair
+(>0.5 = PP fields *more* coherent; <0.5 = *less* coherent):
+| pair | AUC | PP minus planted |
+|---|---|---|
+| Apr 29 → May 11 | **0.81** | +0.20 (PP fields untouched while neighbors were tilled/planted) |
+| May 23 → Jun 4 | 0.30 | −0.12 |
+| Jun 28 → Jul 10 | 0.71 | +0.09 (planted canopies growing fast = decorrelating) |
+| Jul 10 → Jul 22 | 0.19 | −0.10 |
+| Jul 22 → Oct 14 (5 pairs) | 0.17–0.39 | −0.04 to −0.19 (weeds/cover crops/mowing on PP land vs. mature/harvested crops) |
+- This is a **direct radar signature of the planting operation** (the Apr 29–May 11 pair), not just
+  wetness. It is the third independent mechanism alongside backscatter (wet soil) and soil moisture.
+
+Sensor comparison with coherence added (same test):
+| features | county r (full) | Spearman | field ROC / PR-AUC | county r (through Jun 30) | Spearman |
+|---|---|---|---|---|---|
+| coherence only | **0.96** | 0.97 | 0.91 / 0.45 | 0.79 | 0.85 |
+| L + coherence | 0.93 | 0.91 | **0.955 / 0.59** | **0.89** | 0.94 |
+| SM + coherence | **0.97** | **0.99** | 0.93 / 0.50 | **0.90** | 0.92 |
+| L + SM + W + coherence | 0.95 | 0.97 | **0.955 / 0.60** | 0.89 | 0.95 |
+- Best field map so far: L + SM + W + COH (PR-AUC 0.60 vs 0.56 for L alone). Best county totals:
+  SM + COH (r 0.97, Spearman 0.99). Still only 12 counties; the expansion will test this properly.
+
+**Sentinel-1:** Will approved the ASF app on 2026-12-02; access test returns data. Download running.

@@ -4,8 +4,9 @@ Feature sets (original region 033A025, corn/soy rotation fields):
   L      NISAR L-band GCOV (HH/HV, raw + neighbor-relative)          [the v3 model]
   SM     NISAR SME2 soil moisture (raw + neighbor-relative)
   W      OPERA DSWx surface water (HLS + S1)
+  COH    NISAR GUNW 12-day interferometric coherence (raw + neighbor-relative)
   C      Sentinel-1 C-band (VV/VH, raw + neighbor-relative)          [if downloaded]
-  combos: L+SM, L+W, L+SM+W, C, L+C, L+C+SM+W
+  combos: L+SM, L+W, L+SM+W, L+COH, L+SM+W+COH, C, L+C, L+C+SM+W
 Each at two time horizons: full season, and "early" (data through Jun 30).
 Metrics: county r / Spearman vs FSA corn+soy PP share (out-of-county), field ROC-AUC / PR-AUC.
 """
@@ -69,6 +70,21 @@ def water_block(cutoff):
     return w[keep]
 
 
+def coh_block(cutoff):
+    p = r.interim / "coh_fields.parquet"
+    if not p.exists():
+        return None
+    c = pd.read_parquet(p)
+    c = c[sorted(c.columns)]
+    if cutoff:  # a pair is usable once its second (later) acquisition exists
+        c = c[[k for k in c.columns if pd.Timestamp(k[:8]) <= pd.Timestamp(cutoff)]]
+    s = c.loc[c.index.isin(rot)]
+    rel = s.sub(s.join(cell).groupby("cell").transform("median"), axis=0)
+    a = s.copy(); a.columns = [f"coh_{k[4:8]}" for k in s.columns]
+    b = rel.copy(); b.columns = [f"cohR_{k[4:8]}" for k in rel.columns]
+    return a.join(b)
+
+
 def load_s1(cutoff):
     d = r.interim / "s1stats"
     files = sorted(d.glob("*.parquet")) if d.exists() else []
@@ -116,7 +132,10 @@ for horizon, cut in (("full season", None), ("through Jun 30", "2026-06-30")):
     SM = sm_block(cut)
     W = water_block(cut)
     C = load_s1(cut)
+    COH = coh_block(cut)
     sets = {"L": Lb, "SM": SM, "W": W, "L+SM": Lb.join(SM), "L+W": Lb.join(W), "L+SM+W": Lb.join(SM).join(W)}
+    if COH is not None:
+        sets.update({"COH": COH, "L+COH": Lb.join(COH), "SM+COH": SM.join(COH), "L+SM+W+COH": Lb.join(SM).join(W).join(COH)})
     if C is not None:
         sets.update({"C": C, "L+C": Lb.join(C), "L+C+SM+W": Lb.join(C).join(SM).join(W)})
     for name, F in sets.items():
