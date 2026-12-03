@@ -59,14 +59,14 @@ def metrics(y_true, score, thresh=0.5) -> dict:
     return out
 
 
-def leave_one_county_out(X: pd.DataFrame, y: pd.Series, groups: pd.Series, seed=0):
+def leave_one_county_out(X: pd.DataFrame, y: pd.Series, groups: pd.Series, seed=0, balance=True):
     """Returns out-of-fold probabilities for every labeled field."""
     oof = pd.Series(np.nan, index=X.index)
     for g in sorted(groups.unique()):
         te = groups == g
         tr = ~te
         pos = y[tr].sum()
-        spw = (len(y[tr]) - pos) / max(pos, 1)
+        spw = (len(y[tr]) - pos) / max(pos, 1) if balance else 1.0
         m = xgb_model(scale_pos_weight=spw, seed=seed)
         m.fit(X[tr], y[tr])
         oof[te] = m.predict_proba(X[te])[:, 1]

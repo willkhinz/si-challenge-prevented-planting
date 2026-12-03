@@ -126,3 +126,66 @@ linear power, float16). Per-field statistics are computed afterwards. Sentinel-2
    Aug 16, Aug 28.
 5. Planned: a blind hand-labeled sample by Will (stratified, about 150 fields) to check both the
    reference labels and the radar model.
+
+---
+
+## 2026-12-02 (late night): Data in, first labels failed, the "behind the neighbors" insight, results
+
+**Data acquired**
+- NISAR: all 18 dates streamed (Mar 12 – Oct 14), 20 m images on one identical grid (12,032 x 13,568 px),
+  97.3% valid pixels over the counties. About 60 GB read from NASA, 5.9 GB kept.
+- Sentinel-2: 54 days (May 16 – Sep 29) on the *same* 20 m grid. Very clear days: Jun 30 (96% of fields
+  clear), Jul 13 (92%), Jul 18 (95%), Aug 2 (88%), Aug 7 (95%), Aug 27 (99%), Sep 8 (93%).
+- **Bug found and fixed:** the Sentinel-2 metadata says to subtract a 1000 offset, but this catalog's files
+  already had it removed. Subtracting again made every pixel negative, so 99.9% were masked. Caught by
+  checking the actual values (vegetation red reflectance of about 334 is only possible without the offset).
+  Fix: decide from the data, not the metadata.
+
+**Attempt 1 failed: "never green all summer" labels**
+- Only 223 fields (7,744 ac) never greened up, against 271,851 FSA PP acres. 79,185 fields reached NDVI 0.65 or more.
+- **Finding:** in the 2026 James River valley, PP fields do NOT stay bare. Most green up later from
+  **cover crops or weeds**. Some PP is also partial-field.
+- Worse: county shares of "low NDVI in July/Aug" correlated **negatively** with FSA PP (r ≈ −0.9),
+  even within corn/soy fields. Absolute greenness tracks **regional moisture and crop mix**: the wet east
+  (high PP) is lush everywhere, and the drier west has stressed crops plus wheat harvested in late July.
+- Lesson: absolute thresholds are confounded. Compare each field to its neighbors.
+
+**Attempt 2 (the insight): "behind the neighbors at the end of the planting window"**
+- Compare each field's NDVI to the median of corn/soy-rotation fields in its 10 km cell, on the same day.
+- On **June 30** (just after the soybean final date, June 10, plus late planting) a field planted on time
+  has emerged like its neighbors. A PP field (bare, flooded, or freshly seeded to a cover crop) is behind.
+- Label "unplanted" if NDVI is ≥ 0.25 below neighbors on Jun 30 AND ≥ 0.15 below in mid-July
+  (Jul 13/18). Label "planted" if within 0.10 and 0.05. Otherwise ambiguous.
+- Scope: corn/soybean rotation fields (corn or soy in both 2024 and 2025): 56,300 fields, 2.93M ac.
+  These carry about 94% of FSA PP acres (corn 197k + soy 58k of 272k).
+- **These optical labels match FSA at county level: r = 0.90** (4.3% of acres vs FSA 5.1%).
+- Radar works the same way: "HV 3 dB below neighbors in July" alone gives r = 0.76 (no ML).
+- Planting-window flooding (dark HH) did NOT work. Standing water seems patchy or gone by the radar dates.
+
+**Model v2 (trained only on clear-cut cases, class-weighted):** field-level F1 0.90, PR-AUC 0.96
+(leave-one-county-out). But it **overestimated** county shares (19% vs 5%) because the 21k in-between
+fields weren't in training and got pushed to "unplanted."
+
+**Model v3 (final): train on ALL rotation fields with optical data, no re-weighting**
+- y = met the "behind" rule (3,092 of 53,335 fields, 5.8%). Radar-only XGBoost, 107 features
+  (raw and neighbor-relative HV/HH per date and season).
+- **County level (every county predicted by a model trained on the other 11):**
+  - **r = 0.90 vs FSA corn+soy PP share** (bootstrap 95% CI 0.69–0.98; Spearman 0.88)
+  - in acres: predicted 185k vs FSA 255k (r = 0.96, mean abs. error 7,300 ac/county). The model
+    **undercounts by about 27%**, which fits partial-field PP that a whole-field model can't see.
+  - seeds: r = 0.904 ± 0.004
+- Field level (all fields, harder): ROC-AUC 0.95, PR-AUC 0.56, F1 0.49 at 0.5 (precision 0.67, recall 0.38).
+- Baselines: radar rule r = 0.76 (county); field history only ROC-AUC 0.59 (nearly useless).
+- **How early (field level, v2 setup):** with radar only up to Jun 29, F1 0.81 and PR-AUC 0.90; up to Jul 11,
+  F1 0.86. FSA's first 2026 acreage file was released **August 12**, and CDL comes early the next year.
+- Most important features: HV relative to neighbors on **Jul 22** and the July mean, then May 23 HV/HH
+  (relative). Mid-July is when planted canopies pull ahead of PP fields.
+
+**Honesty notes (go in the write-up)**
+- The Jun 30 threshold (−0.25) was chosen after seeing county comparisons, so there's mild selection.
+  Sensitivity across 15 threshold pairs: radar r = 0.76–0.91 for thresholds −0.20 to −0.35. Only the
+  loosest (−0.15) drops to 0.53–0.77, because it starts flagging ordinary late-planted fields.
+- n = 12 counties, so the CI is wide.
+- The optical labels are a proxy, not field-level truth. FSA field-level data is confidential.
+  CDL 2026 (expected early 2027) will give a field-level "fallow/idle" check for the paper and regionals.
+- NISAR data is "provisional" (calibrated, not fully validated).
