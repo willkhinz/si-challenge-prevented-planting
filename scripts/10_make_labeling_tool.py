@@ -1,12 +1,9 @@
 """Step 10: build a blind labeling page for a human check of the labels and the model.
 
-Sampling (fixed seed, decided before looking at model output):
-  stratify fields by their max clear Sentinel-2 NDVI in Jul-Aug, then sample within strata:
-     NDVI < 0.35        : 45 fields   (mostly 'never green')
-     0.35 - 0.50        : 40 fields   (ambiguous: weedy / cover crop / late planted)
-     0.50 - 0.65        : 25 fields
-     >= 0.65            : 40 fields   (mostly planted crops)
-  Strata weights are saved so results can be re-weighted to the full population.
+Sampling (fixed seed): corn/soy rotation fields, stratified by the model's out-of-county
+probability so both classes are well represented (the labeler never sees the probability):
+     p < 0.05 : 40   0.05-0.20 : 40   0.20-0.50 : 35   p >= 0.50 : 35
+  Strata sizes are saved so precision/recall can be re-weighted to the full population.
 
 The page shows true-color Sentinel-2 chips for several summer dates with the field outlined.
 It does NOT show the model's prediction or the NDVI value (blind). Labels are saved in the
@@ -34,23 +31,23 @@ from odc.geo.geobox import GeoBox
 from odc.stac import load as stac_load
 from rasterio.transform import from_origin
 
-from ppdetect.features import load_s2_long, s2_reference_labels
+from ppdetect.features import load_s2_long
 from ppdetect.sentinel2 import effective_offset, search_items
 
 PROC = ROOT / "data" / "processed"
 OUT = ROOT / "outputs" / "labeling"
 (OUT / "chips").mkdir(parents=True, exist_ok=True)
 SEED = 20261202
-STRATA = [(-1, 0.35, 45), (0.35, 0.50, 40), (0.50, 0.65, 25), (0.65, 2, 40)]
-CHIP_DATES = ["2026-06-1", "2026-07-1", "2026-08-0", "2026-08-2", "2026-09-1"]  # prefixes, best clear day picked
+STRATA = [(-1, 0.05, 40), (0.05, 0.20, 40), (0.20, 0.50, 35), (0.50, 2, 35)]
+CHIP_DATES = ["2026-06-30", "2026-07-1", "2026-08-0", "2026-08-2"]  # prefixes, best clear day picked
 
 fields = gpd.read_file(PROC / "fields.gpkg")[["field_id", "NAME", "acres", "geometry"]].set_index("field_id")
-lab = s2_reference_labels(load_s2_long())
-pool = lab.join(fields[["NAME", "acres"]], how="inner").dropna(subset=["ndvi_max_julaug"])
+pred = pd.read_parquet(PROC / "field_predictions_v3.parquet")
+pool = pred[["p_unplanted_loco"]].dropna().join(fields[["NAME", "acres"]], how="inner").rename(columns={"p_unplanted_loco": "score"})
 rng = np.random.default_rng(SEED)
 rows = []
 for lo, hi, n in STRATA:
-    s = pool[(pool.ndvi_max_julaug >= lo) & (pool.ndvi_max_julaug < hi)]
+    s = pool[(pool.score >= lo) & (pool.score < hi)]
     pick = rng.choice(s.index.values, size=min(n, len(s)), replace=False)
     for fid in pick:
         rows.append({"field_id": int(fid), "stratum": f"{lo}-{hi}", "stratum_size": len(s), "n_sampled": min(n, len(s))})
@@ -82,7 +79,7 @@ geoms = fields.loc[sample.field_id].to_crs(32614)
 
 def chip(fid, d):
     g = geoms.loc[fid].geometry
-    xmin, ymin, xmax, ymax = g.buffer(250).bounds
+    xmin, ymin, xmax, ymax = g.buffer(500).bounds  # show neighbors for comparison
     size = max(xmax - xmin, ymax - ymin)
     cx, cy = (xmin + xmax) / 2, (ymin + ymax) / 2
     res = 10
@@ -100,10 +97,10 @@ def chip(fid, d):
     ax.plot(xs, ys, color="yellow", lw=1.2)
     ax.set_axis_off()
     ax.set_title(f"{d:%b %d}", fontsize=9)
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", bbox_inches="tight", pad_inches=0.02)
+    name = f"chips/{fid}_{d:%m%d}.png"
+    fig.savefig(OUT / name, format="png", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
-    return base64.b64encode(buf.getvalue()).decode()
+    return name
 
 
 jobs = [(int(f), d) for f in sample.field_id for d in chosen]
@@ -115,7 +112,7 @@ for (f, d), im in zip(jobs, imgs):
 
 cards = []
 for r in sample.itertuples():
-    imgs_html = "".join(f'<img src="data:image/png;base64,{b}">' for b in chips[r.field_id])
+    imgs_html = "".join(f'<img src="{b}" loading="lazy">' for b in chips[r.field_id])
     cards.append(f"""
 <div class="card" id="c{r.order}" data-fid="{r.field_id}">
   <div class="hdr">#{r.order} / {len(sample)} &nbsp; field {r.field_id} &nbsp; ({fields.loc[r.field_id, 'acres']:.0f} ac, {fields.loc[r.field_id, 'NAME']} Co.)</div>
@@ -136,9 +133,10 @@ body{{font-family:-apple-system,Segoe UI,sans-serif;margin:20px;background:#fafa
 .imgs img{{margin-right:4px}} .btns button{{margin-right:6px;padding:6px 10px;font-size:14px}}
 .cur{{margin-left:10px;font-weight:700}} #bar{{position:sticky;top:0;background:#fff;padding:8px;border-bottom:1px solid #ccc;z-index:9}}
 </style></head><body>
-<div id="bar"><b>Blind labeling</b>: is there a crop growing in the yellow outline this summer?
-Look across ALL dates. Corn/soy/wheat show uniform green (often with rows) by July. "Never planted" stays bare brown/black,
-patchy weeds, or standing water through July. Use <b>unsure</b> freely. Keys: P / N / U label the card in view.
+<div id="bar"><b>Blind labeling</b>: was a corn/soybean crop planted on time in the yellow outline?
+Compare it to the <b>neighboring fields</b> on each date. On-time crops are green like their neighbors by Jun 30 / mid-July.
+"Never planted" = bare, wet, or water when neighbors are green in late June/July (it may turn green later in August from a cover crop or weeds, which still counts as NOT planted).
+If only part of the field is behind, judge the majority. Use <b>unsure</b> freely. Keys: P / N / U label the card in view.
 &nbsp; <span id="prog"></span> &nbsp; <button onclick="exportLabels()">Export labels (JSON)</button></div>
 {''.join(cards)}
 <script>

@@ -1,0 +1,1528 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Blind field labeling</title>
+<style>
+body{font-family:-apple-system,Segoe UI,sans-serif;margin:20px;background:#fafafa}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;margin:12px 0}
+.card.done{border-color:#4a4} .hdr{font-weight:600;margin-bottom:6px}
+.imgs img{margin-right:4px} .btns button{margin-right:6px;padding:6px 10px;font-size:14px}
+.cur{margin-left:10px;font-weight:700} #bar{position:sticky;top:0;background:#fff;padding:8px;border-bottom:1px solid #ccc;z-index:9}
+</style></head><body>
+<div id="bar"><b>Blind labeling</b>: was a corn/soybean crop planted on time in the yellow outline?
+Compare it to the <b>neighboring fields</b> on each date. On-time crops are green like their neighbors by Jun 30 / mid-July.
+"Never planted" = bare, wet, or water when neighbors are green in late June/July (it may turn green later in August from a cover crop or weeds, which still counts as NOT planted).
+If only part of the field is behind, judge the majority. Use <b>unsure</b> freely. Keys: P / N / U label the card in view.
+&nbsp; <span id="prog"></span> &nbsp; <button onclick="exportLabels()">Export labels (JSON)</button></div>
+
+<div class="card" id="c1" data-fid="39046">
+  <div class="hdr">#1 / 150 &nbsp; field 39046 &nbsp; (128 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/39046_0630.png" loading="lazy"><img src="chips/39046_0718.png" loading="lazy"><img src="chips/39046_0807.png" loading="lazy"><img src="chips/39046_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(1,39046,'planted')">P = planted crop</button>
+    <button onclick="setLab(1,39046,'not_planted')">N = never planted</button>
+    <button onclick="setLab(1,39046,'unsure')">U = unsure</button>
+    <span class="cur" id="l1"></span>
+  </div>
+</div>
+<div class="card" id="c2" data-fid="54743">
+  <div class="hdr">#2 / 150 &nbsp; field 54743 &nbsp; (66 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/54743_0630.png" loading="lazy"><img src="chips/54743_0718.png" loading="lazy"><img src="chips/54743_0807.png" loading="lazy"><img src="chips/54743_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(2,54743,'planted')">P = planted crop</button>
+    <button onclick="setLab(2,54743,'not_planted')">N = never planted</button>
+    <button onclick="setLab(2,54743,'unsure')">U = unsure</button>
+    <span class="cur" id="l2"></span>
+  </div>
+</div>
+<div class="card" id="c3" data-fid="17974">
+  <div class="hdr">#3 / 150 &nbsp; field 17974 &nbsp; (198 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/17974_0630.png" loading="lazy"><img src="chips/17974_0718.png" loading="lazy"><img src="chips/17974_0807.png" loading="lazy"><img src="chips/17974_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(3,17974,'planted')">P = planted crop</button>
+    <button onclick="setLab(3,17974,'not_planted')">N = never planted</button>
+    <button onclick="setLab(3,17974,'unsure')">U = unsure</button>
+    <span class="cur" id="l3"></span>
+  </div>
+</div>
+<div class="card" id="c4" data-fid="17562">
+  <div class="hdr">#4 / 150 &nbsp; field 17562 &nbsp; (56 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/17562_0630.png" loading="lazy"><img src="chips/17562_0718.png" loading="lazy"><img src="chips/17562_0807.png" loading="lazy"><img src="chips/17562_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(4,17562,'planted')">P = planted crop</button>
+    <button onclick="setLab(4,17562,'not_planted')">N = never planted</button>
+    <button onclick="setLab(4,17562,'unsure')">U = unsure</button>
+    <span class="cur" id="l4"></span>
+  </div>
+</div>
+<div class="card" id="c5" data-fid="23661">
+  <div class="hdr">#5 / 150 &nbsp; field 23661 &nbsp; (17 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/23661_0630.png" loading="lazy"><img src="chips/23661_0718.png" loading="lazy"><img src="chips/23661_0807.png" loading="lazy"><img src="chips/23661_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(5,23661,'planted')">P = planted crop</button>
+    <button onclick="setLab(5,23661,'not_planted')">N = never planted</button>
+    <button onclick="setLab(5,23661,'unsure')">U = unsure</button>
+    <span class="cur" id="l5"></span>
+  </div>
+</div>
+<div class="card" id="c6" data-fid="34028">
+  <div class="hdr">#6 / 150 &nbsp; field 34028 &nbsp; (15 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/34028_0630.png" loading="lazy"><img src="chips/34028_0718.png" loading="lazy"><img src="chips/34028_0807.png" loading="lazy"><img src="chips/34028_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(6,34028,'planted')">P = planted crop</button>
+    <button onclick="setLab(6,34028,'not_planted')">N = never planted</button>
+    <button onclick="setLab(6,34028,'unsure')">U = unsure</button>
+    <span class="cur" id="l6"></span>
+  </div>
+</div>
+<div class="card" id="c7" data-fid="46386">
+  <div class="hdr">#7 / 150 &nbsp; field 46386 &nbsp; (69 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/46386_0630.png" loading="lazy"><img src="chips/46386_0718.png" loading="lazy"><img src="chips/46386_0807.png" loading="lazy"><img src="chips/46386_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(7,46386,'planted')">P = planted crop</button>
+    <button onclick="setLab(7,46386,'not_planted')">N = never planted</button>
+    <button onclick="setLab(7,46386,'unsure')">U = unsure</button>
+    <span class="cur" id="l7"></span>
+  </div>
+</div>
+<div class="card" id="c8" data-fid="31985">
+  <div class="hdr">#8 / 150 &nbsp; field 31985 &nbsp; (148 ac, Kidder Co.)</div>
+  <div class="imgs"><img src="chips/31985_0630.png" loading="lazy"><img src="chips/31985_0718.png" loading="lazy"><img src="chips/31985_0807.png" loading="lazy"><img src="chips/31985_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(8,31985,'planted')">P = planted crop</button>
+    <button onclick="setLab(8,31985,'not_planted')">N = never planted</button>
+    <button onclick="setLab(8,31985,'unsure')">U = unsure</button>
+    <span class="cur" id="l8"></span>
+  </div>
+</div>
+<div class="card" id="c9" data-fid="2166">
+  <div class="hdr">#9 / 150 &nbsp; field 2166 &nbsp; (16 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/2166_0630.png" loading="lazy"><img src="chips/2166_0718.png" loading="lazy"><img src="chips/2166_0807.png" loading="lazy"><img src="chips/2166_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(9,2166,'planted')">P = planted crop</button>
+    <button onclick="setLab(9,2166,'not_planted')">N = never planted</button>
+    <button onclick="setLab(9,2166,'unsure')">U = unsure</button>
+    <span class="cur" id="l9"></span>
+  </div>
+</div>
+<div class="card" id="c10" data-fid="78759">
+  <div class="hdr">#10 / 150 &nbsp; field 78759 &nbsp; (80 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/78759_0630.png" loading="lazy"><img src="chips/78759_0718.png" loading="lazy"><img src="chips/78759_0807.png" loading="lazy"><img src="chips/78759_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(10,78759,'planted')">P = planted crop</button>
+    <button onclick="setLab(10,78759,'not_planted')">N = never planted</button>
+    <button onclick="setLab(10,78759,'unsure')">U = unsure</button>
+    <span class="cur" id="l10"></span>
+  </div>
+</div>
+<div class="card" id="c11" data-fid="13351">
+  <div class="hdr">#11 / 150 &nbsp; field 13351 &nbsp; (68 ac, Campbell Co.)</div>
+  <div class="imgs"><img src="chips/13351_0630.png" loading="lazy"><img src="chips/13351_0718.png" loading="lazy"><img src="chips/13351_0807.png" loading="lazy"><img src="chips/13351_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(11,13351,'planted')">P = planted crop</button>
+    <button onclick="setLab(11,13351,'not_planted')">N = never planted</button>
+    <button onclick="setLab(11,13351,'unsure')">U = unsure</button>
+    <span class="cur" id="l11"></span>
+  </div>
+</div>
+<div class="card" id="c12" data-fid="19230">
+  <div class="hdr">#12 / 150 &nbsp; field 19230 &nbsp; (15 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/19230_0630.png" loading="lazy"><img src="chips/19230_0718.png" loading="lazy"><img src="chips/19230_0807.png" loading="lazy"><img src="chips/19230_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(12,19230,'planted')">P = planted crop</button>
+    <button onclick="setLab(12,19230,'not_planted')">N = never planted</button>
+    <button onclick="setLab(12,19230,'unsure')">U = unsure</button>
+    <span class="cur" id="l12"></span>
+  </div>
+</div>
+<div class="card" id="c13" data-fid="11844">
+  <div class="hdr">#13 / 150 &nbsp; field 11844 &nbsp; (29 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/11844_0630.png" loading="lazy"><img src="chips/11844_0718.png" loading="lazy"><img src="chips/11844_0807.png" loading="lazy"><img src="chips/11844_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(13,11844,'planted')">P = planted crop</button>
+    <button onclick="setLab(13,11844,'not_planted')">N = never planted</button>
+    <button onclick="setLab(13,11844,'unsure')">U = unsure</button>
+    <span class="cur" id="l13"></span>
+  </div>
+</div>
+<div class="card" id="c14" data-fid="44538">
+  <div class="hdr">#14 / 150 &nbsp; field 44538 &nbsp; (22 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/44538_0630.png" loading="lazy"><img src="chips/44538_0718.png" loading="lazy"><img src="chips/44538_0807.png" loading="lazy"><img src="chips/44538_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(14,44538,'planted')">P = planted crop</button>
+    <button onclick="setLab(14,44538,'not_planted')">N = never planted</button>
+    <button onclick="setLab(14,44538,'unsure')">U = unsure</button>
+    <span class="cur" id="l14"></span>
+  </div>
+</div>
+<div class="card" id="c15" data-fid="2240">
+  <div class="hdr">#15 / 150 &nbsp; field 2240 &nbsp; (44 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/2240_0630.png" loading="lazy"><img src="chips/2240_0718.png" loading="lazy"><img src="chips/2240_0807.png" loading="lazy"><img src="chips/2240_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(15,2240,'planted')">P = planted crop</button>
+    <button onclick="setLab(15,2240,'not_planted')">N = never planted</button>
+    <button onclick="setLab(15,2240,'unsure')">U = unsure</button>
+    <span class="cur" id="l15"></span>
+  </div>
+</div>
+<div class="card" id="c16" data-fid="68798">
+  <div class="hdr">#16 / 150 &nbsp; field 68798 &nbsp; (21 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/68798_0630.png" loading="lazy"><img src="chips/68798_0718.png" loading="lazy"><img src="chips/68798_0807.png" loading="lazy"><img src="chips/68798_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(16,68798,'planted')">P = planted crop</button>
+    <button onclick="setLab(16,68798,'not_planted')">N = never planted</button>
+    <button onclick="setLab(16,68798,'unsure')">U = unsure</button>
+    <span class="cur" id="l16"></span>
+  </div>
+</div>
+<div class="card" id="c17" data-fid="15018">
+  <div class="hdr">#17 / 150 &nbsp; field 15018 &nbsp; (472 ac, Emmons Co.)</div>
+  <div class="imgs"><img src="chips/15018_0630.png" loading="lazy"><img src="chips/15018_0718.png" loading="lazy"><img src="chips/15018_0807.png" loading="lazy"><img src="chips/15018_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(17,15018,'planted')">P = planted crop</button>
+    <button onclick="setLab(17,15018,'not_planted')">N = never planted</button>
+    <button onclick="setLab(17,15018,'unsure')">U = unsure</button>
+    <span class="cur" id="l17"></span>
+  </div>
+</div>
+<div class="card" id="c18" data-fid="71367">
+  <div class="hdr">#18 / 150 &nbsp; field 71367 &nbsp; (12 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/71367_0630.png" loading="lazy"><img src="chips/71367_0718.png" loading="lazy"><img src="chips/71367_0807.png" loading="lazy"><img src="chips/71367_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(18,71367,'planted')">P = planted crop</button>
+    <button onclick="setLab(18,71367,'not_planted')">N = never planted</button>
+    <button onclick="setLab(18,71367,'unsure')">U = unsure</button>
+    <span class="cur" id="l18"></span>
+  </div>
+</div>
+<div class="card" id="c19" data-fid="10060">
+  <div class="hdr">#19 / 150 &nbsp; field 10060 &nbsp; (34 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/10060_0630.png" loading="lazy"><img src="chips/10060_0718.png" loading="lazy"><img src="chips/10060_0807.png" loading="lazy"><img src="chips/10060_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(19,10060,'planted')">P = planted crop</button>
+    <button onclick="setLab(19,10060,'not_planted')">N = never planted</button>
+    <button onclick="setLab(19,10060,'unsure')">U = unsure</button>
+    <span class="cur" id="l19"></span>
+  </div>
+</div>
+<div class="card" id="c20" data-fid="76923">
+  <div class="hdr">#20 / 150 &nbsp; field 76923 &nbsp; (29 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/76923_0630.png" loading="lazy"><img src="chips/76923_0718.png" loading="lazy"><img src="chips/76923_0807.png" loading="lazy"><img src="chips/76923_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(20,76923,'planted')">P = planted crop</button>
+    <button onclick="setLab(20,76923,'not_planted')">N = never planted</button>
+    <button onclick="setLab(20,76923,'unsure')">U = unsure</button>
+    <span class="cur" id="l20"></span>
+  </div>
+</div>
+<div class="card" id="c21" data-fid="20647">
+  <div class="hdr">#21 / 150 &nbsp; field 20647 &nbsp; (115 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/20647_0630.png" loading="lazy"><img src="chips/20647_0718.png" loading="lazy"><img src="chips/20647_0807.png" loading="lazy"><img src="chips/20647_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(21,20647,'planted')">P = planted crop</button>
+    <button onclick="setLab(21,20647,'not_planted')">N = never planted</button>
+    <button onclick="setLab(21,20647,'unsure')">U = unsure</button>
+    <span class="cur" id="l21"></span>
+  </div>
+</div>
+<div class="card" id="c22" data-fid="61185">
+  <div class="hdr">#22 / 150 &nbsp; field 61185 &nbsp; (50 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/61185_0630.png" loading="lazy"><img src="chips/61185_0718.png" loading="lazy"><img src="chips/61185_0807.png" loading="lazy"><img src="chips/61185_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(22,61185,'planted')">P = planted crop</button>
+    <button onclick="setLab(22,61185,'not_planted')">N = never planted</button>
+    <button onclick="setLab(22,61185,'unsure')">U = unsure</button>
+    <span class="cur" id="l22"></span>
+  </div>
+</div>
+<div class="card" id="c23" data-fid="38675">
+  <div class="hdr">#23 / 150 &nbsp; field 38675 &nbsp; (12 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/38675_0630.png" loading="lazy"><img src="chips/38675_0718.png" loading="lazy"><img src="chips/38675_0807.png" loading="lazy"><img src="chips/38675_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(23,38675,'planted')">P = planted crop</button>
+    <button onclick="setLab(23,38675,'not_planted')">N = never planted</button>
+    <button onclick="setLab(23,38675,'unsure')">U = unsure</button>
+    <span class="cur" id="l23"></span>
+  </div>
+</div>
+<div class="card" id="c24" data-fid="51356">
+  <div class="hdr">#24 / 150 &nbsp; field 51356 &nbsp; (17 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/51356_0630.png" loading="lazy"><img src="chips/51356_0718.png" loading="lazy"><img src="chips/51356_0807.png" loading="lazy"><img src="chips/51356_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(24,51356,'planted')">P = planted crop</button>
+    <button onclick="setLab(24,51356,'not_planted')">N = never planted</button>
+    <button onclick="setLab(24,51356,'unsure')">U = unsure</button>
+    <span class="cur" id="l24"></span>
+  </div>
+</div>
+<div class="card" id="c25" data-fid="22329">
+  <div class="hdr">#25 / 150 &nbsp; field 22329 &nbsp; (73 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/22329_0630.png" loading="lazy"><img src="chips/22329_0718.png" loading="lazy"><img src="chips/22329_0807.png" loading="lazy"><img src="chips/22329_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(25,22329,'planted')">P = planted crop</button>
+    <button onclick="setLab(25,22329,'not_planted')">N = never planted</button>
+    <button onclick="setLab(25,22329,'unsure')">U = unsure</button>
+    <span class="cur" id="l25"></span>
+  </div>
+</div>
+<div class="card" id="c26" data-fid="11789">
+  <div class="hdr">#26 / 150 &nbsp; field 11789 &nbsp; (11 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/11789_0630.png" loading="lazy"><img src="chips/11789_0718.png" loading="lazy"><img src="chips/11789_0807.png" loading="lazy"><img src="chips/11789_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(26,11789,'planted')">P = planted crop</button>
+    <button onclick="setLab(26,11789,'not_planted')">N = never planted</button>
+    <button onclick="setLab(26,11789,'unsure')">U = unsure</button>
+    <span class="cur" id="l26"></span>
+  </div>
+</div>
+<div class="card" id="c27" data-fid="35649">
+  <div class="hdr">#27 / 150 &nbsp; field 35649 &nbsp; (21 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/35649_0630.png" loading="lazy"><img src="chips/35649_0718.png" loading="lazy"><img src="chips/35649_0807.png" loading="lazy"><img src="chips/35649_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(27,35649,'planted')">P = planted crop</button>
+    <button onclick="setLab(27,35649,'not_planted')">N = never planted</button>
+    <button onclick="setLab(27,35649,'unsure')">U = unsure</button>
+    <span class="cur" id="l27"></span>
+  </div>
+</div>
+<div class="card" id="c28" data-fid="26531">
+  <div class="hdr">#28 / 150 &nbsp; field 26531 &nbsp; (59 ac, Griggs Co.)</div>
+  <div class="imgs"><img src="chips/26531_0630.png" loading="lazy"><img src="chips/26531_0718.png" loading="lazy"><img src="chips/26531_0807.png" loading="lazy"><img src="chips/26531_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(28,26531,'planted')">P = planted crop</button>
+    <button onclick="setLab(28,26531,'not_planted')">N = never planted</button>
+    <button onclick="setLab(28,26531,'unsure')">U = unsure</button>
+    <span class="cur" id="l28"></span>
+  </div>
+</div>
+<div class="card" id="c29" data-fid="41741">
+  <div class="hdr">#29 / 150 &nbsp; field 41741 &nbsp; (108 ac, Emmons Co.)</div>
+  <div class="imgs"><img src="chips/41741_0630.png" loading="lazy"><img src="chips/41741_0718.png" loading="lazy"><img src="chips/41741_0807.png" loading="lazy"><img src="chips/41741_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(29,41741,'planted')">P = planted crop</button>
+    <button onclick="setLab(29,41741,'not_planted')">N = never planted</button>
+    <button onclick="setLab(29,41741,'unsure')">U = unsure</button>
+    <span class="cur" id="l29"></span>
+  </div>
+</div>
+<div class="card" id="c30" data-fid="14447">
+  <div class="hdr">#30 / 150 &nbsp; field 14447 &nbsp; (24 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/14447_0630.png" loading="lazy"><img src="chips/14447_0718.png" loading="lazy"><img src="chips/14447_0807.png" loading="lazy"><img src="chips/14447_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(30,14447,'planted')">P = planted crop</button>
+    <button onclick="setLab(30,14447,'not_planted')">N = never planted</button>
+    <button onclick="setLab(30,14447,'unsure')">U = unsure</button>
+    <span class="cur" id="l30"></span>
+  </div>
+</div>
+<div class="card" id="c31" data-fid="49450">
+  <div class="hdr">#31 / 150 &nbsp; field 49450 &nbsp; (36 ac, Kidder Co.)</div>
+  <div class="imgs"><img src="chips/49450_0630.png" loading="lazy"><img src="chips/49450_0718.png" loading="lazy"><img src="chips/49450_0807.png" loading="lazy"><img src="chips/49450_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(31,49450,'planted')">P = planted crop</button>
+    <button onclick="setLab(31,49450,'not_planted')">N = never planted</button>
+    <button onclick="setLab(31,49450,'unsure')">U = unsure</button>
+    <span class="cur" id="l31"></span>
+  </div>
+</div>
+<div class="card" id="c32" data-fid="25315">
+  <div class="hdr">#32 / 150 &nbsp; field 25315 &nbsp; (16 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/25315_0630.png" loading="lazy"><img src="chips/25315_0718.png" loading="lazy"><img src="chips/25315_0807.png" loading="lazy"><img src="chips/25315_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(32,25315,'planted')">P = planted crop</button>
+    <button onclick="setLab(32,25315,'not_planted')">N = never planted</button>
+    <button onclick="setLab(32,25315,'unsure')">U = unsure</button>
+    <span class="cur" id="l32"></span>
+  </div>
+</div>
+<div class="card" id="c33" data-fid="11697">
+  <div class="hdr">#33 / 150 &nbsp; field 11697 &nbsp; (141 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/11697_0630.png" loading="lazy"><img src="chips/11697_0718.png" loading="lazy"><img src="chips/11697_0807.png" loading="lazy"><img src="chips/11697_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(33,11697,'planted')">P = planted crop</button>
+    <button onclick="setLab(33,11697,'not_planted')">N = never planted</button>
+    <button onclick="setLab(33,11697,'unsure')">U = unsure</button>
+    <span class="cur" id="l33"></span>
+  </div>
+</div>
+<div class="card" id="c34" data-fid="3434">
+  <div class="hdr">#34 / 150 &nbsp; field 3434 &nbsp; (10 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/3434_0630.png" loading="lazy"><img src="chips/3434_0718.png" loading="lazy"><img src="chips/3434_0807.png" loading="lazy"><img src="chips/3434_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(34,3434,'planted')">P = planted crop</button>
+    <button onclick="setLab(34,3434,'not_planted')">N = never planted</button>
+    <button onclick="setLab(34,3434,'unsure')">U = unsure</button>
+    <span class="cur" id="l34"></span>
+  </div>
+</div>
+<div class="card" id="c35" data-fid="58950">
+  <div class="hdr">#35 / 150 &nbsp; field 58950 &nbsp; (15 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/58950_0630.png" loading="lazy"><img src="chips/58950_0718.png" loading="lazy"><img src="chips/58950_0807.png" loading="lazy"><img src="chips/58950_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(35,58950,'planted')">P = planted crop</button>
+    <button onclick="setLab(35,58950,'not_planted')">N = never planted</button>
+    <button onclick="setLab(35,58950,'unsure')">U = unsure</button>
+    <span class="cur" id="l35"></span>
+  </div>
+</div>
+<div class="card" id="c36" data-fid="21834">
+  <div class="hdr">#36 / 150 &nbsp; field 21834 &nbsp; (121 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/21834_0630.png" loading="lazy"><img src="chips/21834_0718.png" loading="lazy"><img src="chips/21834_0807.png" loading="lazy"><img src="chips/21834_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(36,21834,'planted')">P = planted crop</button>
+    <button onclick="setLab(36,21834,'not_planted')">N = never planted</button>
+    <button onclick="setLab(36,21834,'unsure')">U = unsure</button>
+    <span class="cur" id="l36"></span>
+  </div>
+</div>
+<div class="card" id="c37" data-fid="2243">
+  <div class="hdr">#37 / 150 &nbsp; field 2243 &nbsp; (88 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/2243_0630.png" loading="lazy"><img src="chips/2243_0718.png" loading="lazy"><img src="chips/2243_0807.png" loading="lazy"><img src="chips/2243_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(37,2243,'planted')">P = planted crop</button>
+    <button onclick="setLab(37,2243,'not_planted')">N = never planted</button>
+    <button onclick="setLab(37,2243,'unsure')">U = unsure</button>
+    <span class="cur" id="l37"></span>
+  </div>
+</div>
+<div class="card" id="c38" data-fid="67019">
+  <div class="hdr">#38 / 150 &nbsp; field 67019 &nbsp; (32 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/67019_0630.png" loading="lazy"><img src="chips/67019_0718.png" loading="lazy"><img src="chips/67019_0807.png" loading="lazy"><img src="chips/67019_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(38,67019,'planted')">P = planted crop</button>
+    <button onclick="setLab(38,67019,'not_planted')">N = never planted</button>
+    <button onclick="setLab(38,67019,'unsure')">U = unsure</button>
+    <span class="cur" id="l38"></span>
+  </div>
+</div>
+<div class="card" id="c39" data-fid="60570">
+  <div class="hdr">#39 / 150 &nbsp; field 60570 &nbsp; (78 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/60570_0630.png" loading="lazy"><img src="chips/60570_0718.png" loading="lazy"><img src="chips/60570_0807.png" loading="lazy"><img src="chips/60570_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(39,60570,'planted')">P = planted crop</button>
+    <button onclick="setLab(39,60570,'not_planted')">N = never planted</button>
+    <button onclick="setLab(39,60570,'unsure')">U = unsure</button>
+    <span class="cur" id="l39"></span>
+  </div>
+</div>
+<div class="card" id="c40" data-fid="18725">
+  <div class="hdr">#40 / 150 &nbsp; field 18725 &nbsp; (21 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/18725_0630.png" loading="lazy"><img src="chips/18725_0718.png" loading="lazy"><img src="chips/18725_0807.png" loading="lazy"><img src="chips/18725_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(40,18725,'planted')">P = planted crop</button>
+    <button onclick="setLab(40,18725,'not_planted')">N = never planted</button>
+    <button onclick="setLab(40,18725,'unsure')">U = unsure</button>
+    <span class="cur" id="l40"></span>
+  </div>
+</div>
+<div class="card" id="c41" data-fid="67018">
+  <div class="hdr">#41 / 150 &nbsp; field 67018 &nbsp; (12 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/67018_0630.png" loading="lazy"><img src="chips/67018_0718.png" loading="lazy"><img src="chips/67018_0807.png" loading="lazy"><img src="chips/67018_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(41,67018,'planted')">P = planted crop</button>
+    <button onclick="setLab(41,67018,'not_planted')">N = never planted</button>
+    <button onclick="setLab(41,67018,'unsure')">U = unsure</button>
+    <span class="cur" id="l41"></span>
+  </div>
+</div>
+<div class="card" id="c42" data-fid="2160">
+  <div class="hdr">#42 / 150 &nbsp; field 2160 &nbsp; (30 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/2160_0630.png" loading="lazy"><img src="chips/2160_0718.png" loading="lazy"><img src="chips/2160_0807.png" loading="lazy"><img src="chips/2160_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(42,2160,'planted')">P = planted crop</button>
+    <button onclick="setLab(42,2160,'not_planted')">N = never planted</button>
+    <button onclick="setLab(42,2160,'unsure')">U = unsure</button>
+    <span class="cur" id="l42"></span>
+  </div>
+</div>
+<div class="card" id="c43" data-fid="18020">
+  <div class="hdr">#43 / 150 &nbsp; field 18020 &nbsp; (24 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/18020_0630.png" loading="lazy"><img src="chips/18020_0718.png" loading="lazy"><img src="chips/18020_0807.png" loading="lazy"><img src="chips/18020_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(43,18020,'planted')">P = planted crop</button>
+    <button onclick="setLab(43,18020,'not_planted')">N = never planted</button>
+    <button onclick="setLab(43,18020,'unsure')">U = unsure</button>
+    <span class="cur" id="l43"></span>
+  </div>
+</div>
+<div class="card" id="c44" data-fid="81421">
+  <div class="hdr">#44 / 150 &nbsp; field 81421 &nbsp; (75 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/81421_0630.png" loading="lazy"><img src="chips/81421_0718.png" loading="lazy"><img src="chips/81421_0807.png" loading="lazy"><img src="chips/81421_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(44,81421,'planted')">P = planted crop</button>
+    <button onclick="setLab(44,81421,'not_planted')">N = never planted</button>
+    <button onclick="setLab(44,81421,'unsure')">U = unsure</button>
+    <span class="cur" id="l44"></span>
+  </div>
+</div>
+<div class="card" id="c45" data-fid="51974">
+  <div class="hdr">#45 / 150 &nbsp; field 51974 &nbsp; (54 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/51974_0630.png" loading="lazy"><img src="chips/51974_0718.png" loading="lazy"><img src="chips/51974_0807.png" loading="lazy"><img src="chips/51974_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(45,51974,'planted')">P = planted crop</button>
+    <button onclick="setLab(45,51974,'not_planted')">N = never planted</button>
+    <button onclick="setLab(45,51974,'unsure')">U = unsure</button>
+    <span class="cur" id="l45"></span>
+  </div>
+</div>
+<div class="card" id="c46" data-fid="81866">
+  <div class="hdr">#46 / 150 &nbsp; field 81866 &nbsp; (19 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/81866_0630.png" loading="lazy"><img src="chips/81866_0718.png" loading="lazy"><img src="chips/81866_0807.png" loading="lazy"><img src="chips/81866_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(46,81866,'planted')">P = planted crop</button>
+    <button onclick="setLab(46,81866,'not_planted')">N = never planted</button>
+    <button onclick="setLab(46,81866,'unsure')">U = unsure</button>
+    <span class="cur" id="l46"></span>
+  </div>
+</div>
+<div class="card" id="c47" data-fid="26953">
+  <div class="hdr">#47 / 150 &nbsp; field 26953 &nbsp; (82 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/26953_0630.png" loading="lazy"><img src="chips/26953_0718.png" loading="lazy"><img src="chips/26953_0807.png" loading="lazy"><img src="chips/26953_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(47,26953,'planted')">P = planted crop</button>
+    <button onclick="setLab(47,26953,'not_planted')">N = never planted</button>
+    <button onclick="setLab(47,26953,'unsure')">U = unsure</button>
+    <span class="cur" id="l47"></span>
+  </div>
+</div>
+<div class="card" id="c48" data-fid="32235">
+  <div class="hdr">#48 / 150 &nbsp; field 32235 &nbsp; (18 ac, Kidder Co.)</div>
+  <div class="imgs"><img src="chips/32235_0630.png" loading="lazy"><img src="chips/32235_0718.png" loading="lazy"><img src="chips/32235_0807.png" loading="lazy"><img src="chips/32235_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(48,32235,'planted')">P = planted crop</button>
+    <button onclick="setLab(48,32235,'not_planted')">N = never planted</button>
+    <button onclick="setLab(48,32235,'unsure')">U = unsure</button>
+    <span class="cur" id="l48"></span>
+  </div>
+</div>
+<div class="card" id="c49" data-fid="72428">
+  <div class="hdr">#49 / 150 &nbsp; field 72428 &nbsp; (28 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/72428_0630.png" loading="lazy"><img src="chips/72428_0718.png" loading="lazy"><img src="chips/72428_0807.png" loading="lazy"><img src="chips/72428_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(49,72428,'planted')">P = planted crop</button>
+    <button onclick="setLab(49,72428,'not_planted')">N = never planted</button>
+    <button onclick="setLab(49,72428,'unsure')">U = unsure</button>
+    <span class="cur" id="l49"></span>
+  </div>
+</div>
+<div class="card" id="c50" data-fid="78543">
+  <div class="hdr">#50 / 150 &nbsp; field 78543 &nbsp; (12 ac, McIntosh Co.)</div>
+  <div class="imgs"><img src="chips/78543_0630.png" loading="lazy"><img src="chips/78543_0718.png" loading="lazy"><img src="chips/78543_0807.png" loading="lazy"><img src="chips/78543_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(50,78543,'planted')">P = planted crop</button>
+    <button onclick="setLab(50,78543,'not_planted')">N = never planted</button>
+    <button onclick="setLab(50,78543,'unsure')">U = unsure</button>
+    <span class="cur" id="l50"></span>
+  </div>
+</div>
+<div class="card" id="c51" data-fid="67305">
+  <div class="hdr">#51 / 150 &nbsp; field 67305 &nbsp; (16 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/67305_0630.png" loading="lazy"><img src="chips/67305_0718.png" loading="lazy"><img src="chips/67305_0807.png" loading="lazy"><img src="chips/67305_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(51,67305,'planted')">P = planted crop</button>
+    <button onclick="setLab(51,67305,'not_planted')">N = never planted</button>
+    <button onclick="setLab(51,67305,'unsure')">U = unsure</button>
+    <span class="cur" id="l51"></span>
+  </div>
+</div>
+<div class="card" id="c52" data-fid="60532">
+  <div class="hdr">#52 / 150 &nbsp; field 60532 &nbsp; (15 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/60532_0630.png" loading="lazy"><img src="chips/60532_0718.png" loading="lazy"><img src="chips/60532_0807.png" loading="lazy"><img src="chips/60532_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(52,60532,'planted')">P = planted crop</button>
+    <button onclick="setLab(52,60532,'not_planted')">N = never planted</button>
+    <button onclick="setLab(52,60532,'unsure')">U = unsure</button>
+    <span class="cur" id="l52"></span>
+  </div>
+</div>
+<div class="card" id="c53" data-fid="8704">
+  <div class="hdr">#53 / 150 &nbsp; field 8704 &nbsp; (24 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/8704_0630.png" loading="lazy"><img src="chips/8704_0718.png" loading="lazy"><img src="chips/8704_0807.png" loading="lazy"><img src="chips/8704_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(53,8704,'planted')">P = planted crop</button>
+    <button onclick="setLab(53,8704,'not_planted')">N = never planted</button>
+    <button onclick="setLab(53,8704,'unsure')">U = unsure</button>
+    <span class="cur" id="l53"></span>
+  </div>
+</div>
+<div class="card" id="c54" data-fid="21935">
+  <div class="hdr">#54 / 150 &nbsp; field 21935 &nbsp; (12 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/21935_0630.png" loading="lazy"><img src="chips/21935_0718.png" loading="lazy"><img src="chips/21935_0807.png" loading="lazy"><img src="chips/21935_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(54,21935,'planted')">P = planted crop</button>
+    <button onclick="setLab(54,21935,'not_planted')">N = never planted</button>
+    <button onclick="setLab(54,21935,'unsure')">U = unsure</button>
+    <span class="cur" id="l54"></span>
+  </div>
+</div>
+<div class="card" id="c55" data-fid="34715">
+  <div class="hdr">#55 / 150 &nbsp; field 34715 &nbsp; (133 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/34715_0630.png" loading="lazy"><img src="chips/34715_0718.png" loading="lazy"><img src="chips/34715_0807.png" loading="lazy"><img src="chips/34715_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(55,34715,'planted')">P = planted crop</button>
+    <button onclick="setLab(55,34715,'not_planted')">N = never planted</button>
+    <button onclick="setLab(55,34715,'unsure')">U = unsure</button>
+    <span class="cur" id="l55"></span>
+  </div>
+</div>
+<div class="card" id="c56" data-fid="77243">
+  <div class="hdr">#56 / 150 &nbsp; field 77243 &nbsp; (47 ac, McIntosh Co.)</div>
+  <div class="imgs"><img src="chips/77243_0630.png" loading="lazy"><img src="chips/77243_0718.png" loading="lazy"><img src="chips/77243_0807.png" loading="lazy"><img src="chips/77243_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(56,77243,'planted')">P = planted crop</button>
+    <button onclick="setLab(56,77243,'not_planted')">N = never planted</button>
+    <button onclick="setLab(56,77243,'unsure')">U = unsure</button>
+    <span class="cur" id="l56"></span>
+  </div>
+</div>
+<div class="card" id="c57" data-fid="14607">
+  <div class="hdr">#57 / 150 &nbsp; field 14607 &nbsp; (28 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/14607_0630.png" loading="lazy"><img src="chips/14607_0718.png" loading="lazy"><img src="chips/14607_0807.png" loading="lazy"><img src="chips/14607_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(57,14607,'planted')">P = planted crop</button>
+    <button onclick="setLab(57,14607,'not_planted')">N = never planted</button>
+    <button onclick="setLab(57,14607,'unsure')">U = unsure</button>
+    <span class="cur" id="l57"></span>
+  </div>
+</div>
+<div class="card" id="c58" data-fid="55388">
+  <div class="hdr">#58 / 150 &nbsp; field 55388 &nbsp; (15 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/55388_0630.png" loading="lazy"><img src="chips/55388_0718.png" loading="lazy"><img src="chips/55388_0807.png" loading="lazy"><img src="chips/55388_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(58,55388,'planted')">P = planted crop</button>
+    <button onclick="setLab(58,55388,'not_planted')">N = never planted</button>
+    <button onclick="setLab(58,55388,'unsure')">U = unsure</button>
+    <span class="cur" id="l58"></span>
+  </div>
+</div>
+<div class="card" id="c59" data-fid="14132">
+  <div class="hdr">#59 / 150 &nbsp; field 14132 &nbsp; (10 ac, Campbell Co.)</div>
+  <div class="imgs"><img src="chips/14132_0630.png" loading="lazy"><img src="chips/14132_0718.png" loading="lazy"><img src="chips/14132_0807.png" loading="lazy"><img src="chips/14132_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(59,14132,'planted')">P = planted crop</button>
+    <button onclick="setLab(59,14132,'not_planted')">N = never planted</button>
+    <button onclick="setLab(59,14132,'unsure')">U = unsure</button>
+    <span class="cur" id="l59"></span>
+  </div>
+</div>
+<div class="card" id="c60" data-fid="52400">
+  <div class="hdr">#60 / 150 &nbsp; field 52400 &nbsp; (19 ac, Kidder Co.)</div>
+  <div class="imgs"><img src="chips/52400_0630.png" loading="lazy"><img src="chips/52400_0718.png" loading="lazy"><img src="chips/52400_0807.png" loading="lazy"><img src="chips/52400_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(60,52400,'planted')">P = planted crop</button>
+    <button onclick="setLab(60,52400,'not_planted')">N = never planted</button>
+    <button onclick="setLab(60,52400,'unsure')">U = unsure</button>
+    <span class="cur" id="l60"></span>
+  </div>
+</div>
+<div class="card" id="c61" data-fid="74332">
+  <div class="hdr">#61 / 150 &nbsp; field 74332 &nbsp; (19 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/74332_0630.png" loading="lazy"><img src="chips/74332_0718.png" loading="lazy"><img src="chips/74332_0807.png" loading="lazy"><img src="chips/74332_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(61,74332,'planted')">P = planted crop</button>
+    <button onclick="setLab(61,74332,'not_planted')">N = never planted</button>
+    <button onclick="setLab(61,74332,'unsure')">U = unsure</button>
+    <span class="cur" id="l61"></span>
+  </div>
+</div>
+<div class="card" id="c62" data-fid="35984">
+  <div class="hdr">#62 / 150 &nbsp; field 35984 &nbsp; (44 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/35984_0630.png" loading="lazy"><img src="chips/35984_0718.png" loading="lazy"><img src="chips/35984_0807.png" loading="lazy"><img src="chips/35984_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(62,35984,'planted')">P = planted crop</button>
+    <button onclick="setLab(62,35984,'not_planted')">N = never planted</button>
+    <button onclick="setLab(62,35984,'unsure')">U = unsure</button>
+    <span class="cur" id="l62"></span>
+  </div>
+</div>
+<div class="card" id="c63" data-fid="5962">
+  <div class="hdr">#63 / 150 &nbsp; field 5962 &nbsp; (11 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/5962_0630.png" loading="lazy"><img src="chips/5962_0718.png" loading="lazy"><img src="chips/5962_0807.png" loading="lazy"><img src="chips/5962_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(63,5962,'planted')">P = planted crop</button>
+    <button onclick="setLab(63,5962,'not_planted')">N = never planted</button>
+    <button onclick="setLab(63,5962,'unsure')">U = unsure</button>
+    <span class="cur" id="l63"></span>
+  </div>
+</div>
+<div class="card" id="c64" data-fid="57837">
+  <div class="hdr">#64 / 150 &nbsp; field 57837 &nbsp; (81 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/57837_0630.png" loading="lazy"><img src="chips/57837_0718.png" loading="lazy"><img src="chips/57837_0807.png" loading="lazy"><img src="chips/57837_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(64,57837,'planted')">P = planted crop</button>
+    <button onclick="setLab(64,57837,'not_planted')">N = never planted</button>
+    <button onclick="setLab(64,57837,'unsure')">U = unsure</button>
+    <span class="cur" id="l64"></span>
+  </div>
+</div>
+<div class="card" id="c65" data-fid="59868">
+  <div class="hdr">#65 / 150 &nbsp; field 59868 &nbsp; (19 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/59868_0630.png" loading="lazy"><img src="chips/59868_0718.png" loading="lazy"><img src="chips/59868_0807.png" loading="lazy"><img src="chips/59868_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(65,59868,'planted')">P = planted crop</button>
+    <button onclick="setLab(65,59868,'not_planted')">N = never planted</button>
+    <button onclick="setLab(65,59868,'unsure')">U = unsure</button>
+    <span class="cur" id="l65"></span>
+  </div>
+</div>
+<div class="card" id="c66" data-fid="25183">
+  <div class="hdr">#66 / 150 &nbsp; field 25183 &nbsp; (223 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/25183_0630.png" loading="lazy"><img src="chips/25183_0718.png" loading="lazy"><img src="chips/25183_0807.png" loading="lazy"><img src="chips/25183_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(66,25183,'planted')">P = planted crop</button>
+    <button onclick="setLab(66,25183,'not_planted')">N = never planted</button>
+    <button onclick="setLab(66,25183,'unsure')">U = unsure</button>
+    <span class="cur" id="l66"></span>
+  </div>
+</div>
+<div class="card" id="c67" data-fid="11816">
+  <div class="hdr">#67 / 150 &nbsp; field 11816 &nbsp; (18 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/11816_0630.png" loading="lazy"><img src="chips/11816_0718.png" loading="lazy"><img src="chips/11816_0807.png" loading="lazy"><img src="chips/11816_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(67,11816,'planted')">P = planted crop</button>
+    <button onclick="setLab(67,11816,'not_planted')">N = never planted</button>
+    <button onclick="setLab(67,11816,'unsure')">U = unsure</button>
+    <span class="cur" id="l67"></span>
+  </div>
+</div>
+<div class="card" id="c68" data-fid="52347">
+  <div class="hdr">#68 / 150 &nbsp; field 52347 &nbsp; (184 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/52347_0630.png" loading="lazy"><img src="chips/52347_0718.png" loading="lazy"><img src="chips/52347_0807.png" loading="lazy"><img src="chips/52347_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(68,52347,'planted')">P = planted crop</button>
+    <button onclick="setLab(68,52347,'not_planted')">N = never planted</button>
+    <button onclick="setLab(68,52347,'unsure')">U = unsure</button>
+    <span class="cur" id="l68"></span>
+  </div>
+</div>
+<div class="card" id="c69" data-fid="64642">
+  <div class="hdr">#69 / 150 &nbsp; field 64642 &nbsp; (24 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/64642_0630.png" loading="lazy"><img src="chips/64642_0718.png" loading="lazy"><img src="chips/64642_0807.png" loading="lazy"><img src="chips/64642_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(69,64642,'planted')">P = planted crop</button>
+    <button onclick="setLab(69,64642,'not_planted')">N = never planted</button>
+    <button onclick="setLab(69,64642,'unsure')">U = unsure</button>
+    <span class="cur" id="l69"></span>
+  </div>
+</div>
+<div class="card" id="c70" data-fid="7089">
+  <div class="hdr">#70 / 150 &nbsp; field 7089 &nbsp; (254 ac, Griggs Co.)</div>
+  <div class="imgs"><img src="chips/7089_0630.png" loading="lazy"><img src="chips/7089_0718.png" loading="lazy"><img src="chips/7089_0807.png" loading="lazy"><img src="chips/7089_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(70,7089,'planted')">P = planted crop</button>
+    <button onclick="setLab(70,7089,'not_planted')">N = never planted</button>
+    <button onclick="setLab(70,7089,'unsure')">U = unsure</button>
+    <span class="cur" id="l70"></span>
+  </div>
+</div>
+<div class="card" id="c71" data-fid="45129">
+  <div class="hdr">#71 / 150 &nbsp; field 45129 &nbsp; (16 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/45129_0630.png" loading="lazy"><img src="chips/45129_0718.png" loading="lazy"><img src="chips/45129_0807.png" loading="lazy"><img src="chips/45129_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(71,45129,'planted')">P = planted crop</button>
+    <button onclick="setLab(71,45129,'not_planted')">N = never planted</button>
+    <button onclick="setLab(71,45129,'unsure')">U = unsure</button>
+    <span class="cur" id="l71"></span>
+  </div>
+</div>
+<div class="card" id="c72" data-fid="63297">
+  <div class="hdr">#72 / 150 &nbsp; field 63297 &nbsp; (12 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/63297_0630.png" loading="lazy"><img src="chips/63297_0718.png" loading="lazy"><img src="chips/63297_0807.png" loading="lazy"><img src="chips/63297_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(72,63297,'planted')">P = planted crop</button>
+    <button onclick="setLab(72,63297,'not_planted')">N = never planted</button>
+    <button onclick="setLab(72,63297,'unsure')">U = unsure</button>
+    <span class="cur" id="l72"></span>
+  </div>
+</div>
+<div class="card" id="c73" data-fid="78912">
+  <div class="hdr">#73 / 150 &nbsp; field 78912 &nbsp; (16 ac, Campbell Co.)</div>
+  <div class="imgs"><img src="chips/78912_0630.png" loading="lazy"><img src="chips/78912_0718.png" loading="lazy"><img src="chips/78912_0807.png" loading="lazy"><img src="chips/78912_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(73,78912,'planted')">P = planted crop</button>
+    <button onclick="setLab(73,78912,'not_planted')">N = never planted</button>
+    <button onclick="setLab(73,78912,'unsure')">U = unsure</button>
+    <span class="cur" id="l73"></span>
+  </div>
+</div>
+<div class="card" id="c74" data-fid="18845">
+  <div class="hdr">#74 / 150 &nbsp; field 18845 &nbsp; (11 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/18845_0630.png" loading="lazy"><img src="chips/18845_0718.png" loading="lazy"><img src="chips/18845_0807.png" loading="lazy"><img src="chips/18845_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(74,18845,'planted')">P = planted crop</button>
+    <button onclick="setLab(74,18845,'not_planted')">N = never planted</button>
+    <button onclick="setLab(74,18845,'unsure')">U = unsure</button>
+    <span class="cur" id="l74"></span>
+  </div>
+</div>
+<div class="card" id="c75" data-fid="51349">
+  <div class="hdr">#75 / 150 &nbsp; field 51349 &nbsp; (41 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/51349_0630.png" loading="lazy"><img src="chips/51349_0718.png" loading="lazy"><img src="chips/51349_0807.png" loading="lazy"><img src="chips/51349_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(75,51349,'planted')">P = planted crop</button>
+    <button onclick="setLab(75,51349,'not_planted')">N = never planted</button>
+    <button onclick="setLab(75,51349,'unsure')">U = unsure</button>
+    <span class="cur" id="l75"></span>
+  </div>
+</div>
+<div class="card" id="c76" data-fid="62752">
+  <div class="hdr">#76 / 150 &nbsp; field 62752 &nbsp; (29 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/62752_0630.png" loading="lazy"><img src="chips/62752_0718.png" loading="lazy"><img src="chips/62752_0807.png" loading="lazy"><img src="chips/62752_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(76,62752,'planted')">P = planted crop</button>
+    <button onclick="setLab(76,62752,'not_planted')">N = never planted</button>
+    <button onclick="setLab(76,62752,'unsure')">U = unsure</button>
+    <span class="cur" id="l76"></span>
+  </div>
+</div>
+<div class="card" id="c77" data-fid="20814">
+  <div class="hdr">#77 / 150 &nbsp; field 20814 &nbsp; (198 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/20814_0630.png" loading="lazy"><img src="chips/20814_0718.png" loading="lazy"><img src="chips/20814_0807.png" loading="lazy"><img src="chips/20814_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(77,20814,'planted')">P = planted crop</button>
+    <button onclick="setLab(77,20814,'not_planted')">N = never planted</button>
+    <button onclick="setLab(77,20814,'unsure')">U = unsure</button>
+    <span class="cur" id="l77"></span>
+  </div>
+</div>
+<div class="card" id="c78" data-fid="22579">
+  <div class="hdr">#78 / 150 &nbsp; field 22579 &nbsp; (114 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/22579_0630.png" loading="lazy"><img src="chips/22579_0718.png" loading="lazy"><img src="chips/22579_0807.png" loading="lazy"><img src="chips/22579_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(78,22579,'planted')">P = planted crop</button>
+    <button onclick="setLab(78,22579,'not_planted')">N = never planted</button>
+    <button onclick="setLab(78,22579,'unsure')">U = unsure</button>
+    <span class="cur" id="l78"></span>
+  </div>
+</div>
+<div class="card" id="c79" data-fid="77290">
+  <div class="hdr">#79 / 150 &nbsp; field 77290 &nbsp; (31 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/77290_0630.png" loading="lazy"><img src="chips/77290_0718.png" loading="lazy"><img src="chips/77290_0807.png" loading="lazy"><img src="chips/77290_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(79,77290,'planted')">P = planted crop</button>
+    <button onclick="setLab(79,77290,'not_planted')">N = never planted</button>
+    <button onclick="setLab(79,77290,'unsure')">U = unsure</button>
+    <span class="cur" id="l79"></span>
+  </div>
+</div>
+<div class="card" id="c80" data-fid="20749">
+  <div class="hdr">#80 / 150 &nbsp; field 20749 &nbsp; (200 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/20749_0630.png" loading="lazy"><img src="chips/20749_0718.png" loading="lazy"><img src="chips/20749_0807.png" loading="lazy"><img src="chips/20749_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(80,20749,'planted')">P = planted crop</button>
+    <button onclick="setLab(80,20749,'not_planted')">N = never planted</button>
+    <button onclick="setLab(80,20749,'unsure')">U = unsure</button>
+    <span class="cur" id="l80"></span>
+  </div>
+</div>
+<div class="card" id="c81" data-fid="55393">
+  <div class="hdr">#81 / 150 &nbsp; field 55393 &nbsp; (86 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/55393_0630.png" loading="lazy"><img src="chips/55393_0718.png" loading="lazy"><img src="chips/55393_0807.png" loading="lazy"><img src="chips/55393_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(81,55393,'planted')">P = planted crop</button>
+    <button onclick="setLab(81,55393,'not_planted')">N = never planted</button>
+    <button onclick="setLab(81,55393,'unsure')">U = unsure</button>
+    <span class="cur" id="l81"></span>
+  </div>
+</div>
+<div class="card" id="c82" data-fid="52786">
+  <div class="hdr">#82 / 150 &nbsp; field 52786 &nbsp; (162 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/52786_0630.png" loading="lazy"><img src="chips/52786_0718.png" loading="lazy"><img src="chips/52786_0807.png" loading="lazy"><img src="chips/52786_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(82,52786,'planted')">P = planted crop</button>
+    <button onclick="setLab(82,52786,'not_planted')">N = never planted</button>
+    <button onclick="setLab(82,52786,'unsure')">U = unsure</button>
+    <span class="cur" id="l82"></span>
+  </div>
+</div>
+<div class="card" id="c83" data-fid="59636">
+  <div class="hdr">#83 / 150 &nbsp; field 59636 &nbsp; (18 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/59636_0630.png" loading="lazy"><img src="chips/59636_0718.png" loading="lazy"><img src="chips/59636_0807.png" loading="lazy"><img src="chips/59636_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(83,59636,'planted')">P = planted crop</button>
+    <button onclick="setLab(83,59636,'not_planted')">N = never planted</button>
+    <button onclick="setLab(83,59636,'unsure')">U = unsure</button>
+    <span class="cur" id="l83"></span>
+  </div>
+</div>
+<div class="card" id="c84" data-fid="55987">
+  <div class="hdr">#84 / 150 &nbsp; field 55987 &nbsp; (35 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/55987_0630.png" loading="lazy"><img src="chips/55987_0718.png" loading="lazy"><img src="chips/55987_0807.png" loading="lazy"><img src="chips/55987_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(84,55987,'planted')">P = planted crop</button>
+    <button onclick="setLab(84,55987,'not_planted')">N = never planted</button>
+    <button onclick="setLab(84,55987,'unsure')">U = unsure</button>
+    <span class="cur" id="l84"></span>
+  </div>
+</div>
+<div class="card" id="c85" data-fid="82596">
+  <div class="hdr">#85 / 150 &nbsp; field 82596 &nbsp; (12 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/82596_0630.png" loading="lazy"><img src="chips/82596_0718.png" loading="lazy"><img src="chips/82596_0807.png" loading="lazy"><img src="chips/82596_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(85,82596,'planted')">P = planted crop</button>
+    <button onclick="setLab(85,82596,'not_planted')">N = never planted</button>
+    <button onclick="setLab(85,82596,'unsure')">U = unsure</button>
+    <span class="cur" id="l85"></span>
+  </div>
+</div>
+<div class="card" id="c86" data-fid="26806">
+  <div class="hdr">#86 / 150 &nbsp; field 26806 &nbsp; (52 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/26806_0630.png" loading="lazy"><img src="chips/26806_0718.png" loading="lazy"><img src="chips/26806_0807.png" loading="lazy"><img src="chips/26806_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(86,26806,'planted')">P = planted crop</button>
+    <button onclick="setLab(86,26806,'not_planted')">N = never planted</button>
+    <button onclick="setLab(86,26806,'unsure')">U = unsure</button>
+    <span class="cur" id="l86"></span>
+  </div>
+</div>
+<div class="card" id="c87" data-fid="59049">
+  <div class="hdr">#87 / 150 &nbsp; field 59049 &nbsp; (16 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/59049_0630.png" loading="lazy"><img src="chips/59049_0718.png" loading="lazy"><img src="chips/59049_0807.png" loading="lazy"><img src="chips/59049_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(87,59049,'planted')">P = planted crop</button>
+    <button onclick="setLab(87,59049,'not_planted')">N = never planted</button>
+    <button onclick="setLab(87,59049,'unsure')">U = unsure</button>
+    <span class="cur" id="l87"></span>
+  </div>
+</div>
+<div class="card" id="c88" data-fid="54078">
+  <div class="hdr">#88 / 150 &nbsp; field 54078 &nbsp; (44 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/54078_0630.png" loading="lazy"><img src="chips/54078_0718.png" loading="lazy"><img src="chips/54078_0807.png" loading="lazy"><img src="chips/54078_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(88,54078,'planted')">P = planted crop</button>
+    <button onclick="setLab(88,54078,'not_planted')">N = never planted</button>
+    <button onclick="setLab(88,54078,'unsure')">U = unsure</button>
+    <span class="cur" id="l88"></span>
+  </div>
+</div>
+<div class="card" id="c89" data-fid="53269">
+  <div class="hdr">#89 / 150 &nbsp; field 53269 &nbsp; (34 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/53269_0630.png" loading="lazy"><img src="chips/53269_0718.png" loading="lazy"><img src="chips/53269_0807.png" loading="lazy"><img src="chips/53269_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(89,53269,'planted')">P = planted crop</button>
+    <button onclick="setLab(89,53269,'not_planted')">N = never planted</button>
+    <button onclick="setLab(89,53269,'unsure')">U = unsure</button>
+    <span class="cur" id="l89"></span>
+  </div>
+</div>
+<div class="card" id="c90" data-fid="75244">
+  <div class="hdr">#90 / 150 &nbsp; field 75244 &nbsp; (19 ac, McIntosh Co.)</div>
+  <div class="imgs"><img src="chips/75244_0630.png" loading="lazy"><img src="chips/75244_0718.png" loading="lazy"><img src="chips/75244_0807.png" loading="lazy"><img src="chips/75244_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(90,75244,'planted')">P = planted crop</button>
+    <button onclick="setLab(90,75244,'not_planted')">N = never planted</button>
+    <button onclick="setLab(90,75244,'unsure')">U = unsure</button>
+    <span class="cur" id="l90"></span>
+  </div>
+</div>
+<div class="card" id="c91" data-fid="53610">
+  <div class="hdr">#91 / 150 &nbsp; field 53610 &nbsp; (12 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/53610_0630.png" loading="lazy"><img src="chips/53610_0718.png" loading="lazy"><img src="chips/53610_0807.png" loading="lazy"><img src="chips/53610_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(91,53610,'planted')">P = planted crop</button>
+    <button onclick="setLab(91,53610,'not_planted')">N = never planted</button>
+    <button onclick="setLab(91,53610,'unsure')">U = unsure</button>
+    <span class="cur" id="l91"></span>
+  </div>
+</div>
+<div class="card" id="c92" data-fid="61753">
+  <div class="hdr">#92 / 150 &nbsp; field 61753 &nbsp; (26 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/61753_0630.png" loading="lazy"><img src="chips/61753_0718.png" loading="lazy"><img src="chips/61753_0807.png" loading="lazy"><img src="chips/61753_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(92,61753,'planted')">P = planted crop</button>
+    <button onclick="setLab(92,61753,'not_planted')">N = never planted</button>
+    <button onclick="setLab(92,61753,'unsure')">U = unsure</button>
+    <span class="cur" id="l92"></span>
+  </div>
+</div>
+<div class="card" id="c93" data-fid="80911">
+  <div class="hdr">#93 / 150 &nbsp; field 80911 &nbsp; (77 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/80911_0630.png" loading="lazy"><img src="chips/80911_0718.png" loading="lazy"><img src="chips/80911_0807.png" loading="lazy"><img src="chips/80911_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(93,80911,'planted')">P = planted crop</button>
+    <button onclick="setLab(93,80911,'not_planted')">N = never planted</button>
+    <button onclick="setLab(93,80911,'unsure')">U = unsure</button>
+    <span class="cur" id="l93"></span>
+  </div>
+</div>
+<div class="card" id="c94" data-fid="44580">
+  <div class="hdr">#94 / 150 &nbsp; field 44580 &nbsp; (88 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/44580_0630.png" loading="lazy"><img src="chips/44580_0718.png" loading="lazy"><img src="chips/44580_0807.png" loading="lazy"><img src="chips/44580_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(94,44580,'planted')">P = planted crop</button>
+    <button onclick="setLab(94,44580,'not_planted')">N = never planted</button>
+    <button onclick="setLab(94,44580,'unsure')">U = unsure</button>
+    <span class="cur" id="l94"></span>
+  </div>
+</div>
+<div class="card" id="c95" data-fid="17434">
+  <div class="hdr">#95 / 150 &nbsp; field 17434 &nbsp; (11 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/17434_0630.png" loading="lazy"><img src="chips/17434_0718.png" loading="lazy"><img src="chips/17434_0807.png" loading="lazy"><img src="chips/17434_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(95,17434,'planted')">P = planted crop</button>
+    <button onclick="setLab(95,17434,'not_planted')">N = never planted</button>
+    <button onclick="setLab(95,17434,'unsure')">U = unsure</button>
+    <span class="cur" id="l95"></span>
+  </div>
+</div>
+<div class="card" id="c96" data-fid="56617">
+  <div class="hdr">#96 / 150 &nbsp; field 56617 &nbsp; (76 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/56617_0630.png" loading="lazy"><img src="chips/56617_0718.png" loading="lazy"><img src="chips/56617_0807.png" loading="lazy"><img src="chips/56617_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(96,56617,'planted')">P = planted crop</button>
+    <button onclick="setLab(96,56617,'not_planted')">N = never planted</button>
+    <button onclick="setLab(96,56617,'unsure')">U = unsure</button>
+    <span class="cur" id="l96"></span>
+  </div>
+</div>
+<div class="card" id="c97" data-fid="69101">
+  <div class="hdr">#97 / 150 &nbsp; field 69101 &nbsp; (24 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/69101_0630.png" loading="lazy"><img src="chips/69101_0718.png" loading="lazy"><img src="chips/69101_0807.png" loading="lazy"><img src="chips/69101_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(97,69101,'planted')">P = planted crop</button>
+    <button onclick="setLab(97,69101,'not_planted')">N = never planted</button>
+    <button onclick="setLab(97,69101,'unsure')">U = unsure</button>
+    <span class="cur" id="l97"></span>
+  </div>
+</div>
+<div class="card" id="c98" data-fid="63040">
+  <div class="hdr">#98 / 150 &nbsp; field 63040 &nbsp; (27 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/63040_0630.png" loading="lazy"><img src="chips/63040_0718.png" loading="lazy"><img src="chips/63040_0807.png" loading="lazy"><img src="chips/63040_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(98,63040,'planted')">P = planted crop</button>
+    <button onclick="setLab(98,63040,'not_planted')">N = never planted</button>
+    <button onclick="setLab(98,63040,'unsure')">U = unsure</button>
+    <span class="cur" id="l98"></span>
+  </div>
+</div>
+<div class="card" id="c99" data-fid="76761">
+  <div class="hdr">#99 / 150 &nbsp; field 76761 &nbsp; (11 ac, McIntosh Co.)</div>
+  <div class="imgs"><img src="chips/76761_0630.png" loading="lazy"><img src="chips/76761_0718.png" loading="lazy"><img src="chips/76761_0807.png" loading="lazy"><img src="chips/76761_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(99,76761,'planted')">P = planted crop</button>
+    <button onclick="setLab(99,76761,'not_planted')">N = never planted</button>
+    <button onclick="setLab(99,76761,'unsure')">U = unsure</button>
+    <span class="cur" id="l99"></span>
+  </div>
+</div>
+<div class="card" id="c100" data-fid="35287">
+  <div class="hdr">#100 / 150 &nbsp; field 35287 &nbsp; (66 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/35287_0630.png" loading="lazy"><img src="chips/35287_0718.png" loading="lazy"><img src="chips/35287_0807.png" loading="lazy"><img src="chips/35287_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(100,35287,'planted')">P = planted crop</button>
+    <button onclick="setLab(100,35287,'not_planted')">N = never planted</button>
+    <button onclick="setLab(100,35287,'unsure')">U = unsure</button>
+    <span class="cur" id="l100"></span>
+  </div>
+</div>
+<div class="card" id="c101" data-fid="3924">
+  <div class="hdr">#101 / 150 &nbsp; field 3924 &nbsp; (61 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/3924_0630.png" loading="lazy"><img src="chips/3924_0718.png" loading="lazy"><img src="chips/3924_0807.png" loading="lazy"><img src="chips/3924_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(101,3924,'planted')">P = planted crop</button>
+    <button onclick="setLab(101,3924,'not_planted')">N = never planted</button>
+    <button onclick="setLab(101,3924,'unsure')">U = unsure</button>
+    <span class="cur" id="l101"></span>
+  </div>
+</div>
+<div class="card" id="c102" data-fid="2316">
+  <div class="hdr">#102 / 150 &nbsp; field 2316 &nbsp; (75 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/2316_0630.png" loading="lazy"><img src="chips/2316_0718.png" loading="lazy"><img src="chips/2316_0807.png" loading="lazy"><img src="chips/2316_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(102,2316,'planted')">P = planted crop</button>
+    <button onclick="setLab(102,2316,'not_planted')">N = never planted</button>
+    <button onclick="setLab(102,2316,'unsure')">U = unsure</button>
+    <span class="cur" id="l102"></span>
+  </div>
+</div>
+<div class="card" id="c103" data-fid="31406">
+  <div class="hdr">#103 / 150 &nbsp; field 31406 &nbsp; (18 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/31406_0630.png" loading="lazy"><img src="chips/31406_0718.png" loading="lazy"><img src="chips/31406_0807.png" loading="lazy"><img src="chips/31406_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(103,31406,'planted')">P = planted crop</button>
+    <button onclick="setLab(103,31406,'not_planted')">N = never planted</button>
+    <button onclick="setLab(103,31406,'unsure')">U = unsure</button>
+    <span class="cur" id="l103"></span>
+  </div>
+</div>
+<div class="card" id="c104" data-fid="68328">
+  <div class="hdr">#104 / 150 &nbsp; field 68328 &nbsp; (72 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/68328_0630.png" loading="lazy"><img src="chips/68328_0718.png" loading="lazy"><img src="chips/68328_0807.png" loading="lazy"><img src="chips/68328_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(104,68328,'planted')">P = planted crop</button>
+    <button onclick="setLab(104,68328,'not_planted')">N = never planted</button>
+    <button onclick="setLab(104,68328,'unsure')">U = unsure</button>
+    <span class="cur" id="l104"></span>
+  </div>
+</div>
+<div class="card" id="c105" data-fid="26014">
+  <div class="hdr">#105 / 150 &nbsp; field 26014 &nbsp; (205 ac, Griggs Co.)</div>
+  <div class="imgs"><img src="chips/26014_0630.png" loading="lazy"><img src="chips/26014_0718.png" loading="lazy"><img src="chips/26014_0807.png" loading="lazy"><img src="chips/26014_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(105,26014,'planted')">P = planted crop</button>
+    <button onclick="setLab(105,26014,'not_planted')">N = never planted</button>
+    <button onclick="setLab(105,26014,'unsure')">U = unsure</button>
+    <span class="cur" id="l105"></span>
+  </div>
+</div>
+<div class="card" id="c106" data-fid="62990">
+  <div class="hdr">#106 / 150 &nbsp; field 62990 &nbsp; (15 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/62990_0630.png" loading="lazy"><img src="chips/62990_0718.png" loading="lazy"><img src="chips/62990_0807.png" loading="lazy"><img src="chips/62990_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(106,62990,'planted')">P = planted crop</button>
+    <button onclick="setLab(106,62990,'not_planted')">N = never planted</button>
+    <button onclick="setLab(106,62990,'unsure')">U = unsure</button>
+    <span class="cur" id="l106"></span>
+  </div>
+</div>
+<div class="card" id="c107" data-fid="52132">
+  <div class="hdr">#107 / 150 &nbsp; field 52132 &nbsp; (19 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/52132_0630.png" loading="lazy"><img src="chips/52132_0718.png" loading="lazy"><img src="chips/52132_0807.png" loading="lazy"><img src="chips/52132_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(107,52132,'planted')">P = planted crop</button>
+    <button onclick="setLab(107,52132,'not_planted')">N = never planted</button>
+    <button onclick="setLab(107,52132,'unsure')">U = unsure</button>
+    <span class="cur" id="l107"></span>
+  </div>
+</div>
+<div class="card" id="c108" data-fid="21394">
+  <div class="hdr">#108 / 150 &nbsp; field 21394 &nbsp; (27 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/21394_0630.png" loading="lazy"><img src="chips/21394_0718.png" loading="lazy"><img src="chips/21394_0807.png" loading="lazy"><img src="chips/21394_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(108,21394,'planted')">P = planted crop</button>
+    <button onclick="setLab(108,21394,'not_planted')">N = never planted</button>
+    <button onclick="setLab(108,21394,'unsure')">U = unsure</button>
+    <span class="cur" id="l108"></span>
+  </div>
+</div>
+<div class="card" id="c109" data-fid="43181">
+  <div class="hdr">#109 / 150 &nbsp; field 43181 &nbsp; (10 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/43181_0630.png" loading="lazy"><img src="chips/43181_0718.png" loading="lazy"><img src="chips/43181_0807.png" loading="lazy"><img src="chips/43181_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(109,43181,'planted')">P = planted crop</button>
+    <button onclick="setLab(109,43181,'not_planted')">N = never planted</button>
+    <button onclick="setLab(109,43181,'unsure')">U = unsure</button>
+    <span class="cur" id="l109"></span>
+  </div>
+</div>
+<div class="card" id="c110" data-fid="2954">
+  <div class="hdr">#110 / 150 &nbsp; field 2954 &nbsp; (31 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/2954_0630.png" loading="lazy"><img src="chips/2954_0718.png" loading="lazy"><img src="chips/2954_0807.png" loading="lazy"><img src="chips/2954_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(110,2954,'planted')">P = planted crop</button>
+    <button onclick="setLab(110,2954,'not_planted')">N = never planted</button>
+    <button onclick="setLab(110,2954,'unsure')">U = unsure</button>
+    <span class="cur" id="l110"></span>
+  </div>
+</div>
+<div class="card" id="c111" data-fid="17348">
+  <div class="hdr">#111 / 150 &nbsp; field 17348 &nbsp; (11 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/17348_0630.png" loading="lazy"><img src="chips/17348_0718.png" loading="lazy"><img src="chips/17348_0807.png" loading="lazy"><img src="chips/17348_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(111,17348,'planted')">P = planted crop</button>
+    <button onclick="setLab(111,17348,'not_planted')">N = never planted</button>
+    <button onclick="setLab(111,17348,'unsure')">U = unsure</button>
+    <span class="cur" id="l111"></span>
+  </div>
+</div>
+<div class="card" id="c112" data-fid="53672">
+  <div class="hdr">#112 / 150 &nbsp; field 53672 &nbsp; (13 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/53672_0630.png" loading="lazy"><img src="chips/53672_0718.png" loading="lazy"><img src="chips/53672_0807.png" loading="lazy"><img src="chips/53672_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(112,53672,'planted')">P = planted crop</button>
+    <button onclick="setLab(112,53672,'not_planted')">N = never planted</button>
+    <button onclick="setLab(112,53672,'unsure')">U = unsure</button>
+    <span class="cur" id="l112"></span>
+  </div>
+</div>
+<div class="card" id="c113" data-fid="14703">
+  <div class="hdr">#113 / 150 &nbsp; field 14703 &nbsp; (67 ac, Emmons Co.)</div>
+  <div class="imgs"><img src="chips/14703_0630.png" loading="lazy"><img src="chips/14703_0718.png" loading="lazy"><img src="chips/14703_0807.png" loading="lazy"><img src="chips/14703_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(113,14703,'planted')">P = planted crop</button>
+    <button onclick="setLab(113,14703,'not_planted')">N = never planted</button>
+    <button onclick="setLab(113,14703,'unsure')">U = unsure</button>
+    <span class="cur" id="l113"></span>
+  </div>
+</div>
+<div class="card" id="c114" data-fid="68637">
+  <div class="hdr">#114 / 150 &nbsp; field 68637 &nbsp; (141 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/68637_0630.png" loading="lazy"><img src="chips/68637_0718.png" loading="lazy"><img src="chips/68637_0807.png" loading="lazy"><img src="chips/68637_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(114,68637,'planted')">P = planted crop</button>
+    <button onclick="setLab(114,68637,'not_planted')">N = never planted</button>
+    <button onclick="setLab(114,68637,'unsure')">U = unsure</button>
+    <span class="cur" id="l114"></span>
+  </div>
+</div>
+<div class="card" id="c115" data-fid="56802">
+  <div class="hdr">#115 / 150 &nbsp; field 56802 &nbsp; (182 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/56802_0630.png" loading="lazy"><img src="chips/56802_0718.png" loading="lazy"><img src="chips/56802_0807.png" loading="lazy"><img src="chips/56802_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(115,56802,'planted')">P = planted crop</button>
+    <button onclick="setLab(115,56802,'not_planted')">N = never planted</button>
+    <button onclick="setLab(115,56802,'unsure')">U = unsure</button>
+    <span class="cur" id="l115"></span>
+  </div>
+</div>
+<div class="card" id="c116" data-fid="42076">
+  <div class="hdr">#116 / 150 &nbsp; field 42076 &nbsp; (14 ac, Emmons Co.)</div>
+  <div class="imgs"><img src="chips/42076_0630.png" loading="lazy"><img src="chips/42076_0718.png" loading="lazy"><img src="chips/42076_0807.png" loading="lazy"><img src="chips/42076_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(116,42076,'planted')">P = planted crop</button>
+    <button onclick="setLab(116,42076,'not_planted')">N = never planted</button>
+    <button onclick="setLab(116,42076,'unsure')">U = unsure</button>
+    <span class="cur" id="l116"></span>
+  </div>
+</div>
+<div class="card" id="c117" data-fid="72873">
+  <div class="hdr">#117 / 150 &nbsp; field 72873 &nbsp; (30 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/72873_0630.png" loading="lazy"><img src="chips/72873_0718.png" loading="lazy"><img src="chips/72873_0807.png" loading="lazy"><img src="chips/72873_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(117,72873,'planted')">P = planted crop</button>
+    <button onclick="setLab(117,72873,'not_planted')">N = never planted</button>
+    <button onclick="setLab(117,72873,'unsure')">U = unsure</button>
+    <span class="cur" id="l117"></span>
+  </div>
+</div>
+<div class="card" id="c118" data-fid="44768">
+  <div class="hdr">#118 / 150 &nbsp; field 44768 &nbsp; (143 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/44768_0630.png" loading="lazy"><img src="chips/44768_0718.png" loading="lazy"><img src="chips/44768_0807.png" loading="lazy"><img src="chips/44768_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(118,44768,'planted')">P = planted crop</button>
+    <button onclick="setLab(118,44768,'not_planted')">N = never planted</button>
+    <button onclick="setLab(118,44768,'unsure')">U = unsure</button>
+    <span class="cur" id="l118"></span>
+  </div>
+</div>
+<div class="card" id="c119" data-fid="23020">
+  <div class="hdr">#119 / 150 &nbsp; field 23020 &nbsp; (34 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/23020_0630.png" loading="lazy"><img src="chips/23020_0718.png" loading="lazy"><img src="chips/23020_0807.png" loading="lazy"><img src="chips/23020_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(119,23020,'planted')">P = planted crop</button>
+    <button onclick="setLab(119,23020,'not_planted')">N = never planted</button>
+    <button onclick="setLab(119,23020,'unsure')">U = unsure</button>
+    <span class="cur" id="l119"></span>
+  </div>
+</div>
+<div class="card" id="c120" data-fid="51797">
+  <div class="hdr">#120 / 150 &nbsp; field 51797 &nbsp; (40 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/51797_0630.png" loading="lazy"><img src="chips/51797_0718.png" loading="lazy"><img src="chips/51797_0807.png" loading="lazy"><img src="chips/51797_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(120,51797,'planted')">P = planted crop</button>
+    <button onclick="setLab(120,51797,'not_planted')">N = never planted</button>
+    <button onclick="setLab(120,51797,'unsure')">U = unsure</button>
+    <span class="cur" id="l120"></span>
+  </div>
+</div>
+<div class="card" id="c121" data-fid="21345">
+  <div class="hdr">#121 / 150 &nbsp; field 21345 &nbsp; (155 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/21345_0630.png" loading="lazy"><img src="chips/21345_0718.png" loading="lazy"><img src="chips/21345_0807.png" loading="lazy"><img src="chips/21345_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(121,21345,'planted')">P = planted crop</button>
+    <button onclick="setLab(121,21345,'not_planted')">N = never planted</button>
+    <button onclick="setLab(121,21345,'unsure')">U = unsure</button>
+    <span class="cur" id="l121"></span>
+  </div>
+</div>
+<div class="card" id="c122" data-fid="80098">
+  <div class="hdr">#122 / 150 &nbsp; field 80098 &nbsp; (12 ac, McPherson Co.)</div>
+  <div class="imgs"><img src="chips/80098_0630.png" loading="lazy"><img src="chips/80098_0718.png" loading="lazy"><img src="chips/80098_0807.png" loading="lazy"><img src="chips/80098_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(122,80098,'planted')">P = planted crop</button>
+    <button onclick="setLab(122,80098,'not_planted')">N = never planted</button>
+    <button onclick="setLab(122,80098,'unsure')">U = unsure</button>
+    <span class="cur" id="l122"></span>
+  </div>
+</div>
+<div class="card" id="c123" data-fid="43713">
+  <div class="hdr">#123 / 150 &nbsp; field 43713 &nbsp; (41 ac, Barnes Co.)</div>
+  <div class="imgs"><img src="chips/43713_0630.png" loading="lazy"><img src="chips/43713_0718.png" loading="lazy"><img src="chips/43713_0807.png" loading="lazy"><img src="chips/43713_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(123,43713,'planted')">P = planted crop</button>
+    <button onclick="setLab(123,43713,'not_planted')">N = never planted</button>
+    <button onclick="setLab(123,43713,'unsure')">U = unsure</button>
+    <span class="cur" id="l123"></span>
+  </div>
+</div>
+<div class="card" id="c124" data-fid="78733">
+  <div class="hdr">#124 / 150 &nbsp; field 78733 &nbsp; (173 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/78733_0630.png" loading="lazy"><img src="chips/78733_0718.png" loading="lazy"><img src="chips/78733_0807.png" loading="lazy"><img src="chips/78733_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(124,78733,'planted')">P = planted crop</button>
+    <button onclick="setLab(124,78733,'not_planted')">N = never planted</button>
+    <button onclick="setLab(124,78733,'unsure')">U = unsure</button>
+    <span class="cur" id="l124"></span>
+  </div>
+</div>
+<div class="card" id="c125" data-fid="23578">
+  <div class="hdr">#125 / 150 &nbsp; field 23578 &nbsp; (16 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/23578_0630.png" loading="lazy"><img src="chips/23578_0718.png" loading="lazy"><img src="chips/23578_0807.png" loading="lazy"><img src="chips/23578_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(125,23578,'planted')">P = planted crop</button>
+    <button onclick="setLab(125,23578,'not_planted')">N = never planted</button>
+    <button onclick="setLab(125,23578,'unsure')">U = unsure</button>
+    <span class="cur" id="l125"></span>
+  </div>
+</div>
+<div class="card" id="c126" data-fid="34806">
+  <div class="hdr">#126 / 150 &nbsp; field 34806 &nbsp; (41 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/34806_0630.png" loading="lazy"><img src="chips/34806_0718.png" loading="lazy"><img src="chips/34806_0807.png" loading="lazy"><img src="chips/34806_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(126,34806,'planted')">P = planted crop</button>
+    <button onclick="setLab(126,34806,'not_planted')">N = never planted</button>
+    <button onclick="setLab(126,34806,'unsure')">U = unsure</button>
+    <span class="cur" id="l126"></span>
+  </div>
+</div>
+<div class="card" id="c127" data-fid="20440">
+  <div class="hdr">#127 / 150 &nbsp; field 20440 &nbsp; (44 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/20440_0630.png" loading="lazy"><img src="chips/20440_0718.png" loading="lazy"><img src="chips/20440_0807.png" loading="lazy"><img src="chips/20440_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(127,20440,'planted')">P = planted crop</button>
+    <button onclick="setLab(127,20440,'not_planted')">N = never planted</button>
+    <button onclick="setLab(127,20440,'unsure')">U = unsure</button>
+    <span class="cur" id="l127"></span>
+  </div>
+</div>
+<div class="card" id="c128" data-fid="22240">
+  <div class="hdr">#128 / 150 &nbsp; field 22240 &nbsp; (32 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/22240_0630.png" loading="lazy"><img src="chips/22240_0718.png" loading="lazy"><img src="chips/22240_0807.png" loading="lazy"><img src="chips/22240_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(128,22240,'planted')">P = planted crop</button>
+    <button onclick="setLab(128,22240,'not_planted')">N = never planted</button>
+    <button onclick="setLab(128,22240,'unsure')">U = unsure</button>
+    <span class="cur" id="l128"></span>
+  </div>
+</div>
+<div class="card" id="c129" data-fid="34129">
+  <div class="hdr">#129 / 150 &nbsp; field 34129 &nbsp; (103 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/34129_0630.png" loading="lazy"><img src="chips/34129_0718.png" loading="lazy"><img src="chips/34129_0807.png" loading="lazy"><img src="chips/34129_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(129,34129,'planted')">P = planted crop</button>
+    <button onclick="setLab(129,34129,'not_planted')">N = never planted</button>
+    <button onclick="setLab(129,34129,'unsure')">U = unsure</button>
+    <span class="cur" id="l129"></span>
+  </div>
+</div>
+<div class="card" id="c130" data-fid="65289">
+  <div class="hdr">#130 / 150 &nbsp; field 65289 &nbsp; (48 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/65289_0630.png" loading="lazy"><img src="chips/65289_0718.png" loading="lazy"><img src="chips/65289_0807.png" loading="lazy"><img src="chips/65289_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(130,65289,'planted')">P = planted crop</button>
+    <button onclick="setLab(130,65289,'not_planted')">N = never planted</button>
+    <button onclick="setLab(130,65289,'unsure')">U = unsure</button>
+    <span class="cur" id="l130"></span>
+  </div>
+</div>
+<div class="card" id="c131" data-fid="57471">
+  <div class="hdr">#131 / 150 &nbsp; field 57471 &nbsp; (22 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/57471_0630.png" loading="lazy"><img src="chips/57471_0718.png" loading="lazy"><img src="chips/57471_0807.png" loading="lazy"><img src="chips/57471_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(131,57471,'planted')">P = planted crop</button>
+    <button onclick="setLab(131,57471,'not_planted')">N = never planted</button>
+    <button onclick="setLab(131,57471,'unsure')">U = unsure</button>
+    <span class="cur" id="l131"></span>
+  </div>
+</div>
+<div class="card" id="c132" data-fid="75849">
+  <div class="hdr">#132 / 150 &nbsp; field 75849 &nbsp; (287 ac, McIntosh Co.)</div>
+  <div class="imgs"><img src="chips/75849_0630.png" loading="lazy"><img src="chips/75849_0718.png" loading="lazy"><img src="chips/75849_0807.png" loading="lazy"><img src="chips/75849_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(132,75849,'planted')">P = planted crop</button>
+    <button onclick="setLab(132,75849,'not_planted')">N = never planted</button>
+    <button onclick="setLab(132,75849,'unsure')">U = unsure</button>
+    <span class="cur" id="l132"></span>
+  </div>
+</div>
+<div class="card" id="c133" data-fid="2632">
+  <div class="hdr">#133 / 150 &nbsp; field 2632 &nbsp; (14 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/2632_0630.png" loading="lazy"><img src="chips/2632_0718.png" loading="lazy"><img src="chips/2632_0807.png" loading="lazy"><img src="chips/2632_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(133,2632,'planted')">P = planted crop</button>
+    <button onclick="setLab(133,2632,'not_planted')">N = never planted</button>
+    <button onclick="setLab(133,2632,'unsure')">U = unsure</button>
+    <span class="cur" id="l133"></span>
+  </div>
+</div>
+<div class="card" id="c134" data-fid="65715">
+  <div class="hdr">#134 / 150 &nbsp; field 65715 &nbsp; (36 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/65715_0630.png" loading="lazy"><img src="chips/65715_0718.png" loading="lazy"><img src="chips/65715_0807.png" loading="lazy"><img src="chips/65715_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(134,65715,'planted')">P = planted crop</button>
+    <button onclick="setLab(134,65715,'not_planted')">N = never planted</button>
+    <button onclick="setLab(134,65715,'unsure')">U = unsure</button>
+    <span class="cur" id="l134"></span>
+  </div>
+</div>
+<div class="card" id="c135" data-fid="55450">
+  <div class="hdr">#135 / 150 &nbsp; field 55450 &nbsp; (23 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/55450_0630.png" loading="lazy"><img src="chips/55450_0718.png" loading="lazy"><img src="chips/55450_0807.png" loading="lazy"><img src="chips/55450_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(135,55450,'planted')">P = planted crop</button>
+    <button onclick="setLab(135,55450,'not_planted')">N = never planted</button>
+    <button onclick="setLab(135,55450,'unsure')">U = unsure</button>
+    <span class="cur" id="l135"></span>
+  </div>
+</div>
+<div class="card" id="c136" data-fid="58028">
+  <div class="hdr">#136 / 150 &nbsp; field 58028 &nbsp; (32 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/58028_0630.png" loading="lazy"><img src="chips/58028_0718.png" loading="lazy"><img src="chips/58028_0807.png" loading="lazy"><img src="chips/58028_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(136,58028,'planted')">P = planted crop</button>
+    <button onclick="setLab(136,58028,'not_planted')">N = never planted</button>
+    <button onclick="setLab(136,58028,'unsure')">U = unsure</button>
+    <span class="cur" id="l136"></span>
+  </div>
+</div>
+<div class="card" id="c137" data-fid="21167">
+  <div class="hdr">#137 / 150 &nbsp; field 21167 &nbsp; (13 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/21167_0630.png" loading="lazy"><img src="chips/21167_0718.png" loading="lazy"><img src="chips/21167_0807.png" loading="lazy"><img src="chips/21167_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(137,21167,'planted')">P = planted crop</button>
+    <button onclick="setLab(137,21167,'not_planted')">N = never planted</button>
+    <button onclick="setLab(137,21167,'unsure')">U = unsure</button>
+    <span class="cur" id="l137"></span>
+  </div>
+</div>
+<div class="card" id="c138" data-fid="62124">
+  <div class="hdr">#138 / 150 &nbsp; field 62124 &nbsp; (22 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/62124_0630.png" loading="lazy"><img src="chips/62124_0718.png" loading="lazy"><img src="chips/62124_0807.png" loading="lazy"><img src="chips/62124_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(138,62124,'planted')">P = planted crop</button>
+    <button onclick="setLab(138,62124,'not_planted')">N = never planted</button>
+    <button onclick="setLab(138,62124,'unsure')">U = unsure</button>
+    <span class="cur" id="l138"></span>
+  </div>
+</div>
+<div class="card" id="c139" data-fid="22259">
+  <div class="hdr">#139 / 150 &nbsp; field 22259 &nbsp; (14 ac, Dickey Co.)</div>
+  <div class="imgs"><img src="chips/22259_0630.png" loading="lazy"><img src="chips/22259_0718.png" loading="lazy"><img src="chips/22259_0807.png" loading="lazy"><img src="chips/22259_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(139,22259,'planted')">P = planted crop</button>
+    <button onclick="setLab(139,22259,'not_planted')">N = never planted</button>
+    <button onclick="setLab(139,22259,'unsure')">U = unsure</button>
+    <span class="cur" id="l139"></span>
+  </div>
+</div>
+<div class="card" id="c140" data-fid="15438">
+  <div class="hdr">#140 / 150 &nbsp; field 15438 &nbsp; (23 ac, Emmons Co.)</div>
+  <div class="imgs"><img src="chips/15438_0630.png" loading="lazy"><img src="chips/15438_0718.png" loading="lazy"><img src="chips/15438_0807.png" loading="lazy"><img src="chips/15438_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(140,15438,'planted')">P = planted crop</button>
+    <button onclick="setLab(140,15438,'not_planted')">N = never planted</button>
+    <button onclick="setLab(140,15438,'unsure')">U = unsure</button>
+    <span class="cur" id="l140"></span>
+  </div>
+</div>
+<div class="card" id="c141" data-fid="12126">
+  <div class="hdr">#141 / 150 &nbsp; field 12126 &nbsp; (18 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/12126_0630.png" loading="lazy"><img src="chips/12126_0718.png" loading="lazy"><img src="chips/12126_0807.png" loading="lazy"><img src="chips/12126_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(141,12126,'planted')">P = planted crop</button>
+    <button onclick="setLab(141,12126,'not_planted')">N = never planted</button>
+    <button onclick="setLab(141,12126,'unsure')">U = unsure</button>
+    <span class="cur" id="l141"></span>
+  </div>
+</div>
+<div class="card" id="c142" data-fid="15904">
+  <div class="hdr">#142 / 150 &nbsp; field 15904 &nbsp; (25 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/15904_0630.png" loading="lazy"><img src="chips/15904_0718.png" loading="lazy"><img src="chips/15904_0807.png" loading="lazy"><img src="chips/15904_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(142,15904,'planted')">P = planted crop</button>
+    <button onclick="setLab(142,15904,'not_planted')">N = never planted</button>
+    <button onclick="setLab(142,15904,'unsure')">U = unsure</button>
+    <span class="cur" id="l142"></span>
+  </div>
+</div>
+<div class="card" id="c143" data-fid="54306">
+  <div class="hdr">#143 / 150 &nbsp; field 54306 &nbsp; (26 ac, Sargent Co.)</div>
+  <div class="imgs"><img src="chips/54306_0630.png" loading="lazy"><img src="chips/54306_0718.png" loading="lazy"><img src="chips/54306_0807.png" loading="lazy"><img src="chips/54306_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(143,54306,'planted')">P = planted crop</button>
+    <button onclick="setLab(143,54306,'not_planted')">N = never planted</button>
+    <button onclick="setLab(143,54306,'unsure')">U = unsure</button>
+    <span class="cur" id="l143"></span>
+  </div>
+</div>
+<div class="card" id="c144" data-fid="42734">
+  <div class="hdr">#144 / 150 &nbsp; field 42734 &nbsp; (17 ac, Campbell Co.)</div>
+  <div class="imgs"><img src="chips/42734_0630.png" loading="lazy"><img src="chips/42734_0718.png" loading="lazy"><img src="chips/42734_0807.png" loading="lazy"><img src="chips/42734_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(144,42734,'planted')">P = planted crop</button>
+    <button onclick="setLab(144,42734,'not_planted')">N = never planted</button>
+    <button onclick="setLab(144,42734,'unsure')">U = unsure</button>
+    <span class="cur" id="l144"></span>
+  </div>
+</div>
+<div class="card" id="c145" data-fid="48712">
+  <div class="hdr">#145 / 150 &nbsp; field 48712 &nbsp; (16 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/48712_0630.png" loading="lazy"><img src="chips/48712_0718.png" loading="lazy"><img src="chips/48712_0807.png" loading="lazy"><img src="chips/48712_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(145,48712,'planted')">P = planted crop</button>
+    <button onclick="setLab(145,48712,'not_planted')">N = never planted</button>
+    <button onclick="setLab(145,48712,'unsure')">U = unsure</button>
+    <span class="cur" id="l145"></span>
+  </div>
+</div>
+<div class="card" id="c146" data-fid="63205">
+  <div class="hdr">#146 / 150 &nbsp; field 63205 &nbsp; (40 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/63205_0630.png" loading="lazy"><img src="chips/63205_0718.png" loading="lazy"><img src="chips/63205_0807.png" loading="lazy"><img src="chips/63205_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(146,63205,'planted')">P = planted crop</button>
+    <button onclick="setLab(146,63205,'not_planted')">N = never planted</button>
+    <button onclick="setLab(146,63205,'unsure')">U = unsure</button>
+    <span class="cur" id="l146"></span>
+  </div>
+</div>
+<div class="card" id="c147" data-fid="62733">
+  <div class="hdr">#147 / 150 &nbsp; field 62733 &nbsp; (25 ac, LaMoure Co.)</div>
+  <div class="imgs"><img src="chips/62733_0630.png" loading="lazy"><img src="chips/62733_0718.png" loading="lazy"><img src="chips/62733_0807.png" loading="lazy"><img src="chips/62733_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(147,62733,'planted')">P = planted crop</button>
+    <button onclick="setLab(147,62733,'not_planted')">N = never planted</button>
+    <button onclick="setLab(147,62733,'unsure')">U = unsure</button>
+    <span class="cur" id="l147"></span>
+  </div>
+</div>
+<div class="card" id="c148" data-fid="70794">
+  <div class="hdr">#148 / 150 &nbsp; field 70794 &nbsp; (32 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/70794_0630.png" loading="lazy"><img src="chips/70794_0718.png" loading="lazy"><img src="chips/70794_0807.png" loading="lazy"><img src="chips/70794_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(148,70794,'planted')">P = planted crop</button>
+    <button onclick="setLab(148,70794,'not_planted')">N = never planted</button>
+    <button onclick="setLab(148,70794,'unsure')">U = unsure</button>
+    <span class="cur" id="l148"></span>
+  </div>
+</div>
+<div class="card" id="c149" data-fid="560">
+  <div class="hdr">#149 / 150 &nbsp; field 560 &nbsp; (117 ac, Logan Co.)</div>
+  <div class="imgs"><img src="chips/560_0630.png" loading="lazy"><img src="chips/560_0718.png" loading="lazy"><img src="chips/560_0807.png" loading="lazy"><img src="chips/560_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(149,560,'planted')">P = planted crop</button>
+    <button onclick="setLab(149,560,'not_planted')">N = never planted</button>
+    <button onclick="setLab(149,560,'unsure')">U = unsure</button>
+    <span class="cur" id="l149"></span>
+  </div>
+</div>
+<div class="card" id="c150" data-fid="70266">
+  <div class="hdr">#150 / 150 &nbsp; field 70266 &nbsp; (168 ac, Stutsman Co.)</div>
+  <div class="imgs"><img src="chips/70266_0630.png" loading="lazy"><img src="chips/70266_0718.png" loading="lazy"><img src="chips/70266_0807.png" loading="lazy"><img src="chips/70266_0827.png" loading="lazy"></div>
+  <div class="btns">
+    <button onclick="setLab(150,70266,'planted')">P = planted crop</button>
+    <button onclick="setLab(150,70266,'not_planted')">N = never planted</button>
+    <button onclick="setLab(150,70266,'unsure')">U = unsure</button>
+    <span class="cur" id="l150"></span>
+  </div>
+</div>
+<script>
+const KEY='pp_blind_labels_v1'; let labs=JSON.parse(localStorage.getItem(KEY)||'{}');
+function render(){let n=0; document.querySelectorAll('.card').forEach(c=>{const o=c.id.slice(1); const l=labs[o];
+ document.getElementById('l'+o).textContent=l?l.label:''; c.classList.toggle('done',!!l); if(l)n++;});
+ document.getElementById('prog').textContent=n+' / 150 labeled';}
+function setLab(o,f,l){labs[o]={field_id:f,label:l,t:new Date().toISOString()}; localStorage.setItem(KEY,JSON.stringify(labs)); render();
+ const nx=document.getElementById('c'+(o+1)); if(nx) nx.scrollIntoView({behavior:'smooth',block:'start'});}
+function exportLabels(){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(labs,null,1)],{type:'application/json'}));
+ a.download='blind_labels.json'; a.click();}
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(); const m={p:'planted',n:'not_planted',u:'unsure'}[k]; if(!m)return;
+ let best=null,bd=1e9; document.querySelectorAll('.card').forEach(c=>{const d=Math.abs(c.getBoundingClientRect().top-60); if(d<bd){bd=d;best=c;}});
+ if(best) setLab(+best.id.slice(1), +best.dataset.fid, m);});
+render();
+</script></body></html>
