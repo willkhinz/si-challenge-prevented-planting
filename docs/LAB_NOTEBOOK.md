@@ -451,3 +451,16 @@ planting-window wetness, which 12 of 13 NISAR frames lack. 61 days (Apr 1 – Ju
 - SMAP alone is a strong county predictor. NISAR adds a bit on top (0.77 vs 0.70), but adding SMAP to NISAR doesn't help.
 - **Marshall SD (FSA 16%) is missed by every input** (LLP 2.8%, SMAP 2.1%). Its PP is mostly corn (28k of 34k ac).
   Not a coverage problem: all fields have data. Unexplained outlier, to look into (local flooding? reporting?).
+
+**How early, at 97 counties?** (`scripts/32_llp_early.py`, `llp_early.csv`; LLP, county 10-fold, only data whose window has ended)
+| data through | NISAR+OPERA+SMAP | NISAR+OPERA | SMAP only |
+|---|---|---|---|
+| Jun 10 | r 0.70 / ρ 0.80 | 0.55 / 0.15 (only 1 frame has spring data) | **0.73 / 0.79** |
+| Jul 5 | 0.78 / 0.88 | **0.79 / 0.89, MAE 1.01 pts** | 0.73 / 0.83 |
+| Jul 28 | 0.75 / 0.87 | 0.77 / 0.88 | 0.70 / 0.85 |
+| Oct 14 (all) | 0.75 / 0.87 | 0.77 / 0.86 | 0.70 / 0.85 |
+- The county signal is complete by **Jul 5**, five weeks before FSA's first release (Aug 12). SMAP gives r 0.73 by **Jun 10**.
+- **Caveat:** these models learn from *other counties' 2026* FSA totals, which don't exist in July. This shows *when
+  the signal exists*. A real early-warning system must learn from **past years**, which is tested next with SMAP
+  (archive since 2015) + FSA county data 2015–2025 (downloaded; ND/SD/MN corn+soy PP ranges from 92k ac in 2021
+  to 5.7M ac in 2019).

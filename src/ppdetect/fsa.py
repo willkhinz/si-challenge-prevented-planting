@@ -10,6 +10,10 @@ FSA_FILES = {
     2026: ROOT / "data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx",
     2019: ROOT / "data/raw/fsa/fsa_2019_jan2020/2019_fsa_acres_web_010220.xlsx",
 }
+for _y in range(2015, 2026):  # final (January) releases downloaded by step 01
+    _f = sorted((ROOT / f"data/raw/fsa/fsa_{_y}_final").glob("*.xls*"))
+    if _y not in FSA_FILES and _f:
+        FSA_FILES[_y] = _f[0]
 
 NUM_COLS = ["Planted Acres", "Volunteer Acres", "Failed Acres", "Prevented Acres", "Not Planted Acres"]
 
