@@ -26,8 +26,8 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 - Methods/tools: NISAR L2 GCOV (HH, HV), USDA Crop Sequence Boundaries (82,615 fields), Sentinel-2 NDVI
   reference labels, XGBoost, leave-one-county-out validation, FSA county totals as independent truth.
 - Use: county map + per-field "please review" flags (not accusations).
-- What I learned about responsible SI: [labels can be wrong; validate against independent data; spatial
-  leakage; don't over-claim; privacy of farm-level outputs].
+- What I learned about responsible SI: labels can be wrong (my first labels missed 97% of PP), so validate against independent
+  data; spatial leakage; don't over-claim; privacy of farm-level outputs.
 
 ## 3. The Objective (national challenge)
 - PP is the largest single cause of crop-insurance payouts in wet years: 2019 PP indemnities were over $4.2B
@@ -49,7 +49,7 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 
 ## 5. Safety
 - Farm-level outputs are sensitive. Publish only county-level maps publicly. Field flags are "review"
-  suggestions, never proof of fraud. Report false-positive rate [__].
+  suggestions, never proof of fraud. Report the false-positive rate (field level: precision 0.67, so about 1 in 3 flags is wrong; that's why flags are for review only).
 - Data: all public; CSB polygons are not ownership parcels and have no personal info. No personal data collected.
 - Earthdata token kept outside the repo; no credentials in code.
 - Physical safety: none (no fieldwork); [if any farmer/agent interviews: consent].
@@ -60,18 +60,18 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 - 2025 SAR study of prevented rice sowing in coastal India (insurance).
 - Commercial: PlanetWatchers, Agrograph (closed, paid); patent US10062119B2.
 - **Our differences:** (1) first use of **NISAR L-band** for U.S. PP (no published study found, as of Dec 2026);
-  (2) field-level, open-source, free; (3) independent of CDL/FSA at run time, with detection by [date];
+  (2) field-level, open-source, free; (3) independent of CDL/FSA at run time: county r = 0.79 with radar through May 31 and 0.88 by Jul 11, vs FSA's first release Aug 12;
   (4) explicit out-of-county validation.
 
 ## 7. Learning Achievements (solo)
 - What I learned: SAR physics (HH/HV, speckle, dB), HDF5 remote reads, geospatial grids/projections,
   labeling strategy, spatial cross-validation, honest evaluation.
-- Challenges: Ohio pivot after reading FSA data; 6.8 GB files vs. disk; label ambiguity (weedy/cover-crop
-  PP fields); [others from the notebook].
+- Challenges: Ohio pivot after reading FSA data; 6.8 GB files vs. a full disk (streaming); the Sentinel-2 double-offset
+  bug; the failed "never green" labels and the negative correlation (moisture confound); the overestimating v2 model.
 - How the Team Leader helped: [__].
-- How I verified SI outputs: blind hand-labeled sample (κ / accuracy) [__]; county check r = [__];
+- How I verified SI outputs: blind hand-labeled sample (results from `15_score_blind_labels.py`); county check r = 0.90 (CI 0.69–0.98);
   checked SI-written code by reading and testing each step (see LAB_NOTEBOOK).
-- Accuracy: [field-level PR-AUC/F1], [county r, MAE].
+- Accuracy: county r = 0.90 (field model) / 0.94 (pixel model); acres 185k / 357k vs FSA 255k; field ROC-AUC 0.95, PR-AUC 0.56; clear-cut fields F1 0.90.
 
 ## 8. Next Steps (3 more weeks / regionals)
 - Add Sentinel-1 C-band and the second NISAR track; compare L vs C (research paper).

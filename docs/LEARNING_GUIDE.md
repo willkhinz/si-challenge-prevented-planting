@@ -92,4 +92,5 @@ mean for a farmer, and how do you prevent harm?
 - 2026: 3.48M PP acres nationally; study counties 271,851 (FSA, as of Nov 5, 2026).
 - NISAR: launched 2025 (NASA-ISRO), L-band, 12-day repeat. We used 18 dates from Mar 12 to Oct 14, 2026.
 - 82,615 fields; 4.07M acres; 12 counties.
-- Results: [fill from outputs/tables/results_summary.json and results_pixel.json].
+- Results: county r = 0.90 (field) / 0.94 (pixel); May 31 early warning r = 0.79; acres 185k–357k vs FSA 255k.
+- The key insight: PP fields are *behind their neighbors* at the end of the planting window. They don't stay bare.
