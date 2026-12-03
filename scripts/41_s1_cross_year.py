@@ -6,7 +6,8 @@ Fields for year Y: CSB fields whose CDL in Y-1 was corn, soybeans or fallow/idle
 Field truth for Y: CDL Y class 61 = not planted (1), CDL Y corn/soy = planted (0), else left out of field scores.
 County truth: FSA final corn+soy PP share in Y. County estimate = acre-weighted mean probability over all fields.
 Compared with a same-year model (leave-one-county-out inside the test year), which needs that year's labels.
-Output: outputs/tables/s1_cross_<train>_to_<test>.csv (+ _counties.csv)
+Output: outputs/tables/s1_cross_<region>_<train>_to_<test>[_allcrops].csv (+ _counties.csv),
+        data/processed/s1_field_pred_<region>_<train>_to_<test>[_allcrops].parquet
 """
 import argparse
 import pathlib
@@ -81,12 +82,14 @@ for name, cols in sets.items():
         p_same[TE.fips == f] = model().fit(tr[cols], tr.y).predict_proba(TE.loc[TE.fips == f, cols])[:, 1]
     # (c) cross-year + prior-shift correction (Saerens et al. 2002): re-estimate the test year's unplanted rate from
     #     the model's own predictions with EM, then rescale each field's odds. Uses no test-year labels.
+    #     Priors are per field (unweighted), matching how the classifier was trained; acres are used only for county shares.
     pi_tr = float(TR.y[TR.y.notna()].mean())
     pi = pi_tr
-    for _ in range(100):
-        odds = p_cross / (1 - p_cross) * (pi / (1 - pi)) / (pi_tr / (1 - pi_tr))
+    pc = p_cross.clip(1e-6, 1 - 1e-6)
+    for _ in range(200):
+        odds = pc / (1 - pc) * (pi / (1 - pi)) / (pi_tr / (1 - pi_tr))
         p_em = odds / (1 + odds)
-        pi_new = float(np.average(p_em, weights=TE.acres))
+        pi_new = float(min(max(p_em.mean(), 1e-6), 1 - 1e-6))
         if abs(pi_new - pi) < 1e-5:
             break
         pi = pi_new
@@ -110,8 +113,8 @@ C["fsa_share"] = fsa_share.reindex(C.index)
 C["name"] = TE.groupby("fips").NAME.first()
 R = pd.DataFrame(rows)
 tag = f"{a.train.replace(',', '+')}_to_{a.test}" + ("_allcrops" if a.neg_all_crops else "")
-R.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}.csv", index=False)
-C.to_csv(ROOT / f"outputs/tables/s1_cross_{tag}_counties.csv")
+R.to_csv(ROOT / f"outputs/tables/s1_cross_{a.tag}_{tag}.csv", index=False)
+C.to_csv(ROOT / f"outputs/tables/s1_cross_{a.tag}_{tag}_counties.csv")
 pd.set_option("display.width", 200)
 print(R.round(3).to_string(index=False))
 if LAB:

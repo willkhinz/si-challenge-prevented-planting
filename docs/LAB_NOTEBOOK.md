@@ -492,6 +492,7 @@ p = 1.5e-5**; average of the two: **r 0.82, MAE 0.92 pts**. The satellite adds r
 3. *Which fields?* Validated only in the original 12-county region.
 
 ## 2026-12-03 (day): More satellites for the multi-year forecast: VIIRS greenness (negative result)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 
 Rule added (Will): keep ≥ 50 GB free on the Mac (`src/ppdetect/diskguard.py`, WORKING_AGREEMENT item 5).
 Project uses 83 GB; 161 GB free.
@@ -517,6 +518,7 @@ Lesson for the paper: optical greenness is a confounded signal; it needs a wetne
 kept out of the final forecast.
 
 ### Marshall County, SD (FSA 16%, every model ~2–4%): explained (mostly)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 - **Chronic PP county** (prairie-pothole country, NE South Dakota): corn+soy PP share 30% (2019), 47% (2020), 32% (2022),
   10–13% (2023–24), 1% (2021, 2025). So 2026's 16% is normal *for Marshall*; the "history" baseline (mean ~13%) gets it,
   "last year" (1.3%) and every satellite model don't.
@@ -545,6 +547,7 @@ satellite carries most of the *total* (priors underestimate 2026's total); prior
 Note: equal-weight averages, no fitting (a 10-fold fitted stack gives r 0.82, not better).
 
 ## 2026-12-03 (afternoon): Satellite rainfall (NASA GPM IMERG) helps pick the counties
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 
 `scripts/37_imerg_counties.py`: IMERG **Late Run** daily rainfall (0.1°, out ~14 h after each day, so a forecaster
 really could have used it; the Final Run lags ~3.5 months and doesn't exist yet for 2026). OPeNDAP subset of just our
@@ -578,6 +581,7 @@ combined MAE 3.9 → 4.1. Likely because SMAP's April soil moisture already reco
 training years each extra input adds noise. Kept out of the forecast. (Negative result, worth one line in the paper.)
 
 ## 2026-12-03 (evening): Does the radar method work in a flood year? Sentinel-1, 2019 (region 171D066, 10 SD counties)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 
 NISAR only exists for 2026, so we tested the same field-vs-neighbors radar method on **Sentinel-1 C-band in 2019**, the
 record prevented-planting year (`scripts/38_s1_past_year.py`, `scripts/39_s1_2019_test.py`). OPERA RTC-S1 has been
@@ -605,6 +609,7 @@ Caveat: trained with *same-year* labels from other counties. Next: train on 2019
 by county) to test transfer across years.
 
 ### Across years: train on 2019 → predict 2020, and the reverse (Sentinel-1, 171D066; `scripts/41_s1_cross_year.py`)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 2020: 41,806 fields, CDL fallow 17.8%; FSA corn+soy PP 18.8% (counties 9–25%, a narrow range).
 Fields for year Y: CDL Y−1 ∈ {corn, soy, fallow}. Model fit on one year, applied unchanged to the other. Compared with a
 same-year leave-one-county-out model (needs that year's labels). "EM" = prior-shift correction (Saerens et al. 2002):
@@ -664,6 +669,7 @@ S1A + S1C). No 2026 CDL yet (out Feb 2027), so only county scores.
 - To do (Feb 2027): when CDL 2026 is released, score 2026 fields and check which crops the false alarms were.
 
 ### Replication in a second region: 070D067 (Turner, Yankton, Hutchinson, Bon Homme, Clay SD)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 Same scripts, 63 (2019) and 58 (2020) Sentinel-1 dates. 2019: 54.6% PP (43–69% by county), 2020: 4.6%.
 | test | features | field AUC | county r | predicted / FSA share |
 |---|---|---|---|---|
@@ -683,6 +689,7 @@ not here (r 0.83–0.89). Downgrade it to "less reliable across years than absol
 recommendation: **all features + EM**.
 
 ### A complete estimate with no labels from the estimated year (`scripts/43_two_stage_no_labels.py`)
+> ⚠ Some numbers in this entry were corrected in the **Dec 3 audit** at the end of this notebook.
 Pattern = Sentinel-1 model trained on another year's CDL (all crops = planted), applied unchanged. Level = past-years-only
 forecast (SMAP + IMERG + earlier FSA, data through Jul 31) summed over the same counties. 5 region-years, 40 county-years.
 (For 2019 the radar model comes from 2020, a later year; 2020 and 2026 use only earlier years.)
@@ -709,3 +716,38 @@ forecast (SMAP + IMERG + earlier FSA, data through Jul 31) summed over the same 
   false-alarm floor); EM-corrected 0.0% and the forecast 0.1%, both right. No pattern to score (all zeros).
   Pooled over 6 region-years / 45 county-years: radar + EM r 0.94, MAE 6.1; pattern × avg level r 0.95, MAE 6.5;
   forecast alone r 0.83, MAE 9.4; history r −0.54, MAE 18.2.
+
+## 2026-12-03 (night): Dec 3 audit: everything from today re-checked
+
+Will asked for a full check of the day's work. What was checked, what was wrong, what changed.
+
+**Bugs / leaks fixed**
+| # | problem | fix | effect on results |
+|---|---|---|---|
+| 1 | Forecast (step 34) used the **test year's** corn+soy acreage (`base`, from the same FSA report as the answer) to turn shares into acres, to weight the two-stage rescaling and to pick counties | use each county's **previous-year** base (`base_known`); the true base only for FSA's own total | yearly totals r 0.91 → **0.88 ± 0.03** (5 seeds); 2019 forecast 5.2M → **4.9M** (FSA 5.7M); county pattern unchanged (0.47 → 0.48) |
+| 2 | EM prior-shift (step 41): training prior per field, but the new-year prior was acre-weighted (inconsistent with Saerens et al.) | both per field; clip probabilities | 171D066 2019→2020: 15.6% → **19.0%** (FSA 18.8%), r 0.41 → 0.32; 2020→2019: 35.3% → **37.9%** (34.4%); 070D067 2019→2020: 2.6% → **3.8%** (4.6%); pooled no-label radar+EM r 0.94, MAE 6.1 → **5.5** |
+| 3 | Steps 39/41 named output tables by year only, so region 070D067 **overwrote** 171D066's tables and fig12 silently showed the wrong region | region in every filename (`s1_<region>_…`, `s1_cross_<region>_…`); fig12 = 171D066, `figS_s1_070D067.png` = 2nd region; all runs redone | numbers in the notes were right (they came from screen output at the time); 2019 results reproduce exactly |
+| 4 | Step 43 weighted by test-year acres too | `base_known` for every weighting step | pooled table above |
+
+**Number corrections (reading errors, no code bug)**
+- Marshall County corn+soy PP share: 28% (2019), 45% (2020), 29% (2022), 9–13% (2023–24), mean 2015–25 **12%**, median 2.8%
+  (notes had 30/47/32%, ~13%). "Sentinel-1 saw it 1.5 times" = valid looks of the OPERA **DSWx-S1** water product.
+- CDL vs FSA 2019 in 171D066: the 34% was a share of **fields**; by **acres** CDL fallow is 25.7% vs FSA 34.4% (the ~9-point
+  undercount noted later). County r 0.989 is acre-based and stands.
+- With fix 2, "absolute + EM gives 18.5% vs 18.8%" no longer holds (now 23.6%); "all + EM" gives 19.0%.
+
+**Seed check (new):** forecast re-run with 5 XGBoost seeds (`forecast_seed_check.csv`). Over ~195 counties results are
+stable: 2019–2025 mean county r sd ≤ 0.02, per-year r sd ≤ 0.04. Jul 5: combined r 0.477 ± 0.002, MAE 3.88 ± 0.05;
+SMAP + history 0.417; + snow 0.434; + VIIRS 0.379; history 0.382. So rain helps, snow and VIIRS don't, robustly.
+But r over one 5–10-county region-year is fragile (171D066 2019 forecast r moved 0.61 → 0.31 just from row order).
+
+**Verified correct (no change):** refactored field-stats code reproduces saved stats exactly (64,754 fields, max diff 0);
+IMERG grid orientation (east and south wetter, as expected); SNODAS grid vs file header (≤0.0004°, units mm); VIIRS QA
+handling; earlier headline numbers (LLP r 0.773, MAE 1.07, 530k vs 555k; Jul 5 r 0.79; Jun 10 SMAP 0.73) match tables;
+Earthdata token not in any project file or git history; no temp files left; 160 GB free.
+
+**Known minor caveats (not fixed, stated):** VIIRS "normal" is a median over all 12 years incl. the test year (could
+only flatter VIIRS; it still lost). CSB field polygons and the cropland filter use CDL 2018–2025, which includes the
+estimated year, but the filter counts fallow years like crop years, so inclusion doesn't depend on being planted.
+For 2019 the radar model is trained on 2020 (a later year). LLP drops to r 0.48 when a whole NISAR frame is held out
+(now in Limitations).

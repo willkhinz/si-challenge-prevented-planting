@@ -36,12 +36,13 @@ for tag, tr, y in RUNS:
     pat = g.apply(lambda d: np.average(d.p_cross, weights=d.acres), include_groups=False)
     em = g.apply(lambda d: np.average(d.p_em, weights=d.acres), include_groups=False)
     f = FC.xs(y, level="year").reindex(pat.index)
-    base = f.base
-    level = (f[fc_col] * base).sum() / base.sum()
-    two = pat * level / ((pat * base).sum() / base.sum())
+    base = f.base  # FSA's true corn+soy acres: used only to score
+    bk = f.base_known  # previous-year acres: what a forecaster knows, used for every weighting step
+    level = (f[fc_col] * bk).sum() / bk.sum()
+    two = pat * level / ((pat * bk).sum() / bk.sum())
     # exploratory: level = average of the forecast's level and the radar's own EM-corrected level
-    lvl2 = 0.5 * (level + (em * base).sum() / base.sum())
-    two_avg = pat * lvl2 / ((pat * base).sum() / base.sum())
+    lvl2 = 0.5 * (level + (em * bk).sum() / bk.sum())
+    two_avg = pat * lvl2 / ((pat * bk).sum() / bk.sum())
     rows.append(pd.DataFrame({"region": tag, "year": y, "radar_trained_on": tr, "fsa": f.share, "base": base,
                               "two_stage": two.clip(0, 1), "two_stage_avg_level": two_avg.clip(0, 1), "forecast": f[fc_col], "radar_pattern": pat, "radar_em": em,
                               "history": f.history}))

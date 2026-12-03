@@ -35,12 +35,12 @@ frequent repeat coverage over U.S. farmland. This project asks:
   530k predicted vs 555k FSA acres** on held-out counties. That matches a geography baseline that would need
   same-year FSA data (r 0.76) and beats it on error. See `outputs/figures/fig10_multiregion_validation.png`.
 - **Forecast from past years only** (SMAP + FSA 2015–2025, all 206 ND/SD/MN counties): predicted yearly PP totals
-  track FSA with r 0.91 across 2019–2026 using data through Jul 5 (2019: 5.2M predicted vs 5.7M actual). Adding NASA
-  GPM IMERG satellite rainfall improves *which counties* (r 0.42 → 0.47; error 4.4 → 3.9 share points). VIIRS greenness
+  track FSA with r 0.88 across 2019–2026 using data through Jul 5 (2019: 4.9M predicted vs 5.7M actual). Adding NASA
+  GPM IMERG satellite rainfall improves *which counties* (r 0.42 → 0.48; error 4.3 → 3.9 share points; stable over 5 seeds). VIIRS greenness
   and SNODAS snowpack do not help (greenness can't tell drought from unplanted land). See `fig11`.
 - **Flood-year test with Sentinel-1 (2019, before NISAR existed)**: against USDA's independent 2019 fallow map, the
   field-vs-neighbors radar method scores field AUC 0.95 and county r 0.88 vs FSA. A model trained on one year ranks
-  fields in another year almost as well (AUC 0.92–0.96); the overall rate needs re-estimating (2020 → 2019: 35.3%
+  fields in another year almost as well (AUC 0.91–0.98); the overall rate needs re-estimating (2020 → 2019: 37.9%
   predicted vs 34.4% FSA). In a near-zero year (2026 here, 2.2%) past-year models over-flag, so radar supplies the
   pattern and soil moisture / same-year NISAR supplies the level. See `fig12`.
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.

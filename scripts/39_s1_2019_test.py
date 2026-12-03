@@ -9,7 +9,7 @@ Tests
   1. single features: AUC of each C-band window feature (absolute dB and neighbor-relative) vs CDL truth
   2. models, leave-one-county-out (10 counties): XGBoost on (a) neighbor-relative only, (b) absolute only, (c) all
      -> field AUC, and county share (acre-weighted mean probability) vs FSA
-Output: outputs/tables/s1_2019_feature_auc.csv, s1_2019_models.csv, s1_2019_counties.csv
+Output: outputs/tables/s1_<region>_<year>_feature_auc.csv, _models.csv, _counties.csv
 """
 import pathlib
 import sys
@@ -55,7 +55,7 @@ for c in feat:
     rows.append({"feature": c, "auc": max(a, 1 - a), "direction": "higher=unplanted" if a > 0.5 else "lower=unplanted",
                  "kind": "neighbor-relative" if "rel" in c else "absolute", "n": int(m.sum())})
 A = pd.DataFrame(rows).sort_values("auc", ascending=False)
-A.to_csv(TAB / f"s1_{YEAR}_feature_auc.csv", index=False)
+A.to_csv(TAB / f"s1_{TAG}_{YEAR}_feature_auc.csv", index=False)
 print(A.head(15).round(3).to_string(index=False), flush=True)
 
 # 2) leave-one-county-out models
@@ -82,12 +82,12 @@ C = pd.DataFrame(crow)
 C["cdl_share"] = T.groupby("fips").apply(lambda g: np.average((g.y == 1), weights=g.acres), include_groups=False)
 C["fsa_share"] = (cs["Prevented Acres"] / cs.sum(axis=1)).reindex(C.index)
 C["name"] = T.groupby("fips").NAME.first()
-C.to_csv(TAB / f"s1_{YEAR}_counties.csv")
+C.to_csv(TAB / f"s1_{TAG}_{YEAR}_counties.csv")
 for mr in mrows:
     mr["county_r_vs_fsa"] = stats.pearsonr(C[mr["features"]], C.fsa_share)[0]
     mr["county_mae_pts_vs_fsa"] = 100 * (C[mr["features"]] - C.fsa_share).abs().mean()
 M = pd.DataFrame(mrows)
-M.to_csv(TAB / f"s1_{YEAR}_models.csv", index=False)
+M.to_csv(TAB / f"s1_{TAG}_{YEAR}_models.csv", index=False)
 print(M.round(3).to_string(index=False))
 print("CDL fallow share vs FSA share, county r:", round(stats.pearsonr(C.cdl_share, C.fsa_share)[0], 3))
 print(C.round(3).to_string())

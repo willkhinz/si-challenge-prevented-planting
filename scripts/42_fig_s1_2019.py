@@ -1,10 +1,12 @@
-"""Step 42 (fig12): the radar method in the 2019 flood year (Sentinel-1, region 171D066, 10 SD counties).
+"""Step 42 (fig12): the radar method in the 2019 flood year (Sentinel-1). usage: 42_fig_s1_2019.py [region]
+fig12 = region 171D066 (10 SD counties); other regions are saved as figS_s1_<region>.png (supplement).
 A: county share of corn+soy fields predicted unplanted (leave-one-county-out, neighbor-relative radar features)
    vs FSA prevented-planting share; USDA CDL 2019 fallow share shown as the independent reference.
 B, C: cross-year: trained on one year, applied to the other unchanged (all features; unplanted rate re-estimated
    from the predictions with EM prior-shift correction, Saerens et al. 2002).
 """
 import pathlib
+import sys
 
 import matplotlib
 
@@ -14,11 +16,12 @@ import pandas as pd
 from scipy import stats
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+TAG = sys.argv[1] if len(sys.argv) > 1 else "171D066"
 TAB = ROOT / "outputs/tables"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-panels = [("A  2019, leave-one-county-out", pd.read_csv(TAB / "s1_2019_counties.csv"), "neighbor-relative")]
+panels = [("A  2019, leave-one-county-out", pd.read_csv(TAB / f"s1_{TAG}_2019_counties.csv"), "neighbor-relative")]
 for a_, b_ in ((2019, 2020), (2020, 2019)):
-    X = TAB / f"s1_cross_{a_}_to_{b_}_counties.csv"
+    X = TAB / f"s1_cross_{TAG}_{a_}_to_{b_}_counties.csv"
     if X.exists():
         panels.append((f"{'BC'[len(panels) - 1]}  Trained on {a_}, applied to {b_} (no {b_} labels)", pd.read_csv(X),
                        "all | cross-year + EM prior shift"))
@@ -41,8 +44,9 @@ for ax, (title, C, col) in zip(axes[0], panels):
     ax.grid(color="#eee")
     ax.set_axisbelow(True)
 fig.tight_layout()
-fig.text(0.01, -0.06, "Each dot is a South Dakota county (region 171D066). Radar: OPERA RTC-S1 (Sentinel-1 C-band) field backscatter; "
+fig.text(0.01, -0.06, f"Each dot is a South Dakota county (region {TAG}). Radar: OPERA RTC-S1 (Sentinel-1 C-band) field backscatter; "
          "A uses only features relative to the median of fields in the same 10 km cell, B and C use relative + absolute.\n"
          "Models are trained on USDA Cropland Data Layer fallow/idle labels. B, C: the new year's unplanted rate is re-estimated "
          "from the model's own predictions (EM prior-shift correction, Saerens et al. 2002).", fontsize=8, color="#555")
-fig.savefig(ROOT / "outputs/figures/fig12_s1_flood_year.png", dpi=200, bbox_inches="tight")
+out = "fig12_s1_flood_year.png" if TAG == "171D066" else f"figS_s1_{TAG}.png"
+fig.savefig(ROOT / "outputs/figures" / out, dpi=200, bbox_inches="tight")
