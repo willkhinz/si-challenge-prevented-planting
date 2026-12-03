@@ -53,8 +53,13 @@ cs["base_ac"] = cs["Prevented Acres"] + cs["Planted Acres"]
 L_cols = [c for c in T.columns if c.startswith("L_")]
 SM_cols = [c for c in T.columns if c.startswith("sm")]
 W_cols = [c for c in T.columns if c.startswith(("s1_water", "hls_water"))]
+COH_cols = [c for c in T.columns if c.startswith("coh")]
 H_cols = ["n_fallow_years", "fallow_2019", "fallow_2020"]
 SETS = {"L": L_cols, "SM": SM_cols, "L+SM": L_cols + SM_cols, "L+SM+W": L_cols + SM_cols + W_cols, "history": H_cols}
+if COH_cols:
+    SETS.update({"COH": COH_cols, "L+COH": L_cols + COH_cols, "SM+COH": SM_cols + COH_cols,
+                 "L+SM+W+COH": L_cols + SM_cols + W_cols + COH_cols})
+FINAL = "L+SM+W+COH" if COH_cols else "L+SM+W"
 
 
 def county_eval(pred, tag):
@@ -92,12 +97,12 @@ for name, cols in SETS.items():
     row.update({f"field_{k}": v for k, v in metrics(Lab.y, oof).items() if k in ("roc_auc", "pr_auc", "f1", "precision", "recall")})
     res.append(row)
     county_tables[name] = j
-    if name == "L+SM+W":
+    if name == FINAL:
         T["p_final_cv"] = pred
     print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
 
 # B. leave-one-frame-out (best feature set + L only)
-for name in ("L", "L+SM+W"):
+for name in ("L", FINAL):
     cols = SETS[name]
     pred = pd.Series(np.nan, index=T.index)
     for reg in T.region.unique():
@@ -118,6 +123,6 @@ res.append({"model": "optical labels (teacher)", "n_counties": len(jj), "r": sta
 
 out = pd.DataFrame(res)
 out.to_csv(TAB / "multiregion_results.csv", index=False)
-county_tables["L+SM+W"].join(T.groupby("fips").NAME.first()).to_csv(TAB / "multiregion_county_validation.csv")
+county_tables[FINAL].join(T.groupby("fips").NAME.first()).to_csv(TAB / "multiregion_county_validation.csv")
 T[["region", "fips", "NAME", "acres", "y", "p_final_cv"]].to_parquet(PROC / "multiregion_predictions.parquet")
 print(out.round(3).to_string(index=False))

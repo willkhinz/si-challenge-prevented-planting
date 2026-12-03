@@ -83,6 +83,24 @@ def sm_harmonized(r: Region, cell: pd.Series) -> pd.DataFrame | None:
     return _windowed(long, ["sm", "sm_rel"], "")
 
 
+def coh_harmonized(r: Region, cell: pd.Series) -> pd.DataFrame | None:
+    """12-day interferometric coherence, raw and relative to the 10 km cell, averaged per window
+    (a pair belongs to the window of its later acquisition)."""
+    p = r.interim / "coh_fields.parquet"
+    if not p.exists():
+        return None
+    c = pd.read_parquet(p)
+    c = c.loc[c.index.isin(cell.index)]
+    long = c.stack().rename("coh").reset_index().rename(columns={"level_1": "pair"})
+    long["date"] = pd.to_datetime(long.pair.str[:8])
+    long = long.join(cell, on="field_id")
+    long["coh_rel"] = long.coh - long.groupby(["pair", "cell"]).coh.transform("median")
+    F = _windowed(long, ["coh", "coh_rel"], "")
+    late = long[long.date >= "2026-07-29"].groupby("field_id")
+    F["coh_rel_postjul_mean"] = late.coh_rel.mean()
+    return F
+
+
 def water_harmonized(r: Region) -> pd.DataFrame | None:
     p = r.interim / "water_fields.parquet"
     if not p.exists():
@@ -116,6 +134,9 @@ def build_region_table(r: Region, with_s1=False) -> pd.DataFrame:
     sm = sm_harmonized(r, cell)
     if sm is not None:
         parts.append(sm)
+    coh = coh_harmonized(r, cell)
+    if coh is not None:
+        parts.append(coh)
     w = water_harmonized(r)
     if w is not None:
         parts.append(w)
