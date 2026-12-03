@@ -3,6 +3,7 @@
 Output: data/interim/s2img/<date>.npz  (ndvi float16, NaN = cloud/shadow/missing)
 Needs one NISAR image to exist (it defines the grid).
 """
+import os
 import pathlib
 import sys
 import time
@@ -38,6 +39,8 @@ for d, its in sorted(by_day.items()):
     cc = sum(i.properties["eo:cloud_cover"] for i in its) / len(its)
     if cc < 35:
         days.append((d, its, cc))
+if "--reverse" in sys.argv:
+    days = days[::-1]
 print(len(days), "candidate days", flush=True)
 
 
@@ -51,7 +54,9 @@ def run(day):
     for attempt in range(3):
         try:
             ndvi = ndvi_image(its, shape, transform, epsg)
-            np.savez_compressed(p, ndvi=ndvi.astype(np.float16), x0=transform.c, y0=transform.f, res=transform.a, epsg=epsg)
+            tmp = p.with_suffix(f".tmp{os.getpid()}.npz")
+            np.savez_compressed(tmp, ndvi=ndvi.astype(np.float16), x0=transform.c, y0=transform.f, res=transform.a, epsg=epsg)
+            os.replace(tmp, p)  # atomic, so two workers never leave a half-written file
             return d, f"{len(its)} tiles, scene cloud {cc:.0f}%, clear px {np.isfinite(ndvi).mean():.0%}, {time.time() - t:.0f}s"
         except Exception as e:
             err = repr(e)[:300]
