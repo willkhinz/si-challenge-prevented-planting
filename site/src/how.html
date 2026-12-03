@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD:How it works · NISAR Prevented Planting|How NISAR radar passes become one tested prevented-planting estimate per county: streaming, field averages, neighbor comparison, labels and blind tests.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+
+<section class="sec hero" aria-labelledby="h1" style="padding-bottom:clamp(40px,6vw,80px)">
+<p class="eyebrow b">How it works</p>
+<h1 class="t-hero" id="h1">From orbit to one<br>number per county.</h1>
+<p class="copy">Eighteen radar passes, 60 GB of data and 56,300 fields go in. One estimate per county comes out, <b>tested on counties the model never saw</b>.</p>
+</section>
+
+<section class="steps" id="pipeline" aria-label="Five steps from radar to county estimate">
+<div class="steps-in">
+<div class="steps-text">
+<div class="step" data-i="0"><p class="eyebrow b">Step 1</p><h2 class="t-sub">Stream only what's needed.</h2>
+<p class="body">Each NISAR pass is a <b>6.8 GB file</b> covering a long strip of ground. I read only the chunks over the study area straight from NASA's servers, so 18 passes meant <b>about 60 GB read and 5.9 GB kept</b>. The first test area was one NISAR frame: 12 counties, 10 in North Dakota and 2 in South Dakota.</p>
+<figure class="mob"><svg class="v-frame" role="img" aria-label="North and South Dakota with the 12 study counties highlighted"></svg></figure></div>
+<div class="step" data-i="1"><p class="eyebrow b">Step 2</p><h2 class="t-sub">Put every pass on one grid.</h2>
+<p class="body">All 18 passes, Mar 12 to Oct 14, go onto the same <b>20 m grid</b>: 12,032 × 13,568 pixels, with 97.3% of the county area valid. Two polarizations per pass: HV responds most to leaves and stems, HH more to the soil surface.</p>
+<figure class="mob"><img src="assets/radar_dickey.jpg" alt="NISAR radar composite on the 20 m grid" loading="lazy"></figure></div>
+<div class="step" data-i="2"><p class="eyebrow b">Step 3</p><h2 class="t-sub">Average over real fields.</h2>
+<p class="body">USDA's Crop Sequence Boundaries outline every farmed field. Averaging the radar inside each outline turns noisy pixels into <b>56,300 corn and soybean fields</b> in the first 12 counties, each with one value per pass.</p>
+<figure class="mob"><svg class="v-fields" viewBox="0 0 400 400" role="img" aria-label="Radar pixels with field outlines drawn over them"></svg></figure></div>
+<div class="step" data-i="3"><p class="eyebrow b">Step 4</p><h2 class="t-sub">Compare with the neighbors.</h2>
+<p class="body">Each field's value minus <b>the median field in its 10 km cell</b>. Neighbors share the same rain, soil and viewing angle on the same day, so subtracting them cancels most of what isn't about planting.</p>
+<figure class="mob"><svg class="v-grid" viewBox="0 0 312 250" role="img" aria-label="A grid of fields; the centre field is compared with the median of its 10 km cell"></svg></figure></div>
+<div class="step" data-i="4"><p class="eyebrow b">Step 5</p><h2 class="t-sub">Test every county blind.</h2>
+<p class="body">A gradient-boosted model (XGBoost) scores each field, and the scores add up to a county share. To test it, <b>one county is held out at a time</b>: the model trains on the other 11 and predicts the held-out county, which is then checked against FSA.</p>
+<figure class="mob"><svg class="v-loco" role="img" aria-label="The 12 study counties; one at a time is held out from training"></svg></figure></div>
+</div>
+<div class="steps-vis" aria-hidden="true"><div class="vis-stick">
+<figure data-v="0" class="on"><svg class="v-frame"></svg><figcaption>One NISAR frame over 12 counties</figcaption></figure>
+<figure data-v="1"><img src="assets/radar_dickey.jpg" alt=""><figcaption>20 × 20 km of the 20 m grid, Dickey County</figcaption></figure>
+<figure data-v="2"><svg class="v-fields" viewBox="0 0 400 400"></svg><figcaption>Pixels averaged inside each field outline</figcaption></figure>
+<figure data-v="3"><svg class="v-grid" viewBox="0 0 312 250"></svg><figcaption>Field minus the median of its 10 km cell</figcaption></figure>
+<figure data-v="4"><svg class="v-loco"></svg><figcaption class="loco-cap">Held out: one county at a time</figcaption></figure>
+</div></div>
+</div>
+</section>
+
+<section class="sec off" aria-labelledby="radar-h">
+<div class="wrap center">
+<p class="eyebrow b">Why radar</p>
+<h2 class="t-head" id="radar-h" data-reveal>Wet springs are cloudy springs.</h2>
+<p class="copy" data-reveal>The weeks which decide prevented planting are the wettest and cloudiest of the year. Radar makes its own signal, so it sees the ground through cloud, day or night.</p>
+</div>
+<div class="wrap bento" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="tile" data-reveal><span class="k" style="color:var(--grey)">Optical</span><h3 class="t-tile">Sentinel-2</h3><p>Measures greenness. Clouds block it in exactly the wet weeks which matter, and by August weeds make unplanted fields look green.</p></div>
+<div class="tile" data-reveal><span class="k" style="color:var(--grey)">C-band radar · 5.6 cm</span><h3 class="t-tile">Sentinel-1</h3><p>Sees through cloud, but its short waves mostly bounce off the leaves at the top of the crop.</p></div>
+<div class="tile blk" data-reveal><span class="k" style="color:var(--pink)">L-band radar · 24 cm</span><h3 class="t-tile">NISAR</h3><p>Launched in 2025 by NASA and ISRO. Longer waves reach stems and soil. The same fields every 12 days.</p></div>
+</div>
+</section>
+
+<section class="sec" id="surprise" aria-labelledby="sur-h">
+<div class="wrap">
+<p class="eyebrow">The surprise</p>
+<h2 class="t-head" id="sur-h" data-reveal>Unplanted fields<br>don't stay bare.</h2>
+<p class="copy" data-reveal>My first idea was to look for fields which stayed bare all summer. <b>Only 223 fields never greened up</b>, against 271,851 prevented-planting acres in the same counties. Weeds and cover crops grow on unplanted land. What works is <b>"behind the neighbors"</b>: wetter in May, less crop all summer.</p>
+<div class="stats" data-reveal>
+<div><b>+4 dB</b><span>brighter than neighbors in HV on May 23: soaked soil</span></div>
+<div><b>−2 to −3 dB</b><span>darker in HV all summer: less stem and leaf</span></div>
+<div><b>0.4</b><span>NDVI behind their neighbors on Jun 30, then caught up in August</span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig2_signatures.png" alt="Median radar and optical values relative to neighbors for on-time and behind fields across the season" loading="lazy"><p class="cap">Median values relative to the 10 km neighbors, with the middle 50% shaded, for fields planted on time and fields behind their neighbors.</p></div>
+</div>
+</section>
+
+<section class="sec off" id="labels" aria-labelledby="lab-h">
+<div class="wrap split">
+<div data-reveal>
+<p class="eyebrow p">Labels</p>
+<h2 class="t-head" id="lab-h">Taught by the clearest day.</h2>
+<p class="copy">FSA's field records are confidential, so the model needs another teacher. On <b>Jun 30</b>, one of the clearest Sentinel-2 days, some fields were far behind the greenness of the fields around them. Those became the labels: <b>3,092 of 53,335 fields (5.8%)</b>.</p>
+<p class="copy">The model itself only sees radar, so the optical label never enters the estimate.<sup><a href="#fn1">1</a></sup></p>
+</div>
+<div class="tile" data-reveal style="border-radius:28px"><span class="k">Label check against FSA</span><div class="big">0.90</div><p>county correlation between the optical label share and FSA's county shares, before any radar was used.</p></div>
+</div>
+</section>
+
+<section class="sec" id="signals" aria-labelledby="sig-h">
+<div class="wrap">
+<p class="eyebrow b">Signals</p>
+<h2 class="t-head" id="sig-h" data-reveal>Which passes matter most.</h2>
+<p class="copy" data-reveal>The single most useful input was <b>HV relative to neighbors on Jul 22</b>, when planted crops had full canopies. Next came HV and HH on <b>May 23</b>, when unplanted fields were soaked. NISAR also measures how much the ground changed between passes (coherence) and soil moisture.</p>
+<div class="stats four" data-reveal>
+<div><b>0.81</b><span>coherence AUC for the Apr 29 → May 11 pair: unplanted fields stayed untouched while neighbors were planted</span></div>
+<div><b>0.94</b><span>county r from NISAR soil moisture alone, but its 200 m pixels are too coarse for fields</span></div>
+<div><b>0.95</b><span>county r with all NISAR signals combined; field ROC-AUC 0.955</span></div>
+<div><b>−0.28</b><span>county r from surface-water maps: the fields were waterlogged, not ponded</span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig8_signal_timeline.png" alt="How well each NISAR signal separates unplanted fields by date, and county agreement for each combination" loading="lazy"><p class="cap">With 12 counties these differences between signals are not statistically significant.<sup><a href="#fn2">2</a></sup> <a class="chev" href="compare.html">Compare them side by side</a></p></div>
+</div>
+</section>
+
+<section class="sec dark" id="scale" aria-labelledby="sc-h">
+<div class="wrap">
+<p class="eyebrow">Scaling up</p>
+<h2 class="t-head" id="sc-h" data-reveal>When the labels broke,<br>the county totals took over.</h2>
+<p class="copy" data-reveal>At 97 counties across 13 NISAR frames, the "behind the neighbors" labels stopped working: late planting and a different crop mix look the same to an optical satellite in new places. So the county model learns from <b>other counties' FSA totals</b> instead. It finds which field-level radar patterns add up to the shares those counties reported, then estimates the county it hasn't seen.</p>
+<div class="llp" data-reveal><svg viewBox="0 0 900 260" role="img" aria-label="Fields in training counties add up to known FSA totals; the model learns the pattern and estimates a held-out county">
+<g font-size="14" fill="#86868b">
+<g id="llp-c"></g>
+</g></svg></div>
+<div class="stats sm" data-reveal>
+<div><b>0.21 <small>→</small> 0.77</b><span>county correlation, optical labels vs learning from county totals</span></div>
+<div><b>530k <small>vs</small> 555k</b><span>unplanted acres estimated vs FSA, 97 counties</span></div>
+<div><b>0.48</b><span>if a whole NISAR frame is held out instead of one county<sup><a href="#fn3">3</a></sup></span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="years" aria-labelledby="yr-h">
+<div class="wrap">
+<p class="eyebrow p">Across years</p>
+<h2 class="t-head" id="yr-h" data-reveal>Moving a model<br>from one year to the next.</h2>
+<p class="copy" data-reveal>A model trained in a flood year expects a lot of unplanted land; used in a dry year, it over-counts. Two fixes made it work. First, an <b>EM correction</b> re-estimates the unplanted rate from the model's own predictions. Second, every crop has to count as <b>"planted"</b> in training. Otherwise the model flags spring wheat and oats, which are cut in July and look unplanted to late-summer radar.</p>
+<div class="stats sm" data-reveal>
+<div><b>45%</b><span>of the falsely flagged acres in the three worst counties were small grains</span></div>
+<div><b>0.63 <small>→</small> 0.85</b><span>county r, 2019 model used in 2020, before and after counting all crops as planted</span></div>
+<div><b>0.4% <small>vs</small> 1.3%</b><span>estimated vs FSA after the fix (6.4% before)</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec off" aria-labelledby="dw-h">
+<div class="wrap center">
+<p class="eyebrow g">Dead ends</p>
+<h2 class="t-head" id="dw-h" data-reveal>What didn't work.</h2>
+<p class="copy" data-reveal>Every one of these was tested the same way as the methods which worked, and every one is in the lab notebook.</p>
+</div>
+<div class="wrap bento">
+<div class="tile" data-reveal><span class="k">Never green</span><div class="mid">223</div><p>fields stayed bare all summer, a fraction of the 271,851 unplanted acres.</p></div>
+<div class="tile" data-reveal><span class="k">Raw greenness</span><div class="mid">r ≈ −0.9</div><p>with FSA by county: it tracks regional moisture and crop mix, not planting.</p></div>
+<div class="tile" data-reveal><span class="k">Optical labels at scale</span><div class="mid">r 0.21</div><p>across 97 counties, with 1.66M acres predicted against 555k.</p></div>
+<div class="tile" data-reveal><span class="k">Surface-water maps</span><div class="mid">r −0.28</div><p>OPERA water maps: the fields were waterlogged, not ponded.</p></div>
+<div class="tile" data-reveal><span class="k">VIIRS greenness</span><div class="mid">0.38 <small style="font-size:.5em;color:var(--grey)">vs 0.42</small></div><p>county r in the forecast with and without it: droughts look like empty fields.</p></div>
+<div class="tile" data-reveal><span class="k">Snowpack (SNODAS)</span><div class="mid">0.43 <small style="font-size:.5em;color:var(--grey)">vs 0.48</small></div><p>county r with and without it: soil moisture already sees the meltwater.</p></div>
+</div>
+<div class="ctas"><a class="btn" href="results.html">See the results</a><a class="chev" href="specs.html">Tech Specs</a></div>
+</section>
+</main>
+
+{{FOOT:How it works}}
+<li id="fn1">The label rule was informed by county data. The result holds for label thresholds −0.20 to −0.35 (county r 0.76–0.91) and weakens at −0.15 (r 0.53–0.77). Labels are an optical proxy, not field-level truth.</li>
+<li id="fn2">Correlations over 12 counties are fragile. The 97-county test is where differences between methods can show.</li>
+<li id="fn3">Part of the 97-county model's skill comes from neighboring counties imaged on the same dates. Last year's FSA shares alone also reach r 0.77; combining them with the radar estimate gives 0.82–0.84.</li>
+{{/FOOT}}
+
+<script src="assets/atlas.js"></script>
+<script>
+(() => {
+  const A = window.PP_ATLAS, NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const twelve = A.counties.filter(c => c.n26 && c.n26.frame === '033A025');
+  const frame = A.frames.find(f => f.id === '033A025');
+  const bbox = ds => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ds.forEach(d => d.replace(/[MLZ]/g, ' ').trim().split(/\s+/).forEach(p => { const [x, y] = p.split(',').map(Number); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; })); return [x0, y0, x1, y1]; };
+  // step 1: ND + SD with the 12 counties and the frame
+  const dak = A.counties.filter(c => c.st !== 'MN'), b1 = bbox(dak.map(c => c.d));
+  document.querySelectorAll('.v-frame').forEach(s => {
+    s.setAttribute('viewBox', `${b1[0] - 6} ${b1[1] - 6} ${b1[2] - b1[0] + 12} ${b1[3] - b1[1] + 12}`);
+    s.innerHTML = dak.map(c => `<path d="${c.d}" fill="${c.n26 && c.n26.frame === '033A025' ? '#0a84ff' : '#e8e8ed'}" stroke="#fff" stroke-width="1"/>`).join('')
+      + `<path d="${frame.d}" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  });
+  // step 3: pixels with field outlines (illustration)
+  const pal = ['#5e3c99', '#7b3294', '#9e3d8f', '#c2a5cf', '#3b4cc0', '#a64ca6', '#6f2f9f'];
+  let px = ''; for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) px += `<rect x="${j * 20}" y="${i * 20}" width="20" height="20" fill="${pal[(i * 7 + j * 3 + (i * j) % 5) % pal.length]}"/>`;
+  const fields = ['M10 10L190 10L190 150L10 150Z', 'M210 10L390 10L390 190L210 190Z', 'M10 170L190 170L190 390L10 390Z', 'M210 210L300 210L300 390L210 390Z', 'M320 210L390 210L390 390L320 390Z'];
+  document.querySelectorAll('.v-fields').forEach(s => s.innerHTML = px + fields.map((d, k) => `<path d="${d}" fill="${k === 3 ? 'rgba(10,132,255,.82)' : 'rgba(255,255,255,.08)'}" stroke="#fff" stroke-width="4"/>`).join(''));
+  // step 4: neighbor grid
+  let g = ''; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const c = i === 2 && j === 2; g += `<rect x="${36 + j * 48}" y="${4 + i * 40}" width="44" height="36" rx="5" fill="${c ? '#0a84ff' : (i + j) % 3 ? '#d2d2d7' : '#c7c7cc'}"/>`; }
+  document.querySelectorAll('.v-grid').forEach(s => s.innerHTML = g + '<rect x="34" y="2" width="244" height="202" rx="8" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/><text x="156" y="236" text-anchor="middle" font-size="15" fill="#1d1d1f" font-weight="600">field − median of its 10 km cell</text>');
+  // step 5: hold out one county at a time
+  const b5 = bbox(twelve.map(c => c.d));
+  const loco = [...document.querySelectorAll('.v-loco')];
+  loco.forEach(s => { s.setAttribute('viewBox', `${b5[0] - 4} ${b5[1] - 4} ${b5[2] - b5[0] + 8} ${b5[3] - b5[1] + 8}`); s.innerHTML = twelve.map(c => `<path d="${c.d}" fill="#0a84ff" stroke="#fff" stroke-width="1.5"><title>${c.name} County, ${c.st}</title></path>`).join(''); });
+  const caps = document.querySelectorAll('.loco-cap');
+  let k = 0; const tick = () => { loco.forEach(s => [...s.children].forEach((p, i) => p.setAttribute('fill', i === k ? '#ff375f' : '#0a84ff'))); caps.forEach(c => c.textContent = `Held out: ${twelve[k].name} County, ${twelve[k].st}`); k = (k + 1) % twelve.length; };
+  tick(); if (!reduce) setInterval(tick, 1400);
+  // sticky visual follows the step in view
+  const figs = document.querySelectorAll('.vis-stick figure');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = e.target.dataset.i; figs.forEach(f => f.classList.toggle('on', f.dataset.v === i)); document.querySelectorAll('.step').forEach(s => s.classList.toggle('cur', s.dataset.i === i)); } }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.step').forEach(s => io.observe(s));
+  // county-totals diagram
+  const L = document.getElementById('llp-c'); let h = '';
+  const cs = [[.06, 'known'], [.02, 'known'], [.11, 'known'], [null, 'held out']];
+  cs.forEach(([f, t], i) => {
+    const x = 30 + i * 220, held = f === null;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) h += `<rect x="${x + c * 26}" y="${20 + r * 26}" width="22" height="22" rx="4" fill="${held ? '#3a3a3c' : ((r * 6 + c) % (i + 4) === 0 ? '#ff375f' : '#48484a')}"/>`;
+    h += `<text x="${x + 76}" y="150" text-anchor="middle" fill="${held ? '#ff375f' : '#f5f5f7'}" font-weight="600" font-size="16">${held ? 'County it hasn\'t seen' : 'Training county ' + (i + 1)}</text>`;
+    h += `<text x="${x + 76}" y="174" text-anchor="middle">${held ? 'estimate = sum of its fields' : 'FSA total: ' + Math.round(f * 100) + '%'}</text>`;
+    h += `<rect x="${x + 16}" y="196" width="120" height="14" rx="7" fill="#2c2c2e"/><rect x="${x + 16}" y="196" width="${held ? 60 : 120 * f / .12}" height="14" rx="7" fill="${held ? '#ff375f' : '#0a84ff'}"${held ? ' opacity=".6"' : ''}/>`;
+  });
+  h += '<text x="30" y="246">Grey squares are fields. Pink ones are what the model guesses went unplanted; it is only told each training county\'s total.</text>';
+  L.innerHTML = h;
+})();
+</script>
+</body>
+</html>

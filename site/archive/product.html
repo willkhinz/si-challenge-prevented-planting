@@ -173,7 +173,7 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <h1 class="h1">Seeing the fields that<br>never got planted.</h1>
 <p class="lede">A radar model which estimates how much of each county's cropland went unplanted, <b>by early July</b>, five weeks before the Farm Service Agency's first numbers.<sup><a href="#fn1">1</a></sup></p>
 <div class="ctas"><a class="chev" href="#how">How it works</a><a class="chev" href="#results">See the results</a></div>
-<div class="shot"><img src="assets/radar_dickey.jpg" alt="NISAR radar colour composite of farm fields in Dickey County, North Dakota, 20 by 20 km" width="845" height="845"></div>
+<div class="shot"><img src="../assets/radar_dickey.jpg" alt="NISAR radar colour composite of farm fields in Dickey County, North Dakota, 20 by 20 km" width="845" height="845"></div>
 </section>
 
 <section class="scrub" id="scrub" aria-label="From radar to model answer">
@@ -183,8 +183,8 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <p data-step="1" class="off-step">And this is the model's answer.<span>The chance each corn or soybean field was never planted: green is unlikely, red is likely. The model only saw radar, and it was scored on counties it never trained on.</span></p>
 </div>
 <div class="stage" id="stage">
-<img class="a" src="assets/radar_dickey.jpg" alt="NISAR radar composite" width="845" height="845">
-<img class="b" src="assets/prob_dickey.png" alt="Model probability each field was never planted" width="845" height="845">
+<img class="a" src="../assets/radar_dickey.jpg" alt="NISAR radar composite" width="845" height="845">
+<img class="b" src="../assets/prob_dickey.png" alt="Model probability each field was never planted" width="845" height="845">
 <div class="line"></div>
 <span class="tag tl" id="tagl">NISAR radar</span><span class="tag tr" id="tagr" style="opacity:0">Model probability</span>
 </div>
@@ -261,7 +261,7 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <div class="tile" data-reveal><span class="k">Early warning, 12 counties</span><div class="mid">0.79</div><p>county correlation with radar only through May 31.</p></div>
 <div class="tile t2" data-reveal><span class="k">Scaled up: 97 counties, 13 frames</span><div class="mid">0.77</div><p>correlation with FSA across 97 held-out counties, and 530k unplanted acres predicted vs 555k reported. My first field labels failed at this scale (r 0.21); learning from other counties' FSA totals fixed it.<sup><a href="#fn3">3</a></sup></p></div>
 <div class="tile" data-reveal><span class="k">Ahead of FSA</span><div class="mid">Jul 5</div><p>97-county estimate complete (r 0.79). FSA's first release: Aug 12.</p></div>
-<div class="tile t3 fig" data-reveal><img src="assets/fig10_multiregion_validation.png" alt="Scatter plots: predicted vs FSA prevented-planting share for 97 held-out counties, for three methods" loading="lazy"></div>
+<div class="tile t3 fig" data-reveal><img src="../assets/fig10_multiregion_validation.png" alt="Scatter plots: predicted vs FSA prevented-planting share for 97 held-out counties, for three methods" loading="lazy"></div>
 </div>
 </div>
 </section>
@@ -294,7 +294,7 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <div><b>4.9M <span style="color:var(--grey)">vs</span> 5.7M</b><span>acres forecast vs reported in 2019.</span></div>
 <div><b>3.9 <span style="color:var(--grey)">vs</span> 5.8</b><span>county error in share points, forecast vs "same as past years". Better in 6 of 7 test years.</span></div>
 </div>
-<div class="panel" data-reveal><img src="assets/fig11_forecast_multiyear.png" alt="Yearly prevented-planting totals: FSA, forecast and history; county correlation by year" loading="lazy"></div>
+<div class="panel" data-reveal><img src="../assets/fig11_forecast_multiyear.png" alt="Yearly prevented-planting totals: FSA, forecast and history; county correlation by year" loading="lazy"></div>
 </div>
 </div>
 </section>
@@ -310,7 +310,7 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <div><b>0.91–0.98</b><span>field ROC-AUC with a model trained on a different year and no new labels.</span></div>
 <div><b>0.81 <span style="color:var(--grey-d)">vs</span> 0.42</b><span>ranking counties inside a year with no labels from that year: radar vs the soil-moisture and rainfall forecast.<sup><a href="#fn8">8</a></sup></span></div>
 </div>
-<div class="panel" data-reveal><img src="assets/fig12_s1_flood_year.png" alt="2019 flood year with Sentinel-1: predicted vs FSA county shares, and models moved between years" loading="lazy"></div>
+<div class="panel" data-reveal><img src="../assets/fig12_s1_flood_year.png" alt="2019 flood year with Sentinel-1: predicted vs FSA county shares, and models moved between years" loading="lazy"></div>
 </div>
 </div>
 </section>
@@ -340,7 +340,7 @@ sup a{font-size:.6em;color:inherit;opacity:.8;margin-left:1px}
 <p style="margin:0">Data: NASA/ISRO NISAR, NASA SMAP and GPM IMERG, Copernicus Sentinel-1 and -2, OPERA, USDA NASS Cropland Data Layer and Crop Sequence Boundaries, USDA FSA crop acreage. I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this page; every number was checked against the project's result tables.</p>
 </div></footer>
 
-<script src="assets/atlas.js"></script>
+<script src="../assets/atlas.js"></script>
 <script>
 {
 document.documentElement.classList.add('js');

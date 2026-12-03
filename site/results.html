@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!-- built by scripts/47_build_site.py from site/src/; edit the source, not this file -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results · NISAR Prevented Planting</title>
+<meta name="description" content="County-by-county results: NISAR radar estimates of 2026 prevented planting against FSA reports, timing, L- vs C-band, forecasting and the 2019 flood year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav"><div class="in">
+<a class="ttl" href="index.html">NISAR Prevented Planting</a>
+<nav id="pages" aria-label="Pages"><a data-p="index" href="index.html">Overview</a><a data-p="how" href="how.html">How it works</a><a data-p="results" aria-current="page" href="results.html">Results</a><a data-p="compare" href="compare.html">Compare</a><a data-p="specs" href="specs.html">Tech Specs</a></nav>
+<button class="menu" aria-expanded="false" aria-controls="pages" aria-label="Pages menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="pill" href="#map">Explore the map</a>
+</div></header>
+
+<main id="main">
+
+<section class="sec dark hero" aria-labelledby="h1">
+<p class="eyebrow">Results</p>
+<h1 class="t-hero" id="h1">The numbers,<br>county by county.</h1>
+<p class="copy">Every estimate below was made for a county the model never saw, then checked against what farmers reported to the <b>USDA Farm Service Agency</b>.<sup><a href="#fn1">1</a></sup></p>
+<div class="hero-stats">
+<div><b class="grad">0.90</b><span>county r, first 12 counties, radar only</span></div>
+<div><b>0.77</b><span>county r across 97 counties and 13 frames</span></div>
+<div><b>Jul 5</b><span>estimate ready, five weeks before FSA</span></div>
+<div><b>0.95–0.99</b><span>field ROC-AUC in the 2019 flood year</span></div>
+</div>
+</section>
+
+<section class="sec" id="first12" aria-labelledby="f-h">
+<div class="wrap">
+<p class="eyebrow">First 12 counties</p>
+<h2 class="t-head" id="f-h" data-reveal>Radar alone matched<br>FSA's county pattern.</h2>
+<p class="copy" data-reveal>Ten North Dakota and two South Dakota counties under one NISAR frame, 56,300 corn and soybean fields. <b>Each county was predicted by a model trained on the other 11.</b></p>
+<div class="split" style="align-items:start">
+<div class="stats" style="grid-template-columns:minmax(0,1fr);margin-top:0" data-reveal>
+<div><b class="grad">0.90</b><span>county correlation with FSA (95% interval 0.69–0.98; rank correlation 0.88)</span></div>
+<div><b>185k <small>vs</small> 255k</b><span>unplanted acres predicted vs reported, about 7,300 acres off per county. The field model undercounts; a pixel-level model overcounts (357k, r 0.94).</span></div>
+<div><b>0.95</b><span>field ROC-AUC. At a 0.5 cutoff, 67% of flagged fields were labeled unplanted and 38% of labeled fields were found.<sup><a href="#fn2">2</a></sup></span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig3_county_validation.png" alt="Predicted vs FSA prevented-planting acres for the 12 counties, each held out" loading="lazy" style="width:min(100%,520px)"></div>
+</div>
+</div>
+</section>
+
+<section class="sec off" id="map" aria-labelledby="map-h">
+<div class="wrap center">
+<p class="eyebrow b">County map</p>
+<h2 class="t-head" id="map-h" data-reveal>Drag to compare.</h2>
+<p class="copy" data-reveal>Left of the line, each county is shaded by the share of its corn and soybean acres which farmers <b>reported</b> as prevented from planting. Right of it, the share the radar <b>estimated</b> without seeing that report.</p>
+<div class="seg" role="group" aria-label="Year and satellite" style="margin-top:14px"><button id="m26" aria-pressed="true">2026 · NISAR</button><button id="m19" aria-pressed="false">2019 flood · Sentinel-1</button></div>
+</div>
+<div class="wide atlas">
+<div class="mapcard">
+<div class="mapwrap" id="mapwrap">
+<svg id="cmap" role="img" aria-labelledby="maptitle"><title id="maptitle">County map: left of the line, FSA reported share; right of the line, radar estimate</title>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f5f5f7"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d2d2d7" stroke-width="1.4"/></pattern>
+<clipPath id="clipL"><rect id="clipLr" x="0" y="0" width="500" height="2000"/></clipPath><clipPath id="clipR"><rect id="clipRr" x="500" y="0" width="1000" height="2000"/></clipPath></defs>
+<g id="gL" clip-path="url(#clipL)"></g><g id="gR" clip-path="url(#clipR)"></g>
+<g id="gFrames" fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-dasharray="6 4" style="display:none"></g>
+<g id="gStates" fill="none" stroke="#1d1d1f" stroke-width="1.6"></g>
+<g id="gHit" fill="transparent"></g>
+<path id="selp" fill="none" stroke="#ff375f" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>
+</svg>
+<span class="mtag l" id="tagL">FSA reported</span><span class="mtag r" id="tagR">NISAR estimate</span>
+<div class="knob" id="knob" tabindex="0" role="slider" aria-label="Comparison line position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"><svg viewBox="0 0 20 12" width="20" height="12"><path d="M6 1L1 6l5 5M14 1l5 5-5 5" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="tip" id="tip" role="status"></div>
+</div>
+<div class="mlegend"><span id="legT">Share of corn + soybean acres not planted</span><span class="ramp-w"><span class="ramp" id="ramp"></span><span class="ramp-lab" id="rampl"></span></span><span><span class="sw"></span>not in this test</span>
+<label class="switch"><input type="checkbox" id="frames" role="switch"><span></span>NISAR frames</label></div>
+</div>
+<div class="aside">
+<div class="acard"><div class="anums" id="nums"></div></div>
+<div class="acard" id="sel" aria-live="polite"><p class="empty">Click a county on the map or in the list to see its numbers.</p></div>
+<div class="acard note"><b>Biggest miss.</b> <button class="linkbtn" data-go="46091">Marshall County, SD</button>: FSA 16.0%, NISAR 2.8%. A chronic prevented-planting county, and its NISAR frame only starts on Jun 21, after the spring ponding.</div>
+</div>
+</div>
+<div class="wide" style="margin-top:20px">
+<details class="clist"><summary>Show every county</summary>
+<div class="clist-ctl"><label>Sort <select id="sort"><option value="fsa">Largest reported share</option><option value="miss">Biggest miss</option><option value="name">Name</option></select></label>
+<label>State <select id="stf"><option value="">All</option><option>ND</option><option>SD</option><option>MN</option></select></label>
+<span class="dkey"><i class="dot f"></i>FSA reported <i class="dot e"></i><span id="ekey">NISAR estimate</span></span></div>
+<table class="ctable"><thead><tr><th>County</th><th class="st">State</th><th class="fr" id="frh">NISAR frame</th><th class="n">FSA</th><th class="n" id="eh">NISAR</th><th class="bar"><div class="axis" id="axis"></div></th></tr></thead><tbody id="tb"></tbody></table>
+</details>
+</div>
+</section>
+
+<section class="sec" id="early" aria-labelledby="e-h">
+<div class="wrap">
+<p class="eyebrow">Timing</p>
+<h2 class="t-head" id="e-h" data-reveal>Ready by early July.</h2>
+<p class="copy" data-reveal>How well the county estimate matches FSA when the model only gets radar up to a given date. The answer settles by early July, <b>five weeks before FSA's first release</b> on Aug 12.</p>
+<figure class="chart panel" id="cB" data-reveal style="padding:clamp(18px,2.4vw,32px)">
+<div class="legend"><span><i style="background:var(--s1)"></i>12 counties, field model</span><span><i style="background:var(--s2)"></i>97 counties, county model</span></div>
+<svg viewBox="0 0 920 300" role="img" aria-label="Line chart: county correlation with FSA by data cutoff date"></svg>
+<div class="tip"></div>
+<details class="nums"><summary>Show the numbers</summary><div id="tB"></div></details>
+</figure>
+<div class="stats four" data-reveal>
+<div><b>0.79</b><span>12 counties, radar through May 31</span></div>
+<div><b>0.86</b><span>12 counties, through Jun 29</span></div>
+<div><b>0.79</b><span>97 counties, through Jul 5 (full season 0.77)</span></div>
+<div><b>0.73</b><span>97 counties, NASA SMAP soil moisture alone by Jun 10</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec off" id="lvc" aria-labelledby="l-h">
+<div class="wrap">
+<p class="eyebrow b">L-band vs C-band</p>
+<h2 class="t-head" id="l-h" data-reveal>Pass by pass,<br>two radars.</h2>
+<p class="copy" data-reveal>How well each single radar pass tells the unplanted fields from their neighbors. Above 0.5, the unplanted fields were <b>brighter</b> than their neighbors (wet soil); below 0.5, <b>darker</b> (less crop). The further from 0.5, the clearer the difference.</p>
+<figure class="chart panel" id="cA" data-reveal style="padding:clamp(18px,2.4vw,32px)">
+<div class="legend"><span><i style="background:var(--s1)"></i>NISAR L-band (HV)</span><span><i style="background:var(--s2)"></i>Sentinel-1 C-band (VH)</span></div>
+<svg viewBox="0 0 920 340" role="img" aria-label="Line chart: field-level AUC by date for L-band and C-band"></svg>
+<div class="tip"></div>
+<details class="nums"><summary>Show the numbers</summary><div id="tA"></div></details>
+</figure>
+<div class="stats four sm" data-reveal>
+<div><b>0.90 <small>vs</small> 0.85</b><span>county r, full season</span></div>
+<div><b>0.86 <small>vs</small> 0.73</b><span>through Jun 30</span></div>
+<div><b>0.79 <small>vs</small> 0.68</b><span>through May 15</span></div>
+<div><b>0.77 <small>vs</small> 0.56</b><span>through Apr 30</span></div>
+</div>
+<p class="cap">L-band first, C-band second, 12 counties.<sup><a href="#fn3">3</a></sup> <a class="chev" href="compare.html">Compare every sensor</a></p>
+</div>
+</section>
+
+<section class="sec" id="forecast" aria-labelledby="fc-h">
+<div class="wrap">
+<p class="eyebrow p">Forecasting</p>
+<h2 class="t-head" id="fc-h" data-reveal>Past years warn<br>how big a bad year will be.</h2>
+<p class="copy" data-reveal>NASA SMAP soil moisture, NASA GPM IMERG rainfall and FSA data since 2015, for all 206 counties of North Dakota, South Dakota and Minnesota. <b>Each year was predicted only from the years before it</b>, with data through Jul 5.</p>
+<figure class="chart panel" id="cD" data-reveal style="padding:clamp(18px,2.4vw,32px)">
+<div class="legend"><span><i style="background:var(--ink)"></i>FSA reported</span><span><i style="background:var(--s1)"></i>Forecast (soil moisture and rain)</span><span><i style="background:var(--s2)"></i>Average of past years</span></div>
+<svg viewBox="0 0 920 320" role="img" aria-label="Line chart: yearly prevented-planting acres, FSA vs forecast vs past-year average, 2019 to 2026"></svg>
+<div class="tip"></div>
+<details class="nums"><summary>Show the numbers</summary><div id="tD"></div></details>
+</figure>
+<div class="stats" data-reveal>
+<div><b>0.88</b><span>yearly totals vs FSA, 8 years (95% interval 0.48–0.98)</span></div>
+<div><b>4.9M <small>vs</small> 5.7M</b><span>acres forecast vs reported in 2019</span></div>
+<div><b>3.9 <small>vs</small> 5.8</b><span>county error in share points, forecast vs "same as past years"; better in 6 of 7 years</span></div>
+</div>
+<p class="cap">Which counties get hit is harder: the county pattern reaches r 0.48, against 0.38 for history.<sup><a href="#fn4">4</a></sup></p>
+</div>
+</section>
+
+<section class="sec dark" id="flood" aria-labelledby="fl-h">
+<div class="wrap">
+<p class="eyebrow">The 2019 flood year</p>
+<h2 class="t-head" id="fl-h" data-reveal>Tested on the worst year,<br>with a different satellite.</h2>
+<p class="copy" data-reveal>NISAR launched in 2025, so I ran the same method on <b>Sentinel-1</b> C-band radar in 2019, with <b>USDA's crop map</b> as field-level truth, in three regions of South Dakota and Minnesota.<sup><a href="#fn5">5</a></sup></p>
+<div class="seg" role="tablist" aria-label="Sentinel-1 region" style="margin-top:10px">
+<button role="tab" aria-selected="true" aria-controls="rg0" id="rt0">10 SD counties</button><button role="tab" aria-selected="false" aria-controls="rg1" id="rt1" tabindex="-1">5 SD counties</button><button role="tab" aria-selected="false" aria-controls="rg2" id="rt2" tabindex="-1">24 MN + SD counties</button>
+</div>
+<div class="rgs">
+<div role="tabpanel" id="rg0" aria-labelledby="rt0">
+<div class="stats"><div><b>0.95–0.96</b><span>field ROC-AUC, each county held out</span></div><div><b>0.88</b><span>county correlation with FSA (95% interval 0.56–0.97)</span></div><div><b>0.99</b><span>USDA crop map vs FSA, county pattern</span></div></div>
+<div class="panel"><img src="assets/fig12_s1_flood_year.png" alt="Region of 10 South Dakota counties: 2019 predicted vs FSA, and models moved between 2019 and 2020" loading="lazy"><p class="cap">A: 2019, each county held out. B and C: trained in one year, used in the other with no new labels; the unplanted rate is re-estimated from the model's own predictions.</p></div>
+</div>
+<div role="tabpanel" id="rg1" aria-labelledby="rt1" hidden>
+<div class="stats"><div><b>0.98–0.99</b><span>field ROC-AUC, where 55% of cropland went unplanted</span></div><div><b>0.97–0.98</b><span>county correlation with FSA</span></div><div><b>0.91 · 0.95</b><span>county r moving the model 2019→2020 and 2020→2019</span></div></div>
+<div class="panel"><img src="assets/figS_s1_070D067.png" alt="Region of 5 South Dakota counties: 2019 and cross-year results" loading="lazy"><p class="cap">Moving the model from 2020 into the flood year gave 41% against 55%: the correction helps, but under-corrects extreme shifts.</p></div>
+</div>
+<div role="tabpanel" id="rg2" aria-labelledby="rt2" hidden>
+<div class="stats"><div><b>0.98–0.99</b><span>field ROC-AUC, 91,684 fields</span></div><div><b>0.95–0.96</b><span>county correlation with FSA</span></div><div><b>0.63 <small>→</small> 0.85</b><span>2019 model used in 2020, before and after counting all crops as planted</span></div></div>
+<div class="panel"><img src="assets/figS_s1_105A024.png" alt="Region of 24 Minnesota and South Dakota counties: 2019 and cross-year results" loading="lazy"><p class="cap">The false alarms in 2020 were mostly spring wheat and oats (45% of flagged acres in the three worst counties), which are cut in July.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="nolabels" aria-labelledby="nl-h">
+<div class="wrap">
+<p class="eyebrow b">No labels needed</p>
+<h2 class="t-head" id="nl-h" data-reveal>Estimating a year<br>without its own data.</h2>
+<p class="copy" data-reveal>The hardest test: 117 county-years in 2019, 2020 and 2026 where the model gets <b>nothing from the year it estimates</b>. Radar trained on a different year's crop map is compared with a soil-moisture and rainfall forecast and with each county's own history.</p>
+<div class="stats" data-reveal>
+<div><b class="grad">0.81</b><span>radar, ranking counties inside a year</span></div>
+<div><b>0.42</b><span>soil-moisture and rainfall forecast</span></div>
+<div><b>0.33</b><span>each county's history</span></div>
+</div>
+<div class="panel" data-reveal><img src="assets/fig13_no_labels.png" alt="Estimates without that year's labels: history, forecast, radar, and radar pattern times forecast level" loading="lazy"><p class="cap">Correlation inside each region-year, averaged over the 7 region-years with real spread between counties.<sup><a href="#fn6">6</a></sup></p></div>
+</div>
+</section>
+
+<section class="sec off" id="misses" aria-labelledby="ms-h">
+<div class="wrap center">
+<p class="eyebrow g">Honest limits</p>
+<h2 class="t-head" id="ms-h" data-reveal>Where it misses.</h2>
+</div>
+<div class="wrap bento">
+<div class="tile" data-reveal><span class="k">Marshall County, SD</span><div class="mid">16.0% <small style="font-size:.5em;color:var(--grey)">vs 2.8%</small></div><p>FSA vs NISAR. Its frame starts Jun 21, after the ponding, and the radar never saw the wettest weeks.</p></div>
+<div class="tile" data-reveal><span class="k">Field model acres</span><div class="mid">185k <small style="font-size:.5em;color:var(--grey)">vs 255k</small></div><p>The 12-county field model gets the pattern but undercounts the total.</p></div>
+<div class="tile" data-reveal><span class="k">Extreme years</span><div class="mid">41% <small style="font-size:.5em;color:var(--grey)">vs 55%</small></div><p>A model moved into the flood year without labels still reads too low.</p></div>
+<div class="tile" data-reveal><span class="k">Whole frame held out</span><div class="mid">0.48</div><p>97-county r when a whole NISAR frame is held out instead of one county.</p></div>
+<div class="tile" data-reveal><span class="k">Forecast level</span><div class="mid">4.9M <small style="font-size:.5em;color:var(--grey)">vs 5.7M</small></div><p>The forecast saw 2019 coming but still fell short of the record.</p></div>
+<div class="tile" data-reveal><span class="k">Last year's numbers</span><div class="mid">0.77</div><p>FSA's 2025 shares alone match 2026 as well as the radar does; together they reach 0.82–0.84.</p></div>
+</div>
+<div class="ctas"><a class="chev" href="specs.html#limits">Full list of limits</a></div>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+<div class="fn" id="footnotes"><ol>
+<li id="fn1">FSA 2026 numbers are the Nov 5 data (released Nov 10); FSA finalizes them in January 2027. Shares are of corn and soybean acres. One NISAR season; NASA still labels 2026 NISAR data "provisional".</li>
+<li id="fn2">Field labels are an optical proxy from Sentinel-2, not field-level truth; FSA's field records are confidential. Field-level results were checked only in these 12 counties.</li>
+<li id="fn3">C-band has the higher field PR-AUC (0.66 vs 0.56), but only because its Jul 2 pass nearly copies the optical label. With the label dates removed, county r is 0.77 for C-band vs 0.91 for L-band.</li>
+<li id="fn4">7 test years (2019–2025), each trained on 4–10 earlier years. Adding rainfall helped pick counties in 5 of 7 years, which is not statistically significant yet.</li>
+<li id="fn5">USDA's fallow map counts 1–9 points less than FSA, so it is used for the pattern, not the exact count. Three regions and three years, Sentinel-1 C-band, not NISAR.</li>
+<li id="fn6">Spread means a county standard deviation above 1 point. Pooled across all years the radar's r is 0.95, but pooled numbers mostly reward getting each year's level right. In two of three regions 2026 was close to 0% everywhere, so there was no pattern to score.</li>
+</ol></div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">NISAR Prevented Planting</a><span aria-hidden="true">›</span><span>Results</span></nav>
+<div class="dir">
+<div><h3>Explore</h3><ul><li><a href="index.html">Overview</a></li><li><a href="how.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="compare.html">Compare</a></li><li><a href="specs.html">Tech Specs</a></li></ul></div>
+<div><h3>Data sources</h3><ul><li><a href="https://nisar.jpl.nasa.gov/">NISAR mission (NASA JPL)</a></li><li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li><li><a href="https://smap.jpl.nasa.gov/">NASA SMAP</a></li><li><a href="https://gpm.nasa.gov/data/imerg">NASA GPM IMERG</a></li><li><a href="https://dataspace.copernicus.eu/">Copernicus Data Space (Sentinel-1, -2)</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php">USDA NASS Cropland Data Layer</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php">USDA NASS Crop Sequence Boundaries</a></li><li><a href="https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data">USDA FSA crop acreage data</a></li></ul></div>
+<div><h3>About this project</h3><ul><li>Presidential SI Challenge 2027</li><li>High School Trailblazer Track, solo entry</li><li><a href="specs.html#ai">How I used AI</a></li><li><a href="specs.html#reproduce">Reproduce the results</a></li><li><a href="specs.html#limits">Limits</a></li></ul></div>
+</div>
+<div class="legal"><p>Copyright © 2026 [Your name]. Presidential SI Challenge 2027 entry.</p>
+<p>I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site; every number was checked against the project's result tables. NISAR data courtesy of NASA/JPL-Caltech and ISRO; Sentinel data from the EU Copernicus programme. This site is not affiliated with NASA, ISRO, ESA or USDA.</p></div>
+</div></footer>
+
+
+<script src="assets/data.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>

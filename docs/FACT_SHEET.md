@@ -55,7 +55,7 @@ Source files are in `outputs/tables/`.
      (they stayed untouched while neighbors were planted).
    - All NISAR combined (L + SM + water + coherence): county r 0.95 (Spearman 0.97), field ROC-AUC 0.955, PR-AUC 0.60.
    - SM + coherence: county r 0.97 (Spearman 0.99).
-   - OPERA surface water (DSWx): no help (county r −0.29; field AUC ~0.5). PP fields were waterlogged, not ponded.
+   - OPERA surface water (DSWx): no help (county r −0.28; field AUC ~0.5). PP fields were waterlogged, not ponded.
    - Pre-season (data through Apr 30): soil moisture r 0.91 but unstable date to date (the plain county
      average flips from +0.89 to −0.68 between Apr 5 and Apr 17): a risk signal, not validated.
    - 12 counties only: these differences are not statistically significant. The ~100-county expansion is the test.
