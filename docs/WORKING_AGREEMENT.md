@@ -14,3 +14,6 @@ Recorded 2026-12-02.
 3. AI use (Claude) is disclosed and referenced in the submission; Will learns and explains
    everything that is built, writes the PDF in his own words, does the blind labeling himself,
    and records the video.
+4. **Watch memory pressure** (32 GB Mac, 6 GB swap). `tools/mem_guard.sh` logs memory to `logs/mem.log`
+   every 2 min and pauses (never kills) low-priority jobs below 15% free, resuming above 30%.
+   Don't stack several heavy jobs at once. Stop the guard with `touch logs/STOP_MEM_GUARD`.
