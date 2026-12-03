@@ -66,7 +66,8 @@ def sm_block(cutoff):
 
 def water_block(cutoff):
     w = pd.read_parquet(r.interim / "water_fields.parquet")
-    keep = [c for c in w.columns if ("spring" in c or "planting" in c or (cutoff is None and "summer" in c)) and "looks" not in c]
+    early = cutoff is not None and cutoff < "2026-05-31"
+    keep = [c for c in w.columns if ("spring" in c or ("planting" in c and not early) or (cutoff is None and "summer" in c)) and "looks" not in c]
     return w[keep]
 
 
@@ -127,7 +128,8 @@ def evaluate(F, name, horizon):
 
 
 rows = []
-for horizon, cut in (("full season", None), ("through Jun 30", "2026-06-30")):
+for horizon, cut in (("full season", None), ("through Jun 30", "2026-06-30"), ("through May 15", "2026-05-15"),
+                     ("pre-season (through Apr 30)", "2026-04-30")):
     Lb = radar_block(load_radar_long_region(r), "L_", cut)
     SM = sm_block(cut)
     W = water_block(cut)
@@ -138,6 +140,8 @@ for horizon, cut in (("full season", None), ("through Jun 30", "2026-06-30")):
         sets.update({"COH": COH, "L+COH": Lb.join(COH), "SM+COH": SM.join(COH), "L+SM+W+COH": Lb.join(SM).join(W).join(COH)})
     if C is not None:
         sets.update({"C": C, "L+C": Lb.join(C), "L+C+SM+W": Lb.join(C).join(SM).join(W)})
+    if cut and cut < "2026-05-31":  # water windows extend past these cutoffs, and water carries no signal: drop it
+        sets = {k: v for k, v in sets.items() if "W" not in k.replace("COH", "")}
     for name, F in sets.items():
         rows.append(evaluate(F, name, horizon))
 out = pd.DataFrame(rows)

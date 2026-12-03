@@ -302,3 +302,17 @@ NISAR signal on every date. What it shows:
 - Planting window: coherence peaks (Apr 29→May 11, 0.81), then HV and soil moisture peak (May 23, 0.86/0.76).
 - After July, every signal flips below 0.5 (PP fields lower than planted neighbors), because planted
   fields grow a canopy. The interpretation (weeds or cover crop vs. crop canopy) is a hypothesis.
+
+**Pre-season test (data through Apr 30 / May 15 only; `scripts/24_sensor_comparison.py` horizons):**
+| features | county r (thru Apr 30) | Spearman | county r (thru May 15) | Spearman | field ROC-AUC (Apr 30) |
+|---|---|---|---|---|---|
+| L-band | 0.77 | 0.76 | 0.79 | 0.78 | 0.77 |
+| soil moisture | 0.91 | 0.97 | 0.90 | 0.97 | 0.66 |
+| coherence | 0.81 | 0.85 | 0.73 | 0.81 | 0.71 |
+| SM + COH | 0.89 | 0.97 | 0.87 | 0.95 | 0.73 |
+**Caution, checked with a no-model baseline:** the plain county-average soil moisture correlates with
+FSA PP share at r +0.89 on Apr 5, then **−0.68 on Apr 17**, +0.68 on Apr 29 (probably snowmelt/frozen-ground
+differences between the north and south of the frame). So with only 12 counties, the pre-season county
+result is mostly "which counties are wetter", and single dates are unstable. Field-level separation in
+April is real but modest (AUC 0.66–0.77). **Claim for the paper:** a pre-season *risk signal* exists,
+but it is not validated. It needs more counties with spring data (frame 099D064 has some) and more years.

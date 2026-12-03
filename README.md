@@ -25,6 +25,11 @@ frequent repeat coverage over U.S. farmland. This project asks:
 - **Early warning:** r = 0.79 using radar only through May 31; r = 0.88 by July 11. FSA's first data came Aug 12.
 - Key discovery: prevented fields don't stay bare (cover crops and weeds). They're **behind their neighbors**
   at the end of the planting window, and radar sees soaked soil during planting.
+- **More NISAR products help** (same out-of-county test): adding NISAR soil moisture and 12-day InSAR
+  coherence raises county agreement to **r = 0.95–0.97** and the field map's PR-AUC from 0.56 to 0.60.
+  Coherence catches the planting operation itself (fields left untouched while neighbors were planted).
+  Visible standing water (OPERA DSWx) does *not* identify the fields (r = −0.29). See `outputs/figures/fig8_signal_timeline.png`.
+- Expansion to ~100 counties across 13 NISAR frames is in progress (`scripts/20`, `25`).
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
 
 ## Repo layout
