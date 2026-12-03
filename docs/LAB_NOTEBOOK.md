@@ -222,3 +222,51 @@ fields weren't in training and got pushed to "unplanted."
 true-color Sentinel-2 with neighbors on Jun 30 / Jul 18 / Aug 7 / Aug 27. Run it with
 `python3 -m http.server 8765 --directory outputs/labeling`, then export the JSON and run
 `scripts/15_score_blind_labels.py`. **Will must do the labeling himself** (it's the independent human check).
+
+---
+
+## 2026-12-03: Expanding to more satellites and more counties
+
+**Goal:** (1) test which other free satellite data helps, and (2) grow the validation from 12 to ~100 counties.
+
+**Data inventory (NASA CMR, ND/SD Apr–Sep 2026):** NISAR GCOV 433 granules, NISAR GUNW interferograms 434,
+NISAR SME2 soil moisture 432, OPERA RTC-S1 (Sentinel-1 C-band) 9,940 bursts, OPERA DSWx surface water
+(HLS 7,732 / S1 3,318), HLS optical 7,676, SMAP.
+
+**More NISAR frames:** for most tracks, NISAR's regular science acquisitions here began in mid/late June 2026
+(only tracks 033A and 099D have spring data). Test on the original counties: starting radar on Jun 16 gives
+county r 0.87, from Jun 28 r 0.88, and July onward r 0.89 (Spearman 0.95). Late-June start is fine for
+end-of-season mapping; spring data is only needed for *early warning*.
+→ 12 more frames selected, 93 new counties (ND, SD, western MN), ~240k more corn/soy rotation fields,
+with PP shares from 0% to 16% (Marshall SD 16%, Ramsey ND 12.8%, Nelson, Towner, Ransom, Edmunds ...).
+New features are *date-independent* (seasonal windows plant/late/jul/aug/sep, all relative to 10 km neighbors),
+so one model can learn across frames with different dates and orbits.
+
+**Sentinel-1 C-band (OPERA RTC-S1):** two orbits (T136, T034) fully cover the original counties,
+13–14 dates each. Download blocked: ASF returns "EULA Acceptance Failure". **Will must approve the ASF
+data-access app on his Earthdata profile** (accepting terms is the account owner's decision).
+
+**Surface water (OPERA DSWx, HLS optical + S1 radar):** water inside fields is rare (field mean 0.1–2%).
+Field-level AUC 0.50–0.53 (useless). Spring water from DSWx-HLS does track county wetness (r 0.73), but
+not which fields. **Finding: visible standing water explains little. Prevented fields were waterlogged,
+not visibly flooded,** and L-band backscatter senses waterlogging directly.
+
+**NISAR soil moisture (L3 SME2, 200 m, 16 dates for track 033A):** PP-labeled fields were *wetter than
+their neighbors* on **May 23 (AUC 0.76) and Jun 4 (AUC 0.71)**. This is an independent NASA product
+confirming the mechanism. (Later dates flip sign, likely because the retrieval reacts to crop canopy.)
+
+**Sensor comparison, original 12 counties (same v3 labels, out-of-county):**
+| features | county r (full) | Spearman | field PR-AUC | county r (data through Jun 30) | Spearman |
+|---|---|---|---|---|---|
+| L-band backscatter | 0.90 | 0.86 | 0.56 | 0.86 | 0.91 |
+| NISAR soil moisture | 0.94 | 0.98 | 0.41 | 0.90 | 0.97 |
+| L + soil moisture | 0.93 | 0.94 | 0.57 | 0.86 | 0.95 |
+| L + SM + water | 0.94 | 0.94 | 0.57 | 0.88 | 0.96 |
+| surface water only | −0.29 | −0.12 | 0.06 | −0.35 | −0.20 |
+- Soil moisture is excellent for **county totals** but too coarse (200 m) for **field maps**. Backscatter
+  is best for field maps. Combined gives both.
+- With 12 counties these differences aren't significant. The expansion decides.
+
+**Interferometric coherence (NISAR GUNW, 20 m, 18 twelve-day pairs):** being extracted. Idea: planting
+and tillage scramble the surface (coherence drops), so a field that skipped planting should show a
+different coherence history than its neighbors.

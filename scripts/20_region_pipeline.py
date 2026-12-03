@@ -6,7 +6,7 @@ counties : counties assigned to this frame in data/processed/expansion_candidate
 fields   : CSB fields in those counties, same cropland rules as the original study (05b)
 radar    : stream every 2026 NISAR GCOV date of this frame (Jun 15 - Oct 15) to 20 m images
 stats    : per-field radar statistics
-s2       : Sentinel-2 NDVI images on this frame's 20 m grid, clear-ish days Jun 15 - Aug 31
+s2       : Sentinel-2 NDVI images on this frame's 20 m grid, clear-ish days Jun 24 - Jul 24 (label windows)
 s2stats  : per-field NDVI
 """
 import argparse
@@ -144,7 +144,7 @@ def step_s2(r: Region, threads=6):
     hh, _, transform, epsg = load_image(r.images()[0])
     shape = hh.shape
     bbox_ll = tuple(r.counties().to_crs(4326).total_bounds)
-    items = search_items(bbox_ll, "2026-06-15", "2026-08-31", max_cloud=60)
+    items = search_items(bbox_ll, "2026-06-24", "2026-07-24", max_cloud=60)  # label windows only
     by_day = defaultdict(list)
     for it in items:
         by_day[it.datetime.date()].append(it)
