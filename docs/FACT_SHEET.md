@@ -125,6 +125,17 @@ Source files are in `outputs/tables/`.
 - **Fig 11:** Forecasting from past years only. (A) Yearly PP totals in ND+SD+MN: FSA vs a forecast made with
   data through Jul 5 vs the average of past years. (B) County-level correlation per year.
 
+**Fig 12 (draft caption).** Does the radar method work in a flood year, and can a model trained in one year be reused
+in another? Sentinel-1 radar (NISAR didn't exist in 2019) in 10 South Dakota counties. A: 2019, each county predicted by a
+model that never saw it, vs FSA (r 0.88); USDA's crop map (grey) agrees with FSA almost perfectly (r 0.99), which is why we
+can use it as field-level truth. B, C: trained on one year, applied to the other with no new labels; the unplanted rate is
+re-estimated from the model's own predictions.
+
+**Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
+is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
+the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
+counties. A radar model trained on a different year's USDA crop map (C) follows the true pattern closely (r 0.94).
+
 ## Limitations (say these out loud; judges respect it)
 - Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
@@ -133,8 +144,3 @@ Source files are in `outputs/tables/`.
 - NISAR 2026 data is "provisional."
 - The label threshold was informed by county data; sensitivity analysis shows the result is robust.
 - Real-time use needs labels from earlier years (transfer across years), which is not yet tested.
-
-**Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
-is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
-the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
-counties. A radar model trained on a different year's USDA crop map (C) follows the true pattern closely (r 0.94).
