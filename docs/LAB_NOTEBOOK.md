@@ -681,3 +681,27 @@ the way for extreme shifts (3% ↔ 55%).
 **What does not replicate:** "neighbor-relative features don't transfer across years" was true in 171D066 (r ≈ 0) but
 not here (r 0.83–0.89). Downgrade it to "less reliable across years than absolute + relative together". Default
 recommendation: **all features + EM**.
+
+### A complete estimate with no labels from the estimated year (`scripts/43_two_stage_no_labels.py`)
+Pattern = Sentinel-1 model trained on another year's CDL (all crops = planted), applied unchanged. Level = past-years-only
+forecast (SMAP + IMERG + earlier FSA, data through Jul 31) summed over the same counties. 5 region-years, 40 county-years.
+(For 2019 the radar model comes from 2020, a later year; 2020 and 2026 use only earlier years.)
+
+| county r / MAE pts | 070D067 2019 (55%) | 070D067 2020 (5%) | 171D066 2019 (34%) | 171D066 2020 (19%) | 171D066 2026 (2%) | pooled |
+|---|---|---|---|---|---|---|
+| history | 0.32 / 49.4 | 0.86 / 8.9 | 0.43 / 34.9 | −0.08 / 9.0 | 0.15 / 5.5 | −0.57 / 19.6 |
+| forecast alone | −0.19 / 32.2 | 0.92 / 1.9 | 0.61 / 18.7 | 0.19 / 5.3 | 0.39 / 1.1 | 0.80 / 10.5 |
+| radar + EM | **0.96 / 12.7** | 0.60 / 4.3 | 0.93 / **4.7** | 0.72 / 12.8 | 0.56 / 1.6 | 0.94 / **6.9** |
+| radar pattern × forecast level | 0.91 / 32.8 | **0.94 / 1.7** | 0.94 / 17.0 | 0.43 / **4.3** | 0.70 / 1.4 | 0.86 / 10.0 |
+| radar pattern × avg(forecast, EM) level | 0.91 / 22.8 | 0.94 / 3.0 | 0.94 / 8.1 | 0.43 / 6.8 | 0.70 / 1.5 | **0.95** / 7.3 |
+
+- **The two level sources fail in opposite situations.** Radar + EM nails big years (171D066 2019: 33.0% vs 34.4%)
+  but collapses toward 0% in small years (EM is unstable when the rate is near 0). The forecast is right in small years
+  but far too low *locally* in 2019 (17.5% vs 34.4%; 20.7% vs 54.6%): its 3-state total was right, but these SD
+  counties were the extreme tail, and with 4 training years it can't predict 55%.
+- **Radar gives the county pattern** in every year with real spread (r 0.91–0.94); the weak cases are years where
+  counties barely differ (171D066 2020: 9–25%).
+- All methods under-predict the pooled level (13–14% vs 21%): extremes are the hard part.
+- Averaging the two levels is a reasonable hedge (pooled r 0.95, MAE 7.3) but with 5 region-years it's exploratory, not
+  a tuned method. Honest summary for the paper: *with no same-year labels, radar trained on past USDA maps gets the
+  pattern; getting the level right in extreme years is the open problem.*

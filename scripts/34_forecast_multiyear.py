@@ -9,7 +9,7 @@ Validation
   2026     : train 2015-2025, predict 2026 (also scored on the 97 NISAR-study counties)
 Baselines (no satellite data): the county's average PP share in the training years ("history"), and last year's share.
 Model: XGBoost regression on the share, weighted by county corn+soy acres. County ids and year are NOT inputs.
-Output: outputs/tables/forecast_multiyear.csv, outputs/tables/forecast_2026_counties.csv
+Output: outputs/tables/forecast_multiyear.csv, forecast_2026_counties.csv, forecast_county_preds.csv (all test years)
 """
 import pathlib
 import sys
@@ -132,13 +132,15 @@ for Y in sorted(D.year.unique()):
                 k = (tot * te.base).sum() / max((pat * te.base).sum(), 1.0)
                 preds["combined (rain+snow pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
                 res.append(score(te, preds["combined (rain+snow pattern, SMAP total)"], "combined (rain+snow pattern, SMAP total)", Y, cut, subset))
-            if Y == 2026 and subset == "all":
-                keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(
+            if subset == "all":
+                keep.append(te[["fips", "year", "share", "base", "Prevented Acres"]].assign(
                     cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))
 R = pd.DataFrame([r for r in res if r])
 R.to_csv(TAB / "forecast_multiyear.csv", index=False)
 if keep:
-    pd.concat(keep).to_csv(TAB / "forecast_2026_counties.csv", index=False)
+    K = pd.concat(keep)
+    K[K.year == 2026].to_csv(TAB / "forecast_2026_counties.csv", index=False)
+    K.to_csv(TAB / "forecast_county_preds.csv", index=False)  # every forward test year (2019-2026)
 pd.set_option("display.width", 200)
 print(R.round(3).to_string(index=False))
 s = R[(R.counties == "all") & (R.test_year < 2026)].groupby(["model", "cutoff"])[["r", "spearman", "mae_pts"]].mean()
