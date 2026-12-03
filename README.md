@@ -18,6 +18,15 @@ frequent repeat coverage over U.S. farmland. This project asks:
 > 2026 season (NW Ohio), and do field-level detections add up to the official FSA
 > county prevented-planting totals?
 
+## Results so far (2026 season, 12 James River valley counties, ND/SD)
+- 56,300 corn/soybean fields, 18 NISAR dates, radar-only model, every county tested by a model that never saw it.
+- **County prevented-planting share vs. FSA farmer reports: r = 0.90** (field model; 95% CI 0.69–0.98) and
+  **r = 0.94** (pixel model). FSA's 255k acres fall between the field model's 185k and the pixel model's 357k.
+- **Early warning:** r = 0.79 using radar only through May 31; r = 0.88 by July 11. FSA's first data came Aug 12.
+- Key discovery: prevented fields don't stay bare (cover crops and weeds). They're **behind their neighbors**
+  at the end of the planting window, and radar sees soaked soil during planting.
+See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
+
 ## Repo layout
 | Path | What |
 |---|---|

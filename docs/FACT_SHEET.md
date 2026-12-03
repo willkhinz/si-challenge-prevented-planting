@@ -1,0 +1,68 @@
+# Fact sheet: every number for the write-up, with where it came from
+
+All results are out-of-county (each county predicted by a model trained on the other 11) unless noted.
+Source files are in `outputs/tables/`.
+
+## Problem and context
+| Fact | Value | Source |
+|---|---|---|
+| 2019 record PP acres (US) | 19.6M | CRS R46180 |
+| 2019 PP indemnities | about $4.2B | CRS R46180; FSA |
+| 2026 PP acres, US, all crops | 3,480,888 | FSA crop acreage, as of Nov 5, 2026 (`02_fsa_explore.py`) |
+| 2026 worst state | North Dakota, 618,767 ac | same |
+| Study counties PP, all crops | 271,851 ac | same |
+| Study counties PP, corn+soy | 255,420 ac (corn 197k, soy 58k) | same |
+| FSA first 2026 data release | Aug 12, 2026 | FSA Crop Acreage Data page |
+| Final planting dates ND/SD | corn May 25–31, soybeans Jun 10 | DTN (2025 article); confirm with RMA 2026 |
+
+## Data
+| Item | Value |
+|---|---|
+| NISAR acquisitions used | 18 (Mar 12 – Oct 14, 2026), track 033 ascending, frame 025, every ~12 days |
+| NISAR file size | about 6.8 GB each; about 60 GB streamed, 5.9 GB kept |
+| Grid | 20 m, 12,032 x 13,568 px, UTM 14N; 97.3% valid over counties |
+| Sentinel-2 days | 54 (May 16 – Sep 29); clearest: Jun 30, Jul 13, Jul 18, Aug 7, Aug 27, Sep 8 |
+| Fields (USDA CSB 2018–2025) | 205,399 polygons, 82,615 farmed fields (4.07M ac); 56,300 corn/soy rotation (2.93M ac) |
+| Labeled rotation fields (v3) | 53,335 with clear optical data; 3,092 "behind neighbors" (5.8%) |
+
+## Key findings
+1. **"Never green" fails.** Only 223 fields (7,744 ac) never greened up, against 271,851 FSA PP acres.
+   PP fields green up later (cover crops, weeds).
+2. **Absolute greenness is confounded** by regional moisture and crop mix: county correlation with FSA
+   was about −0.9.
+3. **"Behind the neighbors at the end of the planting window" works.** Optical labels vs FSA county share:
+   r = 0.90 (`results_v3.json`, county_optical_label_share).
+4. **Radar alone reproduces it (field model v3):**
+   - county share r = **0.90** (95% CI 0.69–0.98; Spearman 0.88) (`robustness_v3.json`)
+   - acres: predicted 185k vs FSA 255k; r = 0.96; mean abs. error 7,300 ac per county
+   - seeds: 0.904 ± 0.004; label thresholds −0.20 to −0.35: r = 0.76–0.91 (`label_threshold_sensitivity.csv`)
+   - field level (all rotation fields): ROC-AUC 0.95, PR-AUC 0.56, precision 0.67, recall 0.38 at 0.5
+   - clear-cut fields only (v2): F1 0.90, PR-AUC 0.96
+5. **Pixel model (partial fields):** county share r = **0.94** (Spearman 0.94); acres 357k vs 255k
+   (overcounts). Field model undercounts. FSA falls between them. (`results_pixel_v3.json`)
+6. **Early warning:** county r = 0.79 with radar through May 31; 0.86 by Jun 29; 0.88 by Jul 11
+   (`time_to_detect_county_v3.csv`). On May 23, future-PP fields were about +4 dB (HV) and +3.5 dB (HH)
+   brighter than their neighbors: radar saw the soaked soil.
+7. **Baselines:** simple radar rule (HV 3 dB below neighbors in July): county r = 0.76. Field history
+   alone (past fallow years): ROC-AUC 0.59.
+8. **Most important radar features:** HV relative to neighbors on Jul 22 and in July overall; HV and HH
+   relative on May 23 (`feature_importance_v3.csv`).
+
+## Figure captions (draft; rewrite in your own words)
+- **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
+- **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
+  Soaked fields light up on May 23. Behind fields stay 2–3 dB darker in HV all summer and are about
+  0.4 NDVI behind on Jun 30, then catch up in August (cover crops and weeds).
+- **Fig 3:** County validation: predicted vs FSA PP acres; each county predicted by a model that never saw it.
+- **Fig 4:** How early radar can tell, at county and field level, vs. FSA's first data release.
+- **Fig 5:** Map of P(not planted) for 56,000 corn/soy fields.
+- **Fig 6:** 20 x 20 km close-up in Dickey County: NISAR color composite and model probabilities.
+- **Fig 7:** Pipeline diagram.
+
+## Limitations (say these out loud; judges respect it)
+- Labels are an optical proxy, not field-level truth. Field-level FSA data is confidential.
+  CDL 2026 (early 2027) gives a field-level fallow/idle check.
+- 12 counties and 1 season; wide confidence interval.
+- NISAR 2026 data is "provisional."
+- The label threshold was informed by county data; sensitivity analysis shows the result is robust.
+- Real-time use needs labels from earlier years (transfer across years), which is not yet tested.
