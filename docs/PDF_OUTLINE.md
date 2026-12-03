@@ -49,6 +49,16 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
   Combining them gives county r 0.95–0.97. Visible flood water (OPERA DSWx) does not help, which is itself a finding.
 - Creativity: cross-sensor label transfer (optical teaches radar), engineering around 6.8 GB files by streaming
   only needed chunks, grid-aligned multi-sensor stack.
+- **Scaling up changed the method (the most important part of the story):**
+  - Stage 1 (12 counties): optical "behind its neighbors" labels → radar model: county r 0.90.
+  - Stage 2 (97 counties, 13 NISAR frames, 293k fields): the same labels fail (r 0.21). They also catch
+    late-planted fields and soybeans, which look the same as unplanted fields to optical sensors (fig 10A).
+  - Stage 3: train on what we trust, FSA's county totals ("learning from label proportions", a custom
+    XGBoost loss): r 0.77, 1.1 share-point error, 530k predicted vs 555k FSA acres (fig 10B). That ties a
+    geography baseline that would need same-year FSA data and beats it on error.
+  - Early: county signal complete by Jul 5 (r 0.79), five weeks before FSA's first release; SMAP gives r 0.73 by Jun 10.
+  - [Stage 4, if results hold: trained on past years only (SMAP + FSA 2015–2025) → forecast 2026.]
+- Product that follows from the evidence: county estimate (LLP) + within-county ranked "review" list of fields.
 
 ## 5. Safety
 - Farm-level outputs are sensitive. Publish only county-level maps publicly. Field flags are "review"
@@ -77,8 +87,9 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 - Accuracy: county r = 0.90 (field model) / 0.94 (pixel model); acres 185k / 357k vs FSA 255k; field ROC-AUC 0.95, PR-AUC 0.56; clear-cut fields F1 0.90.
 
 ## 8. Next Steps (3 more weeks / regionals)
-- Sentinel-1 C-band vs NISAR L-band comparison (data downloading; ASF access approved Dec 2).
-- ~100-county validation across 13 NISAR frames (running).
+- Sentinel-1 C-band vs NISAR L-band: done (L-band ahead at every horizon; fig 9).
+- ~100-county validation: done (fig 10).
+- Why Marshall County SD (16% PP) is missed by every input.
 - Pre-season risk map from April soil moisture (signal seen, needs more counties and years).
 - Test with a crop-insurance agent or FSA county office (target-audience feedback, required for regionals).
 - Web map (county view public, field view gated).

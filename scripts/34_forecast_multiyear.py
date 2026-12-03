@@ -1,0 +1,105 @@
+"""Step 34: a real early-warning test. Learn from PAST years only, predict a year the model has never seen.
+
+Data: every county in ND, SD, MN; years 2015-2026. Target: FSA corn+soy prevented-planting share (final January
+release; Nov 10 release for 2026). Inputs: SMAP L4 soil moisture per county, windowed means of root-zone moisture,
+root-zone percentile (vs. that place's climatology) and surface moisture, using only data through a cutoff date.
+
+Validation
+  forward  : for each test year Y >= 2019, train on years < Y only (what an agency could have done that June)
+  2026     : train 2015-2025, predict 2026 (also scored on the 97 NISAR-study counties)
+Baselines (no satellite data): the county's average PP share in the training years ("history"), and last year's share.
+Model: XGBoost regression on the share, weighted by county corn+soy acres. County ids and year are NOT inputs.
+Output: outputs/tables/forecast_multiyear.csv, outputs/tables/forecast_2026_counties.csv
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from scipy import stats
+
+from ppdetect.fsa import load_county_crop
+
+SM = ROOT / "data/processed/smap_county"
+TAB = ROOT / "outputs/tables"
+WIN = {"apr": ("0401", "0430"), "may1": ("0501", "0520"), "may2": ("0521", "0610"), "jun": ("0611", "0705"), "jul": ("0706", "0731")}
+CUT = {"Jun 10": ["apr", "may1", "may2"], "Jul 5": ["apr", "may1", "may2", "jun"], "Jul 31": list(WIN)}
+
+rows = []
+for p in sorted(SM.glob("*.parquet")):
+    y = int(p.stem)
+    S = pd.read_parquet(p)
+    F = {}
+    for v in ("sm_rootzone", "sm_rootzone_pctl", "sm_surface"):
+        for w, (a, b) in WIN.items():
+            c = [k for k in S.columns if k.startswith(v + "_2") and a <= k[-4:] <= b]
+            F[f"{v}_{w}"] = S[c].mean(axis=1)
+    F = pd.DataFrame(F)
+    fsa = load_county_crop(y)
+    cs = fsa[fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+    cs["base"] = cs.sum(axis=1)
+    cs["share"] = cs["Prevented Acres"] / cs.base
+    rows.append(F.join(cs, how="inner").assign(year=y))
+D = pd.concat(rows).reset_index()
+D = D[D.base >= 5000]  # counties with meaningful corn+soy area
+print("county-years:", len(D), "years:", sorted(D.year.unique()), flush=True)
+study = set(pd.read_csv(TAB / "llp_county_predictions.csv", dtype=str).iloc[:, 0])
+
+
+def fit_predict(tr, te, cols):
+    m = xgb.XGBRegressor(n_estimators=400, max_depth=3, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8,
+                         min_child_weight=5, reg_lambda=5.0, objective="reg:squarederror", n_jobs=6)
+    m.fit(tr[cols], tr.share, sample_weight=np.sqrt(tr.base))
+    return np.clip(m.predict(te[cols]), 0, 1)
+
+
+def score(te, pred, name, year, cut, subset="all"):
+    t = te.assign(pred=pred)
+    if subset == "study":
+        t = t[t.fips.isin(study)]
+    if len(t) < 5 or t.share.std() == 0:
+        return None
+    return {"model": name, "test_year": year, "cutoff": cut, "counties": subset, "n": len(t),
+            "r": stats.pearsonr(t.share, t.pred)[0], "spearman": stats.spearmanr(t.share, t.pred)[0],
+            "mae_pts": 100 * (t.share - t.pred).abs().mean(),
+            "pred_total": float((t.pred * t.base).sum()), "fsa_total": float(t["Prevented Acres"].sum())}
+
+
+res, keep = [], []
+for Y in sorted(D.year.unique()):
+    if Y < 2019:
+        continue
+    tr, te = D[D.year < Y], D[D.year == Y]
+    hist = tr.groupby("fips").share.mean()
+    last = D[D.year == Y - 1].set_index("fips").share
+    for subset in (["all", "study"] if Y == 2026 else ["all"]):
+        res.append(score(te, te.fips.map(hist).fillna(hist.mean()).to_numpy(), "history (mean of past years)", Y, "-", subset))
+        res.append(score(te, te.fips.map(last).fillna(hist.mean()).to_numpy(), "last year", Y, "-", subset))
+        for cut, ws in CUT.items():
+            cols = [c for c in D.columns if any(c.endswith("_" + w) for w in ws) and c.startswith("sm_")]
+            pr = fit_predict(tr, te, cols)
+            res.append(score(te, pr, "SMAP forecast", Y, cut, subset))
+            colsh = cols + ["hist_share"]
+            # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
+            g = tr.groupby("fips").share
+            n_ = tr.fips.map(g.count())
+            loo = (tr.fips.map(g.sum()) - tr.share) / (n_ - 1).replace(0, np.nan)
+            trh = tr.assign(hist_share=loo.fillna(tr.share.mean()))
+            teh = te.assign(hist_share=te.fips.map(hist).fillna(hist.mean()))
+            prh = fit_predict(trh, teh, colsh)
+            res.append(score(te, prh, "SMAP + history", Y, cut, subset))
+            if Y == 2026 and subset == "all":
+                keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(cutoff=cut, smap=pr, smap_hist=prh,
+                                                                                   history=te.fips.map(hist).to_numpy()))
+R = pd.DataFrame([r for r in res if r])
+R.to_csv(TAB / "forecast_multiyear.csv", index=False)
+if keep:
+    pd.concat(keep).to_csv(TAB / "forecast_2026_counties.csv", index=False)
+pd.set_option("display.width", 200)
+print(R.round(3).to_string(index=False))
+s = R[(R.counties == "all") & (R.test_year < 2026)].groupby(["model", "cutoff"])[["r", "spearman", "mae_pts"]].mean()
+print("\nmean over forward test years 2019-2025:\n", s.round(3).to_string())
