@@ -705,3 +705,7 @@ forecast (SMAP + IMERG + earlier FSA, data through Jul 31) summed over the same 
 - Averaging the two levels is a reasonable hedge (pooled r 0.95, MAE 7.3) but with 5 region-years it's exploratory, not
   a tuned method. Honest summary for the paper: *with no same-year labels, radar trained on past USDA maps gets the
   pattern; getting the level right in extreme years is the open problem.*
+- Added **070D067 2026** (54 S1 dates; FSA PP = **0%** in all 5 counties): uncorrected radar flags 5.2% of acres (the
+  false-alarm floor); EM-corrected 0.0% and the forecast 0.1%, both right. No pattern to score (all zeros).
+  Pooled over 6 region-years / 45 county-years: radar + EM r 0.94, MAE 6.1; pattern × avg level r 0.95, MAE 6.5;
+  forecast alone r 0.83, MAE 9.4; history r −0.54, MAE 18.2.
