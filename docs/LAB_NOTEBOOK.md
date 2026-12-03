@@ -570,3 +570,9 @@ Past-years-only forecast, mean over test years 2019–2025, ~195 counties:
 - Still fails in **2021** (drought year, only 92k ac PP: almost nothing to find) and is behind the history baseline
   in 2025–2026 (small PP years).
 - fig11 updated: panel A totals = combined, panel B = combined vs SMAP-only vs history.
+
+### Snowpack (NOAA SNODAS) does not help
+`scripts/40_snodas_counties.py`: snow water equivalent on Mar 1 / Mar 15 / Apr 1, county means (1 km). Big-snow springs
+stand out (Mar 15 mean: 2019 115 mm, 2023 91 mm; 2024 0.3 mm). Adding it to the rain model: county r (Jul 5) 0.47 → 0.44,
+combined MAE 3.9 → 4.1. Likely because SMAP's April soil moisture already records snowmelt once it soaks in, and with 4–10
+training years each extra input adds noise. Kept out of the forecast. (Negative result, worth one line in the paper.)

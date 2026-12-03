@@ -59,6 +59,11 @@ if RN.exists():  # IMERG Late Run rainfall (step 37), windows ending before each
     D = D.merge(pd.read_parquet(RN), on=["fips", "year"], how="left")
     early = ["rain_fall", "rain_mar", "rain_apr", "rain_may1", "rain_may2", "rain_heavy_spring"]
     rain_cols = {"Jun 10": early, "Jul 5": early + ["rain_jun"], "Jul 31": early + ["rain_jun", "rain_jul"]}
+SN = ROOT / "data/processed/snodas_county.parquet"
+snow_cols = []
+if SN.exists():  # NOAA SNODAS snow water equivalent Mar 1 / Mar 15 / Apr 1 (step 40): known before every cutoff
+    D = D.merge(pd.read_parquet(SN), on=["fips", "year"], how="left")
+    snow_cols = ["swe_mar01", "swe_mar15", "swe_apr01"]
 D = D[D.base >= 5000]  # counties with meaningful corn+soy area
 print("county-years:", len(D), "years:", sorted(D.year.unique()), flush=True)
 study = set(pd.read_csv(TAB / "llp_county_predictions.csv", dtype=str).iloc[:, 0])
@@ -108,6 +113,8 @@ for Y in sorted(D.year.unique()):
                 sets["SMAP + rain + history"] = sm + rn + ["hist_share"]
             if vi:
                 sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+            if rn and snow_cols:
+                sets["SMAP + rain + snow + history"] = sm + rn + snow_cols + ["hist_share"]
             if rn and vi:
                 sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
             preds = {}
@@ -120,6 +127,11 @@ for Y in sorted(D.year.unique()):
                 k = (tot * te.base).sum() / max((pat * te.base).sum(), 1.0)
                 preds["combined (rain pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
                 res.append(score(te, preds["combined (rain pattern, SMAP total)"], "combined (rain pattern, SMAP total)", Y, cut, subset))
+            if "SMAP + rain + snow + history" in preds:
+                pat = preds["SMAP + rain + snow + history"]
+                k = (tot * te.base).sum() / max((pat * te.base).sum(), 1.0)
+                preds["combined (rain+snow pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain+snow pattern, SMAP total)"], "combined (rain+snow pattern, SMAP total)", Y, cut, subset))
             if Y == 2026 and subset == "all":
                 keep.append(te[["fips", "share", "base", "Prevented Acres"]].assign(
                     cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))

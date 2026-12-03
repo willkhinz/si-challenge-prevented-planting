@@ -76,7 +76,16 @@ Source files are in `outputs/tables/`.
 12. **Forecast from past years only** (`forecast_multiyear.csv`, fig 11): SMAP L4 + FSA 2015–2025, 206 counties.
    Yearly totals, data through Jul 5: r 0.91 vs FSA (2019 5.2M vs 5.7M); history baseline r −0.87.
    County pattern 2019–2025: r 0.45 (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
-   (partial r of LLP given last year 0.42, p = 1.5e-5).
+   (partial r of LLP given last year 0.42, p = 1.5e-5). LLP + county median share 2015–2025: **r 0.84**, MAE 0.99.
+   **+ NASA GPM IMERG rainfall** (Late Run, `imerg_county.parquet`): county pattern 2019–2025 r **0.47** (Jul 5;
+   2019: 0.66); combined two-stage forecast (rain-model pattern scaled to SMAP total): MAE **3.9** pts (SMAP + history 4.4,
+   history 5.8), yearly totals still r 0.91.
+13. **VIIRS greenness hurts** (negative result): county r 0.37 vs 0.42 without; 2019 total 2.4M vs 5.7M. Low greenness
+   happens in droughts (2017, 2021, 2024) too, so greenness alone can't tell "dry crops" from "no crops".
+   Snowpack (NOAA SNODAS) also adds nothing (county r 0.47 -> 0.44): SMAP soil moisture already sees the meltwater.
+14. **Marshall County, SD** (FSA 16%, models 2–4%): chronic PP county (30/47/32% in 2019/20/22); its NISAR frame starts
+   Jun 21 (after spring ponding); Sentinel-1 saw it ~1.5 times in the planting window; optical water shows the most
+   spring ponding in the frame (1.6% of field area vs 0.1–0.5%).
 
 ## Figure captions (draft; rewrite in your own words)
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
