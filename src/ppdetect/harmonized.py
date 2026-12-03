@@ -147,7 +147,7 @@ def build_region_table(r: Region, with_s1=False) -> pd.DataFrame:
     w = water_harmonized(r)
     if w is not None:
         parts.append(w)
-    if with_s1 and (r.interim / "s1stats").exists():
+    if with_s1 and ((r.interim / "s1stats_2026").exists() or (r.interim / "s1stats").exists()):
         parts.append(radar_harmonized(r, cell, "s1"))
     T = parts[0]
     for p in parts[1:]:

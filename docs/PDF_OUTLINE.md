@@ -60,7 +60,7 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
   - Stage 4: forecast from past years only (SMAP soil moisture + IMERG satellite rainfall + FSA 2015–2025):
     region total r 0.88 by Jul 5; county pattern r 0.48 (history 0.38), error 3.9 vs 5.8 pts (fig 11; error gain vs history
     significant, p = 0.03; rain's extra gain is promising but not significant with 7 test years).
-    Negative results worth stating: VIIRS greenness hurts (drought looks like no crops), snowpack adds nothing.
+    Negative results worth stating: VIIRS greenness doesn't help (drought looks like no crops), snowpack adds nothing.
   - Stage 5: does the radar method work in a flood year? Sentinel-1 2019 (NISAR didn't exist): field AUC 0.95
     against USDA's independent 2019 fallow map, county r 0.88 vs FSA, neighbor comparison still works with
     a third of fields unplanted. Replicated in a 2nd region (AUC 0.98, county r 0.97).
@@ -102,6 +102,8 @@ SI Solution 20 (tiebreak #2) · Process & Learning 15 · Use & Validation of SI 
 - Pre-season risk map from April soil moisture (signal seen, needs more counties and years).
 - Test with a crop-insurance agent or FSA county office (target-audience feedback, required for regionals).
 - Web map (county view public, field view gated).
+- **Before Dec 18:** FSA should post a December update (~Dec 10). Download it, point `FSA_FILES[2026]` in
+  `src/ppdetect/fsa.py` at it, and rerun steps 29, 32, 34, 41/43 (2026 runs), 45 and the figure scripts; update numbers.
 - 2019 with C-band: done (Stage 5). Next: train on past years' USDA fallow maps → apply to 2026; other states.
 
 ## 9. References and Acknowledgements

@@ -776,7 +776,29 @@ minimum. SNODAS table complete, 0–228 mm. No NaNs in the no-label table.
   +0.05 [0.01, 0.10]) but median vs last year is not distinguishable (+0.02 [−0.01, +0.06]).
 - *Small-n correlations now carry 95% CIs:* 2019 flood-year county r 0.88 (n 10) [0.56, 0.97]; 070D067 r 0.98 (n 5)
   [0.72, 1.00]; forecast yearly totals r 0.88 (n 8) [0.48, 0.98]; 2026 NISAR LLP in 171D066 r 0.83 [0.42, 0.96];
-  171D066 2019→2020 cross-year r 0.32 [−0.38, 0.79] (not significant). LLP on 97 counties r 0.77 [0.68, 0.84].
+  171D066 2019→2020 cross-year r 0.32 [−0.38, 0.79] (not significant). LLP on 97 counties r 0.77: use the table's bootstrap
+  CI [0.61, 0.90] (`llp_results.csv`), not the Fisher formula's [0.68, 0.84] (corrected in pass 3).
 - *Pooled r in fig 13 is mostly about each year's level:* replacing every county by its region-year mean already gives
   pooled r 0.89 for radar + EM. The pattern score is r **within** each region-year with spread (5 groups): radar + EM 0.78,
   radar × averaged level 0.78, forecast 0.38, history 0.34. fig13 now prints both numbers; captions/fact sheet updated.
+
+### Audit pass 3 (same night): side effects, doc consistency, older numbers
+- **Code:** every script and module compiles and imports. Consumers of changed code checked: field-stats callers (steps 08,
+  20, 21) use the same interface; the multi-region model (25) builds tables without Sentinel-1, so the new per-year S1
+  folders don't affect it. Fixed a latent mismatch: `build_region_table(with_s1=True)` only looked for the old folder name
+  and would have skipped `s1stats_2026`.
+- **Older numbers spot-checked against tables, all match:** L vs C at four horizons (0.90/0.86/0.79/0.77 vs 0.85/0.73/0.68/0.56),
+  NISAR soil moisture 0.94, coherence 0.96, SM + coherence 0.97, all-NISAR 0.95 / PR-AUC 0.60, DSWx −0.29, pre-season SM 0.91,
+  field model r 0.90 [0.69, 0.98], 185k vs 255k ac, seeds 0.904 ± 0.004, early warning 0.79/0.86/0.88, pixel model 0.94 / 357k.
+- **Selective statement fixed:** "label thresholds −0.20 to −0.35: r 0.76–0.91" left out the loosest threshold tested
+  (−0.15), where r falls to 0.53–0.77. Now stated, and the limitation no longer says simply "robust".
+- **Wording that overstated:** fig 12 caption ("agrees almost perfectly" → pattern r 0.99 but ~9 points fewer acres);
+  fig 13 caption ("gets the year's level" → roughly right in big years, too low in small ones); a limitation from pass 1
+  recommended pooled numbers, contradicting the pass-2 finding (fixed); PDF outline still said "VIIRS hurts" (fixed);
+  fact sheet item 12 still had the old SMAP + history r 0.45 (now 0.42–0.46, 5-seed means).
+- **CI inconsistency:** pass 2 quoted LLP r 0.77 with a Fisher CI [0.68, 0.84]; the results table's bootstrap CI is
+  [0.61, 0.90]. The bootstrap is the one to use (fact sheet already had it).
+- **README:** heading said "12 counties" over results that now span 3 states and 12 years; fig 13 wasn't mentioned. Fixed.
+- **FSA release:** 2019 and 2015–2025 use final January releases; 2026 uses Nov 5 data. Added a pre-deadline step: rerun
+  the 2026 validations when FSA's December update posts (~Dec 10), with the exact steps, to the PDF outline.
+- **Git:** 164 tracked files, largest 3 MB; data/ and logs/ ignored; no token anywhere.

@@ -18,7 +18,8 @@ frequent repeat coverage over U.S. farmland. This project asks:
 > 2026 season (James River valley, ND/SD), and do the detections add up to the official FSA
 > county prevented-planting totals?
 
-## Results so far (2026 season, 12 James River valley counties, ND/SD)
+## Results so far
+First study area (2026 season, 12 James River valley counties, ND/SD), then 97 counties, then all of ND/SD/MN 2015–2026.
 - 56,300 corn/soybean fields, 18 NISAR dates, radar-only model, every county tested by a model that never saw it.
 - **County prevented-planting share vs. FSA farmer reports: r = 0.90** (field model; 95% CI 0.69–0.98) and
   **r = 0.94** (pixel model). FSA's 255k acres fall between the field model's 185k and the pixel model's 357k.
@@ -44,6 +45,9 @@ frequent repeat coverage over U.S. farmland. This project asks:
   fields in another year almost as well (AUC 0.91–0.98); the overall rate needs re-estimating (2020 → 2019: 37.9%
   predicted vs 34.4% FSA). In a near-zero year (2026 here, 2.2%) past-year models over-flag, so radar supplies the
   pattern and soil moisture / same-year NISAR supplies the level. See `fig12`.
+- **No labels from the estimated year** (45 SD county-years, `fig13`): a radar model trained on a *different* year's USDA
+  map ranks counties within a year at r 0.78 on average, vs 0.38 for the soil-moisture/rain forecast and 0.34 for county
+  history. Getting the year's overall *level* right in extreme years is the open problem.
 See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we got there.
 
 ## Repo layout

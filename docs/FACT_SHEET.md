@@ -35,7 +35,8 @@ Source files are in `outputs/tables/`.
 4. **Radar alone reproduces it (field model v3):**
    - county share r = **0.90** (95% CI 0.69–0.98; Spearman 0.88) (`robustness_v3.json`)
    - acres: predicted 185k vs FSA 255k; r = 0.96; mean abs. error 7,300 ac per county
-   - seeds: 0.904 ± 0.004; label thresholds −0.20 to −0.35: r = 0.76–0.91 (`label_threshold_sensitivity.csv`)
+   - seeds: 0.904 ± 0.004; label thresholds −0.20 to −0.35: r = 0.76–0.91; at the loosest threshold tested (−0.15),
+     r falls to 0.53–0.77 (`label_threshold_sensitivity.csv`)
    - field level (all rotation fields): ROC-AUC 0.95, PR-AUC 0.56, precision 0.67, recall 0.38 at 0.5
    - clear-cut fields only (v2): F1 0.90, PR-AUC 0.96
 5. **Pixel model (partial fields):** county share r = **0.94** (Spearman 0.94); acres 357k vs 255k
@@ -77,7 +78,7 @@ Source files are in `outputs/tables/`.
    Yearly totals, data through Jul 5: r 0.88 ± 0.03 over 5 seeds (8 years: 95% CI 0.48–0.98; 2019: 4.9M vs 5.7M);
    history baseline r −0.85. Forecast vs history, county error: 3.9 vs 5.8 pts, better in 6 of 7 years (paired t p = 0.03).
    (Acres use each county's *previous-year* corn+soy base, since this year's base comes from the same FSA report.)
-   County pattern 2019–2025: r 0.45 (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
+   SMAP + history county pattern 2019–2025: r 0.42 (Jul 5) to 0.46 (Jun 10), 5-seed means (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
    (partial r of LLP given last year 0.42, p = 1.5e-5). LLP + county median share 2015–2025: **r 0.84**, MAE 0.99 (`llp_history_blend.csv`). Both blends beat LLP alone (bootstrap
    r gain +0.07 [0.02, 0.13] and +0.05 [0.01, 0.10]); median vs last year is not distinguishable.
    **+ NASA GPM IMERG rainfall** (Late Run, `imerg_county.parquet`): county pattern 2019–2025 r **0.48** (Jul 5, 5-seed mean ± 0.002;
@@ -134,15 +135,15 @@ Source files are in `outputs/tables/`.
 
 **Fig 12 (draft caption).** Does the radar method work in a flood year, and can a model trained in one year be reused
 in another? Sentinel-1 radar (NISAR didn't exist in 2019) in 10 South Dakota counties. A: 2019, each county predicted by a
-model that never saw it, vs FSA (r 0.88); USDA's crop map (grey) agrees with FSA almost perfectly (r 0.99), which is why we
-can use it as field-level truth. B, C: trained on one year, applied to the other with no new labels; the unplanted rate is
+model that never saw it, vs FSA (r 0.88); USDA's crop map (grey) follows FSA's county pattern almost perfectly (r 0.99,
+though it counts about 9 points less here), which is why we can use it as field-level truth for the pattern. B, C: trained on one year, applied to the other with no new labels; the unplanted rate is
 re-estimated from the model's own predictions.
 
 **Fig 13 (draft caption).** Can we estimate prevented planting for a year without any of that year's ground data? Each dot
 is a South Dakota county in 2019, 2020 or 2026. Looking only at a county's past (A) fails, because the years that matter are
 the unusual ones. A forecast from soil moisture and rainfall (B) gets small years right but can't reach the extreme 2019
-counties. A radar model trained on a different year's USDA crop map (C) gets both the year's level and, within a year,
-which counties are hit hardest (r 0.78 inside a region-year vs 0.38 for the forecast and 0.34 for history; on each panel).
+counties. A radar model trained on a different year's USDA crop map (C) gets the level roughly right in big years (too low
+in small ones) and, within a year, picks out which counties are hit hardest (r 0.78 inside a region-year vs 0.38 for the forecast and 0.34 for history; on each panel).
 
 ## Limitations (say these out loud; judges respect it)
 - Flood-year and cross-year radar tests cover 2 South Dakota regions (15 counties) and 3 years; Sentinel-1 C-band, not NISAR.
@@ -154,9 +155,13 @@ which counties are hit hardest (r 0.78 inside a region-year vs 0.38 for the fore
 - 1 season. Field-level method validated only in the original 12 counties; county method on 97.
 - The field-label rule did not transfer to new regions (late planting and crop mix look the same to optical).
 - NISAR 2026 data is "provisional."
-- The label threshold was informed by county data; sensitivity analysis shows the result is robust.
+- The label threshold was informed by county data; the result holds for thresholds −0.20 to −0.35 (r 0.76–0.91) but
+  weakens at −0.15 (r 0.53–0.77).
 - Transfer across years is tested only with Sentinel-1 C-band in 2 SD regions (NISAR has one season so far).
 - The NISAR county model (LLP) drops from r 0.77 to 0.48 when a whole NISAR frame is held out: part of its skill comes
   from neighboring counties imaged on the same dates.
 - Correlations over 5–10 counties are fragile: the same forecast's r for one 10-county region-year moved from 0.61 to 0.31
-  after a re-run. Over ~195 counties it is stable (5 seeds: per-year r sd ≤ 0.04). Quote pooled or many-county numbers.
+  after a re-run. Over ~195 counties it is stable (5 seeds: per-year r sd ≤ 0.04). Quote many-county numbers, or within-year
+  numbers averaged over several region-years; pooled numbers across years mostly measure the yearly level.
+- The multi-year forecast has only 7 test years (2019–2025) trained on 4–10 years; rainfall's gain is not significant yet.
+- 2026 FSA numbers are the Nov 5 data (released Nov 10); FSA updates monthly and finalizes in January 2027.
