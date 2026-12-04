@@ -69,7 +69,8 @@ uv run python scripts/01_fsa_download.py
 # 33 SMAP counties, 34 multi-year forecast (SEED=n for the seed check), 36 VIIRS, 37 IMERG rain, 40 SNODAS snow,
 # 38 Sentinel-1 for a past year, 39 flood-year test, 41 cross-year test, 43 no-label estimate, 45 small analyses,
 # 35/42/44 figures 11-13 (42 <region> for each Sentinel-1 region; 41 takes --train 2019,2020 for two years),
-# 46 website assets (site/assets/: figures, data.js, atlas.js; site/archive/v3.html), 47 build the website
+# 46 website assets (site/assets/: figures, data.js, atlas.js; site/archive/v3.html), 48 3D scene data (terrain.json,
+# terrain_radar.jpg: the Dickey County window's fields and radar), 47 build the website
 # (site/index, how, results, compare, specs .html from site/src/ + shared css/site.css, js/; edit site/src/, not the
 # built pages). Slides for the video: site/deck.html. Review board: site/review.html. Earlier drafts: site/archive/
 ```

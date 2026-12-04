@@ -24,6 +24,17 @@
     const x = d.querySelector('.x'); if (x) x.addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
+  // tilt cards and tiles towards the pointer (mouse and trackpad only)
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.card, .tile').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.rotate = `${-y} ${x} 0 ${Math.min(10, Math.hypot(x, y) * 16)}deg`;
+        el.style.setProperty('--gx', (x + .5) * 100 + '%'); el.style.setProperty('--gy', (y + .5) * 100 + '%'); el.classList.add('tilt');
+      });
+      el.addEventListener('pointerleave', () => { el.style.rotate = ''; el.classList.remove('tilt'); });
+    });
+  }
   // highlight galleries
   document.querySelectorAll('[data-gallery]').forEach(g => {
     const rail = g.querySelector('.rail'), pv = g.querySelector('.prev'), nx = g.querySelector('.next');

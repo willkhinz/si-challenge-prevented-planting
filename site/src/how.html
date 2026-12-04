@@ -7,7 +7,8 @@
 {{NAV}}
 <main id="main">
 
-<section class="sec hero" aria-labelledby="h1" style="padding-bottom:clamp(40px,6vw,80px)">
+<section class="sec dark hero" aria-labelledby="h1" style="padding-bottom:clamp(40px,6vw,80px)">
+<div class="sat3d" id="sat3d"><canvas role="img" aria-label="3D model of the NISAR satellite above the Earth; drag to turn it"></canvas><span class="sat-cap">NISAR, stylised. Drag to turn it.</span></div>
 <p class="eyebrow b">How it works</p>
 <h1 class="t-hero" id="h1">From orbit to one<br>number per county.</h1>
 <p class="copy">Eighteen radar passes, 60 GB of data and 56,300 fields go in. One estimate per county comes out, <b>tested on counties the model never saw</b>.</p>
@@ -151,6 +152,7 @@
 {{/FOOT}}
 
 <script src="assets/atlas.js"></script>
+<script type="module" src="js/3d/sat.js"></script>
 <script>
 (() => {
   const A = window.PP_ATLAS, NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

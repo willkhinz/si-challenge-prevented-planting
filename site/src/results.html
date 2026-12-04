@@ -19,6 +19,18 @@
 </div>
 </section>
 
+<section class="sec dark c3d-sec" aria-labelledby="c3-h">
+<div class="wrap center">
+<p class="eyebrow">In three dimensions</p>
+<h2 class="t-head" id="c3-h">Every county,<br>raised to scale.</h2>
+<p class="copy">Height is the share of corn and soybean acres not planted. Switch between what farmers <b>reported</b> and what the radar <b>estimated</b> without seeing that report, and drag to turn the map.</p>
+<div class="c3d-ctl"><div class="seg" role="group" aria-label="Height shows"><button id="c3-f" aria-pressed="true">FSA reported</button><button id="c3-e" aria-pressed="false"><span id="c3-est">NISAR estimate</span></button></div>
+<div class="seg" role="group" aria-label="Year"><button id="c3-26" aria-pressed="true">2026 · NISAR</button><button id="c3-19" aria-pressed="false">2019 flood · Sentinel-1</button></div></div>
+</div>
+<div class="c3d" id="c3d"><canvas role="img" aria-label="3D map of the share of cropland not planted in each county"></canvas><div class="tip"></div></div>
+<p class="cap center" id="c3d-sum" aria-live="polite" style="max-width:720px;margin:14px auto 0"></p>
+</section>
+
 <section class="sec" id="first12" aria-labelledby="f-h">
 <div class="wrap">
 <p class="eyebrow">First 12 counties</p>
@@ -206,5 +218,6 @@
 <script src="assets/data.js"></script>
 <script src="assets/atlas.js"></script>
 <script src="js/results.js"></script>
+<script type="module" src="js/3d/counties.js"></script>
 </body>
 </html>

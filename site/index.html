@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=a3f7cb5a">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/site.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=a3f7cb5a"}}</script>
+<script src="js/site.js?v=a3f7cb5a" defer></script>
 
 </head>
 <body>
@@ -25,7 +26,20 @@
 
 <main id="main">
 
-<section class="sec dark hero" aria-labelledby="h1">
+<section class="h3d" id="h3d" aria-label="From orbit to the fields: scroll to fly in">
+<div class="h3d-stick">
+<canvas id="h3dc" aria-hidden="true"></canvas>
+<div class="h3d-cap c0 on" data-r="0,.1"><p class="eyebrow">NISAR L-band radar · 2026 season</p><h1 class="t-hero">Seeing the fields that<br>never got planted.</h1><p class="copy">A radar model which estimates how much of each county's cropland was too wet to plant, <b>by early July</b>, five weeks before the Farm Service Agency's first numbers.<sup><a href="#fn1">1</a></sup></p></div>
+<div class="h3d-cap" data-r=".12,.31"><h2>NISAR passes over every 12 days.</h2><p>Its L-band radar sees through cloud and crop leaves. Here it images <b>track 033, frame 025</b>: 12 counties in North and South Dakota, 18 times between Mar 12 and Oct 14, 2026.</p></div>
+<div class="h3d-cap" data-r=".34,.54"><h2>This is what it sees.</h2><p>20 × 20 km of <b>Dickey County, North Dakota</b>. Red is leafy canopy on Jul 22 and blue is wet ground on May 23, so pink and purple fields grew a crop and deep blue fields stayed wet and bare.</p></div>
+<div class="h3d-cap" data-r=".57,.79"><h2>Then the fields it thinks were never planted rise up.</h2><p>Height and colour show the model's probability for each of <b>1,173 corn and soybean fields</b>, from radar alone; 109 are above 50%. The model was scored on counties it never trained on.</p></div>
+<div class="h3d-cap" data-r=".82,1.01"><h2>12.8% of Dickey County's corn and soybean acres were never planted.</h2><p>That's what farmers reported to FSA, the highest share of the first 12 counties. The radar estimate for every county was ready <b>five weeks before</b> the official count.</p><div class="ctas" style="justify-content:flex-start"><a class="chev" href="how.html">How it works</a><a class="chev" href="results.html">See the results</a></div></div>
+<div class="h3d-legend" aria-hidden="true"><span>Chance the field was never planted</span><i></i><span class="lb"><b>0%</b><b>30%</b><b>60%+</b></span></div>
+<div class="h3d-hint" aria-hidden="true">Scroll<svg viewBox="0 0 14 8" width="14" height="8"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+</div>
+</section>
+
+<section class="sec dark hero fb3d" aria-labelledby="h1">
 <p class="eyebrow">NISAR L-band radar · 2026 season</p>
 <h1 class="t-hero" id="h1">Seeing the fields that<br>never got planted.</h1>
 <p class="copy">A radar model which estimates how much of each county's cropland was too wet to plant, <b>by early July</b>, five weeks before the Farm Service Agency's first numbers.<sup><a href="#fn1">1</a></sup></p>
@@ -33,7 +47,7 @@
 <div class="shot"><img src="assets/radar_dickey.jpg" alt="NISAR radar colour composite of farm fields in Dickey County, North Dakota, 20 by 20 km" width="845" height="845"></div>
 </section>
 
-<section class="scrub" id="scrub" aria-label="From radar to the model's answer">
+<section class="scrub fb3d" id="scrub" aria-label="From radar to the model's answer">
 <div class="stick">
 <div class="scopy" aria-live="polite">
 <p data-step="0">This is what NISAR sees.<span>20 × 20 km of Dickey County, North Dakota, 2026. Red shows leafy canopy on Jul 22 and blue shows wet ground on May 23, so pink and purple fields grew a crop and deep blue fields stayed wet and bare.</span></p>
@@ -231,7 +245,8 @@
 </div></footer>
 
 
-<script src="assets/atlas.js"></script>
+<script src="assets/atlas.js?v=a3f7cb5a"></script>
+<script type="module" src="js/3d/hero.js?v=a3f7cb5a"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width:833px)');
