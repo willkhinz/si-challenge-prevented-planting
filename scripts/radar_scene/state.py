@@ -6,12 +6,22 @@ import math
 
 import bmesh
 import bpy
+import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 import corn
 
 NAMES = ("s2", "s1", "nisar")
+# Time, for the loops the page plays while the reader holds on a view (step 73): t in seconds, 0 <= t < LOOP_T. Every
+# motion is periodic over LOOP_T and is zero at t = 0, so a loop starts on its scroll frame and wraps without a seam.
+LOOP_T = 4.0
+RAIN_V = 5.0                    # m/s: the rain falls its own height (20 m) once per loop, so it wraps without a seam too
+RAIN_SLANT = (.14, .03)         # and falls along its streaks (build.py tilts them with the wind)
+WAVE_N = {"s1": 8, "nisar": 2}                # wave crests passing per loop (the waves travel down their beams)
+SWAY = (math.radians(4.0), math.radians(1.4))  # the plants lean with the gusts (one and two gusts per loop): a storm,
+                                                # so up to about 8 degrees, the tops moving some 25 cm
+FLUTTER = .05                                   # leaf tips bob up and down by about this much (m), twice a second
 SHIFT_X = -.12                 # the subject sits right of the cards on wide screens (at about 62% of the width)
 HIT_W = {"s2": 9000.0, "s1": 220.0, "nisar": 110.0}
 ECHO = {"s1": (9.0, .55), "nisar": (9.0, .8)}     # how far up the echo is drawn (m) and how far to the side of the wave
@@ -124,7 +134,80 @@ def build_wave(n, grow, phase, cam_loc, echo=False):
     bpy.data.meshes.remove(old)
 
 
-def set_state(c):
+_CORN = {}
+
+
+def _corn_rest():
+    """The plants' rest pose, read once (the saved scene is at rest): each plant's rotation, and for each of the 14 plant
+    shapes its vertices, how free each one is to move (leaves, more toward their tips; never the stalk) and its phase."""
+    if _CORN:
+        return _CORN
+    _CORN["obs"] = [(ob, ob.rotation_euler.to_matrix(), ob.location.x, ob.location.y)
+                    for ob in bpy.data.objects if ob.type == "MESH" and ob.data.name.startswith("corn_v")]
+    meshes = {}
+    for me in bpy.data.meshes:
+        if not me.name.startswith("corn_v"):
+            continue
+        n = len(me.vertices)
+        co = np.empty(n * 3, np.float32)
+        me.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        mi = np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("material_index", mi)
+        ls = np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("loop_start", ls)
+        lt = np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("loop_total", lt)
+        lv = np.empty(len(me.loops), np.int32)
+        me.loops.foreach_get("vertex_index", lv)
+        leaf = np.zeros(n, bool)
+        for k in np.nonzero((mi == 0) | (mi == 3))[0]:
+            leaf[lv[ls[k]:ls[k] + lt[k]]] = True
+        r = np.hypot(co[:, 0], co[:, 1])
+        w = np.clip((r - .035) / .55, 0, 1) ** 1.4 * leaf
+        ph = 3.0 * np.arctan2(co[:, 1], co[:, 0]) + 2.3 * co[:, 2]
+        meshes[me.name] = (me, co, w.astype(np.float32), ph.astype(np.float32))
+    _CORN["meshes"] = meshes
+    return _CORN
+
+
+def wind(t):
+    """Gusts sweep across the fields (+x, about 12 m apart) and lean the plants over; the leaves bob on their own."""
+    C = _corn_rest()
+    w0 = 2 * math.pi * t / LOOP_T
+    for ob, R0, x, y in C["obs"]:
+        ph = -2 * math.pi * x / 12.0 + .35 * math.sin(y * 1.7)
+        ay = SWAY[0] * (math.sin(w0 + ph) - math.sin(ph)) + SWAY[1] * (math.sin(2 * w0 + 1.7 * ph) - math.sin(1.7 * ph))
+        ax = .35 * SWAY[0] * (math.sin(w0 + ph + 1.3) - math.sin(ph + 1.3))
+        ob.rotation_euler = (Euler((ax, ay, 0.0)).to_matrix() @ R0).to_euler()
+    wf = 2 * math.pi * 2.0 * t                                   # two bobs a second: 8 per 4 s loop
+    for me, co, w, ph in C["meshes"].values():
+        new = co.copy()
+        new[:, 2] += FLUTTER * w * (np.sin(wf + ph) - np.sin(ph))
+        new[:, 0] += .4 * FLUTTER * w * (np.sin(wf / 2 + 1.7 * ph) - np.sin(1.7 * ph))
+        me.vertices.foreach_set("co", new.reshape(-1))
+        me.update()
+
+
+def _rain_stack(ob):
+    """A second copy of the rain on top of the first, so the rain can fall a whole height per loop and the window between
+    the ground and the cloud's base (the only place its material shows it) stays full the whole way down. The copy sits
+    where the first one will be one loop later, and is out of sight at t = 0, so the scroll frames are unchanged."""
+    if ob.get("stacked"):
+        return
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    d = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])
+    bmesh.ops.translate(bm, verts=[v for v in d["geom"] if isinstance(v, bmesh.types.BMVert)],
+                        vec=(-20.0 * RAIN_SLANT[0], -20.0 * RAIN_SLANT[1], 20.0))
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+    ob["stacked"] = 1
+
+
+def set_state(c, t=0.0):
+    """The scene at story position c, t seconds into its loop (t = 0: the scroll frame)."""
     sc = bpy.context.scene
     cam = sc.camera
     loc, tgt, lens = camera_at(c)
@@ -146,17 +229,24 @@ def set_state(c):
         nt.nodes["gain"].outputs[0].default_value = gain
         nt.nodes["phase"].outputs[0].default_value = c * 24 * ob["lam"] * .2
         ob.hide_render = g <= 0.0
-        build_wave(n, g, -c * 24 * ob["lam"] * .2, loc)
-        build_wave(n, ease((c - (k + .9)) / .1), -c * 24 * ob["lam"] * .2, loc, echo=True)
+        travel = t * ob["lam"] * WAVE_N.get(n, 0) / LOOP_T
+        build_wave(n, g, -c * 24 * ob["lam"] * .2 - travel, loc)
+        build_wave(n, ease((c - (k + .9)) / .1), -c * 24 * ob["lam"] * .2 - travel, loc, echo=True)
         hit = bpy.data.objects[f"hit_{n}"]
         hit.data.energy = HIT_W[n] * ease((c - (k + .86)) / .08) * gain
         hit.hide_render = hit.data.energy <= 0
     rain = bpy.data.objects.get("rain")
     if rain:
-        rain.location.z = -((c * 24 * .37) % 10.0)
+        _rain_stack(rain)
+        s = (t * RAIN_V) % 20.0
+        rain.location = (s * RAIN_SLANT[0], s * RAIN_SLANT[1], -((c * 24 * .37) % 10.0) - s)
     w = bpy.data.materials.get("water")
     if w:
-        w.node_tree.nodes["ripple_phase"].outputs[0].default_value = c * 24 * 1.7
+        w.node_tree.nodes["ripple_phase"].outputs[0].default_value = c * 24 * 1.7 + t * 2 * math.pi * 3.0
+    cd = bpy.data.node_groups.get("cloud_density")
+    if cd and "cloud_t" in cd.nodes:
+        cd.nodes["cloud_t"].outputs[0].default_value = (t / LOOP_T) % 1.0
+    wind(t)
     bpy.context.view_layer.update()
 
 

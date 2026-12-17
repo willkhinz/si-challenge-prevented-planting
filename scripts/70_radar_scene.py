@@ -5,7 +5,8 @@ models/radar/radar_scene.blend; with --preview it also renders the four views (c
         -P scripts/70_radar_scene.py -- --preview 960 540 64
 
 The scene and its materials: scripts/radar_scene/ (build.py, corn.py, mats.py, state.py, common.py). Textures and sky:
-Poly Haven, CC0 (models/radar/ph/CREDITS.md). Step 71 renders the scroll frames from the saved scene."""
+Poly Haven, CC0 (models/radar/ph/CREDITS.md). Step 71 renders the scroll frames from the saved scene, step 72 makes
+them web frames; steps 73 and 74 render and encode the loops the page plays while the reader holds on a view."""
 import pathlib
 import sys
 import time

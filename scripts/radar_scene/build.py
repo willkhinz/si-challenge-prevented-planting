@@ -403,15 +403,31 @@ def _density_group(puffs):
         n.inputs["Scale"].default_value = scale
         L.new(vec, n.inputs["Vector"])
         return n.outputs["Distance"]
-    wn = noise(pos, .2, 3.0)
+    # time: a Value node ("cloud_t", 0-1 over one loop, state.py) moves each noise round a small circle that starts and
+    # ends where it was, so the billows churn and the loop has no seam; at 0 the cloud is the one in the scroll frames
+    tv = N.new("ShaderNodeValue")
+    tv.name = "cloud_t"
+    tv.outputs[0].default_value = 0.0
+    th = m("MULTIPLY", tv.outputs[0], 2 * math.pi)
+
+    def circ(R, k=1, ph=0.0):
+        a = m("ADD", m("MULTIPLY", th, float(k)), ph)
+        cx = m("MULTIPLY", m("SUBTRACT", m("COSINE", a), math.cos(ph)), R)
+        cy = m("MULTIPLY", m("SUBTRACT", m("SINE", a), math.sin(ph)), R)
+        cz = m("MULTIPLY", m("SUBTRACT", m("SINE", a), math.sin(ph)), R * .45)
+        cb = N.new("ShaderNodeCombineXYZ")
+        for i_, sk in enumerate((cx, cy, cz)):
+            L.new(sk, cb.inputs[i_])
+        return cb.outputs[0]
+    wn = noise(vm("ADD", pos, circ(.65)), .2, 3.0)
     wp = vm("ADD", pos, vm("SCALE", vm("SUBTRACT", wn.outputs["Color"], (.5, .5, .5)), sc=2.4))
     dens = None
     for c, r in puffs:
         d = m("SUBTRACT", 1.0, vm("LENGTH", vm("DIVIDE", vm("SUBTRACT", wp, c), r)))
         dens = d if dens is None else m("SMOOTH_MAX", dens, d, .22)
-    v = m("SUBTRACT", dens, m("MULTIPLY", vor(wp, .42), .36))
-    v = m("SUBTRACT", v, m("MULTIPLY", vor(wp, 1.1), .17))
-    v = m("SUBTRACT", v, m("MULTIPLY", m("SUBTRACT", noise(wp, 2.6, 4.0, .55).outputs["Fac"], .5), .22))
+    v = m("SUBTRACT", dens, m("MULTIPLY", vor(vm("ADD", wp, circ(.3, 1, 1.0)), .42), .36))
+    v = m("SUBTRACT", v, m("MULTIPLY", vor(vm("ADD", wp, circ(.16, 1, 2.0)), 1.1), .17))
+    v = m("SUBTRACT", v, m("MULTIPLY", m("SUBTRACT", noise(vm("ADD", wp, circ(.12, 2, .5)), 2.6, 4.0, .55).outputs["Fac"], .5), .22))
     v = m("MULTIPLY", m("ADD", v, .2), 9.0, clamp=True)
     sep = N.new("ShaderNodeSeparateXYZ")
     L.new(pos, sep.inputs["Vector"])

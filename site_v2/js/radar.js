@@ -6,9 +6,12 @@
    camera glides from the opening view up to the cloud top (Sentinel-2's light stops there), down to the leaf tops
    (Sentinel-1's short waves bounce off them) and along a row of corn to the soil (NISAR's long waves reach it). The labels
    are page text laid over the picture at points projected from the scene, frame by frame. Frames load key views first,
-   then fill in; reduced motion shows only the four key views. Needs no WebGL. Phones get a crop of each frame (the
-   subject sits right of the cards on wide screens, in the middle of the crop). The drawing (story.js) shows until the first
-   frame is in, and stays for browsers which can't load the frames. */
+   then fill in; reduced motion shows only the four key views. Needs no WebGL. While the reader rests on one of the four
+   views, a 4 s video loop of it plays over the still (scripts/73_radar_loops.py, 74_radar_loops_web.py): the corn leans
+   in the gusts, the rain keeps falling, the cloud churns and the waves travel down their beams. Its first frame is the
+   still, so it fades in without a jump; scrolling on fades it out again. None under reduced motion or Save-Data. Phones
+   get a crop of each frame (the subject sits right of the cards on wide screens, in the middle of the crop). The drawing
+   (story.js) shows until the first frame is in, and stays for browsers which can't load the frames. */
 const sec = document.getElementById('why-radar');
 const VER = new URL(import.meta.url).searchParams.get('v');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,7 +86,79 @@ async function init() {
     }
     const want = phone() ? 'm' : 'd';
     if (want !== set) { set = want; load(); }
+    vids.forEach((o, h) => { if (!o) return; if (o.set !== set) vdrop(h); else vplace(o); });
     size(); dirty = true; kick();
+  };
+
+  /* the loops: one video per view, made when the reader reaches the step before it (once its still is in); started a
+     quarter second after the reader comes to rest on the view, shown from its first frame on screen, paused after its
+     fade-out. Each is downloaded whole and played from memory: the site's host ignores partial (range) requests, which
+     Safari needs to play a video straight from a server. */
+  const LO = meta.loops && !RM && !(navigator.connection && navigator.connection.saveData) ? meta.loops : null;
+  const vids = [];
+  let act = -1, wait = 0;
+  const vplace = o => {
+    const x0 = o.set === 'm' ? LO.crop : 0, s = fit.s;     // the share of the frame's width where the video starts
+    Object.assign(o.v.style, { left: (fit.dx + (x0 * FW - fit.sx) * s) + 'px', top: fit.dy + 'px', width: FW * (1 - x0) * s + 'px', height: FH * s + 'px' });
+  };
+  const vget = h => {
+    if (!LO || h < 0 || h >= LO.n) return null;
+    if (vids[h]) return vids[h];
+    const v = document.createElement('video');
+    v.className = 'rd-v'; v.muted = v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
+    const o = vids[h] = { v, set, bad: false, src: '' };
+    v.addEventListener('error', () => { o.bad = true; if (act === h) vstop(); });
+    fetch(url(`${set}/loop${h}.mp4`)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
+      if (vids[h] !== o) return;
+      o.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }));
+      v.src = o.src;
+      if (act === h) vplay(h);                 // the reader is already resting on it
+    }).catch(() => { o.bad = true; });
+    lay.before(v); vplace(o);
+    return o;
+  };
+  const vdrop = h => {
+    const o = vids[h];
+    if (act === h) vstop();
+    o.v.removeAttribute('src'); o.v.load(); o.v.remove();
+    if (o.src) URL.revokeObjectURL(o.src);
+    vids[h] = null;
+  };
+  const vstart = h => {
+    const o = vget(h);
+    if (!o || o.bad) return;
+    act = h;
+    if (o.src) vplay(h);
+  };
+  const vplay = h => {
+    const o = vids[h], v = o.v, show = () => { if (act === h) v.classList.add('on'); };
+    const first = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else show(); };
+    try { v.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
+    if (!v.paused) return first();             // back before its fade-out ended: it is still playing
+    v.addEventListener('playing', first, { once: true });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});      // not allowed (e.g. Low Power Mode) or cut short: the still stays
+  };
+  function vstop() {
+    clearTimeout(wait); wait = 0;
+    if (act < 0) return;
+    const h = act, o = vids[h]; act = -1;
+    if (!o) return;
+    o.v.classList.remove('on');
+    setTimeout(() => { if (act !== h) o.v.pause(); }, 650);
+  }
+  const hold = () => {                        // the view the reader rests on, with its still on screen; else -1
+    const h = Math.round(want);
+    return vis && Math.abs(want - h) < 1e-4 && Math.abs(have - want) < .5 / PER && shown === h * PER ? h : -1;
+  };
+  const vcheck = () => {
+    if (!LO) return;
+    if (vis) for (const k of [cur, cur + 1]) if (k < LO.n && imgs[k * PER] && imgs[k * PER].set === set) vget(k);
+    const h = hold();
+    if (act >= 0 && act !== h) vstop();
+    if (h < 0) { clearTimeout(wait); wait = 0; return; }
+    if (act !== h && !wait) wait = setTimeout(() => { wait = 0; const k = hold(); if (k >= 0 && act !== k) vstart(k); }, 250);
   };
 
   /* the story's position: a step holds for its first 42%, then glides to the next view */
@@ -127,13 +202,14 @@ async function init() {
     if (k >= 0 && (k !== shown || dirty)) { draw(k); shown = k; dirty = false; if (!sec.classList.contains('on3d')) sec.classList.add('on3d'); }
     if (shown >= 0) place(shown, dt || 1 / 60);
     const moving = Math.abs(want - have) > .0008 || labs.some(L => Math.abs(L.show(cur) - L.op) > .01);
+    vcheck();
     if (vis && (moving || k !== j)) kick();
   };
   function kick() { if (!raf && vis) raf = requestAnimationFrame(tick); }
 
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = 0; kick(); } }, { rootMargin: '10% 0px' }).observe(sec);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = 0; kick(); } else vcheck(); }, { rootMargin: '10% 0px' }).observe(sec);
   new ResizeObserver(layout).observe(stage);
   document.fonts && document.fonts.ready.then(() => { size(); dirty = true; kick(); });
   layout(); load();
-  window.PPradar = { get have() { return have; }, get shown() { return shown; }, get loaded() { return imgs.filter(Boolean).length; }, get vis() { return vis; }, get raf() { return raf; }, N };
+  window.PPradar = { get have() { return have; }, get shown() { return shown; }, get loaded() { return imgs.filter(Boolean).length; }, get vis() { return vis; }, get raf() { return raf; }, get loop() { return act; }, get vids() { return vids; }, N };
 }
