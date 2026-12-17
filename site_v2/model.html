@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=93f096df">
-<link rel="stylesheet" href="css/story.css?v=93f096df">
-<link rel="stylesheet" href="css/dark.css?v=93f096df">
+<link rel="stylesheet" href="css/site.css?v=36e2d668">
+<link rel="stylesheet" href="css/story.css?v=36e2d668">
+<link rel="stylesheet" href="css/dark.css?v=36e2d668">
 <meta name="theme-color" content="#000000">
 <script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
    has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
@@ -43,10 +43,10 @@ removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);remo
 (()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
 if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
 setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=93f096df","./js/3d/stage.js":"./js/3d/stage.js?v=93f096df","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=93f096df","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=36e2d668","./js/3d/stage.js":"./js/3d/stage.js?v=36e2d668","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=36e2d668","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
-<script src="js/site.js?v=93f096df" defer></script>
-<script src="js/story.js?v=93f096df" defer></script>
+<script src="js/site.js?v=36e2d668" defer></script>
+<script src="js/story.js?v=36e2d668" defer></script>
 
 </head>
 <body>
@@ -100,7 +100,7 @@ setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</scri
 <canvas class="m3d-c" aria-hidden="true"></canvas>
 <div class="m3d-lab" aria-hidden="true"></div>
 <div class="h3d-cap on" data-r="0,.2"><h2 id="m3-h">Every field is a dot.</h2><p>Each dot is a real field, placed by the model's two strongest clues: how its leaf echo compared with its neighbors on <b>May 23</b> (left to right) and on <b>Jul 22</b> (front to back). Bigger dots are bigger fields.</p></div>
-<div class="h3d-cap" data-r=".22,.44"><h2>Every question is a straight cut.</h2><p>Tree 1 asks that field four questions about these two clues, and one about its soil echo in June. Each answer keeps one side of a cut, until only one corner of the cloud is left.</p></div>
+<div class="h3d-cap" data-r=".22,.44"><h2>Every question is a straight cut.</h2><p>The white dot is the “Likely never planted” field from the walk-through above. Tree 1 asks it four questions about these two clues and one about its soil echo in June. Each answer keeps one side of a cut, until only one corner of the cloud is left.</p></div>
 <div class="h3d-cap" data-r=".47,.7"><h2>The votes become height.</h2><p>Each dot rises to its field's chance of never being planted, after all 400 trees. Fields which stood out on May 23 <b>and</b> fell behind by Jul 22 rise the highest.</p></div>
 <div class="h3d-cap" data-r=".73,.9"><h2>Blue: what the camera saw.</h2><p>Fields the camera saw far behind their neighbors light up blue. Of the <b>514</b> fields the model puts above 50%, <b>399</b> were on that list and only 2 on its planted list; the camera couldn't call the other 113.</p></div>
 <div class="h3d-cap" data-r=".92,1.01"><h2>Right pattern, total too low.</h2><p>About half of the camera's 789 unplanted fields rise above 50%; the rest stay lower. Added up, Dickey County comes out at 8.4% of its corn and soybean acres, against 12.8% reported to FSA.</p></div>
@@ -160,8 +160,8 @@ setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</scri
 <a href="results.html"><span class="k" data-reveal>Next</span><span class="t" data-reveal>Results</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
 </section>
 
-<script src="assets/model.js?v=93f096df"></script>
-<script src="js/model.js?v=93f096df"></script>
-<script type="module" src="js/3d/model3d.js?v=93f096df" onerror="document.documentElement.classList.remove('has3d')"></script>
+<script src="assets/model.js?v=36e2d668"></script>
+<script src="js/model.js?v=36e2d668"></script>
+<script type="module" src="js/3d/model3d.js?v=36e2d668" onerror="document.documentElement.classList.remove('has3d')"></script>
 </body>
 </html>

@@ -48,7 +48,10 @@ FSA" until it is published again.** Also:
   yourself before publishing.
 - [ ] Publish the corrected site: `SITE_URL=https://unsown.hinzwilliam52.workers.dev/ .venv/bin/python scripts/52_publish_site.py`,
       then upload `dist/site/` to the Worker `unsown` (needs your Cloudflare login).
-- [ ] Your name (`site/src/_foot.html`, `site/deck.html`) and the code link decision (`site/src/specs.html`).
+- [x] Your name on the live site (Dec 17, at your request: "Will Hinz" in `site_v2/src/_foot.html` and `site_v2/deck.html`,
+      and as the author of the journal paper the site links, `paper/journal_v2/main.tex`). Still yours in that paper: school,
+      e-mail, submission date, your own-words AI-use and contribution statements, acknowledgements, funding, competing interests.
+- [ ] The code link decision (`site_v2/src/specs.html`).
 - [ ] The AI-use paragraph in your own words (`site/src/specs.html`).
 - [ ] Whether the address may contain your email's user name (see `docs/WEBSITE_CORRECTIONS.md`, section 6).
 

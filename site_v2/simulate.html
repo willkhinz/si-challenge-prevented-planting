@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=93f096df">
-<link rel="stylesheet" href="css/story.css?v=93f096df">
-<link rel="stylesheet" href="css/dark.css?v=93f096df">
+<link rel="stylesheet" href="css/site.css?v=36e2d668">
+<link rel="stylesheet" href="css/story.css?v=36e2d668">
+<link rel="stylesheet" href="css/dark.css?v=36e2d668">
 <meta name="theme-color" content="#000000">
 <script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
    has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
@@ -43,10 +43,10 @@ removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);remo
 (()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
 if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
 setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=93f096df","./js/3d/stage.js":"./js/3d/stage.js?v=93f096df","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=93f096df","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=36e2d668","./js/3d/stage.js":"./js/3d/stage.js?v=36e2d668","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=36e2d668","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
-<script src="js/site.js?v=93f096df" defer></script>
-<script src="js/story.js?v=93f096df" defer></script>
+<script src="js/site.js?v=36e2d668" defer></script>
+<script src="js/story.js?v=36e2d668" defer></script>
 
 </head>
 <body>
@@ -142,16 +142,16 @@ setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</scri
 <p class="cx-k">4 · How the model is built</p>
 <h3 id="sx3-h">The model’s parts, and the one tree the sliders change</h3>
 <p class="cx-sub" id="sx3-t">A diagram of the real model next to the one-question rule this page runs.</p>
-<div class="sx3d-note" role="note"><p><b>Read this first.</b> None of the sliders changes the real model. The trained XGBoost model (400 trees, each up to five questions deep, over 107 radar inputs) was trained once on all 12 counties and is frozen: this page does not retrain it and does not run it. The left and middle of the diagram are drawn from its saved file: how much each input is used, and the first three levels of tree 1 with their real thresholds and leaf values.</p>
-<p>The right of the diagram is the simple rule this page does run. It is also a decision tree, with a single question: <i>is this field’s July echo more than T dB below the median of its area?</i> It is the only part that moves with the sliders. Positions are schematic; the numbers are real.</p></div>
-<div class="sx3d-scroll"><div class="sx3d-stage"><canvas class="sx3d-c" role="img" aria-label="Diagram of the model. Left: the eight most used radar inputs, as bars. Middle: the first three levels of tree 1 of 400, each box an input and a threshold with yes and no branches, then the real leaf values of its subtrees; thin lines join each input to the questions that use it. Right: the one-question rule this page runs, with its two answers and their field counts."></canvas><div class="sx3d-tip" role="status"></div></div></div>
+<div class="sx3d-note" role="note"><p><b>Read this first.</b> None of the sliders changes the real model. The trained XGBoost model (400 trees, each up to five questions deep, over 107 radar inputs) was trained once on all 12 counties and is frozen: this page does not retrain it and does not run it. The diagram’s grey panel, The real model, is drawn from its saved file: how much each input is used, and the first three levels of tree 1 with their real thresholds and leaf values.</p>
+<p>The blue panel is the simple rule this page does run. It is also a decision tree, with a single question: <i>is this field’s July echo more than T dB below the median of its area?</i> It is the only part that moves with the sliders. Positions are schematic; the numbers are real.</p></div>
+<div class="sx3d-scroll"><div class="sx3d-stage"><canvas class="sx3d-c" role="img" aria-label="Diagram of the model. The real model: the eight most used radar inputs, as bars, and the first three levels of tree 1 of 400, each box an input and a threshold with yes and no branches, then the real leaf values of its subtrees; thin lines join each input to the questions that use it. The rule this page runs: one question, with its two answers and their field counts."></canvas><div class="sx3d-tip" role="status"></div></div></div>
 <p class="sx3d-nogl">Your browser could not start the diagram. The numbers it shows are in the paragraph above and on the model page.</p>
-<p class="sx3d-hint">Hover a part for details; hover an input to light up the questions that use it. Drag to tilt. On a phone, swipe the diagram sideways.</p>
+<p class="sx3d-hint">Hover or tap a part for details; hover an input to light up the questions that use it. With a mouse, drag to tilt the diagram.</p>
 <dl class="sx3d-leg">
 <div><dt>Input and its bar</dt><dd>One radar measurement per field, such as the leaf echo compared with the neighbors on a date. The bar is its share of the model’s total gain: how much its questions improved the model.</dd></div>
 <div><dt>Question, threshold, branches</dt><dd>A box asks “is this input below the threshold?”. Yes goes left, no goes right. A thin line joins each input to every question that uses it.</dd></div>
 <div><dt>Leaf value</dt><dd>Each tree ends in leaves holding a small number. A field lands in one leaf per tree; the 400 numbers are added to the starting score and turned into a chance.</dd></div>
-<div><dt>What the sliders change</dt><dd>Only the right-hand rule: Threshold sets its question, Truly unplanted and Fields in the area change what lands in its two boxes, Area differences shift the fixed-level rule’s question, Whose fields picks the fields.</dd></div>
+<div><dt>What the sliders change</dt><dd>Only the rule in the blue panel: Threshold sets its question, Truly unplanted and Fields in the area change what lands in its two boxes, Area differences shift the fixed-level rule’s question, Whose fields picks the fields.</dd></div>
 </dl>
 </article>
 </div>
@@ -185,9 +185,9 @@ setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</scri
 <a href="beyond.html"><span class="k" data-reveal>Next</span><span class="t" data-reveal>Beyond 2026</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
 </section>
 
-<script>window.PPV = '93f096df';</script>
-<script src="assets/sim/data.js?v=93f096df"></script>
-<script src="js/simcore.js?v=93f096df"></script>
-<script src="js/simulate.js?v=93f096df"></script>
-<script type="module" src="js/3d/simtree.js?v=93f096df" onerror="document.getElementById('sx-3d')&&document.getElementById('sx-3d').classList.add('no3d')"></script>
+<script>window.PPV = '36e2d668';</script>
+<script src="assets/sim/data.js?v=36e2d668"></script>
+<script src="js/simcore.js?v=36e2d668"></script>
+<script src="js/simulate.js?v=36e2d668"></script>
+<script type="module" src="js/3d/simtree.js?v=36e2d668" onerror="document.getElementById('sx-3d')&&document.getElementById('sx-3d').classList.add('no3d')"></script>
 </body>

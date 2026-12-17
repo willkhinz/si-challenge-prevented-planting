@@ -636,6 +636,12 @@ html.has3d .m3d-still{display:none}
 .m3d-still{margin:0 auto;max-width:1260px;padding:clamp(40px,6vw,80px) 22px}
 .m3d-still img{border-radius:22px;margin:0 auto}
 .m3d-still .cap{color:var(--grey-d);max-width:760px;margin:16px auto 0;text-align:center}
+/* without the 3D (no WebGL, reduced motion, no JavaScript) its five captions are still read, as a list above the still */
+html:not(.has3d) .m3d-stick{display:block;max-width:1260px;margin:0 auto;padding:clamp(40px,6vw,80px) 22px 0}
+html:not(.has3d) .m3d-stick>:not(.h3d-cap),html:not(.has3d) .m3d-stick::after{display:none}
+html:not(.has3d) .m3d .h3d-cap{position:static;opacity:1;transform:none;max-width:760px;margin:0 0 26px;pointer-events:auto}
+html:not(.has3d) .m3d .h3d-cap h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}
+html:not(.has3d) .m3d-still{padding-top:8px}
 @media(max-width:833px){.m3d-key{top:16px;bottom:auto;right:16px}.m3d-key .k2 i{margin:0 0 0 54px}}
 @media print{.m3d{height:auto!important}.m3d-stick{display:none!important}.m3d-still{display:block!important;break-inside:avoid;padding:20px 22px 28px}.m3d-still img{max-height:3.3in;width:auto!important}}   /* small enough to follow the walk-through on its page */
 
@@ -913,7 +919,8 @@ details.cx-list .ctable td,details.cx-list .ctable th{padding:7px 6px 7px 0}
 .sx3d-note{background:#f5f5f7;border-radius:14px;padding:12px 15px;margin:10px 0 12px;font-size:13.5px;line-height:1.5;color:var(--ink)}
 .sx3d-note p{margin:0 0 .6em}.sx3d-note p:last-child{margin:0}
 .sx3d-scroll{overflow-x:auto;border-radius:14px;-webkit-overflow-scrolling:touch}
-.sx3d-stage{position:relative;min-width:700px;aspect-ratio:900/520;background:#f6f7f9;border-radius:14px;overflow:hidden}
+.sx3d-stage{position:relative;aspect-ratio:900/560;background:#f6f7f9;border-radius:14px;overflow:hidden}
+.sx3d-stage.tall{aspect-ratio:440/1384;max-width:520px;margin:0 auto}   /* narrow cards: the diagram's parts stacked (js/3d/simtree.js) */
 .sx3d-c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default}
 .sx3d-tip{position:absolute;pointer-events:none;opacity:0;z-index:2;background:#1d1d1f;color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:9px;max-width:270px;transition:opacity .12s}
 .sx3d-nogl{display:none;font-size:14px;color:var(--grey);margin:10px 0 0}
