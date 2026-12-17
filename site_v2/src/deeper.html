@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-page="deeper">
+<head>
+{{HEAD:Unsown · Dive deeper|Every chapter of the project: the story, inside the model, the results, every county, the years beyond 2026 and the tech specs, with what each one covers.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<!-- Will, Dec 4: after the concise overview, "dive deeper ... gives specific details for each section", and from here
+     all the chapter pages. Numbers are the ones each chapter page shows (docs/FACT_SHEET.md). Each chapter's picture is
+     its own, shown nowhere else (Will, Dec 17: "no visuals reuse"): assets/hub/*.webp, drawn by scripts/69_hub_art.py. -->
+
+<section class="sec hub-h" id="deeper" aria-labelledby="dd-h" data-ground="grey">
+<div class="wrap">
+<p class="eyebrow">Dive deeper</p>
+<h1 class="t-hero" id="dd-h" data-reveal>The whole project,<br>one chapter at a time.</h1>
+<p class="copy" data-reveal>Read them in order, or go straight to the part you care about.</p>
+<div class="route"><nav class="jr" data-cur="" aria-label="Chapters"></nav></div>
+</div>
+</section>
+
+<section class="ch" id="ch-story" aria-labelledby="ch1-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 1</p>
+<h2 id="ch1-h">The story</h2>
+<p class="lede">Why a wet spring leaves fields unplanted, why radar can see them, and how the radar becomes one number per county.</p>
+<ul class="ch-nums">
+<li><b>3.48M</b><span>acres went unplanted in the U.S. in 2026</span></li>
+<li><b>12 days</b><span>between NISAR's passes over the same fields</span></li>
+<li><b>56,300</b><span>corn and soybean fields in the first 12 counties</span></li>
+</ul>
+<a class="btn" href="story.html">Read the story</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/story.webp" alt="One 25 km piece of North Dakota on Jun 28, 2026, when both satellites passed: its left half as the Sentinel-2 camera saw it, white where clouds hid the ground, and its right half as NISAR's radar saw it, with nothing hidden" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside The story"><h3>Inside</h3><ul>
+<li><a href="story.html#problem"><b>The problem</b><span>The official count comes months later.</span></a></li>
+<li><a href="story.html#why-radar"><b>Why radar</b><span>Wet springs are cloudy springs.</span></a></li>
+<li><a href="story.html#how"><b>How it works</b><span>From orbit to one number per county.</span></a></li>
+<li><a href="story.html#pipeline"><b>Five steps</b><span>From a radar pass to a county estimate.</span></a></li>
+<li><a href="story.html#surprise"><b>The surprise</b><span>Unplanted fields don't stay bare.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-model" aria-labelledby="ch2-h" data-ground="grey">
+<div class="ch-card blk">
+<div class="ch-txt">
+<p class="k">Chapter 2</p>
+<h2 id="ch2-h">Inside the model</h2>
+<p class="lede">Follow one real field through the 400 decision trees which decide whether it was ever planted, then turn every Dickey County field around in 3D.</p>
+<ul class="ch-nums">
+<li><b>107</b><span>radar numbers about every field</span></li>
+<li><b>400</b><span>small decision trees vote on each one</span></li>
+<li><b>6,988</b><span>fields to turn around in 3D</span></li>
+</ul>
+<a class="btn" href="model.html">Open the model</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/model.webp" alt="The model's average chance that a field was never planted as its leaf echo against the neighbors changes on Jul 22 (across) and May 23 (up): brightest for fields soaked in May and behind in July. Each faint line is one of the 428 questions the 400 trees ask about those two passes" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Inside the model"><h3>Inside</h3><ul>
+<li><a href="model.html#model"><b>400 trees vote</b><span>How a chance comes out of many small questions.</span></a></li>
+<li><a href="model.html#mdl-walk"><b>Follow one field</b><span>Three real fields, step by step.</span></a></li>
+<li><a href="model.html#m3d"><b>Every field in 3D</b><span>Scroll through the model's answer, then turn it.</span></a></li>
+<li><a href="model.html#asks"><b>What the trees ask about</b><span>Two passes stand out: May 23 and Jul 22.</span></a></li>
+<li><a href="model.html#labels"><b>How it was taught</b><span>Taught by the clearest day.</span></a></li>
+<li><a href="model.html#signals"><b>What the radar picks up</b><span>NISAR measures more than echo.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-results" aria-labelledby="ch3-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 3</p>
+<h2 id="ch3-h">Results</h2>
+<p class="lede">Every county on a map you can drag, checked against the official numbers and against another radar.</p>
+<ul class="ch-nums">
+<li><b>0.90</b><span>correlation with FSA, first 12 counties (1.0 is a perfect match)</span></li>
+<li><b>0.77</b><span>correlation across 97 counties</span></li>
+<li><b>0.86</b><span>with radar only up to Jun 29</span></li>
+</ul>
+<a class="btn" href="results.html">See the results</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/results.webp" alt="All 97 counties from least to most unplanted: for each, a white dot for the share FSA reported and a blue dot for the estimate of the model which learned from county totals, joined by a line" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Results"><h3>Inside</h3><ul>
+<li><a href="results.html#results"><b>County by county</b><span>The numbers in one place.</span></a></li>
+<li><a href="results.html#in3d"><b>Every county in 3D</b><span>Raised to scale, to turn and point at.</span></a></li>
+<li><a href="results.html#first12"><b>First 12 counties</b><span>Radar alone matched FSA's pattern.</span></a></li>
+<li><a href="results.html#map"><b>County map</b><span>Drag to compare radar and FSA.</span></a></li>
+<li><a href="results.html#early"><b>Timing</b><span>The signal is there by late June.</span></a></li>
+<li><a href="results.html#waves"><b>Long waves vs short waves</b><span>Long waves matched FSA more closely.</span></a></li>
+<li><a href="results.html#lvc"><b>Every pass</b><span>Two radars, pass by pass.</span></a></li>
+<li><a href="results.html#compare"><b>Compare methods</b><span>Pick any three, side by side.</span></a></li>
+<li><a href="results.html#scale"><b>Scaling up</b><span>97 counties in three states.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-counties" aria-labelledby="chc-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 4</p>
+<h2 id="chc-h">Every county</h2>
+<p class="lede">Pick any of the 97 counties: every model's estimate against the official number, the radar, soil moisture and rain that went in, and every field the model scored.</p>
+<ul class="ch-nums">
+<li><b>97</b><span>counties, each estimated by models which never saw its own report</span></li>
+<li><b>293,513</b><span>corn and soybean fields on the map, each with its chance of never being planted</span></li>
+<li><b>18</b><span>NISAR passes over the first 12 counties, from March; other areas from late June</span></li>
+</ul>
+<a class="btn" href="counties.html">Explore the counties</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/counties.webp" alt="The names of all 97 counties, from the highest share of corn and soybean land FSA reported unplanted in 2026, Marshall County, SD, to the lowest: the higher the share, the brighter the blue" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Every county"><h3>Inside</h3><ul>
+<li><a href="counties.html?c=38021"><b>Dickey County, ND</b><span>The county the model walk-through follows.</span></a></li>
+<li><a href="counties.html?c=46091"><b>Marshall County, SD</b><span>Hardest hit in 2026, and the biggest miss.</span></a></li>
+<li><a href="counties.html?c=46067"><b>Hutchinson County, SD</b><span>69% unplanted in the 2019 flood.</span></a></li>
+<li><a href="counties.html#cx-read"><b>How to read it</b><span>Where every number comes from.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-simulate" aria-labelledby="chs-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 5</p>
+<h2 id="chs-h">Simulation</h2>
+<p class="lede">Change the settings of the simple radar rule: the threshold, how many fields are unplanted, whose fields, how many fields in an area. Watch it follow the real counties, then break as a normal year turns into a flood year.</p>
+<ul class="ch-nums">
+<li><b>12</b><span>counties of real fields to draw from, 54,412 in all</span></li>
+<li><b>0&ndash;90%</b><span>of an area unplanted, from a normal year to a flood year</span></li>
+<li><b>10%</b><span>of acres unplanted: roughly where the rule stops following the truth, at the default settings</span></li>
+</ul>
+<a class="btn" href="simulate.html">Run the simulation</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/simulate.webp" alt="The simulation's real fields mixed into areas from 0% to 90% unplanted, one curve per share, spread by July leaf echo: purple is the truly unplanted fields, blue the fields the 3 dB rule flags. As the share grows, the area's typical field slides lower, the rule's cut slides with it, and the flagged share falls further behind the truth" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Simulation"><h3>Inside</h3><ul>
+<li><a href="simulate.html#sx-real"><b>On the real fields</b><span>The rule against FSA, county by county.</span></a></li>
+<li><a href="simulate.html#sx-sweep"><b>Normal to extreme</b><span>Where the rule stops working.</span></a></li>
+<li><a href="simulate.html#sx-cell"><b>One simulated area</b><span>What the rule sees inside 10&nbsp;km.</span></a></li>
+<li><a href="simulate.html#sx-read"><b>How to read it</b><span>What the simulation is, and is not.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-beyond" aria-labelledby="ch4-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 6</p>
+<h2 id="ch4-h">Beyond 2026</h2>
+<p class="lede">The years before NISAR flew, the 2019 flood, forecasts from past years, and where it still misses.</p>
+<ul class="ch-nums">
+<li><b>0.88</b><span>correlation between the forecast and FSA's yearly totals</span></li>
+<li><b>2019</b><span>the worst flood year, tested with a different satellite</span></li>
+<li><b>0.48</b><span>correlation when a whole NISAR image area is hidden: its honest limit</span></li>
+</ul>
+<a class="btn" href="beyond.html">Go further</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/beyond.webp" alt="Corn and soybean acres not planted in North Dakota, South Dakota and Minnesota each year from 2015 to 2026, as FSA reported them, drawn as the rings of a tree: each ring is as wide as its year's acres, and 2019's 5.7 million acres make by far the widest" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Beyond 2026"><h3>Inside</h3><ul>
+<li><a href="beyond.html#beyond"><b>Before NISAR</b><span>Tested on the years before it flew.</span></a></li>
+<li><a href="beyond.html#forecast"><b>Forecasting</b><span>Past years warn how big a bad year will be.</span></a></li>
+<li><a href="beyond.html#flood"><b>The 2019 flood</b><span>The worst year, with a different satellite.</span></a></li>
+<li><a href="beyond.html#years"><b>Across years</b><span>Moving a model from one year to the next.</span></a></li>
+<li><a href="beyond.html#nolabels"><b>Nothing from that year</b><span>Estimating a year without its own data.</span></a></li>
+<li><a href="beyond.html#misses"><b>Honest limits</b><span>Where it misses.</span></a></li>
+<li><a href="beyond.html#deadends"><b>Dead ends</b><span>What didn't work.</span></a></li>
+<li><a href="beyond.html#sum"><b>The conclusion</b><span>What it adds up to.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-specs" aria-labelledby="ch5-h" data-ground="grey">
+<div class="ch-card row">
+<div class="ch-txt">
+<p class="k">Reference</p>
+<h2 id="ch5-h">Tech Specs</h2>
+<p class="lede">Data, model settings, how everything was tested, sources, and how I used AI.</p>
+<a class="btn" href="specs.html">Read the specs</a>
+</div>
+<nav class="ch-in" aria-label="Inside Tech Specs"><h3>Inside</h3><ul>
+<li><a href="specs.html#radar"><b>Radar data</b></a></li>
+<li><a href="specs.html#satellites"><b>Other satellites</b></a></li>
+<li><a href="specs.html#truth"><b>Ground truth</b></a></li>
+<li><a href="specs.html#area"><b>Study areas</b></a></li>
+<li><a href="specs.html#processing"><b>Processing</b></a></li>
+<li><a href="specs.html#models"><b>Models</b></a></li>
+<li><a href="specs.html#validation"><b>Validation</b></a></li>
+<li><a href="specs.html#keyresults"><b>Key results</b></a></li>
+<li><a href="specs.html#software"><b>Software and hardware</b></a></li>
+<li><a href="specs.html#reproduce"><b>Reproduce</b></a></li>
+<li><a href="specs.html#limits"><b>Limits</b></a></li>
+<li><a href="specs.html#ai"><b>AI use</b></a></li>
+<li><a href="specs.html#credits"><b>Credits</b></a></li>
+</ul></nav>
+</div>
+</section>
+
+</main>
+
+{{FOOT}}
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-page="specs">
+<head>
+{{HEAD:Unsown · Tech Specs|The data, settings, tests, sources and AI use behind Unsown, the NISAR prevented-planting project.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="white">
+<div class="cho-in">
+<p class="cho-k">Reference</p>
+<h1 class="cho-t" id="cho-h">Tech Specs</h1>
+<p class="cho-q">Data, model settings, how everything was tested, sources, and how I used AI.</p>
+<nav class="jr" data-cur="specs" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
+<section class="specs-wrap" id="specs" aria-labelledby="specs-h" data-ground="white" data-ch="Tech specs">
+<div class="specs">
+<header class="specs-top"><h2 class="t-head" id="specs-h">Tech Specs</h2><p class="copy">Unsown · NISAR prevented planting, 2026 season. The technical details behind the story.</p></header>
+
+<section class="spec" id="radar" aria-labelledby="sp1"><h2 id="sp1">Radar data</h2><div class="spec-b">
+<div><h3>NISAR (NASA-ISRO)</h3><ul><li>L-band radar, 24 cm wavelength</li><li>Level-2 GCOV backscatter, HH and HV</li><li>NISAR soil moisture and 12-day InSAR coherence</li><li>2026 data still labeled "provisional"</li></ul></div>
+<div><h3>Passes</h3><ul><li>18 passes, Mar 12 – Oct 14, 2026</li><li>About every 12 days</li><li>Track 033 ascending, frame 025 for the first 12 counties</li><li>13 frames for the 97-county test</li></ul></div>
+<div><h3>Volume</h3><ul><li>About 7 GB per file (6.6–7.5)</li><li>Read in chunks over the internet</li><li>About 6 GB kept</li></ul></div>
+</div></section>
+
+<section class="spec" id="satellites" aria-labelledby="sp2"><h2 id="sp2">Other satellites</h2><div class="spec-b">
+<div><h3>Sentinel-1</h3><ul><li>C-band radar, 5.6 cm wavelength</li><li>OPERA RTC-S1 backscatter</li><li>2019, 2020 and 2026</li></ul></div>
+<div><h3>Sentinel-2</h3><ul><li>Optical greenness (NDVI)</li><li>54 days, May 16 – Sep 29, 2026</li><li>Labels from Jun 30, one of the clearest days</li></ul></div>
+<div><h3>NASA</h3><ul><li>SMAP Level-4 soil moisture, 9 km, 2015–2026</li><li>GPM IMERG Late Run rainfall, 2015–2026</li><li>OPERA DSWx surface-water maps</li></ul></div>
+<div><h3>Tested, no gain</h3><ul><li>VIIRS greenness</li><li>NOAA SNODAS snowpack</li><li>Surface-water maps alone</li></ul></div>
+</div></section>
+
+<section class="spec" id="truth" aria-labelledby="sp3"><h2 id="sp3">Ground truth</h2><div class="spec-b">
+<div><h3>USDA Farm Service Agency</h3><ul><li>Crop acreage data, 2015–2026</li><li>County prevented-planting and planted acres, corn and soybeans</li><li>2026 as of Nov 5 (released Nov 10)</li></ul></div>
+<div><h3>USDA NASS Cropland Data Layer</h3><ul><li>Fallow and idle cropland, 2019 and 2020</li><li>Field-level truth for the flood-year test</li><li>Follows FSA's county pattern at r 0.98–0.99, counts 1–9 points less</li></ul></div>
+<div><h3>USDA NASS Crop Sequence Boundaries</h3><ul><li>Field outlines, 2018–2025</li><li>205,399 polygons, 82,615 farmed fields in the first test area</li></ul></div>
+</div></section>
+
+<section class="spec" id="area" aria-labelledby="sp4"><h2 id="sp4">Study areas</h2><div class="spec-b">
+<div><h3>First test</h3><ul><li>12 counties: 10 in North Dakota, 2 in South Dakota</li><li>One NISAR frame</li><li>56,300 corn and soybean fields, 2.93 million acres</li></ul></div>
+<div><h3>County test</h3><ul><li>97 counties in ND, SD and MN</li><li>13 NISAR frames</li><li>293,513 fields</li></ul></div>
+<div><h3>Forecast</h3><ul><li>All 206 counties of ND, SD and MN</li><li>2015–2026</li></ul></div>
+<div><h3>Flood year</h3><ul><li>3 Sentinel-1 regions, 39 counties in SD and MN</li><li>2019, 2020 and 2026</li></ul></div>
+</div></section>
+
+<section class="spec" id="processing" aria-labelledby="sp5"><h2 id="sp5">Processing</h2><div class="spec-b">
+<div><h3>Grid</h3><ul><li>20 m pixels, 12,032 × 13,568</li><li>UTM zone 14N</li><li>97.3% valid over the counties</li></ul></div>
+<div><h3>Fields</h3><ul><li>Radar averaged inside each field outline, every pass</li><li>Each field compared with the median field in its 10 km cell</li></ul></div>
+<div><h3>Labels</h3><ul><li>Sentinel-2 greenness relative to neighbors on Jun 30</li><li>3,092 of 53,335 fields (5.8%) labeled unplanted</li><li>Thresholds −0.20 to −0.35 tested</li></ul></div>
+</div></section>
+
+<section class="spec" id="models" aria-labelledby="sp6"><h2 id="sp6">Models</h2><div class="spec-b">
+<div><h3>Field model</h3><ul><li>Gradient-boosted trees (XGBoost): 400 trees, depth 5, learning rate 0.05, 80% row and column subsampling</li><li>107 radar features: HH and HV backscatter on 18 passes, raw and minus the median of the 10 km cell, plus monthly and season summaries</li><li>70% of total gain from the neighbor-relative features</li></ul></div>
+<div><h3>County model</h3><ul><li>Learning from label proportions: trained to add up to other counties' FSA shares</li></ul></div>
+<div><h3>Across years</h3><ul><li>EM prior-shift correction (Saerens et al., 2002)</li><li>Every crop counted as "planted" in training</li></ul></div>
+<div><h3>Forecast</h3><ul><li>County pattern from soil moisture and rainfall, scaled to the SMAP total</li><li>Trained only on earlier years</li></ul></div>
+</div></section>
+
+<section class="spec" id="validation" aria-labelledby="sp7"><h2 id="sp7">Validation</h2><div class="spec-b">
+<div><h3>Held out</h3><ul><li>One county at a time (12 counties, Sentinel-1 regions)</li><li>10-fold county splits and whole NISAR frames (97 counties)</li><li>Forward in time (forecast)</li></ul></div>
+<div><h3>Uncertainty</h3><ul><li>95% bootstrap intervals</li><li>5 random seeds</li><li>Rank correlation alongside Pearson r</li></ul></div>
+</div></section>
+
+<section class="spec" id="keyresults" aria-labelledby="sp8"><h2 id="sp8">Key results</h2><div class="spec-b">
+<div><h3>County r vs FSA</h3><ul><li>0.90, first 12 counties (0.69–0.98; rank correlation 0.88)</li><li>0.77, 97 counties (0.61–0.90)</li><li>0.84, 97 counties with county history</li></ul></div>
+<div><h3>Acres</h3><ul><li>185k vs 255k, 12 counties</li><li>357k vs 255k, 12-county pixel model (r 0.94)</li><li>530k vs 555k, 97 counties</li></ul></div>
+<div><h3>Fields</h3><ul><li>ROC-AUC 0.95, 12 counties</li><li>ROC-AUC 0.95–0.99, 2019 flood year</li></ul></div>
+<div><h3>Timing</h3><ul><li>Signal by Jun 29 (r 0.86, 12 counties)</li><li>Earliest estimate about Jul 20 (labels)</li><li>FSA first release Aug 12</li></ul></div>
+</div><p class="spec-more"><a class="chev" href="#results">All results</a> <a class="chev" href="counties.html">Every county</a></p></section>
+
+<section class="spec" id="software" aria-labelledby="sp9"><h2 id="sp9">Software and hardware</h2><div class="spec-b">
+<div><h3>Language</h3><ul><li>Python 3.12 or later, managed with uv</li></ul></div>
+<div><h3>Libraries</h3><ul><li>numpy, pandas, xarray, h5py, scipy</li><li>rasterio, rioxarray, geopandas, shapely, pyproj</li><li>scikit-learn, XGBoost, matplotlib</li><li>earthaccess, pystac-client, odc-stac</li></ul></div>
+<div><h3>Hardware</h3><ul><li>One laptop</li><li>Downloads stop if free disk space would drop below 50 GB</li></ul></div>
+<div><h3>This site</h3><ul><li>Plain HTML, CSS and JavaScript</li><li>Charts drawn from the result tables</li><li>3D maps: MapLibre GL JS (open source) over Esri World Imagery</li><li>NISAR 3D model: built in Blender (open source) from NASA/JPL's published diagrams, shown with Three.js</li><li>The "Why radar" scene: built and rendered in Blender (Cycles), with soil, mud and sky textures from Poly Haven (CC0)</li><li>Smooth scrolling: Lenis</li></ul></div>
+</div></section>
+
+<section class="spec" id="reproduce" aria-labelledby="sp10"><h2 id="sp10">Reproduce</h2><div class="spec-b">
+<div><h3>Code</h3><ul><li>Numbered Python scripts, steps 01 to 54, run in order</li><li>[Add a link if you publish the code]</li></ul></div>
+<div><h3>Records</h3><ul><li>Lab notebook with every run, including dead ends</li><li>Fact sheet naming the source table of every number</li><li>Result tables for every figure</li></ul></div>
+</div></section>
+
+<section class="spec" id="limits" aria-labelledby="sp11"><h2 id="sp11">Limits</h2><div class="spec-b one">
+<ul class="lim">
+<li>One NISAR season, and 2026 NISAR data is still "provisional".</li>
+<li>Field labels are an optical proxy, not field-level truth; FSA's field records are confidential. Field-level results were checked only in the first 12 counties.</li>
+<li>The label rule was informed by county data. Results hold for thresholds −0.20 to −0.35 (r 0.76–0.91) and weaken at −0.15 (r 0.53–0.77).</li>
+<li>Holding out a whole NISAR frame drops the 97-county r from 0.77 to 0.48. Last year's FSA shares alone also reach r 0.77.</li>
+<li>Flood-year and cross-year tests use Sentinel-1 C-band in 3 regions, not NISAR. 2026 was close to 0% in two of those regions, so the near-zero-year pattern was tested in only one.</li>
+<li>USDA's fallow map counts 1–9 points less than FSA, so it checks the pattern, not the exact count.</li>
+<li>Without same-year labels, the level in extreme years is not solved: the forecast was too low in 2019, and the EM correction is too low in small years.</li>
+<li>The forecast has only 7 test years; rainfall's gain is not statistically significant yet.</li>
+<li>Correlations over 5–12 counties are fragile; many-county and within-year averages are the numbers to trust.</li>
+<li>Next checks: FSA's final 2026 numbers (January 2027) and USDA's 2026 crop map (early 2027).</li>
+</ul></div></section>
+
+<section class="spec" id="ai" aria-labelledby="sp12"><h2 id="sp12">AI use</h2><div class="spec-b one">
+<p class="body" style="max-width:70ch">I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site. I also used Gemini 4 Hydrogen in Google Antigravity to put this site on Cloudflare and link the paper from it, and to direct reviewer agents (OpenCode) that checked the paper. Every number on the site was checked against the project's result tables.</p>
+</div></section>
+
+<section class="spec" id="credits" aria-labelledby="sp13"><h2 id="sp13">Credits</h2><div class="spec-b one">
+<p class="body" style="max-width:70ch">NISAR data courtesy of NASA/JPL-Caltech and ISRO. Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. OPERA, SMAP and GPM IMERG from NASA. Cropland Data Layer and Crop Sequence Boundaries from USDA NASS. Crop acreage data from USDA FSA. 2019 national figures from Congressional Research Service report R46180. County outlines from the U.S. Census Bureau. Satellite imagery under the 3D maps © Esri, Maxar and Earthstar Geographics, drawn with MapLibre GL JS. The NISAR model follows NASA/JPL-Caltech's published spacecraft diagrams; it was modelled for this site in Blender. The soil, mud and sky textures in the "Why radar" scene are from Poly Haven (CC0).</p>
+</div></section>
+</div>
+</section>
+
+</main>
+
+{{FOOT}}
+
+</body>
+</html>

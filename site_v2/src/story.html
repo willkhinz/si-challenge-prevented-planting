@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-page="story">
+<head>
+{{HEAD:Unsown · The story|Why a wet spring leaves fields unplanted, why radar can see them through the clouds, and how NISAR radar becomes one number per county.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="white">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>1</b> of 6</p>
+<h1 class="cho-t" id="cho-h">The story</h1>
+<p class="cho-q">Why a wet spring leaves fields unplanted, why radar can see them, and how the radar becomes one number per county.</p>
+<nav class="jr" data-cur="story" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
+<section class="kin" id="problem" aria-label="Too wet to plant" data-ground="white" data-ch="The problem">
+<div class="kin-in"><p class="kin-w" aria-hidden="true"><span style="--dx:-20vw;--dy:-18vh">Too</span> <span style="--dx:-6vw;--dy:10vh">wet</span> <span style="--dx:14vw;--dy:-12vh">to</span> <span style="--dx:20vw;--dy:20vh">plant.</span></p>
+<p class="kin-sub" aria-hidden="true">North Dakota, May 2026</p></div>
+</section>
+<section class="sec" aria-labelledby="why-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow g">The problem</p>
+<h2 class="t-head" id="why-h" data-reveal>When it's too wet to plant,<br>the official count comes months later.</h2>
+<p class="copy" data-reveal>In a wet spring, some fields are too soaked to plant before the deadline. Farmers with crop insurance can then file a "prevented planting" claim. In 2019, the worst year on record, <b>19.6 million acres</b> went unplanted in the U.S. In 2026 it was <b>3.48 million acres</b>, and North Dakota was hit hardest. The official county totals come from the USDA's Farm Service Agency (FSA), but its first 2026 numbers came out on <b>Aug 12</b>, long after planting season ended. An earlier estimate would let insurers, farm agencies and markets see a bad year coming sooner.<sup><a href="#fn2">2</a></sup></p>
+</div>
+</section>
+<section class="scn" id="numbers" data-scn="nums" aria-label="The problem in three numbers" data-ground="white">
+<div class="scn-stage" aria-hidden="true"><div class="scn-art"></div></div>
+<div class="scn-steps">
+<div class="scn-step"><div class="scn-card"><b class="big p">19.6M</b><p>acres unplanted in 2019, about $4.2 billion in claims</p></div></div>
+<div class="scn-step"><div class="scn-card"><b class="big b">618,767</b><p>acres in North Dakota in 2026, the most of any state</p></div></div>
+<div class="scn-step"><div class="scn-card"><b class="big">Aug 12</b><p>FSA's first 2026 county numbers</p></div></div>
+</div>
+</section>
+<section class="scn" id="why-radar" data-scn="radar" aria-labelledby="radar-h" data-ground="grey" data-ch="Why radar">
+<div class="scn-stage" aria-hidden="true"><div class="scn-art"></div></div>
+<div class="scn-steps">
+<div class="scn-step"><div class="scn-card"><p class="eyebrow b">Why radar</p><h2 class="t-head" id="radar-h">Wet springs are cloudy springs.</h2><p>The weeks which decide whether a field gets planted are the wettest and cloudiest of the year. Ordinary satellite cameras can't see through clouds. Radar sends out its own microwaves and listens for the echo, so it sees the ground through clouds, day or night.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow g">Camera</p><h3 class="t-sub">Sentinel-2</h3><p>Takes pictures and measures how green fields are. Clouds block it in exactly the wet weeks which matter, and by August weeds make unplanted fields look green too.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow g">Short-wave radar · 5.6 cm</p><h3 class="t-sub">Sentinel-1</h3><p>Sees through clouds, but its short waves mostly bounce off the tops of the leaves.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow b">Long-wave radar · 24 cm</p><h3 class="t-sub">NISAR</h3><p>Launched in 2025 by NASA and India's space agency, ISRO. Its longer waves reach down to the stems and soil, and it sees the same fields every 12 days.</p></div></div>
+</div>
+</section>
+<section class="studio" id="how" aria-labelledby="how-h" data-ground="grey" data-ch="How it works">
+<div class="studio-stage">
+
+<h2 class="t-hero studio-t" id="how-h">From orbit to one<br>number per county.</h2>
+<img decoding="async" class="sat-still" src="assets/how_funnel.webp" alt="56,300 points, one per farm field, on 18 stacked rings, one per radar pass, funnel down through a ring of 400 small decision trees into a single point: one number per county" width="643" height="711" loading="lazy">
+<div class="sat3d" id="sat3d" data-label="56,300 points, one per farm field, on 18 stacked discs, one per radar pass, spiral down through a ring of 400 small decision trees into a single point: one number per county; drag to turn it"></div>
+</div>
+<div class="studio-copy center">
+<p class="eyebrow b">How it works</p>
+<p class="copy">In go 18 radar passes and 56,300 farm fields. In between sits a machine-learning model of 400 decision trees. Out comes one number per county: <b>the share of its corn and soybean land which never got planted</b>.</p>
+</div>
+</section>
+<section class="steps" id="pipeline" aria-label="Five steps from radar to county estimate" data-ground="white">
+<div class="steps-in">
+<div class="steps-text">
+<div class="step" data-i="0"><p class="eyebrow b">Step 1</p><h2 class="t-sub">Download only what's needed.</h2>
+<p class="body">Each NISAR pass is a file of <b>about 7 GB</b> covering a long strip of land. I read only the pieces over my study area straight from NASA's servers, so all 18 passes came to <b>about 6 GB kept</b>. The first test area was 12 counties: 10 in North Dakota and 2 in South Dakota.</p>
+<figure class="mob"><img decoding="async" loading="lazy" src="assets/pipe/step1.webp" alt="One NISAR pass as a long strip of file blocks over North and South Dakota: only the blocks over the 12 study counties are kept" width="820" height="995"></figure></div>
+<div class="step" data-i="1"><p class="eyebrow b">Step 2</p><h2 class="t-sub">Line every pass up on one map.</h2>
+<p class="body">All 18 passes, Mar 12 to Oct 14, go onto the same grid of <b>20 m squares</b> (12,032 × 13,568 of them), so each square is the same patch of ground every time. The radar covers 97.3% of the county area. Each pass records two kinds of echo: a <b>leaf echo</b>, which bounces mostly off leaves and stems, and a <b>soil echo</b>, which bounces more off the ground.</p>
+<figure class="mob"><img decoding="async" loading="lazy" src="assets/pipe/step2.webp" alt="The same 10 by 10 km square of Barnes County, North Dakota, on all 18 NISAR passes, stacked one above the other: real radar" width="820" height="995"></figure></div>
+<div class="step" data-i="2"><p class="eyebrow b">Step 3</p><h2 class="t-sub">Average over each real field.</h2>
+<p class="body">The USDA maps the outline of every farmed field. Averaging the radar inside each outline smooths out noisy pixels and gives <b>56,300 corn and soybean fields</b> in the first 12 counties, each with one value per pass.</p>
+<figure class="mob"><img decoding="async" loading="lazy" src="assets/pipe/step3.webp" alt="2.4 km of the 20 m grid as columns, settled into one flat value per field; the field followed here is bright blue" width="820" height="995"></figure></div>
+<div class="step" data-i="3"><p class="eyebrow b">Step 4</p><h2 class="t-sub">Compare each field with its neighbors.</h2>
+<p class="body">Each field is compared with <b>the typical field in its 10 km square</b>. Neighbors get the same rain, the same soil and the same view from the satellite on the same day, so the comparison cancels out most of what has nothing to do with planting.</p>
+<figure class="mob"><img decoding="async" loading="lazy" src="assets/pipe/step4.webp" alt="Every field in one 10 km square as a stem above or below a glass plane, the square's typical field; this field's May 23 leaf echo is 4.1 dB above it" width="820" height="995"></figure></div>
+<div class="step" data-i="4"><p class="eyebrow b">Step 5</p><h2 class="t-sub">Test every county blind.</h2>
+<p class="body">A machine-learning model of 400 decision trees gives each field a chance that it was never planted, and the chances add up to a county total. To test it fairly, <b>one county is hidden at a time</b>: the model learns from the other 11, estimates the hidden one, and that estimate is checked against FSA's number. <a class="chev" href="#model">Inside the model</a> <a class="chev" href="counties.html">Every county, tested</a></p>
+<figure class="mob"><img decoding="async" loading="lazy" src="assets/pipe/step5.webp" alt="The 12 study counties as cards on a ring; one is dark, hidden from training, while the model learns from the other 11" width="820" height="995"></figure></div>
+</div>
+<div class="steps-vis" aria-hidden="true"><div class="vis-stick">
+<figure data-v="0" class="on"><img decoding="async" loading="lazy" src="assets/pipe/step1.webp" alt="" width="820" height="995"><figcaption>One NISAR image area covers 12 counties</figcaption></figure>
+<figure data-v="1"><img decoding="async" loading="lazy" src="assets/pipe/step2.webp" alt="" width="820" height="995"><figcaption>10 × 10 km of the grid in Barnes County, on all 18 passes</figcaption></figure>
+<figure data-v="2"><img decoding="async" loading="lazy" src="assets/pipe/step3.webp" alt="" width="820" height="995"><figcaption>Pixels averaged inside each field outline</figcaption></figure>
+<figure data-v="3"><img decoding="async" loading="lazy" src="assets/pipe/step4.webp" alt="" width="820" height="995"><figcaption>Every field in one 10 km square, above or below its typical field</figcaption></figure>
+<figure data-v="4"><img decoding="async" loading="lazy" src="assets/pipe/step5.webp" alt="" width="820" height="995"><figcaption class="loco-cap">Hidden: one county at a time</figcaption></figure>
+</div></div>
+</div>
+</section>
+<section class="scn" id="surprise" data-scn="sig" aria-labelledby="sur-h" data-ground="white">
+<div class="scn-stage" aria-hidden="true"><div class="scn-art"></div></div>
+<div class="scn-steps">
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">The surprise</p><h2 class="t-head" id="sur-h">Unplanted fields<br>don't stay bare.</h2><p>My first idea was to look for fields which stayed bare all summer. But <b>only 223 fields never turned green</b>, while the same counties reported 271,851 unplanted acres. Weeds and cover crops grow on unplanted land. What works instead is spotting fields which fall <b>"behind the neighbors"</b>: wetter in May, then less crop all summer.</p></div></div>
+<div class="scn-step"><div class="scn-card"><b class="big p">+4 dB</b><p>stronger radar echo than the neighbors on May 23, from soaked soil</p></div></div>
+<div class="scn-step"><div class="scn-card"><b class="big p">−2 to −3 dB</b><p>weaker echo all summer, from less stem and leaf</p></div></div>
+<div class="scn-step"><div class="scn-card"><b class="big p">0.4</b><p>less green than the neighbors by mid-July, on a 0 to 1 greenness scale; they caught up in August</p><p>Lines show the typical field and shading covers the middle half of fields. dB (decibels) measures how strong the radar echo is.</p></div></div>
+</div>
+<div class="wrap scn-nojs"><div class="panel" data-reveal><picture><source media="(max-width:640px)" srcset="assets/site_signatures_m.png" width="806" height="1654"><img decoding="async" src="assets/site_signatures.png" alt="Two line charts through the 2026 season. Radar echo: fields behind their neighbors spike 4 dB stronger on May 23, then stay 2 to 3 dB weaker all summer. Greenness: they fall far behind by mid-July, then catch up in August." loading="lazy" width="1564" height="746"></picture><p class="cap">Lines show the typical field and shading covers the middle half of fields. dB (decibels) measures how strong the radar echo is.</p></div></div>
+</section>
+
+</main>
+
+{{FOOT}}
+<script src="assets/data.js"></script>
+<script src="assets/v2/signatures.js"></script>
+<script src="assets/atlas.js"></script>
+<script type="module" src="js/3d/funnel.js"></script>
+<script type="module" src="js/3d/nums3d.js"></script>
+<script type="module" src="js/radar.js"></script>
+<script type="module" src="js/3d/pipe3d.js"></script>
+<script>
+(() => {
+  const A = window.PP_ATLAS, NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const twelve = A.counties.filter(c => c.n26 && c.n26.frame === '033A025');
+  const caps = document.querySelectorAll('.loco-cap');
+  // step 5: name the county hidden from training, one after another (the 3D carousel follows this caption)
+  let k = 0; const tick = () => { caps.forEach(c => c.textContent = `Hidden: ${twelve[k].name} County, ${twelve[k].st}`); k = (k + 1) % twelve.length; };
+  tick(); if (!reduce) setInterval(tick, 1400);
+  // sticky visual follows the step in view
+  const figs = document.querySelectorAll('.vis-stick figure');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = e.target.dataset.i; figs.forEach(f => f.classList.toggle('on', f.dataset.v === i)); document.querySelectorAll('.step').forEach(s => s.classList.toggle('cur', s.dataset.i === i)); } }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.step').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

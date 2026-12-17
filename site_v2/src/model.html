@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-page="model">
+<head>
+{{HEAD:Unsown · Inside the model|How 400 small decision trees learned to spot fields which were never planted, using NISAR radar alone, and what they look at.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="grey">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>2</b> of 6</p>
+<h1 class="cho-t" id="cho-h">Inside the model</h1>
+<p class="cho-q">Follow one real field through the 400 decision trees which decide whether it was ever planted, then turn every Dickey County field around in 3D.</p>
+<nav class="jr" data-cur="model" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
+<section class="sec dark" id="model" aria-labelledby="mdl-h" data-ground="grey" data-join="bottom">
+<div class="wrap">
+<p class="eyebrow">Inside the model</p>
+<h2 class="t-head" id="mdl-h" data-reveal>400 small decision trees<br>vote on every field.</h2>
+<p class="copy" data-reveal>The model is a kind of machine learning called gradient-boosted decision trees (XGBoost). It gets 107 numbers about each field, all from radar. Each of its 400 trees asks up to five yes-or-no questions about those numbers and nudges the field's score a little up or down. Added together, the nudges become the chance the field was never planted.</p>
+<div class="stats four" data-reveal>
+<div><b>107</b><span>radar numbers per field: the leaf echo and the soil echo on all 18 passes, on their own and compared with the neighbors, plus monthly averages</span></div>
+<div><b>400</b><span>decision trees, built one after another, each fixing what the trees before it got wrong</span></div>
+<div><b>5</b><span>yes-or-no questions at most in each tree</span></div>
+<div><b>70%</b><span>of what the model learned comes from comparing a field with its neighbors</span></div>
+</div>
+<div class="panel mdl-still"><img decoding="async" loading="lazy" src="assets/site_model.png" alt="Three charts. What the model sees: one Dickey County field's leaf and soil echo compared with its neighbors, soaring on May 23 and far below them all July. What the trees ask about most: the leaf echo compared with the neighbors on Jul 22 (20% of what the model learned) and May 23 (14%). The votes add up: from a 5% start, 400 trees take that field to 98%, a planted field to under 1% and a hard one to 50%." width="1956" height="637"></div>
+</div>
+<div class="wide mdl" id="mdl-walk" data-reveal>
+<h2 class="t-sub">Follow one field through the model.</h2>
+<p class="body">Three real fields in Dickey County, scored by the version of the model which never saw Dickey County. Pick one.</p>
+<div class="seg" id="mdl-pick" role="group" aria-label="Field to follow"><button data-k="unplanted" aria-pressed="true">Likely never planted</button><button data-k="planted" aria-pressed="false">Planted on time</button><button data-k="hard" aria-pressed="false">A hard one</button></div>
+<p class="mdl-note" id="mdl-note" aria-live="polite"></p>
+<div class="mdl-grid">
+<figure class="mdl-p"><figcaption><b>1 · What it sees</b><span>Echo compared with the typical field nearby, every pass (dB)</span><span class="mdl-key"><em><i style="background:#30d158"></i>Leaf echo</em> <em><i style="background:#64d2ff"></i>Soil echo</em> <em><i class="nb"></i>The neighbors (0)</em></span></figcaption><svg id="mdl-sees" viewBox="0 0 420 250" role="img" aria-label="This field's leaf and soil echo compared with its neighbors on every pass"></svg></figure>
+<figure class="mdl-p"><figcaption><b>2 · What one tree asks</b><span>Tree 1 of 400: each answer picks a branch</span></figcaption><svg id="mdl-tree" viewBox="0 0 420 150" aria-hidden="true"></svg><ol class="mdl-path" id="mdl-path"></ol></figure>
+<figure class="mdl-p"><figcaption><b>3 · The votes add up</b><span>The chance after each of the 400 trees</span></figcaption><p class="mdl-out" id="mdl-out" aria-live="polite"></p><svg id="mdl-vote" viewBox="0 0 420 250" role="img" aria-label="The chance this field was never planted, after each of the 400 trees"></svg></figure>
+</div>
+<p class="cap">Every field starts at 5.0%, how common the "unplanted" examples were in training. Most of the movement comes from the leaf echo on May 23 and Jul 22. Dickey County as a whole came out at 8.4% of its corn and soybean acres, against 12.8% reported to FSA.</p>
+</div>
+</section>
+
+<section class="m3d" id="m3d" aria-labelledby="m3-h" data-ground="grey">
+<div class="m3d-stick">
+<canvas class="m3d-c" aria-hidden="true"></canvas>
+<div class="m3d-lab" aria-hidden="true"></div>
+<div class="h3d-cap on" data-r="0,.2"><h2 id="m3-h">Every field is a dot.</h2><p>Each dot is a real field, placed by the model's two strongest clues: how its leaf echo compared with its neighbors on <b>May 23</b> (left to right) and on <b>Jul 22</b> (front to back). Bigger dots are bigger fields.</p></div>
+<div class="h3d-cap" data-r=".22,.44"><h2>Every question is a straight cut.</h2><p>Tree 1 asks that field four questions about these two clues, and one about its soil echo in June. Each answer keeps one side of a cut, until only one corner of the cloud is left.</p></div>
+<div class="h3d-cap" data-r=".47,.7"><h2>The votes become height.</h2><p>Each dot rises to its field's chance of never being planted, after all 400 trees. Fields which stood out on May 23 <b>and</b> fell behind by Jul 22 rise the highest.</p></div>
+<div class="h3d-cap" data-r=".73,.9"><h2>Blue: what the camera saw.</h2><p>Fields the camera saw far behind their neighbors light up blue. Of the <b>514</b> fields the model puts above 50%, <b>399</b> were on that list and only 2 on its planted list; the camera couldn't call the other 113.</p></div>
+<div class="h3d-cap" data-r=".92,1.01"><h2>Right pattern, total too low.</h2><p>About half of the camera's 789 unplanted fields rise above 50%; the rest stay lower. Added up, Dickey County comes out at 8.4% of its corn and soybean acres, against 12.8% reported to FSA.</p></div>
+<div class="m3d-key" aria-hidden="true"><span class="k1"><i></i>Chance never planted, 0 → 100%</span><span class="k2"><i></i>On the camera's unplanted list</span></div>
+<div class="tip m3d-tip" aria-hidden="true"></div>
+</div>
+<figure class="m3d-still"><picture><source media="(max-width:640px)" srcset="assets/model3d_still_m.jpg" width="897" height="926"><img decoding="async" loading="lazy" src="assets/model3d_still.jpg" width="1558" height="957" alt="Every Dickey County field as a dot, placed by how its leaf echo compared with its neighbors on May 23 and Jul 22 and raised by the model's chance it was never planted. The fields which rise highest stood out on May 23 and fell behind by Jul 22, and almost all of them are blue: on the camera satellite's list of fields never planted."></picture><figcaption class="cap">Every Dickey County field, placed by the model's two strongest clues and raised by its chance of never being planted. Blue: the camera's unplanted list. Of the 514 fields above 50%, 399 were on that list and only 2 on its planted list.</figcaption></figure>
+</section>
+
+<section class="sec dark" id="asks" aria-labelledby="ask-h" data-ground="grey" data-join="top">
+<div class="wide mdl" id="mdl-asks" data-reveal>
+<h2 class="t-sub" id="ask-h">What the trees ask about most.</h2>
+<p class="body">Each square is one kind of echo on one pass, shaded by its share of everything the model learned (the model trained on all 12 counties). Two passes stand out: May 23, when unplanted fields were soaked, and Jul 22, when planted crops were fully grown.</p>
+<figure class="chart mdl-hfig"><svg id="mdl-heat" role="img" aria-label="Heat map of how much the model uses the leaf and soil echo, on their own and compared with the neighbors, on each of the 18 passes. The leaf echo compared with the neighbors on Jul 22 (20%) and May 23 (14%) stand out."></svg><div class="tip"></div>
+<p class="cap" id="mdl-rest"></p>
+<details class="nums"><summary>Show the numbers</summary><div id="mdl-tbl"></div></details></figure>
+<p class="ctas"><a class="chev" href="counties.html?c=38021">Every Dickey County field on a map, with the radar pass by pass</a></p>
+</div>
+</section>
+<section class="sec" id="labels" aria-labelledby="lab-h" data-ground="grey">
+<div class="wrap split">
+<div data-reveal>
+<p class="eyebrow p">Teaching the model</p>
+<h2 class="t-head" id="lab-h">Taught by the clearest day.</h2>
+<p class="copy">To learn, the model needs examples of fields which were and weren't planted. FSA keeps its field records private, so I made my own. On <b>Jun 30</b>, one of the clearest days of the summer, the Sentinel-2 camera satellite showed some fields far less green than the fields around them. Those <b>3,092 of 53,335 fields (5.8%)</b> became the examples of "unplanted".</p>
+<p class="copy">The model itself only ever sees radar. The camera picture is only used to teach it, never to make the estimate.<sup><a href="#fn3">3</a></sup></p>
+</div>
+<div class="tile" data-reveal style="border-radius:28px"><span class="k">Checking the examples</span><div class="big">0.90</div><p>correlation between the share of fields marked this way and FSA's county numbers, before any radar was used. A correlation of 1.0 would be a perfect match; 0 means no relation.</p></div>
+</div>
+</section>
+<section class="sec" id="signals" aria-labelledby="sig-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow b">What the radar picks up</p>
+<h2 class="t-head" id="sig-h" data-reveal>NISAR measures more than echo.</h2>
+<p class="copy" data-reveal>The model only uses the echo. But NISAR also measures how much the ground changed between passes, and how wet the soil is, and both of those pick out unplanted fields too.</p>
+<div class="stats four" data-reveal>
+<div><b>0.81</b><span>score for "the ground didn't change" from Apr 29 to May 11: unplanted fields sat untouched while neighbors were planted (0.5 is a coin flip)</span></div>
+<div><b>0.94</b><span>correlation with FSA from NISAR's soil-moisture map alone, though its 200 m pixels are too big to see single fields</span></div>
+<div><b>0.95</b><span>correlation with FSA using every NISAR measurement together</span></div>
+<div><b>−0.28</b><span>correlation from maps of standing water: the fields were soaked, not flooded</span></div>
+</div>
+<div class="panel" data-reveal><picture><source media="(max-width:640px)" srcset="assets/site_signals_m.png" width="938" height="1855"><img decoding="async" src="assets/site_signals.png" alt="Left: through the season, how well radar echo, soil moisture and ground change each tell unplanted fields apart; ground change peaks at 0.81 in early May. Right: correlation with FSA for each mix of measurements, from 0.90 for radar echo alone to 0.97 for soil moisture plus ground change." loading="lazy" width="1862" height="689"></picture><p class="cap">With only 12 counties, these differences between measurements could be chance.<sup><a href="#fn4">4</a></sup> <a class="chev" href="#compare">Compare them side by side</a></p></div>
+</div>
+</section>
+
+</main>
+
+{{FOOT}}
+<script src="assets/model.js"></script>
+<script src="js/model.js"></script>
+<script type="module" src="js/3d/model3d.js" onerror="document.documentElement.classList.remove('has3d')"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- built by scripts/62_build_site_v2.py from site_v2/src/; edit the source, not this file -->
+<html lang="en" data-page="deeper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsown · Dive deeper</title>
+<meta name="description" content="Every chapter of the project: the story, inside the model, the results, every county, the years beyond 2026 and the tech specs, with what each one covers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unsown">
+<meta property="og:title" content="Unsown · Dive deeper">
+<meta property="og:description" content="Every chapter of the project: the story, inside the model, the results, every county, the years beyond 2026 and the tech specs, with what each one covers.">
+<meta property="og:image" content="assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NISAR radar satellite beside the headline: Seeing the fields that never got planted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=93f096df">
+<link rel="stylesheet" href="css/story.css?v=93f096df">
+<link rel="stylesheet" href="css/dark.css?v=93f096df">
+<meta name="theme-color" content="#000000">
+<script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
+   has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
+   connection never swaps the page under the reader and the stand-in pictures aren't downloaded; undone if 3D fails */
+(()=>{const d=document.documentElement;let a=null;try{a=JSON.parse(sessionStorage.getItem('pp:arrive')||'null');sessionStorage.removeItem('pp:arrive')}catch(e){}
+/* arrived through the closing button of the page before: the same blue and name cover this page, then lift (html.arrive
+   in site.css). A trackpad flick keeps sending wheel events after the new page opens, which scrolled it down and past its
+   opening, so until they stop the page is held at its top; its first reveals wait for the cover to lift (PPshown, site.js) */
+if(!a||a.to!==location.pathname||Date.now()-a.at>15e3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.dataset.arrive=a.t;d.classList.add('arrive');window.PPshown=new Promise(r=>setTimeout(r,520));setTimeout(()=>d.classList.remove('arrive'),1300);
+const t0=performance.now(),K=['ArrowDown','ArrowUp','PageDown','PageUp',' ','End','Home'],o={capture:true,passive:false};let q=t0;
+const stop=e=>{q=performance.now();e.preventDefault();e.stopPropagation()},key=e=>{if(K.includes(e.key))stop(e)},pin=()=>{if(scrollY)scrollTo(0,0)};
+addEventListener('wheel',stop,o);addEventListener('touchmove',stop,o);addEventListener('keydown',key,true);addEventListener('scroll',pin,{passive:true});
+const free=()=>{const n=performance.now();if(n-t0<900||(n-q<250&&n-t0<4000))return setTimeout(free,50);
+removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);removeEventListener('keydown',key,true);removeEventListener('scroll',pin)};setTimeout(free,900)})();
+(()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
+if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
+setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=93f096df","./js/3d/stage.js":"./js/3d/stage.js?v=93f096df","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=93f096df","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
+<script src="js/site.js?v=93f096df" defer></script>
+<script src="js/story.js?v=93f096df" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav"><div class="in">
+<a class="ttl" href="index.html" aria-label="Unsown, overview"><svg class="mark-u" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="17" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="17" y="9" width="6" height="6" rx="1.6"/><rect x="1" y="17" width="6" height="6" rx="1.6"/><rect x="9" y="17" width="6" height="6" rx="1.6"/><rect x="17" y="17" width="6" height="6" rx="1.6"/></g><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.2" fill="none" stroke="#0071e3" stroke-width="1.4"/></svg>Unsown</a>
+<nav id="pages" aria-label="Pages"><a data-p="deeper" aria-current="page" href="deeper.html">Dive deeper</a><a data-p="story" href="story.html">The story</a><a data-p="model" href="model.html">Inside the model</a><a data-p="results" href="results.html">Results</a><a data-p="counties" href="counties.html">Counties</a><a data-p="simulate" href="simulate.html">Simulation</a><a data-p="beyond" href="beyond.html">Beyond 2026</a><a data-p="specs" href="specs.html">Tech Specs</a></nav>
+<button class="menu" aria-expanded="false" aria-controls="pages" aria-label="Pages menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></header>
+
+<main id="main">
+<!-- Will, Dec 4: after the concise overview, "dive deeper ... gives specific details for each section", and from here
+     all the chapter pages. Numbers are the ones each chapter page shows (docs/FACT_SHEET.md). Each chapter's picture is
+     its own, shown nowhere else (Will, Dec 17: "no visuals reuse"): assets/hub/*.webp, drawn by scripts/69_hub_art.py. -->
+
+<section class="sec hub-h" id="deeper" aria-labelledby="dd-h" data-ground="grey">
+<div class="wrap">
+<p class="eyebrow">Dive deeper</p>
+<h1 class="t-hero" id="dd-h" data-reveal>The whole project, <br>one chapter at a time.</h1>
+<p class="copy" data-reveal>Read them in order, or go straight to the part you care about.</p>
+<div class="route"><nav class="jr" data-cur="" aria-label="Chapters"></nav></div>
+</div>
+</section>
+
+<section class="ch" id="ch-story" aria-labelledby="ch1-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 1</p>
+<h2 id="ch1-h">The story</h2>
+<p class="lede">Why a wet spring leaves fields unplanted, why radar can see them, and how the radar becomes one number per county.</p>
+<ul class="ch-nums">
+<li><b>3.48M</b><span>acres went unplanted in the U.S. in 2026</span></li>
+<li><b>12 days</b><span>between NISAR's passes over the same fields</span></li>
+<li><b>56,300</b><span>corn and soybean fields in the first 12 counties</span></li>
+</ul>
+<a class="btn" href="story.html">Read the story</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/story.webp" alt="One 25 km piece of North Dakota on Jun 28, 2026, when both satellites passed: its left half as the Sentinel-2 camera saw it, white where clouds hid the ground, and its right half as NISAR's radar saw it, with nothing hidden" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside The story"><h3>Inside</h3><ul>
+<li><a href="story.html#problem"><b>The problem</b><span>The official count comes months later.</span></a></li>
+<li><a href="story.html#why-radar"><b>Why radar</b><span>Wet springs are cloudy springs.</span></a></li>
+<li><a href="story.html#how"><b>How it works</b><span>From orbit to one number per county.</span></a></li>
+<li><a href="story.html#pipeline"><b>Five steps</b><span>From a radar pass to a county estimate.</span></a></li>
+<li><a href="story.html#surprise"><b>The surprise</b><span>Unplanted fields don't stay bare.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-model" aria-labelledby="ch2-h" data-ground="grey">
+<div class="ch-card blk">
+<div class="ch-txt">
+<p class="k">Chapter 2</p>
+<h2 id="ch2-h">Inside the model</h2>
+<p class="lede">Follow one real field through the 400 decision trees which decide whether it was ever planted, then turn every Dickey County field around in 3D.</p>
+<ul class="ch-nums">
+<li><b>107</b><span>radar numbers about every field</span></li>
+<li><b>400</b><span>small decision trees vote on each one</span></li>
+<li><b>6,988</b><span>fields to turn around in 3D</span></li>
+</ul>
+<a class="btn" href="model.html">Open the model</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/model.webp" alt="The model's average chance that a field was never planted as its leaf echo against the neighbors changes on Jul 22 (across) and May 23 (up): brightest for fields soaked in May and behind in July. Each faint line is one of the 428 questions the 400 trees ask about those two passes" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Inside the model"><h3>Inside</h3><ul>
+<li><a href="model.html#model"><b>400 trees vote</b><span>How a chance comes out of many small questions.</span></a></li>
+<li><a href="model.html#mdl-walk"><b>Follow one field</b><span>Three real fields, step by step.</span></a></li>
+<li><a href="model.html#m3d"><b>Every field in 3D</b><span>Scroll through the model's answer, then turn it.</span></a></li>
+<li><a href="model.html#asks"><b>What the trees ask about</b><span>Two passes stand out: May 23 and Jul 22.</span></a></li>
+<li><a href="model.html#labels"><b>How it was taught</b><span>Taught by the clearest day.</span></a></li>
+<li><a href="model.html#signals"><b>What the radar picks up</b><span>NISAR measures more than echo.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-results" aria-labelledby="ch3-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 3</p>
+<h2 id="ch3-h">Results</h2>
+<p class="lede">Every county on a map you can drag, checked against the official numbers and against another radar.</p>
+<ul class="ch-nums">
+<li><b>0.90</b><span>correlation with FSA, first 12 counties (1.0 is a perfect match)</span></li>
+<li><b>0.77</b><span>correlation across 97 counties</span></li>
+<li><b>0.86</b><span>with radar only up to Jun 29</span></li>
+</ul>
+<a class="btn" href="results.html">See the results</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/results.webp" alt="All 97 counties from least to most unplanted: for each, a white dot for the share FSA reported and a blue dot for the estimate of the model which learned from county totals, joined by a line" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Results"><h3>Inside</h3><ul>
+<li><a href="results.html#results"><b>County by county</b><span>The numbers in one place.</span></a></li>
+<li><a href="results.html#in3d"><b>Every county in 3D</b><span>Raised to scale, to turn and point at.</span></a></li>
+<li><a href="results.html#first12"><b>First 12 counties</b><span>Radar alone matched FSA's pattern.</span></a></li>
+<li><a href="results.html#map"><b>County map</b><span>Drag to compare radar and FSA.</span></a></li>
+<li><a href="results.html#early"><b>Timing</b><span>The signal is there by late June.</span></a></li>
+<li><a href="results.html#waves"><b>Long waves vs short waves</b><span>Long waves matched FSA more closely.</span></a></li>
+<li><a href="results.html#lvc"><b>Every pass</b><span>Two radars, pass by pass.</span></a></li>
+<li><a href="results.html#compare"><b>Compare methods</b><span>Pick any three, side by side.</span></a></li>
+<li><a href="results.html#scale"><b>Scaling up</b><span>97 counties in three states.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-counties" aria-labelledby="chc-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 4</p>
+<h2 id="chc-h">Every county</h2>
+<p class="lede">Pick any of the 97 counties: every model's estimate against the official number, the radar, soil moisture and rain that went in, and every field the model scored.</p>
+<ul class="ch-nums">
+<li><b>97</b><span>counties, each estimated by models which never saw its own report</span></li>
+<li><b>293,513</b><span>corn and soybean fields on the map, each with its chance of never being planted</span></li>
+<li><b>18</b><span>NISAR passes over the first 12 counties, from March; other areas from late June</span></li>
+</ul>
+<a class="btn" href="counties.html">Explore the counties</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/counties.webp" alt="The names of all 97 counties, from the highest share of corn and soybean land FSA reported unplanted in 2026, Marshall County, SD, to the lowest: the higher the share, the brighter the blue" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Every county"><h3>Inside</h3><ul>
+<li><a href="counties.html?c=38021"><b>Dickey County, ND</b><span>The county the model walk-through follows.</span></a></li>
+<li><a href="counties.html?c=46091"><b>Marshall County, SD</b><span>Hardest hit in 2026, and the biggest miss.</span></a></li>
+<li><a href="counties.html?c=46067"><b>Hutchinson County, SD</b><span>69% unplanted in the 2019 flood.</span></a></li>
+<li><a href="counties.html#cx-read"><b>How to read it</b><span>Where every number comes from.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-simulate" aria-labelledby="chs-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 5</p>
+<h2 id="chs-h">Simulation</h2>
+<p class="lede">Change the settings of the simple radar rule: the threshold, how many fields are unplanted, whose fields, how many fields in an area. Watch it follow the real counties, then break as a normal year turns into a flood year.</p>
+<ul class="ch-nums">
+<li><b>12</b><span>counties of real fields to draw from, 54,412 in all</span></li>
+<li><b>0&ndash;90%</b><span>of an area unplanted, from a normal year to a flood year</span></li>
+<li><b>10%</b><span>of acres unplanted: roughly where the rule stops following the truth, at the default settings</span></li>
+</ul>
+<a class="btn" href="simulate.html">Run the simulation</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/simulate.webp" alt="The simulation's real fields mixed into areas from 0% to 90% unplanted, one curve per share, spread by July leaf echo: purple is the truly unplanted fields, blue the fields the 3 dB rule flags. As the share grows, the area's typical field slides lower, the rule's cut slides with it, and the flagged share falls further behind the truth" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Simulation"><h3>Inside</h3><ul>
+<li><a href="simulate.html#sx-real"><b>On the real fields</b><span>The rule against FSA, county by county.</span></a></li>
+<li><a href="simulate.html#sx-sweep"><b>Normal to extreme</b><span>Where the rule stops working.</span></a></li>
+<li><a href="simulate.html#sx-cell"><b>One simulated area</b><span>What the rule sees inside 10&nbsp;km.</span></a></li>
+<li><a href="simulate.html#sx-read"><b>How to read it</b><span>What the simulation is, and is not.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-beyond" aria-labelledby="ch4-h" data-ground="grey">
+<div class="ch-card">
+<div class="ch-txt">
+<p class="k">Chapter 6</p>
+<h2 id="ch4-h">Beyond 2026</h2>
+<p class="lede">The years before NISAR flew, the 2019 flood, forecasts from past years, and where it still misses.</p>
+<ul class="ch-nums">
+<li><b>0.88</b><span>correlation between the forecast and FSA's yearly totals</span></li>
+<li><b>2019</b><span>the worst flood year, tested with a different satellite</span></li>
+<li><b>0.48</b><span>correlation when a whole NISAR image area is hidden: its honest limit</span></li>
+</ul>
+<a class="btn" href="beyond.html">Go further</a>
+</div>
+<figure class="ch-pic"><img decoding="async" loading="lazy" src="assets/hub/beyond.webp" alt="Corn and soybean acres not planted in North Dakota, South Dakota and Minnesota each year from 2015 to 2026, as FSA reported them, drawn as the rings of a tree: each ring is as wide as its year's acres, and 2019's 5.7 million acres make by far the widest" width="1120" height="1000"></figure>
+<nav class="ch-in" aria-label="Inside Beyond 2026"><h3>Inside</h3><ul>
+<li><a href="beyond.html#beyond"><b>Before NISAR</b><span>Tested on the years before it flew.</span></a></li>
+<li><a href="beyond.html#forecast"><b>Forecasting</b><span>Past years warn how big a bad year will be.</span></a></li>
+<li><a href="beyond.html#flood"><b>The 2019 flood</b><span>The worst year, with a different satellite.</span></a></li>
+<li><a href="beyond.html#years"><b>Across years</b><span>Moving a model from one year to the next.</span></a></li>
+<li><a href="beyond.html#nolabels"><b>Nothing from that year</b><span>Estimating a year without its own data.</span></a></li>
+<li><a href="beyond.html#misses"><b>Honest limits</b><span>Where it misses.</span></a></li>
+<li><a href="beyond.html#deadends"><b>Dead ends</b><span>What didn't work.</span></a></li>
+<li><a href="beyond.html#sum"><b>The conclusion</b><span>What it adds up to.</span></a></li>
+</ul></nav>
+</div>
+</section>
+
+<section class="ch" id="ch-specs" aria-labelledby="ch5-h" data-ground="grey">
+<div class="ch-card row">
+<div class="ch-txt">
+<p class="k">Reference</p>
+<h2 id="ch5-h">Tech Specs</h2>
+<p class="lede">Data, model settings, how everything was tested, sources, and how I used AI.</p>
+<a class="btn" href="specs.html">Read the specs</a>
+</div>
+<nav class="ch-in" aria-label="Inside Tech Specs"><h3>Inside</h3><ul>
+<li><a href="specs.html#radar"><b>Radar data</b></a></li>
+<li><a href="specs.html#satellites"><b>Other satellites</b></a></li>
+<li><a href="specs.html#truth"><b>Ground truth</b></a></li>
+<li><a href="specs.html#area"><b>Study areas</b></a></li>
+<li><a href="specs.html#processing"><b>Processing</b></a></li>
+<li><a href="specs.html#models"><b>Models</b></a></li>
+<li><a href="specs.html#validation"><b>Validation</b></a></li>
+<li><a href="specs.html#keyresults"><b>Key results</b></a></li>
+<li><a href="specs.html#software"><b>Software and hardware</b></a></li>
+<li><a href="specs.html#reproduce"><b>Reproduce</b></a></li>
+<li><a href="specs.html#limits"><b>Limits</b></a></li>
+<li><a href="specs.html#ai"><b>AI use</b></a></li>
+<li><a href="specs.html#credits"><b>Credits</b></a></li>
+</ul></nav>
+</div>
+</section>
+
+</main>
+
+<!-- the two big closing lines: each page's own words and its own symbol (scripts/62_build_site_v2.py, MQ) -->
+<section class="bigmq" aria-hidden="true">
+<p class="mq" aria-hidden="true"><span>The whole project<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5" rx="2" fill="currentColor"/><rect x="3.2" y="10.7" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.2" y="18" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One chapter at a time<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5" rx="2" fill="currentColor"/><rect x="3.2" y="10.7" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.2" y="18" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+<p class="mq r" aria-hidden="true"><span>Read them in order<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5" rx="2" fill="currentColor"/><rect x="3.2" y="10.7" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.2" y="18" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Or go straight to the part you care about<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5" rx="2" fill="currentColor"/><rect x="3.2" y="10.7" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.2" y="18" width="17.6" height="3.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+</section>
+<!-- Will, Dec 4: "instead of having the black bit at the bottom we need a full page button" to the next page, and
+     "either the button takes them there or they scroll down and it says the title and it expands across their page and
+     then they are on that next page" (site.js, end) -->
+<section class="dive nextp" aria-label="Start the story">
+<a href="story.html"><span class="t" data-reveal>Start the story</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
+</section>
+
+</body>
+</html>
