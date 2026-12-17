@@ -92,6 +92,21 @@ def fbm2(x, y, seed, octaves=4, base=.35):
     return z
 
 
+def wall_warp(u, v):
+    """The cut faces' bent tile coordinates (see mats.WALL2): the same function as mats.wall_warp_nodes."""
+    wu = .45 * np.sin(.5 * u + .3 * v + .7) + .15 * np.sin(1.1 * u - .4 * v + 2.6)
+    wv = .15 * np.sin(.7 * u + .9 * v + 1.9)
+    return u + wu, v + wv
+
+
+def wall_mask(u, v):
+    """The blend between the cut faces' two soil-photo samples (mats.WALL2), from tile coordinates: the same function as
+    mats.wall_mask_nodes, so the relief built into the faces follows their colour."""
+    f = .32 * np.sin(1.9 * u + .7 * np.sin(.83 * u + 1.3) + .4 * v + 1.1) + .18 * np.sin(3.1 * u - 1.2 * v + .4)
+    t = np.clip((f + .12) / .24, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
 # ---------------------------------------------------------------- the fields
 def field_height(X, Y, kind, tex):
     if kind == "planted":
@@ -163,14 +178,18 @@ def build_body(tex, C):
         A = np.linspace(a0, a1, na + 1)
         Zs = np.linspace(ZB, 0, nz + 1)
         Ag, Zg = np.meshgrid(A, Zs)
-        d = (sample(wall, Ag / 1.8, Zg / 1.8) - .5)
+        u, v = Ag / 1.8, Zg / 1.8
+        k, ou, ov = mats.WALL2
+        m = wall_mask(u, v)
+        bu, bv = wall_warp(u, v)
+        d = sample(wall, bu, bv) * (1 - m) + sample(wall, k * bu + ou, k * bv + ov) * m - .5
         edge = np.clip(np.minimum.reduce([Ag - a0, a1 - Ag, Zg - ZB, -Zg]) / .2, 0, 1)
         off = sgn * (d * .05 + .012 * fbm2(Ag, Zg, 11, 3, .6)) * edge
         if axis == "x":            # a face across x at y = at
             P = np.stack([Ag, at + off, Zg], -1)
         else:                      # a face across y at x = at
             P = np.stack([at + off, Ag, Zg], -1)
-        uv = np.stack([Ag / 1.8, Zg / 1.8], -1)
+        uv = np.stack([u, v], -1)
         if (axis == "x") != (sgn < 0):
             P, uv = P[:, ::-1], uv[:, ::-1]      # keep every face's normal pointing out
         me = grid_mesh(name, P, uv)
@@ -220,8 +239,9 @@ def build_stones(C):
                 continue
             a = rng.uniform(a0 + .1, a1 - .1)
             r = rng.uniform(.015, .05) * (1 + 1.6 * rng.random() ** 6) * (1 + .5 * (-z > 1.0))
+            z = max(z, ZB + 1.3 * r + .01)                   # none pokes out below the slice
             ob = bpy.data.objects.new("stone", shapes[rng.randrange(len(shapes))])
-            depth = r * rng.uniform(.05, .55)
+            depth = r * rng.uniform(-.45, .15)              # set into the soil, about half showing
             ob.location = (a, at + sgn * depth, z) if axis == "x" else (at + sgn * depth, a, z)
             ob.rotation_euler = (rng.uniform(0, 6.3), rng.uniform(0, 6.3), rng.uniform(0, 6.3))
             ob.scale = (r, r, r)
@@ -272,7 +292,7 @@ def build_roots(plants_front, C):
 
 
 # ---------------------------------------------------------------- crops and residue
-def build_corn(F, C, variants=14):
+def build_corn(F, C, variants=22):
     rng = random.Random(21)
     meshes = []
     for v in range(variants):
@@ -289,13 +309,15 @@ def build_corn(F, C, variants=14):
             y = Y0 + .16
             first = True
             while y < Y1 - .12:
-                if rng.random() > .025:                       # a few gaps, as in any field
-                    px, py = x + rng.uniform(-.025, .025), y + rng.uniform(-.03, .03)
+                if rng.random() > .04:                        # a few gaps, as in any field
+                    px, py = x + rng.uniform(-.03, .03), y + rng.uniform(-.035, .035)
                     ob = bpy.data.objects.new("corn", meshes[rng.randrange(variants)])
                     ob.location = (px, py, height_at(F, px, py) - .01)
-                    ob.rotation_euler = (rng.uniform(-.03, .03), rng.uniform(-.03, .03), rng.choice((0.0, math.pi)) + rng.uniform(-.45, .45))
-                    s = rng.uniform(.93, 1.07)
-                    ob.scale = (s, s, s)
+                    # no two plants alike: each leans a little its own way, turns its own way (its leaves still mostly
+                    # across the rows) and came up a little taller or shorter
+                    ob.rotation_euler = (rng.uniform(-.06, .06), rng.uniform(-.06, .06), rng.choice((0.0, math.pi)) + rng.uniform(-.7, .7))
+                    s = rng.uniform(.9, 1.08)
+                    ob.scale = (s * rng.uniform(.9, 1.1), s * rng.uniform(.9, 1.1), s * rng.uniform(.95, 1.05))
                     C.objects.link(ob)
                     n += 1
                     if first:
@@ -328,18 +350,15 @@ def build_residue(F, C):
 
 
 # ---------------------------------------------------------------- weather
-def build_rain(C, n=11000):
-    """Rain streaks under the cloud, two layers' worth tall so each frame can slide them down (state.py)."""
+def build_rain(C, n=19500):
+    """Rain streaks under the cloud, two layers' worth tall so each frame can slide them down (state.py). Evenly spread,
+    over more than the slice: the loops carry them up to 2.8 m sideways as they fall along their slant. Its material
+    shows only those over the slice."""
     rng = random.Random(41)
     bm = bmesh.new()
     wind = Vector((.14, .03, -1)).normalized()
-    k = 0
-    while k < n:
-        p = Vector((rng.uniform(X0 - 1.5, X1 + 1.5), rng.uniform(Y0 - 1.5, Y1 + 1.5), rng.uniform(0, 20)))
-        edge = min((X1 + 1.5 - abs(p.x)) / 6.0, (Y1 + 1.5 - abs(p.y)) / 3.5)
-        if rng.random() > min(1.0, max(0.0, edge)) ** 1.5:
-            continue
-        k += 1
+    for _ in range(n):
+        p = Vector((rng.uniform(X0 - 3.3, X1 + 3.3), rng.uniform(Y0 - .9, Y1 + .9), rng.uniform(0, 20)))
         L = rng.uniform(.28, .55)
         r = rng.uniform(.0016, .0028)
         a, b = p, p + wind * L
@@ -347,7 +366,7 @@ def build_rain(C, n=11000):
     me = bpy.data.meshes.new("rain")
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mats.rain())
+    me.materials.append(mats.rain(X1, Y0, Y1))
     ob = common.link(bpy.data.objects.new("rain", me), C)
     return ob
 

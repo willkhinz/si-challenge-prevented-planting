@@ -54,6 +54,73 @@ def tex_set(N, L, name, scale, coords="UV", rot=0.0):
     return nodes["diff"].outputs["Color"], nodes["rough"].outputs["Color"], nm, nodes["disp"].outputs["Color"]
 
 
+# the cut faces' soil photo repeats every 1.8 m. Its coordinates are first bent a little, differently all along the wall
+# (wall_warp_nodes here, build.wall_warp for the faces' relief: up to about 0.8 m sideways, so no two repeats sit the same
+# distance apart); then it is sampled twice, the second time at WALL2 (scale, then u and v offsets, in tiles), and the two
+# are blended by a slowly winding mask (wall_mask_nodes, build.wall_mask). No repeat lines up along the 30 m wall.
+WALL2 = (.72, .37, .13)
+
+
+def wall_warp_nodes(N, L, uv):
+    """The bent tile coordinates, from (u, v): the same function as build.wall_warp. Returns a vector socket."""
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(uv, sep.inputs["Vector"])
+    u, v = sep.outputs["X"], sep.outputs["Y"]
+    lin = lambda a, b, c: math_node(N, L, "ADD", math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", u, a), math_node(N, L, "MULTIPLY", v, b)), c)
+    wu = math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", lin(.5, .3, .7)), .45),
+                   math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", lin(1.1, -.4, 2.6)), .15))
+    wv = math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", lin(.7, .9, 1.9)), .15)
+    cmb = N.new("ShaderNodeCombineXYZ")
+    L.new(math_node(N, L, "ADD", u, wu), cmb.inputs["X"])
+    L.new(math_node(N, L, "ADD", v, wv), cmb.inputs["Y"])
+    return cmb.outputs["Vector"]
+
+
+def wall_mask_nodes(N, L, uv):
+    """The blend between the two samples, from the face's tile coordinates (u, v): the same function as build.wall_mask."""
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(uv, sep.inputs["Vector"])
+    u, v = sep.outputs["X"], sep.outputs["Y"]
+    inner = math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", u, .83), 1.3)), .7)
+    a1 = math_node(N, L, "ADD", math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", u, 1.9), inner),
+                   math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", v, .4), 1.1))
+    a2 = math_node(N, L, "ADD", math_node(N, L, "SUBTRACT", math_node(N, L, "MULTIPLY", u, 3.1), math_node(N, L, "MULTIPLY", v, 1.2)), .4)
+    f = math_node(N, L, "ADD", math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", a1), .32),
+                  math_node(N, L, "MULTIPLY", math_node(N, L, "SINE", a2), .18))
+    mr = N.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = .38 - .5
+    mr.inputs["From Max"].default_value = .62 - .5
+    L.new(f, mr.inputs["Value"])
+    return mr.outputs["Result"]
+
+
+def tex_set_mixed(N, L, name):
+    """tex_set for the cut faces, at the faces' UVs: two samples (the second at WALL2) blended by wall_mask_nodes.
+    Returns (color socket, roughness socket, normal-map node)."""
+    tc = N.new("ShaderNodeTexCoord")
+    uv = tc.outputs["UV"]
+    bent = wall_warp_nodes(N, L, uv)
+    m2 = N.new("ShaderNodeMapping")
+    m2.inputs["Scale"].default_value = (WALL2[0], WALL2[0], 1.0)
+    m2.inputs["Location"].default_value = (WALL2[1], WALL2[2], 0.0)
+    L.new(bent, m2.inputs["Vector"])
+    mask = wall_mask_nodes(N, L, uv)
+    out = {}
+    for key, data in (("diff", False), ("rough", True), ("nor_gl", True)):
+        pair = []
+        for vec in (bent, m2.outputs["Vector"]):
+            t = N.new("ShaderNodeTexImage")
+            t.image = _img(PH / name / f"{name}_{key}_2k.jpg", data)
+            t.interpolation = "Linear"
+            L.new(vec, t.inputs["Vector"])
+            pair.append(t.outputs["Color"])
+        out[key] = mixrgb(N, L, pair[0], pair[1], mask)
+    nm = N.new("ShaderNodeNormalMap")
+    L.new(out["nor_gl"], nm.inputs["Color"])
+    return out["diff"], out["rough"], nm
+
+
 def math_node(N, L, op, a, b=None, clamp=False):
     m = N.new("ShaderNodeMath")
     m.operation = op
@@ -244,7 +311,7 @@ def soil_profile():
     glacial till below about 90 cm), with wavy boundaries; under the soaked field it is darker and glistens with water."""
     m, nt, N, L = new("soil_profile")
     o = out_node(N)
-    c, r, nm, h = tex_set(N, L, "excavated_soil_wall", (1, 1, 1), coords="UV")
+    c, r, nm = tex_set_mixed(N, L, "excavated_soil_wall")
     geo = N.new("ShaderNodeNewGeometry")
     sep = N.new("ShaderNodeSeparateXYZ")
     L.new(geo.outputs["Position"], sep.inputs["Vector"])
@@ -354,8 +421,9 @@ def straw():
     return m
 
 
-def rain():
-    """Rain streaks: thin and mostly clear; seen only between the ground and the cloud's base."""
+def rain(x1=15.0, y0=-6.0, y1=6.0):
+    """Rain streaks: thin and mostly clear; seen only between the ground and the cloud's base, and only over the slice
+    (|x| < x1, y0 < y < y1), so none falls past its edges into the dark or in front of its cut faces."""
     m, nt, N, L = new("rain")
     o = out_node(N)
     geo = N.new("ShaderNodeNewGeometry")
@@ -364,6 +432,11 @@ def rain():
     z = sep.outputs["Z"]
     mask = math_node(N, L, "MULTIPLY", math_node(N, L, "MULTIPLY", math_node(N, L, "SUBTRACT", 10.2, z), .8, clamp=True),
                      math_node(N, L, "MULTIPLY", math_node(N, L, "SUBTRACT", z, .02), 8.0, clamp=True))
+    inx = math_node(N, L, "MULTIPLY", math_node(N, L, "SUBTRACT", x1 - .05, math_node(N, L, "ABSOLUTE", sep.outputs["X"])), 1 / .35, clamp=True)
+    iny = math_node(N, L, "MULTIPLY",
+                    math_node(N, L, "MULTIPLY", math_node(N, L, "SUBTRACT", sep.outputs["Y"], y0 + .05), 1 / .35, clamp=True),
+                    math_node(N, L, "MULTIPLY", math_node(N, L, "SUBTRACT", y1 - .05, sep.outputs["Y"]), 1 / .35, clamp=True))
+    mask = math_node(N, L, "MULTIPLY", mask, math_node(N, L, "MULTIPLY", inx, iny))
     g = principled(N, **{"Base Color": (0.9, 0.93, 1.0, 1), "Roughness": .08, "IOR": 1.333, "Transmission Weight": .85})
     tr = N.new("ShaderNodeBsdfTransparent")
     mx = N.new("ShaderNodeMixShader")
