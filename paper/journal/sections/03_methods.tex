@@ -1,0 +1,331 @@
+\section{Methods}\label{sec:methods}
+
+Figure~\ref{fig:workflow} summarizes the core workflow. Radar measurements are averaged over each field and compared
+with those of nearby fields; optical imagery of the same season provides training labels; a gradient-boosted tree
+model learns to reproduce the labels from radar alone; and its field probabilities are summed to county shares, which
+are compared with FSA's. Sections~\ref{sec:m_llp}--\ref{sec:m_nolabel} describe the extensions used for questions 4
+and 5.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_workflow.pdf}
+  \caption{Workflow for the core area. Optical imagery (dashed) is used only to make training labels; the model's
+  inputs are radar measurements only. Every accuracy figure comes from counties held out of training.}
+  \label{fig:workflow}
+\end{figure}
+
+\subsection{Field selection}\label{sec:m_fields}
+
+Of the 205,399 CSB polygons inside the 12 core counties, we kept those that behave like actively farmed annual
+cropland. A polygon was kept if, in the CDL for 2018--2025, it was annual cropland (an annual crop or fallow/idle
+cropland) in at least 7 of the 8 years, grew an annual crop in at least 5 of the 8 years, and measured at least 10
+acres. This removes pasture, hay, wetlands and grassland, which are ``unplanted'' every year. It left 82,615 fields
+covering 4.07 million acres. For modeling we kept the \emph{corn--soybean rotation fields}: those mapped as corn or
+soybeans in both 2024 and 2025. There are 56,300 of them, covering 2.93 million acres. Corn and soybeans made up
+255,420 of the 271,851 acres (about 94\%) reported as prevented in these counties in 2026, and restricting the
+analysis to one crop rotation makes the fields more comparable with each other. The field selection uses crop
+history up to 2025 only, so it does not depend on what happened in 2026. The expansion frames used the same rules.
+
+\subsection{Radar processing}\label{sec:m_radar}
+
+\textbf{Reading only what is needed.} The GCOV files are too large to store, so the program opens each one remotely
+over HTTPS and reads only the HDF5 chunks that overlap the study counties (buffered by 200~m), strip by strip. In all
+about 60~GB were read for the core frame and 5.9~GB kept. A 10~m pixel is valid if its HH and HV values are finite and
+positive and its mask value is neither 0 (partially focused) nor 255 (outside the swath). Valid pixels were averaged
+in linear power over $2\times2$ blocks, giving one 20~m image of HH and HV per date on a common grid of
+$12{,}032\times13{,}568$ pixels in UTM zone 14N, 97.3\% of whose pixels over the counties are valid. Sentinel-2 NDVI,
+NISAR soil moisture and coherence, surface water and Sentinel-1 were resampled onto the same 20~m grid, so all data
+line up pixel for pixel.
+
+\textbf{Field averages.} Each field polygon was shrunk by 10~m (half a pixel) and rasterized onto the 20~m grid by the
+pixel-center rule, which keeps mixed pixels at field edges (roads, ditches, neighboring crops) out of the field. For
+field $i$ on date $t$ we averaged the backscatter in decibels,
+\begin{equation}
+  \sigma^{\mathrm{HV}}_{i,t} = \frac{1}{n_{i,t}} \sum_{q \in i} 10\log_{10} \mathrm{HV}_{q,t}, \qquad
+  \sigma^{\mathrm{HH}}_{i,t} = \frac{1}{n_{i,t}} \sum_{q \in i} 10\log_{10} \mathrm{HH}_{q,t},
+\end{equation}
+over its $n_{i,t}$ valid pixels $q$, and also recorded the within-field standard deviation of the HV values in dB.
+Averaging hundreds of pixels per field suppresses speckle. Fields with a median of fewer than 20 valid pixels per date
+(0.8~ha) were dropped.
+
+\subsection{Comparing each field with its neighbors}\label{sec:m_rel}
+
+Radar brightness also depends on things that have nothing to do with planting: the incidence angle, which changes
+across the swath; rain on the day of acquisition, which brightens bare soil; and regional differences in soil and crop
+development. Fields close to each other share most of these. We therefore divided the area into $10\times10$~km cells
+(from the UTM coordinates of each field's centroid) and, for every date, subtracted the median value of the rotation
+fields in the same cell:
+\begin{equation}
+  \Delta\sigma_{i,t} = \sigma_{i,t} - \operatorname*{median}_{j \in R(g(i))} \sigma_{j,t}, \label{eq:rel}
+\end{equation}
+where $g(i)$ is the cell of field $i$ and $R(g)$ the rotation fields in cell $g$. As long as most fields in a cell were
+planted, the median describes a planted field, and $\Delta\sigma$ measures how far a field departs from it. The same
+operation is applied to NDVI for the labels (Section~\ref{sec:labels}) and, in the comparisons, to soil moisture,
+coherence and Sentinel-1.
+
+\subsection{Reference labels from optical imagery}\label{sec:labels}
+
+Field-level truth for prevented planting is not public, so the model learns from labels derived from Sentinel-2
+imagery of the same season. A field is clear on a date if at least 80\% of its pixels are clear, and its NDVI on that
+date is the mean over its clear pixels.
+
+\textbf{First attempt: ``never green''.} Our first rule, fixed before any comparison with FSA, labeled a field
+\emph{planted} if its maximum clear NDVI from July 1 to August 31 reached 0.65, and \emph{unplanted} if its maximum NDVI
+stayed at or below 0.35 from June 15 to July 31 and at or below 0.45 in August, with at least three clear looks. It
+failed (Section~\ref{sec:r_labels}): most unplanted fields turned green later in the summer.
+
+\textbf{Final rule: ``behind the neighbors''.} The final rule compares each field's NDVI with the median NDVI of the
+rotation fields in its 10~km cell on the same clear day (Eq.~\ref{eq:rel}). Let $r_{\mathrm{Jun}}$ be a field's
+relative NDVI on June 30 (clear dates June 29 -- July 1) and $r_{\mathrm{Jul}}$ its mean relative NDVI on the clear
+mid-July dates (July 12--19, i.e.\ July 13 and 18). A field is labeled \emph{behind its neighbors} if
+\begin{equation}
+  r_{\mathrm{Jun}} < -0.25 \quad\text{and}\quad r_{\mathrm{Jul}} < -0.15. \label{eq:label}
+\end{equation}
+At the end of June a field planted on time has emerged about as far as the other corn and soybean fields around it,
+whereas a field that was never planted (bare, wet, or only recently seeded to a cover crop) is behind; requiring it to
+be still behind in mid-July excludes fields that were merely a little late. Of the 56,300 rotation fields, 53,335 had
+clear observations in both windows and 3,092 of them (5.8\%) met the rule. For training, every one of the 53,335
+fields is used: $y_i=1$ if it met Eq.~\ref{eq:label} and $y_i=0$ otherwise, including fields that were neither
+clearly behind nor clearly on time. (A ``planted'' class, $r_{\mathrm{Jun}}>-0.10$ and $r_{\mathrm{Jul}}>-0.05$, is used
+only for descriptive counts.) The thresholds $-0.25$ and $-0.15$ were chosen after comparing a few settings with FSA's
+county shares, so we report a sensitivity analysis over 15 threshold pairs (Section~\ref{sec:m_eval}).
+
+The labels are an optical proxy for prevented planting, not field-level truth. They can mark a field that was planted
+very late or whose crop failed early, and they miss unplanted parts of fields that are otherwise green.
+
+\subsection{Field model}\label{sec:m_model}
+
+\textbf{Inputs.} Each field is described by 107 numbers computed from its HH and HV backscatter alone
+(Table~\ref{tab:features}): the value on each of the 18 dates, as measured and relative to the neighbors (72), and 35
+seasonal summaries. Months are April--May (``spring''), June, July, August and September.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{The 107 radar inputs of the field model. $\sigma$ is the field-mean backscatter in dB on one date;
+$\Delta\sigma$ the same value minus the median of rotation fields in the same 10~km cell (Eq.~\ref{eq:rel}).}
+\label{tab:features}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Inputs & Count & Family \\
+\midrule
+$\sigma^{\mathrm{HV}}_t$ and $\sigma^{\mathrm{HH}}_t$ on each of the 18 dates & 36 & per date, measured \\
+$\Delta\sigma^{\mathrm{HV}}_t$ and $\Delta\sigma^{\mathrm{HH}}_t$ on each of the 18 dates & 36 & per date, relative \\
+Monthly means of $\sigma^{\mathrm{HV}}$, $\sigma^{\mathrm{HH}}$ and $\sigma^{\mathrm{HH}}-\sigma^{\mathrm{HV}}$ (5 periods) & 15 & summary, measured \\
+Monthly minima of $\sigma^{\mathrm{HH}}$ (5 periods) & 5 & summary, measured \\
+Monthly means of $\Delta\sigma^{\mathrm{HV}}$ and $\Delta\sigma^{\mathrm{HH}}$ (5 periods) & 10 & summary, relative \\
+Peak $\sigma^{\mathrm{HV}}$ from July 1 to September 15, and its rise above the minimum from April 1 to June 15 & 2 & summary, measured \\
+Standard deviation over dates of $\sigma^{\mathrm{HV}}$ and of $\sigma^{\mathrm{HH}}$; mean within-field SD of HV & 3 & summary, measured \\
+\midrule
+Total & 107 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Model.} We used gradient-boosted decision trees (XGBoost \cite{chen2016}) for binary classification with the
+logistic loss: 400 trees of depth at most 5, learning rate 0.05, row and column subsampling of 0.8, minimum child
+weight 5, L2 regularization 1, and the histogram tree method. A field's score starts at the logit of the training
+prevalence (for example 5.0\% in the model that leaves out Dickey County), each tree adds a small correction according
+to which leaf the field falls into after up to five threshold questions about its inputs, and the sum is converted to a
+probability $p_i$ with the logistic function. Missing values, for example a date on which a field was not imaged, are
+handled by XGBoost's learned default branch. The classes were not re-weighted. An earlier version trained only on
+clear-cut cases with class weights reached a field-level F1 of 0.90 but estimated 19\% of acres unplanted where FSA
+reported 5\%, because it pushed the in-between fields towards ``unplanted''. Training on all labeled fields at their
+natural prevalence keeps the probabilities usable as expected shares.
+
+\textbf{County estimate.} A county's estimated share is the acre-weighted mean probability over all its scored
+rotation fields, labeled or not:
+\begin{equation}
+  \hat{s}_c = \frac{\sum_{i \in c} a_i\, p_i}{\sum_{i \in c} a_i}, \label{eq:share}
+\end{equation}
+where $a_i$ is the field's area. To express it in acres we multiply by the county's corn and soybean base from FSA,
+$\hat{P}_c = \hat{s}_c B_c$ (Eq.~\ref{eq:fsashare}). The base comes from the same FSA report as the answer, so acre
+totals test the shares, not an independent count of acres.
+
+\textbf{What the model uses.} For the model trained on all 12 counties, we report each input's share of the total gain,
+which measures how much the splits on that input reduced the training loss.
+
+\subsection{Pixel model}\label{sec:m_pixel}
+
+Prevented planting is often partial (Section~\ref{sec:intro}), and a whole-field model cannot see an unplanted part of
+a planted field. We therefore also trained a 20~m pixel version. Labels follow Eq.~\ref{eq:label} for every rotation
+pixel, relative to the median of rotation pixels in the same $500\times500$-pixel (10~km) tile, using June 30 and the
+mean of July 13 and 18. Inputs are, for each date, HV and HH in dB after a $3\times3$ mean of linear power (to reduce
+speckle), the same values relative to the tile median, and their monthly means: 92 inputs. For each held-out county,
+the model (same settings as the field model) was trained on up to 60,000 labeled pixels sampled at random from each of
+the other counties, at their natural prevalence, and applied to every rotation pixel of the held-out county. A
+county's unplanted acreage is the sum of pixel probabilities times the pixel area.
+
+\subsection{Evaluation}\label{sec:m_eval}
+
+\textbf{Leave one county out.} Every accuracy figure for the core area comes from leave-one-county-out
+cross-validation: the model that scores a county is trained on the other 11 and never sees that county's labels or
+FSA numbers. Neighboring fields share weather, soils and management, so random field-level splits would overstate
+accuracy \cite{roberts2017}. The one exception is the label threshold, which was chosen once with all counties' FSA
+shares in view.
+
+\textbf{County metrics.} Estimated shares $\hat{s}_c$ are compared with FSA shares $f_c$ by Pearson's correlation $r$
+(1 is a perfect linear match, 0 no linear relation), with a 95\% interval from 5,000 bootstrap resamples of the 12
+counties, by Spearman's rank correlation, and in acres. For small sets of counties elsewhere (Sentinel-1 regions,
+yearly totals) we give Fisher-$z$ intervals.
+
+\textbf{Field metrics.} Out-of-county probabilities of the labeled fields are compared with the labels. The ROC-AUC is
+the probability that a randomly chosen field labeled behind its neighbors scores higher than a randomly chosen field
+without that label \cite{hanley1982}; 0.5 is chance. Because only 5.8\% of fields carry the label, we also report the
+area under the precision--recall curve (PR-AUC, average precision), whose chance level is 0.058 \cite{saito2015}, and
+precision, recall and F1 at a probability of 0.5.
+
+\textbf{Baselines.} (i) A rule without learning: a field is unplanted if its mean HV relative to the neighbors in July
+is more than 3~dB below zero; the county share is the share of acres flagged. (ii) Field history alone: the same
+classifier using only the number of fallow/idle years in 2018--2025 and whether the field was fallow in 2019 and in
+2020.
+
+\textbf{How early.} To see when the radar signal appears, we refit the leave-one-county-out models using only radar
+dates up to each of seven cut-off dates (May 31 to October 31). The labels stay the same, so this measures when radar
+can reproduce them, not when the labels themselves become available. These runs use a 97-input variant without the ten
+monthly means of the relative values; over the full season it reaches the same county correlation as the 107-input
+model.
+
+\textbf{Robustness.} We remade the labels with all 15 combinations of June thresholds ($-0.15$, $-0.20$, $-0.25$,
+$-0.30$, $-0.35$) and July thresholds ($-0.10$, $-0.15$, $-0.20$), refit, and recomputed the county correlation; and we
+repeated the main model with five random seeds.
+
+\subsection{Other NISAR products, surface water and C-band}\label{sec:m_products}
+
+With the same labels, the same leave-one-county-out test and the same model settings, we compared input sets on the
+core area: L-band backscatter (the 97-input variant above); NISAR soil moisture on each date, as measured and relative
+to the cell median (32 inputs); 12-day coherence for each pair, measured and relative (36 inputs); DSWx surface-water
+fractions from the optical and radar products in a spring (April 15 -- May 20), planting (May 21 -- June 25) and summer
+(June 26 -- August 15) window (12 inputs); Sentinel-1 C-band VV and VH processed through the same feature code as NISAR's
+HH and HV; and combinations. Each set was evaluated with all its data and with data only up to June 30 (and, for some
+sets, up to April 30 and May 15). For a coherence pair, the date of its second acquisition decides whether it is
+available. Because the labels come from NDVI between late June and late July and C-band responds strongly to green
+leaves, we repeated the L- versus C-band comparison with every radar date between June 26 and July 22 removed. Finally,
+for every single date (or pair) we computed the field-level ROC-AUC of each relative measurement against the labels, to
+see when each signal separates the two groups.
+
+\subsection{Scaling to 97 counties: learning from label proportions}\label{sec:m_llp}
+
+\textbf{Inputs that do not depend on the date.} The 13 frames were imaged on different dates and from different
+orbits, so per-date inputs cannot be shared across them. For the expansion every input is a mean over a fixed seasonal
+window: planting (May 15 -- June 10), late planting (June 11 -- July 5), July (July 6--28), August (July 29 -- August
+25) and September (August 26 -- September 30). For each window we computed the mean of $\sigma^{\mathrm{HV}}$,
+$\sigma^{\mathrm{HH}}$, $\Delta\sigma^{\mathrm{HV}}$, $\Delta\sigma^{\mathrm{HH}}$ and $\sigma^{\mathrm{HH}}-\sigma^{\mathrm{HV}}$;
+the HV rise from the minimum through July 5 to the maximum from July 6 to September 15; the minimum and maximum
+relative HV from July 6 to September 15; the standard deviation of HV over dates; window means of NISAR soil moisture
+and coherence, measured and relative; the mean relative coherence after July; and the DSWx water fractions. With all
+data this gives 62 inputs. Field coordinates are not inputs. Frames without spring data simply have missing planting
+windows. The optical labels were made with the same rule, using all clear looks from June 26 to July 5 and from July 8
+to July 22 on days when at least 20\% of the frame's fields were clear.
+
+\textbf{Learning from label proportions.} When the optical labels failed at this scale (Section~\ref{sec:r_scale}), we
+trained the field model on what is known reliably: each training county's FSA share. This is learning from label
+proportions \cite{quadrianto2009}. The model still outputs a probability $p_i=\sigma(F_i)$ for every field, where
+$F_i$ is the sum of the trees' outputs and $\sigma$ the logistic function, and a county's predicted share is
+$s_c=\sum_{i\in c} w_i p_i$ with $w_i = a_i/\sum_{j\in c} a_j$ as in Eq.~\ref{eq:share}. The loss compares each
+training county's predicted share with FSA's:
+\begin{equation}
+  \mathcal{L} = -\sum_{c} n_c \left[ f_c \log s_c + (1-f_c) \log(1-s_c) \right], \label{eq:llp}
+\end{equation}
+where $n_c$ is the county's number of fields, so that a county counts in proportion to its fields. Its gradient with
+respect to a field's score is
+\begin{equation}
+  g_i = \frac{\partial \mathcal{L}}{\partial F_i} = n_c\,\frac{s_c - f_c}{s_c(1-s_c)}\; w_i\, p_i(1-p_i), \label{eq:llpgrad}
+\end{equation}
+and for the second-order term XGBoost needs we give each field its share of the county's curvature,
+\begin{equation}
+  h_i = \frac{n_c}{s_c(1-s_c)}\; w_i \left[p_i(1-p_i)\right]^2 . \label{eq:llphess}
+\end{equation}
+If every field in a county has the same probability, the resulting Newton step is exactly the shift in logit that
+moves $s_c$ to $f_c$. Our first version used each field's own curvature, which is tiny, so the steps were huge and the
+model predicted zero acres; the shared curvature fixed this. We implemented Eqs.~\ref{eq:llp}--\ref{eq:llphess} as a custom XGBoost
+objective (maximum depth 4, learning rate 0.05, row and column subsampling 0.8, minimum child weight 1, L2
+regularization 5, 300 rounds), with every field's starting score set to the logit of the mean FSA share of the
+training counties weighted by their number of fields. A variant adds the optical labels as a second, field-level
+logistic loss with weight $\lambda$; we tested $\lambda = 0.02$, $0.05$ and $0.2$ on an early 43-county run and chose
+plain LLP ($\lambda=0$) as the main method before the full run, because it was as good and did not depend on the label
+rule that had failed to transfer.
+
+\textbf{Validation and baselines.} Counties were assigned at random to ten folds; each fold's counties were estimated
+by a model trained on the other nine folds, never using their FSA numbers. In a harder test we held out one whole NISAR
+frame at a time. Baselines use no satellite data: (i) a spatial baseline, the inverse-distance-weighted mean FSA share
+of the training counties, $\hat{s}_c=\sum_k w_k f_k/\sum_k w_k$ with $w_k = 1/\max(d_{ck}, 1~\mathrm{km})^2$ and
+$d_{ck}$ the distance between county centroids; (ii) the mean share of training counties in the same frame; (iii) each
+county's FSA share in 2025; and (iv) its median share over 2015--2025. Baselines (i) and (ii), like LLP itself, use
+other counties' 2026 FSA numbers, which FSA releases on the same day as the county's own. We also tested NASA SMAP L4
+soil moisture at every field (means over five windows from April to July of the three variables, from daily snapshots
+sampled every second day), and early versions using only inputs whose windows ended by June 10, July 5 or July 28.
+
+\textbf{Field flags.} Because LLP is trained on counties, its field scores need not rank fields well. A hybrid product
+takes each county's expected acreage from LLP and flags that county's fields in the order given by a model built on
+relative inputs (LLP with the optical labels, $\lambda=0.05$), until the flagged acres reach the expected acreage.
+
+\subsection{Forecasting from past years}\label{sec:m_forecast}
+
+A real early warning cannot use FSA numbers from the year being estimated. We therefore built county forecasts trained
+only on earlier years. The target is each county's FSA corn and soybean share (Eq.~\ref{eq:fsashare}) for 2015--2026.
+Inputs, per county and year: SMAP L4 root-zone moisture, root-zone percentile and surface moisture, averaged over the
+9~km cells whose centers fall in the county, sampled every fourth day and averaged over April, May 1--20, May 21 --
+June 10, June 11 -- July 5 and July 6--31; IMERG Late Run rainfall totals for the previous fall (September 1 --
+November 30), March, April, the same three planting windows and July 6--31, plus the number of days with at least
+25~mm from April 1 to June 10; and the county's mean share in other training years (``history''). Only windows that
+end by the forecast date (June 10, July 5 or July 31) are used. We also tested VIIRS NDVI anomalies (each cropland
+pixel's NDVI minus that pixel's 2015--2026 median for the same composite, averaged per county, and the share of pixels
+at least 0.2 below normal) and SNODAS snow water equivalent on March 1, March 15 and April 1.
+
+For each test year $Y$ from 2019 to 2026, an XGBoost regressor (400 trees of depth 3, learning rate 0.03, subsampling
+0.8, minimum child weight 5, L2 regularization 5, squared error) was trained on years before $Y$ only, weighting each
+county-year by the square root of its corn and soybean base, and its predictions were clipped to $[0,1]$. County ids
+and the year are not inputs. Counties are scored if their previous year's base was at least 5,000 acres (193--195 per
+year). Acre totals use each county's previous-year base, because the current base comes from the same FSA report as
+the answer (an early version used the current base; correcting it lowered the correlation of yearly totals from 0.91
+to 0.88). The combined forecast takes its county pattern from the model with rainfall and its regional total from the
+model with soil moisture and history: the rainfall model's shares are multiplied by the factor that makes their
+acre-weighted total equal the soil-moisture model's total. Results are averaged over five random seeds, and models are
+compared with paired $t$-tests over the seven test years 2019--2025.
+
+\subsection{Other years with Sentinel-1}\label{sec:m_s1}
+
+\textbf{Fields and truth.} For a year $Y$ we used CSB fields that were corn, soybeans or fallow/idle in the CDL of year
+$Y-1$ (for the 2019 tests: corn or soybeans in 2018). The CDL of year $Y$ is the field-level reference: class 61
+(fallow/idle cropland) counts as not planted ($y=1$) and corn or soybeans as planted ($y=0$); other classes are left
+out of the field scores but kept in county shares. A variant counts every planted crop as planted (``all crops
+planted''). The CDL is made without radar, but it is partly trained on farmers' FSA reports, so it is not fully
+independent of the county reference. County truth is FSA's final corn and soybean share.
+
+\textbf{Inputs and model.} The inputs are the date-independent window features of Section~\ref{sec:m_llp} computed
+from Sentinel-1, with VV in place of HH and VH in place of HV: 29 inputs, 17 measured and 12 relative to the 10~km
+cell median. The classifier is XGBoost with 300 trees of depth 4, learning rate 0.05, subsampling 0.8 and L2
+regularization 5. County shares are acre-weighted mean probabilities (Eq.~\ref{eq:share}).
+
+\textbf{Tests.} (i) Within 2019, leave one county out. (ii) Across years: train on all fields of one year and apply
+the model unchanged to another (2019$\to$2020, 2020$\to$2019, and 2019 and 2020 together $\to$2026), compared with a
+leave-one-county-out model trained within the test year. (iii) A model trained where a fifth of fields went unplanted
+will over-predict a year where 2\% did, so we re-estimated the unplanted rate in the new year from the model's own
+outputs with the expectation--maximization (EM) prior-shift correction of Saerens et al.\ \cite{saerens2002}. With
+$\pi_0$ the training prevalence and $\pi$ the current estimate for the new year, each field's probability is adjusted to
+\begin{equation}
+  p_i' = \frac{\frac{\pi}{\pi_0}\,p_i}{\frac{\pi}{\pi_0}\,p_i + \frac{1-\pi}{1-\pi_0}\,(1-p_i)},
+\end{equation}
+then $\pi$ is replaced by the mean of $p_i'$ over fields, until it changes by less than $10^{-5}$. Prevalences are per
+field, as the classifier was trained. (iv) For comparison, ``classify and count'', the share of acres with $p_i>0.5$.
+
+\subsection{An estimate with no labels from the estimated year}\label{sec:m_nolabel}
+
+Finally we combined the two parts that need no same-year ground data. The \emph{pattern} is the county share from a
+Sentinel-1 model trained on another year's CDL (all crops planted) and applied unchanged. The \emph{level} is the
+past-years forecast (soil moisture, rainfall and history, data through July 31) summed over the same counties. The
+estimate rescales the pattern so that its regional total equals the forecast's. We compared it with the forecast
+alone, the radar pattern with EM, the pattern rescaled to the average of the forecast and EM levels, and each county's
+history, over 9 region-years (3 regions $\times$ 2019, 2020, 2026; 117 county-years). For 2019 the radar model was
+trained on 2020, a later year; 2020 and 2026 use only earlier years. Pooled correlations over region-years mostly
+measure whether each year's level is right, so we also score the \emph{pattern}: the correlation within each
+region-year, averaged over the region-years whose FSA county shares vary (standard deviation above 1 percentage point;
+7 of the 9). Two choices here were made after comparing with FSA: counting all crops as planted in the training labels,
+and this rule for which region-years have a pattern to score.
+
+\subsection{Software}
+
+All processing used Python with XGBoost \cite{chen2016}, scikit-learn, SciPy, GeoPandas, rasterio, h5py and
+earthaccess. The pipeline is a sequence of numbered scripts with a shared library; every number in this paper is
+written to a table by a script. Data access needs a free NASA Earthdata account.

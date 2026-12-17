@@ -1,0 +1,145 @@
+\section{Study areas and data}\label{sec:data}
+
+\subsection{Study areas}\label{sec:areas}
+
+The study uses four county sets across the Upper Midwest (Figure~\ref{fig:areas}, Table~\ref{tab:data}), with the core
+12 counties nested inside the 97-county expansion.
+
+\textbf{Core area: 12 counties, 2026.} Ten counties in North Dakota (Barnes, Dickey, Emmons, Griggs, Kidder, LaMoure,
+Logan, McIntosh, Sargent, Stutsman) and two in South Dakota (Campbell, McPherson), in and near the James River valley.
+Nearly all of the twelve counties' area lies inside a single NISAR frame (track 33, ascending, frame 25; tag 033A025;
+at least 98.9\% of each county), so fields were imaged on the same 18 dates from the same
+geometry. We first examined Ohio, where FSA's 2026 data showed prevented planting under 1\% of corn and soybean acres
+in 69 of its 88 counties, so we moved to the Dakotas, where it was large. Farmers in the 12 counties reported 271,851 prevented acres of all crops in 2026, of
+which 255,420 were corn and soybeans (about 197,000 corn and 58,000 soybeans) \cite{fsa2026}. The county share of corn
+and soybean acres prevented from planting ranged from 1.1\% (Emmons, Campbell) to 12.8\% (Dickey)
+(Table~\ref{tab:counties}), which gives a real gradient to test against.
+
+\textbf{Expansion: 97 counties, 13 NISAR frames, 2026.} To test whether the method scales, we added the counties
+assigned to 12 more NISAR frames in North Dakota, South Dakota and western Minnesota, for 97 counties in all (34 in
+North Dakota, 36 in South Dakota, 27 in Minnesota), including the core 12. FSA reported 555,126 prevented acres of
+corn and soybeans in these counties in 2026, with county shares from 0\% to 16\% (Marshall County, South Dakota).
+Unlike the core frame, most of these frames have no NISAR data before mid- to late June 2026, when regular science
+acquisitions over them began.
+
+\textbf{Past-year test regions: Sentinel-1, 2019, 2020 and 2026.} NISAR has flown for only one season, so tests
+across years use Sentinel-1 in three regions, named by the NISAR frame grid used for their fields: 171D066 (10 South
+Dakota counties), 070D067 (Bon Homme, Clay, Hutchinson, Turner and Yankton counties, South Dakota) and 105A024 (16
+Minnesota and 8 South Dakota counties). 2019 was the record prevented-planting year, 2020 a smaller one, and 2026 a
+near-zero year in these regions. Corn and soybean prevented-planting shares reported to FSA were 34.4\%, 18.8\% and
+2.2\% in 171D066; 54.6\%, 4.6\% and 0\% in 070D067; and 16.7\%, 1.3\% and 0.1\% in 105A024.
+
+\textbf{Forecast domain: 2015--2026.} Input records for the county forecasts cover all 206 counties of North Dakota, South
+Dakota and Minnesota for 2015--2026; forecasts are evaluated for 2019--2026 across the 193--195 counties per year
+whose previous-year corn and soybean base was at least 5{,}000 acres.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_study_area.pdf}
+  \caption{Study areas. Left: the 12 core counties, shaded by the share of corn and soybean acres reported to FSA as
+  prevented from planting in 2026; the dashed outline is NISAR frame 033A025. Right: the 97 counties of the 2026
+  expansion (shaded by the same share, on the same color scale) and the three Sentinel-1 test regions used for 2019,
+  2020 and 2026 (outlined).}
+  \label{fig:areas}
+\end{figure}
+
+\subsection{NISAR L-band backscatter}\label{sec:nisar}
+
+We used NISAR's provisional Level-2 Geocoded Polarimetric Covariance product (GCOV;
+collection NISAR\_L2\_GCOV\_PROVISIONAL\_V1) \cite{nisargcov}, which provides the HH and HV backscatter (the diagonal
+terms HHHH and HVHV of the covariance matrix) on a 10~m map grid, with a validity mask. The files used for the core frame are 6.6--7.5~GB each (median 7.3).
+For the core frame we used all 18 acquisitions from March 12 to October 14, 2026:
+March 12 and 24; April 5, 17 and 29; May 11 and 23; June 4, 16 and 28; July 10 and 22; August 15 and 27; September 8
+and 20; October 2 and 14. The 12-day cycle in early August is missing. For each of the 12 expansion frames we used the nine acquisitions from the second half of June to the first half of October 2026 (Table~\ref{tab:frames} in the Appendix).
+
+NASA released validated NISAR data in November 2026, for acquisitions from October 21, 2026 onward \cite{nisarfacts};
+the passes used here exist only in the provisional collection. We also recorded when each provisional file of the core
+frame was produced, from the production date in NASA's catalog: every pass from March 12 to June 16 was produced on
+August 10, 2026, and from June 28 on each pass was produced 2 to 12 days after acquisition
+(Section~\ref{sec:timing}, Table~\ref{tab:acq}).
+
+\subsection{Other NISAR products}\label{sec:nisarother}
+
+\textbf{Soil moisture.} NISAR's provisional Level-3 soil moisture product (SME2) gives volumetric soil moisture on a
+200~m grid \cite{nisarsm}; we used 16 dates for the core frame (April 5 to October 14). \textbf{Interferometric coherence.} The
+provisional Geocoded Unwrapped Interferogram product (GUNW) includes the coherence of consecutive acquisitions
+\cite{nisarsm}; we used 18 pairs for the core frame (17 spanning 12 days and one, July 22 to August 15, spanning 24 days
+across the missing early-August pass), the earliest from February 28 to March 12 and the last from October 2 to October 14.
+
+\subsection{Sentinel-1 C-band backscatter}\label{sec:s1}
+
+For the comparison of wavelengths and for past years we used the OPERA radiometric terrain-corrected backscatter
+product from Sentinel-1 (RTC-S1; VV and VH, 30~m) \cite{opera, torres2012}, which includes historical processing back to 2016.
+Over the core area, two relative orbits (34 and 136) together cover every field, each field being seen on 12 or more
+dates between mid-April and mid-October 2026. For the past-year regions we used orbits 34 and 136 (regions 171D066 and
+070D067) and 63 and 136 (region 105A024) in 2019, 2020 and 2026.
+
+\subsection{Sentinel-2 optical imagery}\label{sec:s2}
+
+Sentinel-2 imagery is used only to make training labels, never as a model input (optical data enter the models only through the OPERA DSWx-HLS water fractions and, in two of the forecast variants, VIIRS greenness). We used Sentinel-2 Level-2A surface
+reflectance \cite{drusch2012} from the Earth Search catalog (Element 84) on Amazon Web Services: the red and
+near-infrared bands, resampled to 20~m, and the scene classification layer (SCL). A pixel counts as clear if its SCL
+class is vegetation, bare soil or water (classes 4, 5 and 6), and NDVI is computed as
+$(\rho_\mathrm{NIR}-\rho_\mathrm{red})/(\rho_\mathrm{NIR}+\rho_\mathrm{red})$ \cite{tucker1979}. For the core area we
+used 54 days from May 16 to September 29, 2026: among scenes with less than 60\% cloud cover, we kept the days whose scenes averaged less than 35\%. The clearest days were August 27 (99\% of fields clear), June 30 (96\%), July 18 (95\%), August 7 (95\%), September 8 (93\%) and July 13 (92\%). One processing
+detail mattered: the catalog's metadata advertised an additive offset of $-1000$ digital numbers for the current
+processing baseline, but the files had already been corrected. Applying the offset a second time made the reflectances
+negative and caused the reflectance validity check to mask nearly all pixels. We therefore decide from the data whether the offset has already been applied: if the 1st percentile of the valid red-band values is below 900 digital numbers, the offset is treated as already removed.
+
+\subsection{Surface water, soil moisture, rainfall, greenness and snow}\label{sec:aux}
+
+\textbf{Surface water.} The OPERA Dynamic Surface Water Extent products from Harmonized Landsat and Sentinel-2
+(DSWx-HLS, optical) and from Sentinel-1 (DSWx-S1, radar) map open and partial surface water at 30~m \cite{opera}.
+\textbf{SMAP.} The SMAP Level-4 soil moisture product (SPL4SMGP) assimilates SMAP L-band brightness temperatures into
+a land model and provides surface (0--5~cm) and root-zone (0--100~cm) soil moisture every three hours on a 9~km grid,
+plus the root-zone moisture expressed as a percentile of each location's own climatology \cite{reichle2019}; it is
+available everywhere from 2015 on. \textbf{Rainfall.} We used the daily Late Run of NASA's Integrated Multi-satellitE
+Retrievals for GPM (IMERG, version 07, 0.1$^\circ$) \cite{imerg}, which is released about 14 hours after each day, so
+a forecaster could have used it in real time. \textbf{Greenness.} VIIRS 16-day vegetation indices at 500~m (VNP13A1,
+version 002) \cite{viirs}. \textbf{Snow.} The SNODAS snow water equivalent analysis at 1~km \cite{snodas}.
+
+\subsection{Field boundaries and crop history}\label{sec:fieldsdata}
+
+Field outlines come from the USDA Crop Sequence Boundaries (CSB) for 2018--2025 \cite{csb}: polygons that approximate
+fields, each with its CDL crop class for every year from 2018 to 2025. They contain no names or ownership. The CDL
+itself \cite{boryan2011} provides the crop history used to select fields and, for 2019 and 2020, the field-level
+reference for the Sentinel-1 tests (class 61, ``fallow/idle cropland'').
+
+\subsection{FSA crop acreage data}\label{sec:fsa}
+
+The reference for every county result is FSA's county crop acreage data \cite{fsa2026}, which report planted,
+prevented and failed acres by county and crop. For a county $c$ and year we define the corn and soybean
+prevented-planting share
+\begin{equation}
+  f_c = \frac{P_c}{P_c + A_c}, \label{eq:fsashare}
+\end{equation}
+where $P_c$ is the prevented acreage and $A_c$ the planted acreage of corn and soybeans. We call $B_c = P_c + A_c$ the
+county's corn and soybean \emph{base}. For 2026 we used the data as of November 5, 2026 (released November 10); for
+2015--2025 we used the final releases. These data come from farmer reports, not from satellites, so they are independent of every satellite input of our
+models (past years' FSA shares are used as a predictor in the multi-year forecasts, and the core label threshold was
+selected with 2026 FSA shares in view). They are known only at the county level: field-level FSA data are
+confidential.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Data used. ``Input'' data feed the models; ``labels'' and ``reference'' data are used only to train or to evaluate them (except past years' FSA shares, which are also an input to the multi-year forecasts).}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.6cm}X@{}}
+\toprule
+Data set & Role & Details used here \\
+\midrule
+NISAR GCOV, provisional \cite{nisargcov} & Input & L-band HH and HV, 10~m (averaged to 20~m); 18 dates (core frame), about 9 per expansion frame, 2026 \\
+NISAR SME2 and GUNW \cite{nisarsm} & Input & Soil moisture, 200~m (16 dates); consecutive-pass coherence (18 pairs on the core frame, 17 at 12~days; also used on the expansion frames) \\
+Sentinel-1 OPERA RTC-S1 \cite{opera} & Input & C-band VV and VH, 30~m; 2026 (core), 2019, 2020, 2026 (past-year regions) \\
+OPERA DSWx-HLS and DSWx-S1 \cite{opera} & Input & Surface water, 30~m, spring to summer 2026 \\
+SMAP L4 \cite{reichle2019} & Input & Root-zone, root-zone percentile and surface soil moisture, 9~km, 2015--2026 \\
+IMERG Late Run \cite{imerg} & Input & Daily rainfall, 0.1$^\circ$, 2015--2026 \\
+VIIRS VNP13A1 \cite{viirs}, SNODAS \cite{snodas} & Input (tested) & 500~m NDVI composites; 1~km snow water equivalent; 2015--2026 \\
+Sentinel-2 L2A \cite{drusch2012} & Labels & Red, near-infrared, scene classification; 20~m; 2026 \\
+USDA CSB 2018--2025 \cite{csb} & Fields & Field polygons with yearly crop class \\
+USDA CDL \cite{boryan2011} & Fields; reference & Crop history; fallow/idle class for 2019 and 2020 field tests \\
+FSA crop acreage \cite{fsa2026} & Reference & County planted and prevented acres by crop, 2015--2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}

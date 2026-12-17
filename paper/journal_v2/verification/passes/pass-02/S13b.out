@@ -1,0 +1,637 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=80, limit=80][0m
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/src/ppdetect /Users/whinz/SI/scripts 2>/dev/null; echo ---; grep -rn "107\|feature" /Users/whinz/SI/src/ppdetect --include=*.py -l | head -30
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+---
+/Users/whinz/SI/src/ppdetect/pixels.py
+/Users/whinz/SI/src/ppdetect/features.py
+/Users/whinz/SI/src/ppdetect/harmonized.py
+/Users/whinz/SI/src/ppdetect/sentinel2.py
+/Users/whinz/SI/src/ppdetect/multiregion.py
+/Users/whinz/SI/src/ppdetect/extract.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "radar_features\|relative_features\|FEATURES\|feature_cols\|107" scripts/09_train_validate.py scripts/09b_train_validate_v2.py scripts/09c_train_validate_v3.py src/ppdetect/models.py src/ppdetect/labels_v2.py 2>/dev/null | head -60
+scripts/09_train_validate.py:23:from ppdetect.features import (add_neighbor_relative, load_radar_long, load_s2_long, radar_features,
+scripts/09_train_validate.py:24:                               relative_features, s2_reference_labels)
+scripts/09_train_validate.py:44:F_all = radar_features(radar).join(relative_features(radar))
+scripts/09_train_validate.py:117:    Fc = radar_features(radar, cutoff=cut).join(relative_features(radar, cutoff=cut))
+scripts/09b_train_validate_v2.py:23:from ppdetect.features import load_radar_long, load_s2_long, radar_features
+scripts/09b_train_validate_v2.py:53:    F = radar_features(long.drop(columns=["hv_db_rel", "hh_db_rel", "cell"]), cutoff=None)
+scripts/09c_train_validate_v3.py:24:from ppdetect.features import load_radar_long, load_s2_long, radar_features
+scripts/09c_train_validate_v3.py:54:    F = radar_features(long.drop(columns=["hv_db_rel", "hh_db_rel", "cell"]), cutoff=None)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "hv_peak_jul_sep\|speckle_sd_mean\|n_px\|hv_temporal_sd" scripts src --include=*.py | head -40
+scripts/54_model_assets.py:67:F = F[F.n_px >= 20]
+scripts/54_model_assets.py:68:cols = [c for c in F.columns if c != "n_px"]
+scripts/54_model_assets.py:114:    other = {"hv_peak_jul_sep": "Highest leaf echo, Jul–Sep", "hv_growth": "Leaf-echo growth, spring to summer",
+scripts/54_model_assets.py:115:             "hv_temporal_sd": "How much the leaf echo changes", "hh_temporal_sd": "How much the soil echo changes",
+scripts/54_model_assets.py:116:             "speckle_sd_mean": "Speckle inside the field"}
+scripts/13_robustness.py:82:F = F[F.n_px >= 20]
+scripts/13_robustness.py:83:cols = [c for c in F.columns if c != "n_px"]
+scripts/09c_train_validate_v3.py:71:F = F[F.n_px >= 20]
+scripts/09c_train_validate_v3.py:72:feat_cols = [c for c in F.columns if c != "n_px"]
+scripts/09c_train_validate_v3.py:126:    cols = [c for c in Fc.columns if c != "n_px"]
+scripts/14_early_county.py:44:    return F[F.n_px >= 20].drop(columns="n_px")
+scripts/12_pixel_model.py:93:    rows.append({"fips": g, "county": fields[fields.fips == g].NAME.iloc[0], "n_px": allpx.size,
+scripts/24_sensor_comparison.py:51:    F = F[F.n_px >= 20].drop(columns="n_px")
+scripts/09b_train_validate_v2.py:70:F = F[F.n_px >= 20]
+scripts/09b_train_validate_v2.py:71:feat_cols = [c for c in F.columns if c != "n_px"]
+scripts/09b_train_validate_v2.py:125:    cols = [c for c in Fc.columns if c != "n_px"]
+scripts/09_train_validate.py:47:F_all = F_all[F_all.n_px >= 20]  # need >= 20 clean 20 m pixels (~2 acres) for stable stats
+scripts/09_train_validate.py:48:radar_cols = [c for c in F_all.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "n_px", "hvrel_"))]
+scripts/09_train_validate.py:49:radar_cols = [c for c in radar_cols if c != "n_px"]
+src/ppdetect/features.py:73:        feats["hv_peak_jul_sep"] = hv_peak
+src/ppdetect/features.py:75:    feats["hv_temporal_sd"] = long.groupby("field_id").hv_db.std()
+src/ppdetect/features.py:77:    feats["speckle_sd_mean"] = long.groupby("field_id").hv_db_sd.mean()
+src/ppdetect/features.py:78:    feats["n_px"] = long.groupby("field_id").n.median()
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls data/interim/fieldstats | head; ls data/interim/fieldstats | wc -l; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, glob
+fs = sorted(glob.glob('/Users/whinz/SI/data/interim/fieldstats/*_033A025.parquet'))
+print(len(fs))
+dates = [p.split('/')[-1][:8] for p in fs]
+print(dates)
+d = pd.read_parquet(fs[0])
+print(d.columns.tolist())
+print(d.head(3))
+EOF
+20260312_033A025.parquet
+20260324_033A025.parquet
+20260405_033A025.parquet
+20260417_033A025.parquet
+20260429_033A025.parquet
+20260511_033A025.parquet
+20260523_033A025.parquet
+20260604_033A025.parquet
+20260616_033A025.parquet
+20260628_033A025.parquet
+      18
+18
+['20260312', '20260324', '20260405', '20260417', '20260429', '20260511', '20260523', '20260604', '20260616', '20260628', '20260710', '20260722', '20260815', '20260827', '20260908', '20260920', '20261002', '20261014']
+['field_id', 'n', 'hh_lin', 'hv_lin', 'hh_db', 'hv_db', 'hv_db_sd']
+   field_id   n    hh_lin    hv_lin      hh_db      hv_db  hv_db_sd
+0        56  69  0.081393  0.004547 -11.769338 -23.687501  1.483787
+1        57  57  0.078258  0.004548 -12.481465 -23.595808  1.236978
+2        58  80  0.078358  0.004422 -11.977718 -23.685085  1.102159
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "labels_v2" scripts src --include=*.py | head -20; echo ---; sed -n 1,80p src/ppdetect/labels_v2.py
+scripts/27_signal_timeline.py:23:from ppdetect.labels_v2 import cell_of
+scripts/54_model_assets.py:29:from ppdetect.labels_v2 import cell_of, labels_v2
+scripts/54_model_assets.py:42:lab = labels_v2(s2[s2.clear], cell, rot_ids)
+scripts/28_l_vs_c.py:26:from ppdetect.labels_v2 import cell_of
+scripts/13_robustness.py:24:from ppdetect.labels_v2 import cell_of, relative_ndvi
+scripts/41_s1_cross_year.py:27:from ppdetect.labels_v2 import cell_of
+scripts/09c_train_validate_v3.py:26:from ppdetect.labels_v2 import cell_of, labels_v2
+scripts/09c_train_validate_v3.py:41:lab = labels_v2(s2[s2.clear], cell, rot_ids)
+scripts/14_early_county.py:18:from ppdetect.labels_v2 import cell_of
+scripts/11_figures.py:29:from ppdetect.labels_v2 import cell_of, relative_ndvi
+scripts/53_site_figures.py:58:    from ppdetect.labels_v2 import cell_of, relative_ndvi
+scripts/39_s1_2019_test.py:28:from ppdetect.labels_v2 import cell_of
+scripts/24_sensor_comparison.py:27:from ppdetect.labels_v2 import cell_of
+scripts/09b_train_validate_v2.py:25:from ppdetect.labels_v2 import cell_of, labels_v2
+scripts/09b_train_validate_v2.py:40:lab = labels_v2(s2[s2.clear], cell, rot_ids)
+src/ppdetect/labels_v2.py:41:def labels_v2(s2_clear: pd.DataFrame, cell: pd.Series, rotation_ids) -> pd.DataFrame:
+src/ppdetect/harmonized.py:19:from .labels_v2 import BEHIND_JUL, BEHIND_JUN30, NORMAL_JUL, NORMAL_JUN30, cell_of
+---
+"""Reference labels, version 2: "behind the neighbors at the end of the planting window".
+
+Lesson from v1 (documented in the lab notebook): in the 2026 James River valley, prevented-planting
+fields do NOT stay bare all summer. Most green up from cover crops or weeds, so "never green"
+captured only ~3% of FSA's PP acres. Absolute greenness also tracks regional moisture (wet east =
+lush everything), which made county comparisons go the wrong way.
+
+What does work is *relative timing*. On June 30, just after the corn and soybean final planting
+dates, a field that was planted on time has emerged like its neighbors. A prevented field
+(bare, flooded, or just reseeded to a cover crop) is clearly behind. We compare each field to
+the median of the corn/soy-rotation fields in its own 10 km cell on the same clear day.
+
+Scope: fields in corn/soybean rotation (corn or soy in both 2024 and 2025). These carry ~94% of
+FSA's PP acres in the study counties (corn 197k + soy 58k of 272k).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+# thresholds fixed here, sensitivity reported separately (see LAB_NOTEBOOK)
+BEHIND_JUN30 = -0.25  # NDVI below the cell median on Jun 30
+BEHIND_JUL = -0.15  # still behind in mid-July (Jul 13 / Jul 18)
+NORMAL_JUN30 = -0.10
+NORMAL_JUL = -0.05
+
+
+def cell_of(centroids: pd.DataFrame, cell_m=10000) -> pd.Series:
+    return ((centroids.x // cell_m).astype(int).astype(str) + "_" + (centroids.y // cell_m).astype(int).astype(str)).rename("cell")
+
+
+def relative_ndvi(s2_clear: pd.DataFrame, cell: pd.Series, ref_ids) -> pd.DataFrame:
+    """NDVI minus the median NDVI of reference fields (rotation fields) in the same cell and day."""
+    d = s2_clear.join(cell, on="field_id")
+    ref = d[d.field_id.isin(ref_ids)].groupby(["date", "cell"]).ndvi.median().rename("cell_med")
+    d = d.join(ref, on=["date", "cell"])
+    d["ndvi_rel"] = d.ndvi - d.cell_med
+    return d
+
+
+def labels_v2(s2_clear: pd.DataFrame, cell: pd.Series, rotation_ids) -> pd.DataFrame:
+    d = relative_ndvi(s2_clear[s2_clear.field_id.isin(rotation_ids)], cell, rotation_ids)
+
+    def w(a, b):
+        m = (d.date >= a) & (d.date <= b)
+        return d[m].groupby("field_id").ndvi_rel.mean()
+
+    out = pd.DataFrame({"rel_jun30": w("2026-06-29", "2026-07-01"), "rel_jul": w("2026-07-12", "2026-07-19")})
+    lab = pd.Series(pd.NA, index=out.index, dtype="object")
+    behind = (out.rel_jun30 < BEHIND_JUN30) & (out.rel_jul < BEHIND_JUL)
+    normal = (out.rel_jun30 > NORMAL_JUN30) & (out.rel_jul > NORMAL_JUL)
+    lab[behind] = "unplanted"
+    lab[normal] = "planted"
+    out["label"] = lab
+    return out
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "400\|max_depth" scripts/*.py src/ppdetect/models.py | grep -i "n_estimators\|max_depth" | head -30
+scripts/34_forecast_multiyear.py:83:    m = xgb.XGBRegressor(n_estimators=400, max_depth=3, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8,
+scripts/39_s1_2019_test.py:69:        m = xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+scripts/41_s1_cross_year.py:68:    return xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+scripts/54_model_assets.py:90:depth, rate = int(m.get_params()["max_depth"]), float(m.get_params()["learning_rate"])
+src/ppdetect/models.py:30:        n_estimators=400,
+src/ppdetect/models.py:31:        max_depth=5,
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/models.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/54_model_assets.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && cat outputs/tables/model_design.json | head -60; echo ---; /Users/whinz/SI/.venv/bin/python -c "
+import json; d=json.load(open('outputs/tables/model_design.json'))
+print('inputs',d['inputs'],'trees',d['trees'],'depth',d['depth'],'dates',len(d['dates']),d['dates'])"
+{
+  "trees": 400,
+  "depth": 5,
+  "inputs": 107,
+  "rate": 0.05,
+  "train_fields": 46351,
+  "train_unplanted": 2303,
+  "counties_trained": 11,
+  "held": "Dickey County, ND",
+  "held_fields": 6988,
+  "held_share": 0.0842,
+  "base": 0.0497,
+  "fam_share": {
+    "leafR": 0.4339,
+    "soilR": 0.1773,
+    "leaf": 0.1169,
+    "soil": 0.0725,
+    "summaryR": 0.0902,
+    "summary": 0.1092
+  },
+  "neighbors_share": 0.7014,
+  "top": [
+    {
+      "name": "Leaf echo vs neighbors, Jul 22",
+      "share": 0.1952
+    },
+    {
+      "name": "Leaf echo vs neighbors, May 23",
+      "share": 0.1437
+    },
+    {
+      "name": "Leaf echo vs neighbors, July average",
+      "share": 0.0551
+    },
+    {
+      "name": "Soil echo vs neighbors, Jul 10",
+      "share": 0.0511
+    },
+    {
+      "name": "Soil echo vs neighbors, May 23",
+      "share": 0.0284
+    },
+    {
+      "name": "Leaf echo vs neighbors, Jul 10",
+      "share": 0.0235
+    },
+    {
+      "name": "Soil echo vs neighbors, Jun 28",
+      "share": 0.0233
+    },
+    {
+      "name": "Leaf echo, Jul 22",
+      "share": 0.0181
+    }
+  ],
+  "check_max_diff": 0.0
+}---
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+KeyError: 'dates'
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=100][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "107\|18 dates\|18 acquisitions\|18 NISAR\|features" sections/*.tex | head -40
+sections/00_abstract.tex:7:and county scale. In 12 counties of North and South Dakota (56,300 corn--soybean rotation fields; 18 NISAR
+sections/00_abstract.tex:10:decision trees on 107 radar-only features per field: HH and HV backscatter on each date, as measured and relative to
+sections/01_introduction.tex:80:both to create labels and to build radar features; (iii) a documented failure of that label rule at larger scale and a
+sections/02_data.tex:11:at least 98.9\% of each county), so fields were imaged on the same 18 dates from the same
+sections/02_data.tex:51:For the core frame we used all 18 acquisitions from March 12 to October 14, 2026:
+sections/02_data.tex:132:NISAR GCOV, provisional \cite{nisargcov} & Input & L-band HH and HV, 10~m (averaged to 20~m); 18 dates (core frame), about 9 per expansion frame, 2026 \\
+sections/03_methods.tex:102:\textbf{Inputs.} Each field is described by 107 numbers computed from its HH and HV backscatter alone
+sections/03_methods.tex:103:(Table~\ref{tab:features}): the value on each of the 18 dates, as measured and relative to the neighbors (72), and 35
+sections/03_methods.tex:109:\caption{The 107 radar inputs of the field model. $\sigma$ is the field-mean backscatter in dB on one date;
+sections/03_methods.tex:111:\label{tab:features}
+sections/03_methods.tex:116:$\sigma^{\mathrm{HV}}_t$ and $\sigma^{\mathrm{HH}}_t$ on each of the 18 dates & 36 & per date, measured \\
+sections/03_methods.tex:117:$\Delta\sigma^{\mathrm{HV}}_t$ and $\Delta\sigma^{\mathrm{HH}}_t$ on each of the 18 dates & 36 & per date, relative \\
+sections/03_methods.tex:124:Total & 107 & \\
+sections/03_methods.tex:192:of the relative values; over the full season it reaches the same county correlation as the 107-input model.
+sections/03_methods.tex:303:\textbf{Inputs and model.} The inputs are the date-independent window features of Section~\ref{sec:m_llp} computed
+sections/tab_core.tex:12:Field model (107 inputs) & 0.90 & 0.88 & 0.95 & 0.56 & 0.67 & 0.38 & 0.49 \\
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && ls -la main.pdf 2>/dev/null; ls sections | head -30; grep -rn "tab:features" sections/*.tex
+-rw-r--r--  1 whinz  staff  2115118 Dec  9 21:36 main.pdf
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+sections/03_methods.tex:103:(Table~\ref{tab:features}): the value on each of the 18 dates, as measured and relative to the neighbors (72), and 35
+sections/03_methods.tex:111:\label{tab:features}
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && (command -v pdftotext && pdftotext -f 4 -l 8 main.pdf - | grep -n -A30 "107 radar" | head -60) || /Users/whinz/SI/.venv/bin/python -c "
+import pypdf
+r=pypdf.PdfReader('main.pdf')
+for i,p in enumerate(r.pages):
+    t=p.extract_text() or ''
+    if '107 radar' in t:
+        j=t.find('107 radar'); print('page',i+1); print(t[max(0,j-200):j+1500])
+"
+/opt/homebrew/bin/pdftotext
+320:107 radar inputs
+321-400 trees
+322-
+323-Behind the neighbors
+324-in late June and
+325-mid-July: label yi
+326-
+327-Probability pi for
+328-every field of the
+329-held-out county
+330-
+331-County share:
+332-acre-weighted
+333-mean of pi
+334-
+335-Compare with
+336-FSA county share
+337-(evaluation only)
+338-
+339-NISAR GCOV
+340-18 dates
+341-HH and HV, 10 m
+342-
+343-train on the
+344-other 11 counties
+345-
+346-Sentinel-2 NDVI
+347-clear days
+348-(labels only)
+349-
+350-Figure 2: Workﬂow for the core area. Optical imagery (dashed) is used only to make training labels; the
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | grep -n -B3 -A40 "radar inputs of the field model" | head -80
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | grep -n -i "Family\|107\|tabular\|Field model" | head -40
+20:window. We then trained gradient-boosted decision trees on 107 radar-only features per ﬁeld:
+469:107 radar inputs
+603:Field model
+605:Inputs. Each ﬁeld is described by 107 numbers computed from its HH and HV backscatter alone
+614:Table 2: The 107 radar inputs of the ﬁeld model. σ is the ﬁeld-mean backscatter in dB on one date; ∆σ
+637:Family
+657:107
+726:county correlation as the 107-input model.
+1087:Field model in the 12 core counties
+1291:Field model (107 inputs)
+1292:Field model + history
+1704:Field model on optical labels
+2440:Field model,
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | sed -n '600,670p'
+3.5
+
+Field model
+
+Inputs. Each ﬁeld is described by 107 numbers computed from its HH and HV backscatter alone
+(Table 2): the value on each of the 18 dates, as measured and relative to the neighbors (72), and
+35 seasonal summaries. Months are April–May (“spring”), June, July, August and September.
+Model. We used gradient-boosted decision trees (XGBoost [25]) for binary classiﬁcation with
+the logistic loss: 400 trees of depth at most 5, learning rate 0.05, row and column subsampling of
+0.8, minimum child weight 5, L2 regularization 1, and the histogram tree method. A ﬁeld’s score
+starts at the logit of the training prevalence (for example 5.0% in the model that leaves out Dickey
+9
+
+Table 2: The 107 radar inputs of the ﬁeld model. σ is the ﬁeld-mean backscatter in dB on one date; ∆σ
+the same value minus the median of rotation ﬁelds in the same 10 km cell (Eq. 3).
+Inputs
+σtHV and σtHH on each of the 18 dates
+∆σtHV and ∆σtHH on each of the 18 dates
+HV
+HH
+HH
+HV
+
+Monthly means of σ , σ
+and σ − σ
+(5 periods)
+Monthly minima of σ HH (5 periods)
+Monthly means of ∆σ HV and ∆σ HH (5 periods)
+Peak σ HV from July 1 to September 15, and its rise above the minimum from
+April 1 to June 15
+Standard deviation over dates of σ HV and of σ HH ; mean within-ﬁeld SD of
+HV
+Total
+
+Count
+
+Family
+
+36
+36
+15
+5
+10
+2
+
+per date, measured
+per date, relative
+summary, measured
+summary, measured
+summary, relative
+summary, measured
+
+3
+
+summary, measured
+
+107
+
+County), each tree adds a small correction according to which leaf the ﬁeld falls into after up to
+ﬁve threshold questions about its inputs, and the sum is converted to a probability pi with the
+logistic function. Missing values, for example a date on which a ﬁeld was not imaged, are handled
+by XGBoost’s learned default branch. The classes were not re-weighted. An earlier version trained
+only on clear-cut cases with class weights reached a ﬁeld-level F1 of 0.90 but estimated 19% of acres
+unplanted where FSA reported 5%, because it pushed the in-between ﬁelds towards “unplanted”.
+Training on all labeled ﬁelds at their natural prevalence keeps the probabilities usable as expected
+shares.
+County estimate. A county’s estimated share is the acre-weighted mean probability over all
+its scored rotation ﬁelds, labeled or not:
+∑
+ai pi
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import json, re
+import xgboost as xgb
+B = xgb.Booster(); B.load_model('data/processed/xgb_radar_v3.json')
+names = B.feature_names
+print('n features', len(names))
+import collections
+fam = collections.Counter()
+for c in names:
+    if re.fullmatch(r'hv_\d{4}', c): fam['hv_date'] += 1
+    elif re.fullmatch(r'hh_\d{4}', c): fam['hh_date'] += 1
+    elif re.fullmatch(r'hvR_\d{4}', c): fam['hvR_date'] += 1
+    elif re.fullmatch(r'hhR_\d{4}', c): fam['hhR_date'] += 1
+    elif c.startswith(('hvR_','hhR_')): fam['rel_window'] += 1
+    elif c.startswith(('hv_','hh_','hhhv_','hh_min_')): fam['meas_summary'] += 1
+    else: fam['other:'+c] += 1
+print(fam)
+print(sorted(c[3:] for c in names if re.fullmatch(r'hv_\d{4}', c)))
+print('n_px present?', 'n_px' in names)
+EOF
+n features 107
+Counter({'meas_summary': 24, 'hv_date': 18, 'hh_date': 18, 'hvR_date': 18, 'hhR_date': 18, 'rel_window': 10, 'other:speckle_sd_mean': 1})
+['0312', '0324', '0405', '0417', '0429', '0511', '0523', '0604', '0616', '0628', '0710', '0722', '0815', '0827', '0908', '0920', '1002', '1014']
+n_px present? False
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "input" sections/*.tex | head -40
+sections/01_introduction.tex:84:two-part estimate that needs no ground data from the year being estimated. All inputs are free, public data.
+sections/02_data.tex:79:Optical imagery is used only to make training labels, never as a model input. We used Sentinel-2 Level-2A surface
+sections/02_data.tex:118:2015--2025 we used the final releases. These data come from farmer reports, not from satellites, so they are independent of every satellite input of our
+sections/02_data.tex:126:\caption{Data used. ``Input'' data feed the models; ``labels'' and ``reference'' data are used only to train or to evaluate them (except past years' FSA shares, which are also an input to the multi-year forecasts).}
+sections/03_methods.tex:13:  inputs are radar measurements only. Every accuracy figure for the core area comes from counties held out of training.}
+sections/03_methods.tex:109:\caption{The 107 radar inputs of the field model. $\sigma$ is the field-mean backscatter in dB on one date;
+sections/03_methods.tex:133:to which leaf the field falls into after up to five threshold questions about its inputs, and the sum is converted to a
+sections/03_methods.tex:149:\textbf{What the model uses.} For the model trained on all 12 counties, we report each input's share of the total gain,
+sections/03_methods.tex:150:which measures how much the splits on that input reduced the training loss.
+sections/03_methods.tex:158:speckle), the same values relative to the tile median, and five seasonal-window means (spring Apr 1--May 31 plus June, July, August and September): 92 inputs. For each held-out county,
+sections/03_methods.tex:191:can reproduce them, not when the labels themselves become available. These runs use a 97-input variant without the ten seasonal-window means (spring Apr 1--May 31 and June--September)
+sections/03_methods.tex:192:of the relative values; over the full season it reaches the same county correlation as the 107-input model.
+sections/03_methods.tex:200:With the same labels, the same leave-one-county-out test and the same model settings, we compared input sets on the
+sections/03_methods.tex:201:core area: L-band backscatter (the 97-input variant above); NISAR soil moisture on each date, as measured and relative
+sections/03_methods.tex:202:to the cell median (32 inputs); 12-day coherence for each pair, measured and relative (36 inputs); DSWx surface-water
+sections/03_methods.tex:204:(June 26 -- August 15) window (12 inputs); Sentinel-1 C-band VV and VH processed through the same feature code as NISAR's
+sections/03_methods.tex:216:from different orbits (frames on the same track share dates and orbit, but different tracks do not), so per-date inputs
+sections/03_methods.tex:217:cannot be shared across all 97 counties. For the expansion every input is computed over fixed seasonal windows: planting (May 15 -- June 10), late planting (June 11 -- July 5), July (July 6--28), August (July 29 -- August
+sections/03_methods.tex:223:data this gives 62 inputs. Field coordinates are not inputs. Frames without spring data simply have missing planting
+sections/03_methods.tex:264:sampled every second day), and early versions using only inputs whose windows ended by June 10, July 5 or July 28.
+sections/03_methods.tex:268:relative inputs (LLP with the optical labels, $\lambda=0.05$), until the flagged acres reach the expected acreage.
+sections/03_methods.tex:286:and the year are not inputs. Counties are scored if their previous year's base was at least 5,000 acres (193--195 per
+sections/03_methods.tex:303:\textbf{Inputs and model.} The inputs are the date-independent window features of Section~\ref{sec:m_llp} computed
+sections/03_methods.tex:304:from Sentinel-1, with VV in place of HH and VH in place of HV: 29 inputs, 17 measured and 12 relative to the 10~km
+sections/04_results.tex:52:  each input set, full season (Table~\ref{tab:products}). L: backscatter; SM: soil moisture; COH: coherence; W:
+sections/04_results.tex:78:fallow history to the radar inputs did not help (ROC-AUC 0.95), and history alone ranked fields at 0.59.
+sections/04_results.tex:94:\input{sections/tab_counties}
+sections/04_results.tex:95:\input{sections/tab_core}
+sections/04_results.tex:114:\textbf{What the model relies on.} In the model trained on all 12 counties, the single most important input was HV
+sections/04_results.tex:117:the total gain, although they are less than half of the inputs. Figure~\ref{fig:model} follows three real fields
+sections/04_results.tex:137:\input{sections/tab_timing}
+sections/04_results.tex:152:Table~\ref{tab:products} compares input sets on the same fields. NISAR soil moisture alone matched the county pattern at
+sections/04_results.tex:155:highest county agreement (0.97, Spearman 0.99), and combining all inputs (NISAR and OPERA surface water) the best PR-AUC (0.60; ROC-AUC 0.955, the same as backscatter with coherence; Table~\ref{tab:products}). Surface water mapped by OPERA did not help: alone it correlated negatively with FSA ($-0.28$) and ranked fields
+sections/04_results.tex:179:\input{sections/tab_products}
+sections/04_results.tex:221:\input{sections/tab_scale}
+sections/04_results.tex:234:(field ROC-AUC 0.45--0.61 across the 12 frames with labels). In the 97-county LLP model, its most important inputs by total gain were all
+sections/04_results.tex:238:product, which allots LLP's county acreage to fields in the order of a relative-input model, 35\% of the flagged fields
+sections/04_results.tex:249:inputs miss this.
+sections/04_results.tex:282:unplanted (Table~\ref{tab:s1_2019}, Figure~\ref{fig:s1}A): with the relative inputs, the field ROC-AUC was 0.95 and the
+sections/04_results.tex:287:\input{sections/tab_s1_2019}
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=20, offset=1][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -n "hv_db_sd\|hh_db_sd\|std" scripts/08_field_stats.py | head -30
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "hv_db_sd" scripts src --include=*.py | head; echo ---; grep -n "def field_stats\|std\|_sd" src/ppdetect/extract.py | head -30
+src/ppdetect/features.py:77:    feats["speckle_sd_mean"] = long.groupby("field_id").hv_db_sd.mean()
+src/ppdetect/extract.py:8:      field_id, n, hh_lin, hv_lin, hh_db, hv_db, hv_db_sd     (means over valid 10 m pixels)
+src/ppdetect/extract.py:148:                "hv_db_sd": np.sqrt(np.maximum(acc["hv_db2"] / n - (acc["hv_db"] / n) ** 2, 0))[keep],
+src/ppdetect/extract.py:197:                "hv_db_sd": np.sqrt(np.maximum(sums["hv_db2"] / n - (sums["hv_db"] / n) ** 2, 0))[keep],
+---
+8:      field_id, n, hh_lin, hv_lin, hh_db, hv_db, hv_db_sd     (means over valid 10 m pixels)
+148:                "hv_db_sd": np.sqrt(np.maximum(acc["hv_db2"] / n - (acc["hv_db"] / n) ** 2, 0))[keep],
+197:                "hv_db_sd": np.sqrt(np.maximum(sums["hv_db2"] / n - (sums["hv_db"] / n) ** 2, 0))[keep],
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import re, xgboost as xgb
+B = xgb.Booster(); B.load_model('data/processed/xgb_radar_v3.json')
+names = B.feature_names
+summ = [c for c in names if not re.fullmatch(r'(hv|hh|hvR|hhR)_\d{4}', c)]
+print(len(summ))
+for c in sorted(summ): print(c)
+EOF
+35
+hhR_aug
+hhR_jul
+hhR_june
+hhR_sep
+hhR_spring
+hh_db_aug
+hh_db_jul
+hh_db_june
+hh_db_sep
+hh_db_spring
+hh_min_aug
+hh_min_jul
+hh_min_june
+hh_min_sep
+hh_min_spring
+hh_temporal_sd
+hhhv_db_aug
+hhhv_db_jul
+hhhv_db_june
+hhhv_db_sep
+hhhv_db_spring
+hvR_aug
+hvR_jul
+hvR_june
+hvR_sep
+hvR_spring
+hv_db_aug
+hv_db_jul
+hv_db_june
+hv_db_sep
+hv_db_spring
+hv_growth
+hv_peak_jul_sep
+hv_temporal_sd
+speckle_sd_mean
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+I found no errors in my scope (03_methods.tex lines 100–128, including Table~\ref{tab:features}). The counts and the descriptions match the code and the trained model.
+
+NOTES (non-errors)
+1. 03_methods.tex:102 — "computed from its HH and HV backscatter alone". The 36 relative per-date features are computed against the median of neighboring rotation fields (Eq. 3), not only the field's own backscatter. The same sentence immediately says "relative to the neighbors", and the intended contrast is radar-only vs optical, so this is a wording imprecision, not a false claim.
+2. 03_methods.tex:104 — "Months are April--May (``spring''), June, July, August and September." This describes the five summary windows (correct), but the per-date inputs also include the March 12/24 and October 2/14 acquisitions; "Months" could be read as covering all inputs. Minor ambiguity.
+3. 03_methods.tex:110 (caption) — "$\Delta\sigma$ the same value minus the median..." is elliptical (missing "is"). Grammar note only.
+4. 03_methods.tex:103 — "the value on each of the 18 dates ... and 35 seasonal summaries" mixes a singular item with a plural one; "the values" would read better. Style only.
+
+What I checked (evidence)
+- Feature count 107: loaded the final booster from data/processed/xgb_radar_v3.json with xgboost; it has exactly 107 feature names: 18 hv_ dates, 18 hh_ dates, 18 hvR_ dates, 18 hhR_ dates (72), plus 35 summaries: 15 window means (hv_db, hh_db, hhhv_db × 5), 5 hh_min, 10 hvR/hhR window means, hv_peak_jul_sep and hv_growth, hv/hh_temporal_sd and speckle_sd_mean. This exactly matches the table rows 36/36/15/5/10/2/3 and the total 107; n_px is not an input.
+- The code agrees: src/ppdetect/features.py:54-79 (five windows Apr 1–May 31, June, July, August, September; hh min; peak Jul 1–Sep 15; base min Apr 1–Jun 15; growth = peak − base; temporal SDs; mean hv_db_sd; 18-date wide HV/HH) and scripts/54_model_assets.py:49-68 (10 relative window means plus 36 relative per-date features; n_px dropped).
+- 18 dates: data/interim/fieldstats has 18 files, 20260312–20261014; the booster has the same 18 date suffixes. Consistent with 02_data.tex:51 and :11.
+- Table arithmetic sums to 107; the PDF table (main.pdf, Table 2) renders the same caption, rows and counts as the source.
+- Cross-paper consistency: abstract (00_abstract.tex:10, "107 radar-only features"), tab_core.tex:12 ("Field model (107 inputs)"), and 03_methods.tex:191-192 ("97-input variant without the ten seasonal-window means", i.e. 107 − 10 = 97) all agree.
+- Eq. 3 referenced by the caption matches the relative definition in the code (cell median of rotation fields, 10 km cells, cell_m=10000).
+
+What I could not check
+- Visual overflow/layout of the table in the PDF (only text extraction was possible), and I did not re-run the full feature extraction from fields.gpkg/Sentinel-2 (read-only session, and the saved booster's feature names already give direct evidence).
+
+===END===

@@ -1,0 +1,53 @@
+S01: the title in main.tex and the whole abstract (sections/00_abstract.tex)
+S02: sections/01_introduction.tex lines 1-30 (Introduction; Prevented planting; How prevented planting is counted today), including any table, figure or caption defined there
+S03: sections/01_introduction.tex lines 31-60 (Why radar; Related work), including any table, figure or caption defined there
+S04: sections/01_introduction.tex lines 61-84 (Questions and contributions), including any table, figure or caption defined there
+S05: sections/02_data.tex lines 1-35 (Study areas and data; Study areas (part)), including any table, figure or caption defined there
+S06: sections/02_data.tex lines 36-76 (Study areas (part); NISAR L-band backscatter; Other NISAR products; Sentinel-1 C-band backscatter), including any table, figure or caption defined there
+S07: sections/02_data.tex lines 77-107 (Sentinel-2 optical imagery; Surface water, soil moisture, rainfall, greenness and snow; Field boundaries and crop history), including any table, figure or caption defined there
+S08: sections/02_data.tex lines 108-145 (FSA crop acreage data (part); FSA crop acreage data (part)), including any table, figure or caption defined there
+S09: sections/03_methods.tex lines 1-28 (Methods; Field selection), including any table, figure or caption defined there
+S10: sections/03_methods.tex lines 29-51 (Radar processing), including any table, figure or caption defined there
+S11: sections/03_methods.tex lines 52-66 (Comparing each field with its neighbors), including any table, figure or caption defined there
+S12: sections/03_methods.tex lines 67-99 (Reference labels from optical imagery), including any table, figure or caption defined there
+S13: sections/03_methods.tex lines 100-128 (Field model (part)), including any table, figure or caption defined there
+S14: sections/03_methods.tex lines 129-151 (Field model (part)), including any table, figure or caption defined there
+S15: sections/03_methods.tex lines 152-164 (Pixel model), including any table, figure or caption defined there
+S16: sections/03_methods.tex lines 165-197 (Evaluation), including any table, figure or caption defined there
+S17: sections/03_methods.tex lines 198-212 (Other NISAR products, surface water and C-band), including any table, figure or caption defined there
+S18: sections/03_methods.tex lines 213-244 (Scaling to 97 counties: learning from label proportions (part)), including any table, figure or caption defined there
+S19: sections/03_methods.tex lines 245-269 (Scaling to 97 counties: learning from label proportions (part)), including any table, figure or caption defined there
+S20: sections/03_methods.tex lines 270-293 (Forecasting from past years), including any table, figure or caption defined there
+S21: sections/03_methods.tex lines 294-318 (Other years with Sentinel-1), including any table, figure or caption defined there
+S22: sections/03_methods.tex lines 319-337 (An estimate with no labels from the estimated year; Software), including any table, figure or caption defined there
+S23: sections/04_results.tex lines 1-29 (Results; Labels: absolute greenness fails, relative greenness works), including any table, figure or caption defined there
+S24: sections/04_results.tex lines 30-56 (What the radar sees), including any table, figure or caption defined there
+S25: sections/04_results.tex lines 57-82 (Field model in the 12 core counties (part)), including any table, figure or caption defined there
+S26: sections/04_results.tex lines 83-113 (Field model in the 12 core counties (part)), including any table, figure or caption defined there
+S27: sections/04_results.tex lines 114-134 (Field model in the 12 core counties (part)), including any table, figure or caption defined there
+S28: sections/04_results.tex lines 135-149 (How early), including any table, figure or caption defined there
+S29: sections/04_results.tex lines 150-189 (Other NISAR products, surface water and C-band (part); Other NISAR products, surface water and C-band (part)), including any table, figure or caption defined there
+S30: sections/04_results.tex lines 190-222 (Scaling to 97 counties (part)), including any table, figure or caption defined there
+S31: sections/04_results.tex lines 223-250 (Scaling to 97 counties (part)), including any table, figure or caption defined there
+S32: sections/04_results.tex lines 251-274 (Forecasting from past years), including any table, figure or caption defined there
+S33: sections/04_results.tex lines 275-303 (Other years with Sentinel-1 (part)), including any table, figure or caption defined there
+S34: sections/04_results.tex lines 304-323 (Other years with Sentinel-1 (part)), including any table, figure or caption defined there
+S35: sections/04_results.tex lines 324-347 (No ground data from the estimated year), including any table, figure or caption defined there
+S36: sections/05_discussion.tex lines 1-23 (Discussion; What L-band radar sees), including any table, figure or caption defined there
+S37: sections/05_discussion.tex lines 24-39 (Labels are the bottleneck), including any table, figure or caption defined there
+S38: sections/05_discussion.tex lines 40-72 (Toward an operational estimate), including any table, figure or caption defined there
+S39: sections/05_discussion.tex lines 73-83 (Comparison with previous work), including any table, figure or caption defined there
+S40: sections/05_discussion.tex lines 84-116 (Limitations), including any table, figure or caption defined there
+S41: sections/05_discussion.tex lines 117-146 (Responsible use; Next steps; Conclusions), including any table, figure or caption defined there
+S42: sections/06_backmatter.tex and sections/07_appendix.tex (data availability, AI use, acknowledgements, appendix tables, glossary definitions)
+S43: entries 1-11 of refs.bib, counted in file order: every field (authors and their order, title, venue, year, volume, pages, DOI/URL, which must resolve) and whether each source supports every sentence that cites it
+S44: entries 12-22 of refs.bib, counted in file order: every field (authors and their order, title, venue, year, volume, pages, DOI/URL, which must resolve) and whether each source supports every sentence that cites it
+S45: entries 23-31 of refs.bib, counted in file order: every field (authors and their order, title, venue, year, volume, pages, DOI/URL, which must resolve) and whether each source supports every sentence that cites it
+S46: these generated tables: sections/tab_acq.tex, sections/tab_core.tex, sections/tab_counties.tex, sections/tab_frames.tex, sections/tab_nolabel.tex: each cell against outputs/tables via make_tables.py, rounding, totals, captions, column headings, and the text that cites them
+S47: these generated tables: sections/tab_products.tex, sections/tab_s1_2019.tex, sections/tab_s1_cross.tex, sections/tab_scale.tex, sections/tab_timing.tex: each cell against outputs/tables via make_tables.py, rounding, totals, captions, column headings, and the text that cites them
+S48: every table written inline in sections/0*.tex (not the tab_*.tex files): each cell against outputs/tables or code, rounding, captions
+S49: Figures 1-4 as numbered in main.pdf (render the pages with pdftoppm): plotted data against outputs/tables, axis labels, legends, clipping, overlaps, legibility, and agreement with the caption and the text
+S50: Figures 5-8 as numbered in main.pdf (render the pages with pdftoppm): plotted data against outputs/tables, axis labels, legends, clipping, overlaps, legibility, and agreement with the caption and the text
+S51: Figures 9-12 as numbered in main.pdf (render the pages with pdftoppm): plotted data against outputs/tables, axis labels, legends, clipping, overlaps, legibility, and agreement with the caption and the text
+S52: cross-section consistency of the abstract and introduction: every number or claim there must match the results, tables and figures, and must not claim more than they show
+S53: cross-section consistency of the discussion, limitations and conclusions: every number or claim there must match the results, tables and figures, and must not claim more than they show

@@ -1,0 +1,150 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What L-band radar sees}
+
+NISAR's L-band backscatter carried two signals of prevented planting at different times. In the planting window, the
+fields labeled unplanted were brighter than their neighbors (May 23), wetter according to NISAR's soil moisture
+(May 23 and June 4), and more coherent between April 29 and May 11, when the surrounding fields were being tilled and
+planted. These three measurements come from different processing of the same radar and describe the cause of
+prevented planting, a field too wet to work, and the missing field operation. From late June on, the same fields were
+darker in HV because no crop canopy developed. The model leaned on both periods: relative HV on July 22 and on May 23
+were its two most important inputs. That the cause is visible weeks before the outcome is what lets the county
+pattern appear in the radar by late June (0.86).
+
+The comparison with C-band supports this interpretation. Sentinel-1 VH tracked green leaf area so closely that, in early
+July, it nearly reproduced the optical labels, and in August and September it was higher on unplanted fields, where weeds
+and cover crops grew, than on the senescing crop. Against FSA, the reference that does not depend on the labels,
+L-band was ahead at every horizon. With 12 counties this is consistent with, but not proof of, the expected advantage of
+the longer wavelength for seeing soil wetness and crop structure \cite{steeledunne2017}. A side result is that C-band VH
+in early July could provide cloud-free training labels where optical images are missing.
+
+The separation in HV already visible in late March and early April (ROC-AUC 0.78--0.80) suggests that the future
+prevented fields were wetter than their neighbors before planting began. Early spring backscatter is also affected by
+frozen ground and snowmelt, and the county mean of NISAR soil moisture changed sign between April dates, so we do not
+claim a pre-season prediction.
+
+\subsection{Labels are the bottleneck}
+
+Every model in this study was limited more by its labels than by its radar inputs. Absolute greenness pointed the
+wrong way. Relative greenness worked in the wet James River valley (0.90) but failed across 97 counties (0.28 for the
+labels themselves) because, outside that region, being late is often not the same as being unplanted, and soybeans lag
+corn. The radar reproduced whatever it was taught: it matched the failing labels at field level (ROC-AUC 0.93) while
+missing FSA's pattern.
+
+Two replacements worked in different ways. Learning from county proportions uses the most trustworthy information
+available, the reported totals, and scales to many frames without any field labels. Its cost is that it learns a
+county estimator: across many counties the cheapest way to match totals is the absolute wetness of the landscape, and
+its field scores did not rank fields. Using the CDL of a past year as field labels, tested with Sentinel-1, kept the
+field ranking (ROC-AUC 0.91--0.98 in another year) but needed the overall rate to be re-estimated, and it needed every
+planted crop, including small grains harvested in July, to be represented as planted. When the CDL for 2026 is released,
+the same approach can be applied to NISAR: train on the 2026 CDL and test on 2027.
+
+\subsection{Toward an operational estimate}
+
+Table~\ref{tab:when} sorts the estimates by what they need and when they could be made. Together they suggest a
+product with two parts. The \emph{level} (how much land in a region went unplanted) is best taken from a source built
+for it: in a normal year the soil-moisture and rainfall forecast, which tracked yearly totals at 0.88 by early July; in
+an extreme year a radar model with its rate re-estimated, which was closer in 2019; ideally both, since they fail in
+opposite situations. The \emph{pattern} (which counties, and within them which fields to review first) is where radar
+was strongest: 0.81 within region-years with a model trained in another year, and 0.90 in the core area with
+same-season labels.
+
+Timing is not only a modeling question. In 2026 the spring passes of the core frame were produced only on August 10,
+so the early estimates in Table~\ref{tab:timing} describe when the signal exists, not when it could have been computed.
+From late June on, NISAR's provisional products arrived within days of each pass; an operational system needs that
+latency for the whole season.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{What each estimate needs, when it could be made in a season, and where it was tested.}
+\label{tab:when}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Estimate & Needs & Earliest (if data arrive within days) & Tested on \\
+\midrule
+Field model, same-season labels & NISAR, Sentinel-2 to mid-July & about July 20 & 12 counties, 2026 \\
+LLP (county totals) & NISAR; other counties' FSA totals of the same year & FSA's first release (August 12 in 2026) & 97 counties, 2026 \\
+Forecast & SMAP, IMERG, past FSA data & June 10 to July 31 & 193--195 counties per year, 2019--2026 \\
+Radar trained in a past year, EM level & Radar of the season; a past year's CDL & in season & 3 Sentinel-1 regions, 2019, 2020, 2026 \\
+FSA county data & Farmer reports & August 12 in 2026 & --- \\
+CDL fallow/idle & Satellite imagery, farmer reports & early the next year & 3 regions, 2019 and 2020 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Comparison with previous work}
+
+Lawal et al.\ \cite{lawal2021} also compared county estimates of 2019 prevented planting with FSA, using Sentinel-1
+and Landsat to map flooding and the CDL to find fallow fields. Their method depends on the CDL of the same year and is
+therefore retrospective; it also shows that the CDL's fallow class is a strong indicator in a flood year, which our
+Sentinel-1 tests confirm (county correlation with FSA 0.985--0.994 in 2019). Our study differs in using L-band radar,
+in estimating without the same year's CDL, in comparing L- and C-band on the same fields, and in testing transfer across
+years and regions. Murugesan and Mathieu \cite{murugesan2025} detected prevented rice sowing with Sentinel-1 in India;
+their setting, sowing prevented or failed after floods, differs from the waterlogged but mostly not flooded fields of
+the Dakotas, where visible standing water explained little (Section~\ref{sec:r_products}).
+
+\subsection{Limitations}\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{One NISAR season, provisional data.} All NISAR results are from 2026 and from the provisional collection;
+        validated NISAR data begin with acquisitions from October 21, 2026 \cite{nisarfacts}. Transfer across years has
+        been tested only with Sentinel-1 C-band.
+  \item \textbf{Field-level validation in one region.} The field model and its labels were validated in the 12 core
+        counties only, against optical labels rather than field-level truth, which is confidential. The labels can mark
+        late or failed crops, and they miss unplanted parts of green fields. The label threshold was chosen with the FSA
+        data in view; results hold for thresholds from $-0.20$ to $-0.35$ (0.76--0.91) but weaken at $-0.15$
+        (0.53--0.77).
+  \item \textbf{Few counties.} County correlations over 12 counties have wide intervals (0.69--0.98 for the headline
+        result), and differences between input sets of a few hundredths are not significant. Correlations over 5--10
+        counties are fragile: the forecast's correlation for one 10-county region-year moved from 0.61 to 0.31 after a
+        re-run with a different row order, whereas over about 195 counties five seeds agree within 0.04 per year.
+  \item \textbf{Reference data.} FSA's 2026 numbers are the November 5 data; FSA updates them monthly and in past years
+        finalized them in January. The CDL's fallow class undercounts FSA's prevented acreage by 1 to 9 points, depending
+        on region and year, so it is a reference for the pattern rather than for the count, and it is not fully
+        independent of FSA because it is partly trained on farmers' reports.
+  \item \textbf{Acre totals use FSA's base.} Estimated acres are estimated shares times FSA's corn and soybean base from
+        the same report, so they test the shares, not an independent count.
+  \item \textbf{Scale and timing.} LLP uses other counties' same-year FSA totals and is not an early warning; holding
+        out whole frames lowers it from 0.77 to 0.48. In 2026 the spring NISAR passes were produced only in August.
+  \item \textbf{Extreme years.} Without same-year data, the level in extreme years is not solved: the forecast was too
+        low locally in 2019 and EM too low in small years. The comparison in Section~\ref{sec:r_nolabel} covers nine
+        region-years. For 2019 the radar model was trained on 2020, a later year.
+  \item \textbf{Choices after seeing results.} Besides the label threshold, two choices in the no-label comparison
+        (counting all crops as planted, and the rule for which region-years have a pattern) were made after comparing
+        with FSA. Scores may therefore be slightly optimistic.
+  \item \textbf{Partial fields and potholes.} Whole-field inputs undercount partial prevented planting, and in
+        pothole country a small pond can block much more of a field than its own area (Marshall County).
+\end{itemize}
+
+\subsection{Responsible use}
+
+A model like this one should be used to prioritize review, never to accuse. Of the fields scored above 0.5 in the
+core area, one in three did not carry the label (precision 0.67), and the labels themselves are a proxy. A field flag
+can therefore only mean that a person should look at the field; it should never be the reason a claim is denied. The
+model can also miss: in Marshall County it estimated a fraction of the reported share, so a low estimate is not
+evidence that a county had no losses. The field outlines used are public and contain no names or owners, but a field
+result can still point to a farm. We therefore suggest that only county-level results be published, and field lists be
+shared only with people who already handle claims. No personal data were collected and no fieldwork was done.
+
+\subsection{Next steps}
+
+(1) Rerun every 2026 result on FSA's December and final data. (2) Score the 2026 fields against the 2026 CDL when it
+is released early in 2027, which gives the first field-level check of the NISAR model that does not come from optical
+labels of the same season. (3) Train on 2026 and test on the 2027 NISAR season, without new labels. (4) Add inputs
+for partial fields, such as cropland near spring water. (5) Ask the people who would use the estimates, crop-insurance
+agents and FSA county offices, what they would need in order to trust them.
+
+\section{Conclusions}\label{sec:conclusions}
+
+In its first growing season, NISAR's L-band radar saw prevented planting twice: as soil too wet to work in May and as a
+missing crop canopy from late June on. A model that sees only the radar, trained with labels from optical imagery of
+the same season, reproduced the county pattern of prevented planting reported to FSA in 12 counties it had not seen
+(correlation 0.90; 0.86 with radar through June 29), and ranked fields well against the labels (ROC-AUC 0.95). NISAR's
+soil moisture and coherence carried similar county information, and C-band radar did less well against FSA at every
+horizon tested. The label rule did not transfer to 97 counties; learning from county totals did, though it learns a
+county estimator that ties the previous year's totals and adds information to them. Tests with Sentinel-1 in other
+years show that field rankings transfer across years while the overall rate must be re-estimated, which is hardest in
+extreme years. The results support a two-part estimate, a level from a forecast or re-estimated radar model and a
+pattern from radar, and they point to the labels, not the radar, as the main obstacle to an earlier and wider
+estimate.

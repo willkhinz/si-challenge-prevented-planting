@@ -1,0 +1,1375 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "sentinel|s2_|S2|SCL|ndvi|NDVI" [90min /Users/whinz/SI/src/ppdetect · 77 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect /Users/whinz/SI/scripts 2>/dev/null | head -100
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/sentinel2.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/06_s2_ndvi.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "ndvi|s2_|sentinel2|sentinel-2" [90min /Users/whinz/SI/scripts · 72 matches[0m
+[0m✱ [0mGrep "54 days|96%|99%|cloud|clear" [90min /Users/whinz/SI/outputs/tables · 0 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "54 days|clearest|99%|96%|54 S2|S2 days" [90min /Users/whinz/SI/docs · 3 matches[0m
+[0m$ [0mls /Users/whinz/SI/data/interim/s2img 2>/dev/null | head -80; ls /Users/whinz/SI/data/interim/s2img 2>/dev/null | wc -l
+20260516.npz
+20260524.npz
+20260526.npz
+20260527.npz
+20260528.npz
+20260601.npz
+20260606.npz
+20260608.npz
+20260610.npz
+20260616.npz
+20260620.npz
+20260623.npz
+20260625.npz
+20260628.npz
+20260630.npz
+20260701.npz
+20260705.npz
+20260710.npz
+20260711.npz
+20260713.npz
+20260715.npz
+20260716.npz
+20260718.npz
+20260720.npz
+20260723.npz
+20260725.npz
+20260726.npz
+20260728.npz
+20260731.npz
+20260802.npz
+20260804.npz
+20260805.npz
+20260806.npz
+20260807.npz
+20260809.npz
+20260810.npz
+20260812.npz
+20260814.npz
+20260817.npz
+20260819.npz
+20260820.npz
+20260822.npz
+20260824.npz
+20260825.npz
+20260826.npz
+20260827.npz
+20260903.npz
+20260904.npz
+20260908.npz
+20260909.npz
+20260913.npz
+20260915.npz
+20260924.npz
+20260929.npz
+      54
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,80p /Users/whinz/SI/scripts/09_train_validate.py
+"""Step 9: reference labels, baseline, radar classifier, and county-level validation against FSA.
+
+Validation has two independent layers:
+ 1. Field level: Sentinel-2 reference labels (confident cases only), leave-one-county-out.
+ 2. County level: sum of predicted unplanted acres per county vs FSA prevented-planted acres
+    (farmer-reported, not satellite-derived). Every county estimate comes from a model that
+    never saw that county.
+
+Also asks "how early could we know?" by refitting with only the radar dates up to each cutoff.
+"""
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+from ppdetect.features import (add_neighbor_relative, load_radar_long, load_s2_long, radar_features,
+                               relative_features, s2_reference_labels)
+from ppdetect.fsa import load_county_crop
+from ppdetect.models import baseline_rule, leave_one_county_out, metrics, xgb_model
+
+PROC = ROOT / "data" / "processed"
+TAB = ROOT / "outputs" / "tables"
+TAB.mkdir(parents=True, exist_ok=True)
+
+fields_g = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+centroids = pd.DataFrame({"x": fields_g.geometry.centroid.x, "y": fields_g.geometry.centroid.y})
+fields = pd.DataFrame(fields_g.drop(columns="geometry"))
+radar = add_neighbor_relative(load_radar_long(), centroids)
+dates = sorted(radar.date.unique())
+print("radar dates:", [f"{pd.Timestamp(d):%m-%d}" for d in dates])
+
+s2 = load_s2_long()
+lab = s2_reference_labels(s2)
+print("label counts:\n", lab.label.value_counts(dropna=False))
+
+# --- features
+F_all = radar_features(radar).join(relative_features(radar))
+HIST = ["n_fallow_years", "fallow_2019", "fallow_2020"]
+F_all = F_all.join(fields[["fips", "NAME", "acres"] + HIST])
+F_all = F_all[F_all.n_px >= 20]  # need >= 20 clean 20 m pixels (~2 acres) for stable stats
+radar_cols = [c for c in F_all.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "n_px", "hvrel_"))]
+radar_cols = [c for c in radar_cols if c != "n_px"]
+
+df = F_all.join(lab[["label", "ndvi_max_julaug"]])
+L = df[df.label.notna()].copy()
+L["y"] = (L.label == "unplanted").astype(int)
+print(f"labeled fields: {len(L):,} ({L.y.sum():,} unplanted) of {len(df):,}")
+
+results = {}
+
+# --- baseline rule (no learning): HV growth below 3 dB => unplanted
+b_score = baseline_rule(L)
+results["baseline_hv_growth"] = metrics(L.y, (b_score > 0).astype(float), 0.5) | {
+    "roc_auc": float(__import__("sklearn.metrics", fromlist=["roc_auc_score"]).roc_auc_score(L.y, b_score))}
+
+# --- radar-only XGBoost, leave-one-county-out
+oof = leave_one_county_out(L[radar_cols], L.y, L.fips)
+results["xgb_radar_loco"] = metrics(L.y, oof)
+# --- radar + field history prior (ablation)
+oof_h = leave_one_county_out(L[radar_cols + HIST], L.y, L.fips)
+results["xgb_radar_history_loco"] = metrics(L.y, oof_h)
+# --- history only (does the past alone predict 2026?)
+oof_ho = leave_one_county_out(L[HIST], L.y, L.fips)
+results["xgb_history_only_loco"] = metrics(L.y, oof_ho)
+
+per_county = []
+for g, sub in L.assign(p=oof).groupby("NAME"):
+    m = metrics(sub.y, sub.p)
+    per_county.append({"county": g, **m})
+pd.DataFrame(per_county).to_csv(TAB / "field_metrics_by_county.csv", index=False)
+
+# --- county-level estimates: train on all other counties' labels, predict every field in the county
+fsa = load_county_crop(2026)
+[0m✱ [0mGrep "FEAT|features|feat_cols|ndvi" [90min /Users/whinz/SI/scripts/50_nisar_model.py · 0 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,120p /Users/whinz/SI/scripts/05_fields.py
+"""Step 5: cut USDA Crop Sequence Boundaries (CSB 2018-2025) to the study counties.
+
+Each CSB polygon is a field-like unit with its Cropland Data Layer crop code for each year
+2018-2025. We keep fields that were actively cropped (not grass/hay/fallow) in most years, so
+"unplanted in 2026" means something unusual happened.
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pyogrio
+
+ZIP = ROOT / "data/raw/csb/NationalCSB_2018-2025_rev23.zip"
+SRC = f"/vsizip/{ZIP}/CSB1825.gdb"
+PROC = ROOT / "data/processed"
+
+print(pyogrio.list_layers(SRC))
+layer = pyogrio.list_layers(SRC)[0][0]
+info = pyogrio.read_info(SRC, layer=layer)
+print("crs", info["crs"], "\nfields", list(info["fields"]), "\nn", info["features"])
+
+counties = gpd.read_file(PROC / "study_counties.gpkg")
+cty_native = counties.to_crs(info["crs"])
+bbox = tuple(cty_native.total_bounds)
+df = pyogrio.read_dataframe(SRC, layer=layer, bbox=bbox)
+print("read", len(df), "polygons in bbox")
+df = df.to_crs(32614)
+df = df[df.geometry.centroid.within(counties.union_all())].copy()
+print("inside counties:", len(df))
+df.to_file(PROC / "csb_study_raw.gpkg", driver="GPKG")
+[0m$ [0msed -n 1,120p /Users/whinz/SI/scripts/31_smap.py; echo ----; sed -n 1,80p /Users/whinz/SI/scripts/37_imerg_counties.py; echo ----; sed -n 1,60p /Users/whinz/SI/scripts/40_snodas_counties.py
+"""Step 31: NASA SMAP L4 soil moisture (9 km, model + satellite assimilation) at every field, Apr 1 - Jul 31 2026.
+
+Why: 12 of 13 NISAR frames have no data before ~Jun 20, so most counties have no planting-window wetness
+information. SMAP covers every day everywhere. Variables (one 3-hourly snapshot per sampled day, 16:30 UTC):
+  sm_rootzone       root-zone (0-100 cm) volumetric soil moisture
+  sm_rootzone_pctl  root-zone wetness as a percentile of that location's own climatology (wetter than normal?)
+  sm_surface        top 5 cm
+Output: data/processed/smap_fields.parquet (index '<region>_<field_id>', columns '<var>_<yyyymmdd>')
+"""
+import pathlib
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import requests
+
+from ppdetect.region import Region
+
+REGIONS = ["033A025", "105A025", "105A026", "171D066", "070D066", "105A024", "134A024", "171D064", "070D067",
+           "099D064", "027D064", "134A025", "134A026"]
+VARS = ["sm_rootzone", "sm_rootzone_pctl", "sm_surface"]
+BOX = (-101.0, 42.5, -94.0, 49.5)  # lon0, lat0, lon1, lat1
+
+# field centroids (lat/lon) for every corn/soy rotation field in every region
+pts = []
+for tag in REGIONS:
+    r = Region(tag)
+    f = r.fields(columns=["field_id", "crop2024", "crop2025"])
+    f = f[f.crop2025.isin([1, 5]) & f.crop2024.isin([1, 5])]
+    c = f.geometry.centroid.to_crs(4326)
+    pts.append(pd.DataFrame({"key": tag + "_" + f.field_id.astype(str), "lat": c.y.values, "lon": c.x.values}))
+P = pd.concat(pts).set_index("key")
+print("fields:", len(P), flush=True)
+
+e = []
+for a, b in (("2026-04-01", "2026-05-31"), ("2026-06-01", "2026-07-31")):
+    e += requests.get("https://cmr.earthdata.nasa.gov/search/granules.json",
+                      params={"short_name": "SPL4SMGP", "temporal": f"{a}T00:00:00Z,{b}T23:59:59Z", "page_size": 2000,
+                              "bounding_box": ",".join(map(str, BOX))}, timeout=120).json()["feed"]["entry"]
+urls = {}
+for x in e:
+    if "T163000" in x["title"]:
+        d = x["title"].split("_gph_")[1][:8]
+        urls[d] = [l["href"] for l in x["links"] if l["href"].startswith("https") and l["href"].endswith(".h5")][0]
+days = sorted(urls)[::2]
+print(len(urls), "days available; sampling", len(days), flush=True)
+
+from ppdetect.nisar_read import open_remote
+
+h = open_remote(urls[days[0]])
+lat = h["cell_lat"][:, 0]
+lon = h["cell_lon"][0, :]
+r0, r1 = np.searchsorted(-lat, [-BOX[3], -BOX[1]])
+c0, c1 = np.searchsorted(lon, [BOX[0], BOX[2]])
+# nearest 9 km cell for each field (EASE-2 rows/cols are 1-D in lat/lon)
+ri = np.abs(lat[r0:r1][None, :] - P.lat.values[:, None]).argmin(1)
+ci = np.abs(lon[c0:c1][None, :] - P.lon.values[:, None]).argmin(1)
+print("distinct SMAP cells:", len(set(zip(ri, ci))), flush=True)
+
+
+def one(d):
+    for attempt in range(4):
+        try:
+            hh = open_remote(urls[d])
+            out = {}
+            for v in VARS:
+                w = hh[f"Geophysical_Data/{v}"][r0:r1, c0:c1].astype(np.float32)
+                w[w < 0] = np.nan
+                out[f"{v}_{d}"] = w[ri, ci]
+            return out
+        except Exception as err:
+            print(d, "retry", repr(err)[:120], flush=True)
+            time.sleep(15 * (attempt + 1))
+    return {}
+
+
+cols = {}
+with ThreadPoolExecutor(3) as ex:
+    for i, res in enumerate(ex.map(one, days)):
+        cols.update(res)
+        if i % 10 == 0:
+            print("done", i + 1, "/", len(days), flush=True)
+S = pd.DataFrame(cols, index=P.index)
+S.to_parquet(ROOT / "data/processed/smap_fields.parquet")
+print("saved", S.shape, flush=True)
+----
+"""Step 37: NASA GPM IMERG satellite rainfall per county, 2015-2026, for the multi-year forecast (step 34).
+
+Why: prevented planting is mostly a wet-spring story (rain that keeps machinery out of fields) and, in the
+Dakotas, a wet previous fall that leaves soils saturated going into winter. SMAP soil moisture sees the
+soil's state; rainfall adds how much water fell and when (heavy-rain days).
+
+Product: IMERG Late Run daily (GPM_3IMERGDL v07, 0.1 deg, mm/day). The Late Run is out ~14 hours after each
+day, so a forecaster could really have had it - the Final Run lags ~3.5 months. We use OPeNDAP to download
+only our 3-state box (148 x 71 cells, ~40 KB/day).
+
+Windows (rain total, mm): fall (prev Sep 1 - Nov 30), mar, apr, may1 (May 1-20), may2 (May 21 - Jun 10),
+jun (Jun 11 - Jul 5), jul (Jul 6 - 31); plus heavy-rain days (>= 25 mm) Apr 1 - Jun 10 ("heavy_spring").
+County value = mean over 0.1 deg cells touching the county.
+Output: data/processed/imerg_county.parquet (fips x year), data/interim/imerg/<year>.npz (daily cubes)
+"""
+import datetime as dt
+import pathlib
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import h5py
+import numpy as np
+import pandas as pd
+import requests
+from affine import Affine
+from rasterio.features import rasterize
+
+from ppdetect.diskguard import require_free
+
+TOKEN = (pathlib.Path.home() / ".earthdata_token").read_text().strip()
+LON0, LON1, LAT0, LAT1 = 759, 906, 1324, 1394  # 0.1 deg indices: lon -104.05..-89.35, lat 42.45..49.45
+IDIR = ROOT / "data/interim/imerg"
+IDIR.mkdir(parents=True, exist_ok=True)
+YEARS = list(range(2015, 2027))
+WIN = {"fall": ("p0901", "p1130"), "mar": ("0301", "0331"), "apr": ("0401", "0430"), "may1": ("0501", "0520"),
+       "may2": ("0521", "0610"), "jun": ("0611", "0705"), "jul": ("0706", "0731")}
+
+
+def days_for(year):
+    d = [dt.date(year - 1, 9, 1) + dt.timedelta(i) for i in range(91)]  # prev Sep 1 - Nov 30
+    d += [dt.date(year, 3, 1) + dt.timedelta(i) for i in range(153)]  # Mar 1 - Jul 31
+    return d
+
+
+def opendap_urls(year):
+    u = {}
+    for a, b in ((f"{year - 1}-09-01", f"{year - 1}-11-30"), (f"{year}-03-01", f"{year}-07-31")):
+        e = requests.get("https://cmr.earthdata.nasa.gov/search/granules.json",
+                         params={"short_name": "GPM_3IMERGDL", "version": "07", "temporal": f"{a}T00:00:00Z,{b}T23:59:59Z",
+                                 "page_size": 200}, timeout=120).json()["feed"]["entry"]
+        for x in e:
+            d = dt.datetime.strptime(x["title"].split("3IMERG.")[1][:8], "%Y%m%d").date()
+            u[d] = [l["href"] for l in x["links"] if "opendap" in l["href"]][0]
+    return u
+
+
+def fetch(url):
+    ce = f"/precipitation[0][{LON0}:{LON1}][{LAT0}:{LAT1}]".replace("[", "%5B").replace("]", "%5D")
+    for attempt in range(5):
+        try:
+            r = requests.get(url + ".dap.nc4?dap4.ce=" + ce, headers={"Authorization": f"Bearer {TOKEN}"}, timeout=(30, 120))
+            r.raise_for_status()
+            import io
+
+            with h5py.File(io.BytesIO(r.content), "r") as h:
+                a = h["precipitation"][0].astype(np.float32)  # (lon, lat), mm/day
+                a[a < 0] = np.nan  # fill value is -9999.9 (none found in our box 2015-2026, checked in the Dec 3 audit)
+                return a
+        except Exception as err:
+            print("retry", type(err).__name__, flush=True)
+            time.sleep(10 * (attempt + 1))
+    return None
+
+
+require_free()
+----
+"""Step 40: snowpack (NOAA SNODAS snow water equivalent, 1 km) per county, 2015-2026, for the forecast (step 34).
+
+Why: in the Red River Valley and eastern Dakotas, a big late-winter snowpack melting onto frozen or wet soil causes
+spring flooding and prevented planting (2019, 2023). SNODAS combines satellite snow cover (and airborne / ground
+observations) with a snow model; it is published daily, so it is available long before planting.
+
+Dates: Mar 1, Mar 15, Apr 1 each year. County value = mean SWE (mm) over 1 km cells inside the county.
+Masked SNODAS grid: 6935 x 3351, 30 arc-seconds, upper-left -124.733749, 52.874583 (2013-10 onward); SWE = product 1034,
+int16 big-endian, mm (scale 1), -9999 = no data.
+Output: data/processed/snodas_county.parquet (fips x year: swe_mar01, swe_mar15, swe_apr01)
+"""
+import gzip
+import io
+import pathlib
+import sys
+import tarfile
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import requests
+from affine import Affine
+from rasterio.features import rasterize
+
+from ppdetect.diskguard import require_free
+
+NX, NY = 6935, 3351
+TR = Affine(1 / 120, 0, -124.733749999998, 0, -1 / 120, 52.874583333332)
+DATES = {"mar01": "0301", "mar15": "0315", "apr01": "0401"}
+MON = {"03": "03_Mar", "04": "04_Apr"}
+
+cty = gpd.read_file(f"zip://{ROOT}/data/raw/census/cb_2024_us_county_500k.zip")
+cty = cty[cty.STATEFP.isin(["38", "46", "27"])].to_crs(4326).reset_index(drop=True)
+cty["fips"] = cty.STATEFP + cty.COUNTYFP
+# window covering the 3 states
+x0, y0, x1, y1 = cty.total_bounds
+c0, c1 = int((x0 - TR.c) / TR.a) - 1, int((x1 - TR.c) / TR.a) + 2
+r0, r1 = int((TR.f - y1) / -TR.e) - 1, int((TR.f - y0) / -TR.e) + 2
+wtr = TR * Affine.translation(c0, r0)
+cid = rasterize(((g, i + 1) for i, g in enumerate(cty.geometry)), out_shape=(r1 - r0, c1 - c0), transform=wtr, fill=0, dtype="int32")
+nc = len(cty) + 1
+require_free()
+
+
+def swe(year, mmdd):
+    url = f"https://noaadata.apps.nsidc.org/NOAA/G02158/masked/{year}/{MON[mmdd[:2]]}/SNODAS_{year}{mmdd}.tar"
+    for attempt in range(4):
+        try:
+            b = requests.get(url, timeout=(30, 300)).content
+            with tarfile.open(fileobj=io.BytesIO(b)) as t:
+                m = [x for x in t.getnames() if "1034" in x and x.endswith(".dat.gz")][0]
+                raw = gzip.decompress(t.extractfile(m).read())
+            a = np.frombuffer(raw, ">i2").reshape(NY, NX)[r0:r1, c0:c1].astype(np.float32)
+            a[a < 0] = np.nan
+            return a
+        except Exception as err:
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,120p /Users/whinz/SI/scripts/05b_cropland_fields.py; echo ----; grep -n "VNP13A1\|500 m\|16 days\|version\|v002\|002" /Users/whinz/SI/scripts/36_viirs_counties.py | head -30
+"""Step 5b: keep fields that are actively farmed cropland, and assign stable integer ids.
+
+A field qualifies if, in the CDL history 2018-2025:
+  - it was annual cropland (an annual crop, or "fallow/idle cropland") in >= 7 of 8 years,
+  - it grew an actual annual crop in >= 5 of 8 years, and
+  - it is at least 10 acres.
+This drops pasture, hay, wetlands, and CRP grass, where "no crop in 2026" would be normal.
+We also record how many past years each field was fallow/idle (CDL 61). In ND, wet years
+leave prevented-planting fields mapped as fallow/idle, so this is a "chronically wet field" prior.
+"""
+import pathlib
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PROC = ROOT / "data" / "processed"
+
+# CDL annual crop codes (row crops, small grains, oilseeds, pulses, vegetables, double crops)
+ANNUAL = set(range(1, 7)) | {10, 11, 12, 13, 14} | set(range(21, 36)) | {38, 39} | set(range(41, 58)) \
+    | {205, 206, 207, 208, 209, 213, 214, 216, 219, 221, 222, 224} | set(range(225, 255))
+ANNUAL -= {36, 37}  # alfalfa, other hay (perennial)
+FALLOW = 61
+YEARS = [f"CDL{y}" for y in range(2018, 2026)]
+
+CROP_NAMES = {1: "corn", 5: "soybeans", 6: "sunflower", 21: "barley", 23: "spring wheat", 24: "winter wheat",
+              28: "oats", 31: "canola", 42: "dry beans", 61: "fallow/idle", 36: "alfalfa", 37: "other hay",
+              176: "grass/pasture", 195: "herbaceous wetland", 111: "open water"}
+
+df = gpd.read_file(PROC / "csb_study_raw.gpkg")
+cdl = df[YEARS].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
+is_annual = cdl.isin(ANNUAL)
+is_fallow = cdl.eq(FALLOW)
+df["n_crop_years"] = is_annual.sum(axis=1)
+df["n_fallow_years"] = is_fallow.sum(axis=1)
+df["fallow_2019"] = is_fallow["CDL2019"]
+df["fallow_2020"] = is_fallow["CDL2020"]
+df["crop2025"] = cdl["CDL2025"]
+df["crop2024"] = cdl["CDL2024"]
+df["acres"] = df.geometry.area / 4046.8564224
+
+keep = ((df.n_crop_years + df.n_fallow_years) >= 7) & (df.n_crop_years >= 5) & (df.acres >= 10)
+f = df[keep].copy()
+counties = gpd.read_file(PROC / "study_counties.gpkg").to_crs(32614)
+f = gpd.sjoin(f, counties[["fips", "NAME", "geometry"]], predicate="within", how="inner").drop(columns="index_right")
+f = f.reset_index(drop=True)
+f["field_id"] = np.arange(1, len(f) + 1, dtype=np.int32)
+cols = ["field_id", "CSBID", "fips", "NAME", "acres", "n_crop_years", "n_fallow_years", "fallow_2019",
+        "fallow_2020", "crop2024", "crop2025"] + YEARS + ["geometry"]
+f[cols].to_file(PROC / "fields.gpkg", driver="GPKG")
+
+print(f"kept {len(f):,} of {len(df):,} polygons ({f.acres.sum():,.0f} acres)")
+print(f.groupby("NAME").agg(fields=("field_id", "size"), acres=("acres", "sum"), mean_ac=("acres", "mean")).round(0).to_string())
+print("\n2025 crop mix of kept fields (acres):")
+print(f.groupby(f.crop2025.map(lambda c: CROP_NAMES.get(c, str(c)))).acres.sum().sort_values(ascending=False).head(10).round(0).to_string())
+print("\nfields with >=1 fallow/idle year 2018-2025:", int((f.n_fallow_years > 0).sum()))
+print("fallow in 2019 (record PP year):", int(f.fallow_2019.sum()), " in 2020:", int(f.fallow_2020.sum()))
+----
+1:"""Step 36: VIIRS vegetation index (VNP13A1, 500 m, 8-day composites of 16-day windows) on cropland, per county,
+87:                     params={"short_name": "VNP13A1", "temporal": f"{year}-06-08T00:00:00Z,{year}-07-14T23:59:59Z",
+113:                nd = h[DS + "500 m 16 days NDVI"][:].astype(np.float32)
+114:                rel = h[DS + "500 m 16 days pixel reliability"][:]
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pyogrio
+p='data/raw/csb/NationalCSB_2018-2025_rev23.zip'
+src=f'/vsizip/{p}/CSB1825.gdb'
+print(pyogrio.list_layers(src))
+info=pyogrio.read_info(src, layer=pyogrio.list_layers(src)[0][0])
+print(info['fields'])
+"
+[['national1825' 'MultiPolygon']]
+['CSBID' 'CSBYEARS' 'CSBACRES' 'CDL2018' 'CDL2019' 'CDL2020' 'CDL2021'
+ 'CDL2022' 'CDL2023' 'CDL2024' 'CDL2025' 'STATEFIPS' 'STATEASD' 'ASD'
+ 'CNTY' 'CNTYFIPS' 'INSIDE_X' 'INSIDE_Y' 'ORIG_FID' 'Shape_Length'
+ 'Shape_Area']
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,80p /Users/whinz/SI/src/ppdetect/water.py; echo ----; sed -n 1,80p /Users/whinz/SI/scripts/22_surface_water.py
+"""OPERA DSWx surface-water maps (30 m) -> per-pixel water counts on a region's 20 m grid.
+
+DSWx-HLS (from Landsat/Sentinel-2 optical; blocked by clouds) and DSWx-S1 (from Sentinel-1 radar;
+works through clouds). WTR layer classes (both products):
+  0 = not water, 1 = open water, 2 = partial surface water (HLS only), 252 = snow/ice,
+  253 = cloud / cloud shadow, 254 = ocean masked, 255 = fill / no data.
+For each window we count valid looks (0/1/2) and water looks (1/2) per pixel, then per field:
+  water_frac = share of the field's pixel-looks that were water.
+Physical idea: prevented planting happens because fields are waterlogged or ponded during the
+planting window, so standing water seen from space in May-June is direct evidence.
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import shutil
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import pandas as pd
+import rasterio
+import requests
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+
+CMR = "https://cmr.earthdata.nasa.gov/search"
+CIDS = {"hls": "C2617126679-POCLOUD", "s1": "C2949811996-POCLOUD"}
+
+
+def search_dswx(kind, bbox, start, end) -> pd.DataFrame:
+    rows, page = [], 1
+    while True:
+        e = requests.get(f"{CMR}/granules.json", params={"collection_concept_id": CIDS[kind], "bounding_box": ",".join(map(str, bbox)),
+                         "temporal": f"{start},{end}", "page_size": 2000, "page_num": page}, timeout=120).json()["feed"]["entry"]
+        rows += e
+        if len(e) < 2000:
+            break
+        page += 1
+    out = []
+    for g in rows:
+        wtr = next((l["href"] for l in g["links"] if l["href"].startswith("https") and l["href"].endswith("_B01_WTR.tif")), None)
+        if wtr:
+            out.append({"title": g["title"], "date": g["time_start"][:10], "tile": re.search(r"_T(\w{5})_", g["title"]).group(1), "wtr": wtr})
+    return pd.DataFrame(out)
+
+
+def accumulate(df: pd.DataFrame, shape, transform, epsg, windows: dict, session, threads=8):
+    """Returns {window: (n_valid uint16, n_water uint16)} on the target grid."""
+    acc = {w: (np.zeros(shape, np.uint16), np.zeros(shape, np.uint16)) for w in windows}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="dswx_"))
+
+    def load(row):
+        p = tmp / pathlib.Path(row.wtr).name
+        for attempt in range(3):
+            try:
+                with session.get(row.wtr, timeout=120) as r:
+                    r.raise_for_status()
+                    p.write_bytes(r.content)
+                break
+            except Exception:
+                if attempt == 2:
+                    return row, None
+        with rasterio.open(p) as src:
+            dst = np.full(shape, 255, np.uint8)
+            reproject(rasterio.band(src, 1), dst, dst_transform=transform, dst_crs=f"EPSG:{epsg}",
+                      resampling=Resampling.nearest, src_nodata=255, dst_nodata=255)
+        p.unlink()
+        return row, dst
+
+    try:
+        with ThreadPoolExecutor(threads) as ex:
+            for row, w in ex.map(load, df.itertuples()):
+                if w is None:
+                    continue
+                valid = w <= 2
+                water = (w == 1) | (w == 2)
+                for name, (a, b) in windows.items():
+                    if a <= row.date <= b:
+                        acc[name][0][valid] += 1
+----
+"""Step 22: OPERA DSWx surface water (HLS optical + S1 radar) per field, for a region.
+
+usage: uv run python scripts/22_surface_water.py 033A025
+Windows: spring (Apr 15 - May 20), planting (May 21 - Jun 25), summer (Jun 26 - Aug 15).
+Output: <region>/water_fields.parquet and <region>/water_<kind>_<window>.npz (pixel counts, for maps)
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+
+from ppdetect.extract import load_image
+from ppdetect.region import Region
+from ppdetect.sentinel1 import _session
+from ppdetect.water import accumulate, field_water, search_dswx
+
+r = Region(sys.argv[1])
+hh, _, transform, epsg = load_image(r.images()[0])
+ids = np.load(r.ids_file)
+bbox = tuple(r.counties().to_crs(4326).total_bounds)
+W = {"spring": ("2026-04-15", "2026-05-20"), "planting": ("2026-05-21", "2026-06-25"), "summer": ("2026-06-26", "2026-08-15")}
+s = _session()
+parts = []
+for kind in ("s1", "hls"):
+    df = search_dswx(kind, bbox, "2026-04-15T00:00:00Z", "2026-08-15T23:59:59Z")
+    print(kind, len(df), "tiles x dates", flush=True)
+    acc = accumulate(df, hh.shape, transform, epsg, W, s)
+    for name, (nv, nw) in acc.items():
+        np.savez_compressed(r.interim / f"water_{kind}_{name}.npz", n_valid=nv, n_water=nw)
+    fw = field_water(acc, ids)
+    fw.columns = [f"{kind}_{c}" for c in fw.columns]
+    parts.append(fw)
+    print(kind, fw.describe().T[["mean", "50%", "max"]].round(3).to_string(), flush=True)
+out = pd.concat(parts, axis=1)
+out.to_parquet(r.interim / "water_fields.parquet")
+print("saved", len(out), "fields")
+[0m$ [0mgrep -rn "water\|dswx\|DSWx" /Users/whinz/SI/scripts/34_forecast_multiyear.py /Users/whinz/SI/scripts/50_nisar_model.py /Users/whinz/SI/scripts/09c_train_validate_v3.py /Users/whinz/SI/src/ppdetect/features.py | head -40
+/Users/whinz/SI/scripts/34_forecast_multiyear.py:68:if SN.exists():  # NOAA SNODAS snow water equivalent Mar 1 / Mar 15 / Apr 1 (step 40): known before every cutoff
+/Users/whinz/SI/src/ppdetect/features.py:7:- HH ("co-pol") responds strongly to soil moisture and roughness. Standing water is very
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "viirs\|VNP13\|vi_anom\|vi_low" /Users/whinz/SI/scripts/34_forecast_multiyear.py | head -30; echo ----; sed -n 1,100p /Users/whinz/SI/scripts/34_forecast_multiyear.py
+/Users/whinz/SI/scripts/34_forecast_multiyear.py:52:VI = ROOT / "data/processed/viirs_county.parquet"
+----
+"""Step 34: a real early-warning test. Learn from PAST years only, predict a year the model has never seen.
+
+Data: every county in ND, SD, MN; years 2015-2026. Target: FSA corn+soy prevented-planting share (final January
+release; Nov 10 release for 2026). Inputs: SMAP L4 soil moisture per county, windowed means of root-zone moisture,
+root-zone percentile (vs. that place's climatology) and surface moisture, using only data through a cutoff date.
+
+Validation
+  forward  : for each test year Y >= 2019, train on years < Y only (what an agency could have done that June)
+  2026     : train 2015-2025, predict 2026 (also scored on the 97 NISAR-study counties)
+Baselines (no satellite data): the county's average PP share in the training years ("history"), and last year's share.
+Model: XGBoost regression on the share, weighted by county corn+soy acres. County ids and year are NOT inputs.
+Output: outputs/tables/forecast_multiyear.csv, forecast_2026_counties.csv, forecast_county_preds.csv (all test years)
+"""
+import os
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from scipy import stats
+
+from ppdetect.fsa import load_county_crop
+
+SM = ROOT / "data/processed/smap_county"
+TAB = ROOT / "outputs/tables"
+SEED = int(os.environ.get("SEED", 0))  # seed-sensitivity check: SEED=1,2,... writes to outputs/tables/seeds/
+OUT = TAB if SEED == 0 else TAB / "seeds"
+OUT.mkdir(exist_ok=True)
+WIN = {"apr": ("0401", "0430"), "may1": ("0501", "0520"), "may2": ("0521", "0610"), "jun": ("0611", "0705"), "jul": ("0706", "0731")}
+CUT = {"Jun 10": ["apr", "may1", "may2"], "Jul 5": ["apr", "may1", "may2", "jun"], "Jul 31": list(WIN)}
+
+rows = []
+for p in sorted(SM.glob("*.parquet")):
+    y = int(p.stem)
+    S = pd.read_parquet(p)
+    F = {}
+    for v in ("sm_rootzone", "sm_rootzone_pctl", "sm_surface"):
+        for w, (a, b) in WIN.items():
+            c = [k for k in S.columns if k.startswith(v + "_2") and a <= k[-4:] <= b]
+            F[f"{v}_{w}"] = S[c].mean(axis=1)
+    F = pd.DataFrame(F)
+    fsa = load_county_crop(y)
+    cs = fsa[fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+    cs["base"] = cs.sum(axis=1)
+    cs["share"] = cs["Prevented Acres"] / cs.base
+    rows.append(F.join(cs, how="inner").assign(year=y))
+D = pd.concat(rows).reset_index()
+VI = ROOT / "data/processed/viirs_county.parquet"
+vi_cols = {}
+if VI.exists():  # VIIRS greenness anomalies on cropland (step 36); composite start day -> available ~16 days later
+    V = pd.read_parquet(VI)
+    V["year"] = V.year.astype(int)
+    D = D.merge(V, on=["fips", "year"], how="left")
+    vi_cols = {"Jun 10": [], "Jul 5": [c for c in V.columns if c.endswith(("_161", "_169"))],
+               "Jul 31": [c for c in V.columns if c.startswith("vi_")]}
+RN = ROOT / "data/processed/imerg_county.parquet"
+rain_cols = {}
+if RN.exists():  # IMERG Late Run rainfall (step 37), windows ending before each cutoff
+    D = D.merge(pd.read_parquet(RN), on=["fips", "year"], how="left")
+    early = ["rain_fall", "rain_mar", "rain_apr", "rain_may1", "rain_may2", "rain_heavy_spring"]
+    rain_cols = {"Jun 10": early, "Jul 5": early + ["rain_jun"], "Jul 31": early + ["rain_jun", "rain_jul"]}
+SN = ROOT / "data/processed/snodas_county.parquet"
+snow_cols = []
+if SN.exists():  # NOAA SNODAS snow water equivalent Mar 1 / Mar 15 / Apr 1 (step 40): known before every cutoff
+    D = D.merge(pd.read_parquet(SN), on=["fips", "year"], how="left")
+    snow_cols = ["swe_mar01", "swe_mar15", "swe_apr01"]
+# A July forecaster doesn't know this year's final corn+soy acreage (it comes from the same FSA report as the answer),
+# so acres-weighting at forecast time uses the county's PREVIOUS-year base ("base_known"); the true base is only used
+# to compute FSA's own total for scoring.
+D = D.sort_values(["fips", "year"])
+D["base_known"] = D.groupby("fips").base.shift(1)
+D["base_known"] = D.base_known.fillna(D.groupby("fips").base.transform("median"))
+D = D[D.base_known >= 5000]  # counties with meaningful corn+soy area (known in advance)
+print("county-years:", len(D), "years:", sorted(D.year.unique()), flush=True)
+study = set(pd.read_csv(TAB / "llp_county_predictions.csv", dtype=str).iloc[:, 0])
+
+
+def fit_predict(tr, te, cols):
+    m = xgb.XGBRegressor(n_estimators=400, max_depth=3, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8,
+                         min_child_weight=5, reg_lambda=5.0, objective="reg:squarederror", n_jobs=6, random_state=SEED)
+    m.fit(tr[cols], tr.share, sample_weight=np.sqrt(tr.base))
+    return np.clip(m.predict(te[cols]), 0, 1)
+
+
+def score(te, pred, name, year, cut, subset="all"):
+    t = te.assign(pred=pred)
+    if subset == "study":
+        t = t[t.fips.isin(study)]
+    if len(t) < 5 or t.share.std() == 0:
+        return None
+    return {"model": name, "test_year": year, "cutoff": cut, "counties": subset, "n": len(t),
+            "r": stats.pearsonr(t.share, t.pred)[0], "spearman": stats.spearmanr(t.share, t.pred)[0],
+            "mae_pts": 100 * (t.share - t.pred).abs().mean(),
+            "pred_total": float((t.pred * t.base_known).sum()), "fsa_total": float(t["Prevented Acres"].sum())}
+[0m$ [0mgrep -rn "water_fields\|water_s1\|water_hls\|hls_water\|dswx" /Users/whinz/SI/scripts /Users/whinz/SI/src/ppdetect --include=*.py | grep -v "22_surface_water\|water.py" | head -30
+/Users/whinz/SI/scripts/25_multiregion_model.py:55:W_cols = [c for c in T.columns if c.startswith(("s1_water", "hls_water"))]
+/Users/whinz/SI/scripts/32_llp_early.py:37:        cols += [c for c in T.columns if c.startswith(("s1_water", "hls_water")) and any(w in c for w in WATER[cut])]
+/Users/whinz/SI/scripts/29_llp.py:46:feat = [c for c in T.columns if c.startswith(("L_", "sm", "coh", "s1_water", "hls_water"))]
+/Users/whinz/SI/scripts/24_sensor_comparison.py:68:    w = pd.read_parquet(r.interim / "water_fields.parquet")
+/Users/whinz/SI/src/ppdetect/harmonized.py:112:    p = r.interim / "water_fields.parquet"
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/data/interim/s2 | head -5; ls /Users/whinz/SI/data/interim/s2 | wc -l
+20260516.parquet
+20260524.parquet
+20260526.parquet
+20260527.parquet
+20260528.parquet
+      54
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, glob, os
+rows=[]
+for p in sorted(glob.glob('data/interim/s2/*.parquet')):
+    d=os.path.basename(p)[:8]
+    s=pd.read_parquet(p)
+    frac=(s.n_clear>=0.8*s.n_total).mean()
+    rows.append((d,len(s),frac))
+df=pd.DataFrame(rows,columns=['date','nfields','clear_frac']).sort_values('clear_frac',ascending=False)
+print(df.head(12).to_string())
+print('n dates',len(df),'first',df.date.min(),'last',df.date.max())
+EOF
+date  nfields  clear_frac
+45  20260827    82615    0.993294
+14  20260630    82615    0.964655
+22  20260718    82615    0.952224
+33  20260807    82615    0.946003
+48  20260908    82615    0.925994
+19  20260713    82615    0.918635
+1   20260524    82615    0.916335
+29  20260802    82615    0.876173
+39  20260819    82615    0.783986
+38  20260817    82615    0.767064
+41  20260822    82615    0.745288
+27  20260728    82615    0.692647
+n dates 54 first 20260516 last 20260929
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,90p /Users/whinz/SI/scripts/39_s1_2019_test.py; echo =====; sed -n 1,70p /Users/whinz/SI/scripts/41_s1_cross_year.py
+"""Step 39: does the radar method work in a big prevented-planting year? Sentinel-1, 2019, region 171D066.
+
+Fields: CSB fields that grew corn or soybeans in 2018 (CDL 2018 = 1 or 5).
+Field truth (independent of radar): USDA Cropland Data Layer 2019 class 61 'fallow/idle cropland' = not planted;
+  CDL 2019 corn or soybeans = planted. Other 2019 classes are left out of field scores (kept in county totals).
+County truth: FSA 2019 final corn+soy prevented-planting share.
+
+Tests
+  1. single features: AUC of each C-band window feature (absolute dB and neighbor-relative) vs CDL truth
+  2. models, leave-one-county-out (10 counties): XGBoost on (a) neighbor-relative only, (b) absolute only, (c) all
+     -> field AUC, and county share (acre-weighted mean probability) vs FSA
+Output: outputs/tables/s1_<region>_<year>_feature_auc.csv, _models.csv, _counties.csv
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from scipy import stats
+from sklearn.metrics import roc_auc_score
+
+from ppdetect.fsa import load_county_crop
+from ppdetect.harmonized import radar_harmonized
+from ppdetect.labels_v2 import cell_of
+from ppdetect.region import Region
+
+TAG = sys.argv[1] if len(sys.argv) > 1 else "171D066"
+YEAR = int(sys.argv[2]) if len(sys.argv) > 2 else 2019
+TAB = ROOT / "outputs/tables"
+r = Region(TAG)
+fg = r.fields()
+fg = fg.to_crs(fg.estimate_utm_crs())
+cdl = fg[[f"CDL{YEAR - 1}", f"CDL{YEAR}"]].apply(pd.to_numeric, errors="coerce")
+fg = fg[cdl[f"CDL{YEAR - 1}"].isin([1, 5])].set_index("field_id")
+now = cdl.loc[cdl[f"CDL{YEAR - 1}"].isin([1, 5]), f"CDL{YEAR}"].to_numpy()
+y = pd.Series(np.where(now == 61, 1.0, np.where(np.isin(now, [1, 5]), 0.0, np.nan)), index=fg.index)
+cell = cell_of(pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y}, index=fg.index))
+F = radar_harmonized(r, cell, "s1", YEAR)
+T = F.join(fg[["fips", "NAME", "acres"]], how="inner").join(y.rename("y"))
+print(f"{TAG} {YEAR}: {len(T):,} fields ({T.y.notna().sum():,} with CDL truth, {T.y.mean():.1%} fallow/idle)", flush=True)
+
+# 1) single-feature AUCs
+feat = [c for c in F.columns if c.startswith("C_")]
+L = T[T.y.notna()]
+rows = []
+for c in feat:
+    m = L[c].notna()
+    if m.sum() < 500:
+        continue
+    a = roc_auc_score(L.y[m], L[c][m])
+    rows.append({"feature": c, "auc": max(a, 1 - a), "direction": "higher=unplanted" if a > 0.5 else "lower=unplanted",
+                 "kind": "neighbor-relative" if "rel" in c else "absolute", "n": int(m.sum())})
+A = pd.DataFrame(rows).sort_values("auc", ascending=False)
+A.to_csv(TAB / f"s1_{TAG}_{YEAR}_feature_auc.csv", index=False)
+print(A.head(15).round(3).to_string(index=False), flush=True)
+
+# 2) leave-one-county-out models
+sets = {"neighbor-relative": [c for c in feat if "rel" in c], "absolute": [c for c in feat if "rel" not in c], "all": feat}
+counties = sorted(T.fips.unique())
+mrows, crow = [], {}
+for name, cols in sets.items():
+    p = pd.Series(np.nan, index=T.index)
+    for f in counties:
+        tr = T[(T.fips != f) & T.y.notna()]
+        m = xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+                              reg_lambda=5.0, n_jobs=6, eval_metric="logloss")
+        m.fit(tr[cols], tr.y)
+        te = T.fips == f
+        p[te] = m.predict_proba(T.loc[te, cols])[:, 1]
+    ok = T.y.notna()
+    T["p_" + name] = p
+    crow[name] = T.groupby("fips").apply(lambda g: np.average(g["p_" + name], weights=g.acres), include_groups=False)
+    mrows.append({"features": name, "field_auc": roc_auc_score(T.y[ok], p[ok]), "n_features": len(cols)})
+
+fsa = load_county_crop(YEAR)
+cs = fsa[fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+C = pd.DataFrame(crow)
+C["cdl_share"] = T.groupby("fips").apply(lambda g: np.average((g.y == 1), weights=g.acres), include_groups=False)
+C["fsa_share"] = (cs["Prevented Acres"] / cs.sum(axis=1)).reindex(C.index)
+C["name"] = T.groupby("fips").NAME.first()
+C.to_csv(TAB / f"s1_{TAG}_{YEAR}_counties.csv")
+for mr in mrows:
+    mr["county_r_vs_fsa"] = stats.pearsonr(C[mr["features"]], C.fsa_share)[0]
+    mr["county_mae_pts_vs_fsa"] = 100 * (C[mr["features"]] - C.fsa_share).abs().mean()
+M = pd.DataFrame(mrows)
+M.to_csv(TAB / f"s1_{TAG}_{YEAR}_models.csv", index=False)
+=====
+"""Step 41: train on one year, predict a different year (Sentinel-1, one region). The honest test of whether a radar
+model learned in a past flood year can be reused in a later year with no new labels.
+
+usage: uv run python scripts/41_s1_cross_year.py 171D066 --train 2019 --test 2020
+Fields for year Y: CSB fields whose CDL in Y-1 was corn, soybeans or fallow/idle (1, 5, 61).
+Field truth for Y: CDL Y class 61 = not planted (1), CDL Y corn/soy = planted (0), else left out of field scores.
+County truth: FSA final corn+soy PP share in Y. County estimate = acre-weighted mean probability over all fields.
+Compared with a same-year model (leave-one-county-out inside the test year), which needs that year's labels.
+Output: outputs/tables/s1_cross_<region>_<train>_to_<test>[_allcrops].csv (+ _counties.csv),
+        data/processed/s1_field_pred_<region>_<train>_to_<test>[_allcrops].parquet
+"""
+import argparse
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from scipy import stats
+from sklearn.metrics import roc_auc_score
+
+from ppdetect.fsa import load_county_crop
+from ppdetect.harmonized import radar_harmonized
+from ppdetect.labels_v2 import cell_of
+from ppdetect.region import Region
+
+ap = argparse.ArgumentParser()
+ap.add_argument("tag")
+ap.add_argument("--train", default="2019")
+ap.add_argument("--test", type=int, default=2020)
+ap.add_argument("--neg-all-crops", action="store_true", help="any planted crop in CDL Y counts as planted (not only corn/soy)")
+a = ap.parse_args()
+r = Region(a.tag)
+FG = r.fields()
+FG = FG.to_crs(FG.estimate_utm_crs())
+
+
+def table(year):
+    have = f"CDL{year}" in FG.columns  # CDL for the newest year comes out the following February
+    cdl = FG[[f"CDL{year - 1}"] + ([f"CDL{year}"] if have else [])].apply(pd.to_numeric, errors="coerce")
+    keep = cdl[f"CDL{year - 1}"].isin([1, 5, 61]).to_numpy()
+    fg = FG[keep].set_index("field_id")
+    now = cdl[f"CDL{year}"].to_numpy()[keep] if have else np.full(keep.sum(), -1)
+    planted = ((now >= 1) & (now <= 60) & (now != 61)) | (now >= 200) if a.neg_all_crops else np.isin(now, [1, 5])
+    y = pd.Series(np.where(now == 61, 1.0, np.where(planted, 0.0, np.nan)), index=fg.index)
+    cell = cell_of(pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y}, index=fg.index))
+    F = radar_harmonized(r, cell, "s1", year)
+    F.columns = [c[2:] for c in F.columns]  # drop "C_"
+    return F.join(fg[["fips", "NAME", "acres"]], how="inner").join(y.rename("y"))
+
+
+train_years = [int(x) for x in a.train.split(",")]
+TR = pd.concat([table(y) for y in train_years])
+TE = table(a.test)
+print(f"train {train_years}: {len(TR):,} fields ({TR.y.mean():.1%} fallow); test {a.test}: {len(TE):,} ({TE.y.mean():.1%})", flush=True)
+LAB = bool(TE.y.notna().any())  # does the test year have CDL labels?
+feat = [c for c in TR.columns if c not in ("fips", "NAME", "acres", "y") and c in TE.columns]
+sets = {"neighbor-relative": [c for c in feat if "rel" in c], "absolute": [c for c in feat if "rel" not in c], "all": feat}
+fsa = load_county_crop(a.test)
+cs = fsa[fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+fsa_share = (cs["Prevented Acres"] / cs.sum(axis=1))
+
+
+def model():
+    return xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8,
+                             reg_lambda=5.0, n_jobs=6, eval_metric="logloss")
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && for k in drusch2012 tucker1979 reichle2019 imerg viirs snodas csb boryan2011 opera nisarsm nisargcov fsa2026; do echo "== $k"; awk -v k="$k" 'BEGIN{IGNORECASE=0} $0 ~ "\\{"k"," {f=1} f{print} f && /^}/{exit}' refs.bib | head -12; done
+== drusch2012
+@article{drusch2012,
+  author  = {Drusch, M. and Del Bello, U. and Carlier, S. and others},
+  title   = {Sentinel-2: {ESA's} Optical High-Resolution Mission for {GMES} Operational Services},
+  journal = {Remote Sensing of Environment},
+  volume  = {120},
+  pages   = {25--36},
+  year    = {2012}
+}
+== tucker1979
+@article{tucker1979,
+  author  = {Tucker, Compton J.},
+  title   = {Red and photographic infrared linear combinations for monitoring vegetation},
+  journal = {Remote Sensing of Environment},
+  volume  = {8},
+  number  = {2},
+  pages   = {127--150},
+  year    = {1979},
+  doi     = {10.1016/0034-4257(79)90013-0}
+}
+== reichle2019
+@article{reichle2019,
+  author  = {Reichle, Rolf H. and Liu, Qing and Koster, Randal D. and others},
+  title   = {Version 4 of the {SMAP} Level-4 soil moisture algorithm and data product},
+  journal = {Journal of Advances in Modeling Earth Systems},
+  volume  = {11},
+  number  = {10},
+  pages   = {3106--3130},
+  year    = {2019},
+  doi     = {10.1029/2019MS001729},
+  note    = {Data used: SMAP L4 (SPL4SMGP) version 8, DOI 10.5067/T5RUATAQREF8}
+}
+== imerg
+@misc{imerg,
+  author       = {{NASA Goddard Earth Sciences Data and Information Services Center}},
+    title        = {{GPM IMERG Late Run} precipitation, daily, 0.1 degree, version 07 ({GPM\_3IMERGDL})},
+  howpublished = {NASA GES DISC},
+    note         = {DOI 10.5067/GPM/IMERGDL/DAY/07},
+  year         = {2026}
+}
+== viirs
+@misc{viirs,
+  author       = {Vermote, Eric},
+  title        = {{VIIRS/NPP} Vegetation Indices 16-Day {L3} Global 500m {SIN} Grid, version 002 ({VNP13A1})},
+  howpublished = {NASA Land Processes Distributed Active Archive Center},
+  note         = {DOI 10.5067/VIIRS/VNP13A1.002},
+  year         = {2023}
+}
+== snodas
+@misc{snodas,
+  author       = {{National Operational Hydrologic Remote Sensing Center}},
+  title        = {Snow Data Assimilation System ({SNODAS}) Data Products at {NSIDC}, version 1},
+  howpublished = {National Snow and Ice Data Center},
+  note         = {DOI 10.7265/N5TB14TC},
+  year         = {2004}
+}
+== csb
+@misc{csb,
+  author       = {{USDA National Agricultural Statistics Service}},
+  title        = {{Crop Sequence Boundaries} 2018--2025},
+    howpublished = {\url{https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php}},
+  note         = {Released March 27, 2026},
+  year         = {2026}
+}
+== boryan2011
+@article{boryan2011,
+  author  = {Boryan, Claire and Yang, Zhengwei and Mueller, Rick and Craig, Mike},
+  title   = {Monitoring {US} agriculture: the {US Department of Agriculture, National Agricultural Statistics Service, Cropland Data Layer} program},
+  journal = {Geocarto International},
+  volume  = {26},
+  number  = {5},
+  pages   = {341--358},
+  year    = {2011}
+}
+== opera
+@misc{opera,
+  author       = {{NASA JPL OPERA Project}},
+  title        = {{OPERA} radiometric terrain-corrected {SAR} backscatter from {Sentinel-1} ({RTC-S1}) and {Dynamic Surface Water Extent} ({DSWx}) products},
+    howpublished = {Alaska Satellite Facility DAAC and NASA PO.DAAC},
+  note         = {DOIs 10.5067/SNWG/OPERA\_L2\_RTC-S1\_V1, 10.5067/OPDSW-PL3V1 and 10.5067/OPDSWS1-L3V1},
+  year         = {2026}
+}
+== nisarsm
+@misc{nisarsm,
+  author       = {{NASA and ISRO}},
+  title        = {{NISAR} Provisional Soil Moisture ({SME2}) and Geocoded Unwrapped Interferogram ({GUNW}), version 1},
+  howpublished = {Alaska Satellite Facility DAAC, NASA Earthdata},
+  note         = {DOIs 10.5067/NIL3SME2-P1 and 10.5067/NIL2GUNW-P1},
+  year         = {2026}
+}
+== nisargcov
+@misc{nisargcov,
+  author       = {{NASA and ISRO}},
+  title        = {{NISAR Level-2 Geocoded Polarimetric Covariance (GCOV)}, provisional},
+    howpublished = {Alaska Satellite Facility DAAC, NASA Earthdata, collection NISAR\_L2\_GCOV\_PROVISIONAL\_V1},
+    note         = {DOI 10.5067/NIL2GCOV-P1},
+  year         = {2026}
+}
+== fsa2026
+@misc{fsa2026,
+  author       = {{USDA Farm Service Agency}},
+  title        = {{Crop Acreage Data}, 2026 crop year},
+    howpublished = {\url{https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data}},
+  note         = {File released November 10, 2026; first 2026 release August 12, 2026},
+  year         = {2026}
+}
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,90p /Users/whinz/SI/scripts/29_llp.py
+"""Step 29: learn from FSA county proportions (LLP) vs. learn from optical labels, across all ready regions.
+
+Validation: county-grouped 10-fold (held-out counties' FSA numbers are never used) and leave-one-frame-out.
+Models
+  optical   : XGBoost on optical 'behind neighbors' labels (the method so far)
+  LLP       : county proportions only
+  LLP+opt   : county proportions + lam * optical labels
+Baselines (no satellite data)
+  spatial   : inverse-distance-weighted FSA share of training counties (is it just geography?)
+  frame mean: mean FSA share of training counties in the same NISAR frame
+Features: NISAR L-band + soil moisture + coherence + water (harmonized windows). No coordinates.
+Output: outputs/tables/llp_results.csv, outputs/tables/llp_county_predictions.csv
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from scipy import stats
+from sklearn.model_selection import GroupKFold
+
+from ppdetect.fsa import load_county_crop
+from ppdetect.llp import fit_llp, predict_llp
+from ppdetect.models import xgb_model
+
+PROC, TAB = ROOT / "data/processed", ROOT / "outputs/tables"
+tabs = sorted(PROC.glob("table_*.parquet"))
+T = pd.concat([pd.read_parquet(p) for p in tabs])
+T = T[T.filter(like="L_hv_db").notna().any(axis=1)]
+fsa = load_county_crop(2026)
+cs = fsa[fsa.fips.isin(T.fips.unique()) & fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+cs["f"] = cs["Prevented Acres"] / (cs["Prevented Acres"] + cs["Planted Acres"])
+T = T[T.fips.isin(cs.index)]
+print("regions", T.region.nunique(), "counties", T.fips.nunique(), "fields", len(T), flush=True)
+
+cty = gpd.read_file(f"zip://{ROOT}/data/raw/census/cb_2024_us_county_500k.zip")
+cty["fips"] = cty.STATEFP + cty.COUNTYFP
+cen = cty.set_index("fips").to_crs(5070).geometry.centroid
+cen = pd.DataFrame({"x": cen.x, "y": cen.y}).reindex(cs.index)
+frame_of = T.groupby("fips").region.agg(lambda s: s.value_counts().index[0])
+
+feat = [c for c in T.columns if c.startswith(("L_", "sm", "coh", "s1_water", "hls_water"))]
+# NASA SMAP L4 (9 km, daily, all frames incl. the planting window): windowed means per field
+SMAP_WIN = {"apr": ("20260401", "20260430"), "may1": ("20260501", "20260520"), "may2": ("20260521", "20260610"),
+            "jun": ("20260611", "20260705"), "jul": ("20260706", "20260731")}
+smap_feat = []
+sp = PROC / "smap_fields.parquet"
+if sp.exists():
+    S = pd.read_parquet(sp)
+    W = {}
+    for v in ("sm_rootzone_pctl", "sm_rootzone", "sm_surface"):
+        for w, (a, b) in SMAP_WIN.items():
+            cols_ = [c for c in S.columns if c.startswith(v + "_2") and a <= c[-8:] <= b]
+            W[f"smap_{v}_{w}"] = S[cols_].mean(axis=1)
+    T = T.join(pd.DataFrame(W))
+    smap_feat = list(W)
+    print("SMAP features:", len(smap_feat), "coverage", round(float(T[smap_feat[0]].notna().mean()), 3), flush=True)
+# neighbor-relative only: ~zero median in every 10 km cell, so county shares must come from flagging fields
+feat_rel = [c for c in feat if "rel" in c]
+FEATS = {"all": feat, "rel": feat_rel, "all+smap": feat + smap_feat, "smap": smap_feat}
+counties = cs.index.to_numpy()
+FOLDS = 10
+LLP_VARIANTS = [("LLP", 0.0, "all"), ("LLP rel+opt 0.05", 0.05, "rel")]
+if (PROC / "smap_fields.parquet").exists():
+    LLP_VARIANTS += [("LLP+SMAP", 0.0, "all+smap"), ("SMAP only", 0.0, "smap")]
+rng = np.random.default_rng(0)
+perm = rng.permutation(len(counties))
+fold_of = pd.Series(perm % FOLDS, index=counties)
+
+
+def county_share(df, p):
+    return df.assign(p=p).groupby("fips").apply(lambda d: (d.acres * d.p).sum() / d.acres.sum())
+
+
+def summarize(name, pred_share):
+    j = cs.join(pred_share.rename("s"), how="inner").dropna()
+    boots = [stats.pearsonr(*j.iloc[i][["f", "s"]].T.values)[0] for i in (rng.integers(0, len(j), len(j)) for _ in range(1000))]
+    row = {"model": name, "n": len(j), "r": stats.pearsonr(j.f, j.s)[0], "r_lo": np.nanpercentile(boots, 2.5),
+           "r_hi": np.nanpercentile(boots, 97.5), "spearman": stats.spearmanr(j.f, j.s)[0],
+           "mae_share_pts": 100 * (j.f - j.s).abs().mean(),
+           "r_acres": stats.pearsonr(j["Prevented Acres"], j.s * (j["Prevented Acres"] + j["Planted Acres"]))[0],
+           "pred_total": (j.s * (j["Prevented Acres"] + j["Planted Acres"])).sum(), "fsa_total": j["Prevented Acres"].sum()}
+    print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
+    return row
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "Sentinel-2|optical imagery|54 days|Earth Search|SCL" [90min /Users/whinz/SI/paper/journal_v2/sections · 22 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=25, limit=80][0m
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 100,200p /Users/whinz/SI/scripts/34_forecast_multiyear.py
+res, keep = [], []
+for Y in sorted(D.year.unique()):
+    if Y < 2019:
+        continue
+    tr, te = D[D.year < Y], D[D.year == Y]
+    hist = tr.groupby("fips").share.mean()
+    last = D[D.year == Y - 1].set_index("fips").share
+    # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
+    g = tr.groupby("fips").share
+    n_ = tr.fips.map(g.count())
+    loo = (tr.fips.map(g.sum()) - tr.share) / (n_ - 1).replace(0, np.nan)
+    trh = tr.assign(hist_share=loo.fillna(tr.share.mean()))
+    teh = te.assign(hist_share=te.fips.map(hist).fillna(hist.mean()))
+    for subset in (["all", "study"] if Y == 2026 else ["all"]):
+        res.append(score(te, te.fips.map(hist).fillna(hist.mean()).to_numpy(), "history (mean of past years)", Y, "-", subset))
+        res.append(score(te, te.fips.map(last).fillna(hist.mean()).to_numpy(), "last year", Y, "-", subset))
+        for cut, ws in CUT.items():
+            sm = [c for c in D.columns if any(c.endswith("_" + w) for w in ws) and c.startswith("sm_")]
+            rn, vi = rain_cols.get(cut, []), vi_cols.get(cut, [])
+            sets = {"SMAP forecast": sm, "SMAP + history": sm + ["hist_share"]}
+            if rn:
+                sets["rain + history"] = rn + ["hist_share"]
+                sets["SMAP + rain + history"] = sm + rn + ["hist_share"]
+            if vi:
+                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+            if rn and snow_cols:
+                sets["SMAP + rain + snow + history"] = sm + rn + snow_cols + ["hist_share"]
+            if rn and vi:
+                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+            preds = {}
+            for name, cols in sets.items():
+                preds[name] = fit_predict(trh, teh, cols)
+                res.append(score(te, preds[name], name, Y, cut, subset))
+            if "SMAP + rain + history" in preds:
+                # two-stage: county PATTERN from the rain model, region TOTAL from SMAP + history
+                pat, tot = preds["SMAP + rain + history"], preds["SMAP + history"]
+                k = (tot * te.base_known).sum() / max((pat * te.base_known).sum(), 1.0)
+                preds["combined (rain pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain pattern, SMAP total)"], "combined (rain pattern, SMAP total)", Y, cut, subset))
+            if "SMAP + rain + snow + history" in preds:
+                pat = preds["SMAP + rain + snow + history"]
+                k = (tot * te.base_known).sum() / max((pat * te.base_known).sum(), 1.0)
+                preds["combined (rain+snow pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain+snow pattern, SMAP total)"], "combined (rain+snow pattern, SMAP total)", Y, cut, subset))
+            if subset == "all":
+                keep.append(te[["fips", "year", "share", "base", "base_known", "Prevented Acres"]].assign(
+                    cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))
+R = pd.DataFrame([r for r in res if r])
+R.to_csv(OUT / ("forecast_multiyear.csv" if SEED == 0 else f"forecast_multiyear_seed{SEED}.csv"), index=False)
+if keep and SEED == 0:
+    K = pd.concat(keep)
+    K[K.year == 2026].to_csv(TAB / "forecast_2026_counties.csv", index=False)
+    K.to_csv(TAB / "forecast_county_preds.csv", index=False)  # every forward test year (2019-2026)
+pd.set_option("display.width", 200)
+print(R.round(3).to_string(index=False))
+s = R[(R.counties == "all") & (R.test_year < 2026)].groupby(["model", "cutoff"])[["r", "spearman", "mae_pts"]].mean()
+print("\nmean over forward test years 2019-2025:\n", s.round(3).to_string())
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "cloud|900|offset|54 days|80\\%" [90min /Users/whinz/SI/paper/journal_v2/sections · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "VNP13A1 VIIRS 16-day 500m version 002 vegetation indices product" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode "IMERG Late Run latency 14 hours GPM_3IMERGDL" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://gpm.nasa.gov/data/imerg 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://lpdaac.usgs.gov/products/vnp13a1v002/ 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "version|VNP13A1|http|cmr|search" [90min /Users/whinz/SI/scripts/36_viirs_counties.py · 4 matches[0m
+[0m$ [0mls /Users/whinz/SI/data/interim/viirs 2>/dev/null | head -5; find /Users/whinz/SI/data -maxdepth 3 -iname "*VNP13*" 2>/dev/null | head -10
+2015_161_h10v04.npy
+2015_161_h11v04.npy
+2015_169_h10v04.npy
+2015_169_h11v04.npy
+2015_177_h10v04.npy
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VNP13A1 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, glob
+for p in sorted(glob.glob('data/processed/smap_county/*.parquet'))[:1]:
+    print(p)
+    d=pd.read_parquet(p)
+    print(list(d.columns)[:20], d.shape)
+s=pd.read_parquet('data/processed/smap_fields.parquet')
+print([c for c in s.columns if 'pctl' in c][:5])
+EOF
+data/processed/smap_county/2015.parquet
+['sm_rootzone_20150401', 'sm_rootzone_pctl_20150401', 'sm_surface_20150401', 'sm_rootzone_20150405', 'sm_rootzone_pctl_20150405', 'sm_surface_20150405', 'sm_rootzone_20150409', 'sm_rootzone_pctl_20150409', 'sm_surface_20150409', 'sm_rootzone_20150413', 'sm_rootzone_pctl_20150413', 'sm_surface_20150413', 'sm_rootzone_20150417', 'sm_rootzone_pctl_20150417', 'sm_surface_20150417', 'sm_rootzone_20150421', 'sm_rootzone_pctl_20150421', 'sm_surface_20150421', 'sm_rootzone_20150425', 'sm_rootzone_pctl_20150425'] (206, 93)
+['sm_rootzone_pctl_20260401', 'sm_rootzone_pctl_20260403', 'sm_rootzone_pctl_20260405', 'sm_rootzone_pctl_20260407', 'sm_rootzone_pctl_20260409']
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/outputs/tables | grep -E "s1_(171D066|070D067|105A024)_(2019|2020)|s1_cross" | head -20
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, glob
+for p in sorted(glob.glob('data/processed/table_*.parquet'))[:3]:
+    d=pd.read_parquet(p)
+    w=[c for c in d.columns if c.startswith(('hls_water','s1_water'))]
+    print(p, len(d), len(w), w[:6])
+    if w: print(d[w].notna().mean().round(2).to_dict())
+EOF
+data/processed/table_027D064.parquet 4690 12 ['s1_water_frac_spring', 's1_water_anypx_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_water_frac_summer', 's1_water_anypx_summer']
+{'s1_water_frac_spring': 1.0, 's1_water_anypx_spring': 1.0, 's1_water_frac_planting': 1.0, 's1_water_anypx_planting': 1.0, 's1_water_frac_summer': 1.0, 's1_water_anypx_summer': 1.0, 'hls_water_frac_spring': 1.0, 'hls_water_anypx_spring': 1.0, 'hls_water_frac_planting': 1.0, 'hls_water_anypx_planting': 1.0, 'hls_water_frac_summer': 1.0, 'hls_water_anypx_summer': 1.0}
+data/processed/table_033A025.parquet 56300 12 ['s1_water_frac_spring', 's1_water_anypx_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_water_frac_summer', 's1_water_anypx_summer']
+{'s1_water_frac_spring': 1.0, 's1_water_anypx_spring': 1.0, 's1_water_frac_planting': 1.0, 's1_water_anypx_planting': 1.0, 's1_water_frac_summer': 1.0, 's1_water_anypx_summer': 1.0, 'hls_water_frac_spring': 1.0, 'hls_water_anypx_spring': 1.0, 'hls_water_frac_planting': 1.0, 'hls_water_anypx_planting': 1.0, 'hls_water_frac_summer': 1.0, 'hls_water_anypx_summer': 1.0}
+data/processed/table_070D066.parquet 11829 12 ['s1_water_frac_spring', 's1_water_anypx_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_water_frac_summer', 's1_water_anypx_summer']
+{'s1_water_frac_spring': 1.0, 's1_water_anypx_spring': 1.0, 's1_water_frac_planting': 1.0, 's1_water_anypx_planting': 1.0, 's1_water_frac_summer': 1.0, 's1_water_anypx_summer': 1.0, 'hls_water_frac_spring': 1.0, 'hls_water_anypx_spring': 1.0, 'hls_water_frac_planting': 1.0, 'hls_water_anypx_planting': 1.0, 'hls_water_frac_summer': 1.0, 'hls_water_anypx_summer': 1.0}
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "VI =\|vi_cols\|VIIRS" /Users/whinz/SI/scripts/34_forecast_multiyear.py; grep -n "hls_water\|feat = \[c" /Users/whinz/SI/scripts/29_llp.py; grep -n "SCL_CLEAR\|percentile\|resolution=res\|max_cloud" /Users/whinz/SI/src/ppdetect/sentinel2.py /Users/whinz/SI/scripts/06_s2_ndvi.py
+52:VI = ROOT / "data/processed/viirs_county.parquet"
+53:vi_cols = {}
+54:if VI.exists():  # VIIRS greenness anomalies on cropland (step 36); composite start day -> available ~16 days later
+58:    vi_cols = {"Jun 10": [], "Jul 5": [c for c in V.columns if c.endswith(("_161", "_169"))],
+119:            rn, vi = rain_cols.get(cut, []), vi_cols.get(cut, [])
+125:                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+129:                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+46:feat = [c for c in T.columns if c.startswith(("L_", "sm", "coh", "s1_water", "hls_water"))]
+/Users/whinz/SI/src/ppdetect/sentinel2.py:25:SCL_CLEAR = {4, 5, 6}  # vegetation, not-vegetated (bare), water
+/Users/whinz/SI/src/ppdetect/sentinel2.py:28:def search_items(bbox_ll, start, end, max_cloud=60):
+/Users/whinz/SI/src/ppdetect/sentinel2.py:34:        query={"eo:cloud_cover": {"lt": max_cloud}},
+/Users/whinz/SI/src/ppdetect/sentinel2.py:49:        resolution=res,
+/Users/whinz/SI/src/ppdetect/sentinel2.py:77:    clear = np.isin(scl, list(SCL_CLEAR)) & np.isfinite(ndvi) & (red > 0) & (nir > 0)
+/Users/whinz/SI/src/ppdetect/sentinel2.py:99:    still present, valid land pixels can't be below 1000 DN (a 1st percentile far below 1000 means
+/Users/whinz/SI/src/ppdetect/sentinel2.py:103:    if off != 0 and v.size and np.percentile(v, 1) < 900:
+/Users/whinz/SI/src/ppdetect/sentinel2.py:139:    clear = np.isin(scl, list(SCL_CLEAR)) & (red > 0) & (nir > 0)
+/Users/whinz/SI/scripts/06_s2_ndvi.py:33:items = search_items(bbox_ll, "2026-05-15", "2026-09-30", max_cloud=60)
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: FAIL
+
+1. sections/02_data.tex:79 — “Optical imagery is used only to make training labels, never as a model input.” **MISLEADING.** Optical-derived products are model inputs in this project, and the paper itself contradicts the sentence: 02_data.tex:92 calls DSWx-HLS “optical”, and Table~\ref{tab:data} (02_data.tex:135) lists “OPERA DSWx-HLS and DSWx-S1” with role “Input”. Evidence: src/ppdetect/water.py:3 (“DSWx-HLS (from Landsat/Sentinel-2 optical…”); scripts/29_llp.py:46 builds the feature list from columns starting with “hls_water” (data/processed/table_033A025.parquet has 12 hls_water/s1_water columns, all non-null); scripts/34_forecast_multiyear.py:52–58 merges VIIRS (optical) NDVI and :125/:129 pass `vi` columns to `fit_predict` (“SMAP + VIIRS + history”). The same claim recurs at 03_methods.tex:12. Correction: restrict it to “Sentinel-2 Level-2A reflectance is used only to make training labels”, or disclose that optical-derived DSWx-HLS water extent and VIIRS greenness are tested as inputs elsewhere.
+
+NOTES
+- 02_data.tex:92 “map open and partial surface water”: src/ppdetect/water.py:5–6 states class 2 (partial surface water) is HLS-only, so DSWx-S1 maps open water only; minor wording, no result depends on it.
+- 02_data.tex:84 clearest-day list: I recomputed field-clear fractions from data/interim/s2/*.parquet (clear = n_clear ≥ 0.8·n_total): Aug 27 99.3%, Jun 30 96.5%, Jul 18 95.2%, Aug 7 94.6%, Sep 8 92.6%, Jul 13 91.9%. The six listed values and their order are correct; May 24 (91.6%) is a near-tie with Jul 13 but omitted, which is not an error.
+
+Checked: 54-day count and May 16–Sep 29 range (data/interim/s2img and data/interim/s2: 54 files, 20260516–20260929); SCL clear classes {4,5,6}, 20 m, <60%/<35% cloud filters, and the 900-DN offset test (src/ppdetect/sentinel2.py:25,34,49,103; scripts/06_s2_ndvi.py:33); CSB 2018–2025 schema via pyogrio (CDL2018–CDL2025, no name/ownership columns); CDL class 61 reference (scripts/39_s1_2019_test.py, scripts/41_s1_cross_year.py); VNP13A1 version 002 (CMR collections query); IMERG Late Run nominal 14 h latency (gpm.nasa.gov IMERG FAQ); every cited key exists in refs.bib. Could not check: the live STAC scene cloud covers behind the day selection, and the offset-correction narrative, which would require re-querying and re-running the data.
+===END===

@@ -12,8 +12,11 @@ Recorded 2026-12-02.
    if the browser session is logged out, Will signs back in. The API token lives only in
    `~/.earthdata_token` (never in the repo).
 3. AI use (Claude) is disclosed and referenced in the submission; Will learns and explains
-   everything that is built, writes the PDF in his own words, does the blind labeling himself,
-   and records the video.
+   everything that is built, does the blind labeling himself, and records the video.
+   **Changed by Will on 2026-12-04:** "Stop with the upgrading the site. You are now going to write the paper and make
+   sure it is perfect and re revise over and over." Claude now drafts and revises the project PDF (paper/main.tex);
+   the paper's AI-use section says so plainly (the rules make nondisclosure a disqualification), and Will reads every
+   line so he can explain it. No more website changes unless Will asks.
 4. **Watch memory pressure** (32 GB Mac, 6 GB swap). `tools/mem_guard.sh` logs memory to `logs/mem.log`
    every 2 min and pauses (never kills) low-priority jobs below 15% free, resuming above 30%.
    Don't stack several heavy jobs at once. Stop the guard with `touch logs/STOP_MEM_GUARD`.

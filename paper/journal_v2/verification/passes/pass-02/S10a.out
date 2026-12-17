@@ -1,0 +1,979 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex 
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2 /Users/whinz/SI/paper/journal_v2/sections /Users/whinz/SI/src/ppdetect 2>/dev/null
+/Users/whinz/SI/paper/journal_v2:
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+
+/Users/whinz/SI/paper/journal_v2/sections:
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+
+/Users/whinz/SI/src/ppdetect:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/nisar_read.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/pixels.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/extract.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls scripts | head -60 && ls data 2>/dev/null && du -sh data/interim 2>/dev/null
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+interim
+processed
+raw
+regions
+ 30G	data/interim
+[0m$ [0mcd /Users/whinz/SI && grep -rn "12032\|12,032\|13568\|13,568\|97.3\|6.19\|200\b" --include=*.py --include=*.md --include=*.tex --include=*.json --include=*.csv scripts src docs paper/journal_v2/sections paper/journal_v2/main.tex 2>/dev/null | grep -v "verification\|paper/journal/" | head -80
+scripts/27_signal_timeline.py:98:fig.savefig(FIG / "fig8_signal_timeline.png", dpi=200, bbox_inches="tight")
+scripts/54_model_assets.py:136:c = c[c.acres.between(60, 200)]
+scripts/21_sentinel1.py:55:        print(d, t, "FAILED", repr(e)[:200], flush=True)
+scripts/34_forecast_multiyear.py:154:pd.set_option("display.width", 200)
+scripts/28_l_vs_c.py:99:fig.savefig(FIG / "fig9_l_vs_c.png", dpi=200, bbox_inches="tight")
+scripts/50_nisar_model.py:303:        'alu': mat('M_Aluminium', lin(198, 200, 204), 1., .3),
+scripts/50_nisar_model.py:314:        'mesh': mat('M_Reflector_Mesh', lin(200, 148, 52), .55, .34, alpha=.46, cull=False),
+scripts/50_nisar_model.py:691:                              ('rv_front', (1, -.15, .1), (1500, 1000)), ('rv_below', (.4, -.6, -1), (1200, 1200)),
+scripts/50_nisar_model.py:692:                              ('rv_top', (.15, -.2, 1), (1200, 1200))):
+scripts/41_s1_cross_year.py:47:    planted = ((now >= 1) & (now <= 60) & (now != 61)) | (now >= 200) if a.neg_all_crops else np.isin(now, [1, 5])
+scripts/41_s1_cross_year.py:89:    for _ in range(200):
+scripts/41_s1_cross_year.py:118:pd.set_option("display.width", 200)
+scripts/44_fig_no_labels.py:56:fig.savefig(ROOT / "outputs/figures/fig13_no_labels.png", dpi=200, bbox_inches="tight")
+scripts/36_viirs_counties.py:88:                             "bounding_box": "-104.1,42.4,-89.4,49.4", "page_size": 200}, timeout=120).json()["feed"]["entry"]
+scripts/35_fig_forecast.py:50:fig.savefig(ROOT / "outputs/figures/fig11_forecast_multiyear.png", dpi=200, bbox_inches="tight")
+scripts/51_share_card.py:53:        pg = await b.new_page(viewport={"width": 1200, "height": 630})
+scripts/26_coherence.py:92:                print("FAILED", repr(err)[:200], flush=True)
+scripts/45_extra_analyses.py:26:pd.set_option("display.width", 200)
+scripts/07_nisar_extract.py:28:    _aoi = counties.union_all().buffer(200)
+scripts/42_fig_s1_2019.py:68:fig.savefig(ROOT / "outputs/figures" / out, dpi=200, bbox_inches="tight")
+scripts/20_region_pipeline.py:85:    _aoi = c.union_all().buffer(200)
+scripts/37_imerg_counties.py:55:                                 "page_size": 200}, timeout=120).json()["feed"]["entry"]
+scripts/11_figures.py:36:                     "savefig.dpi": 200})
+scripts/53_site_figures.py:472:    c.set_xticks([0, 100, 200, 300, 400])
+scripts/30_fig_multiregion.py:42:fig.savefig(FIG / "fig10_multiregion_validation.png", dpi=200, bbox_inches="tight")
+scripts/23_soil_moisture.py:1:"""Step 23: NISAR L3 SME2 soil moisture (200 m, EASE-Grid 2.0) per field, for a region.
+scripts/55_nisar_latency.py:18:                         "bounding_box": "-98.6,46.0,-98.4,46.2", "page_size": 200}, timeout=120)
+scripts/43_two_stage_no_labels.py:60:pd.set_option("display.width", 200)
+src/ppdetect/pixels.py:46:            if m.sum() > 200:
+docs/FACT_SHEET.md:23:| Grid | 20 m, 12,032 x 13,568 px, UTM 14N; 97.3% valid over counties |
+docs/FACT_SHEET.md:70:   - NISAR L3 soil moisture alone: county r 0.94 (Spearman 0.98), but field PR-AUC only 0.41 (200 m is too coarse).
+docs/LAB_NOTEBOOK.md:135:- NISAR: all 18 dates streamed (Mar 12 – Oct 14), 20 m images on one identical grid (12,032 x 13,568 px),
+docs/LAB_NOTEBOOK.md:136:  97.3% valid pixels over the counties. About 60 GB read from NASA, 5.9 GB kept.
+docs/LAB_NOTEBOOK.md:254:**NISAR soil moisture (L3 SME2, 200 m, 16 dates for track 033A):** PP-labeled fields were *wetter than
+docs/LAB_NOTEBOOK.md:266:- Soil moisture is excellent for **county totals** but too coarse (200 m) for **field maps**. Backscatter
+paper/journal_v2/sections/04_results.tex:153:least as well as backscatter (0.94; Spearman 0.98) but ranked fields poorly (PR-AUC 0.41): its 200~m pixels are coarse
+paper/journal_v2/sections/03_methods.tex:32:over HTTPS and reads only the HDF5 chunks that overlap the study counties (buffered by 200~m), strip by strip; the
+paper/journal_v2/sections/03_methods.tex:33:extracted 20~m grids and field statistics kept on disk for the core frame occupy 6.19~GB (avoiding downloading the full
+paper/journal_v2/sections/03_methods.tex:37:$12{,}032\times13{,}568$ pixels in UTM zone 14N, 97.3\% of whose pixels over the counties are valid. Sentinel-2 NDVI,
+paper/journal_v2/sections/02_data.tex:64:200~m grid \cite{nisarsm}; we used 16 dates for the core frame (April 5 to October 14). \textbf{Interferometric coherence.} The
+paper/journal_v2/sections/02_data.tex:133:NISAR SME2 and GUNW \cite{nisarsm} & Input & Soil moisture, 200~m (16 dates); consecutive-pass coherence (18 pairs on the core frame, 17 at 12~days; also used on the expansion frames) \\
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_acq.tex 
+[0m$ [0mcd /Users/whinz/SI && du -sh data/interim/* 2>/dev/null && ls data/interim/preview 2>/dev/null | head -30 && ls data/interim/preview 2>/dev/null | wc -l
+3.9G	data/interim/coh
+ 14M	data/interim/coh_fields.parquet
+623M	data/interim/field_ids_20m.npy
+ 79M	data/interim/fieldstats
+ 36M	data/interim/imerg
+5.4G	data/interim/pixels
+5.7G	data/interim/preview
+9.2G	data/interim/s1
+ 89M	data/interim/s1stats
+ 52M	data/interim/s2
+5.2G	data/interim/s2img
+ 12M	data/interim/sm_fields.parquet
+140M	data/interim/viirs
+4.0M	data/interim/water_fields.parquet
+ 20M	data/interim/water_hls_planting.npz
+ 17M	data/interim/water_hls_spring.npz
+ 21M	data/interim/water_hls_summer.npz
+6.3M	data/interim/water_s1_planting.npz
+9.3M	data/interim/water_s1_spring.npz
+6.3M	data/interim/water_s1_summer.npz
+20260312_033A025.npz
+20260324_033A025.npz
+20260405_033A025.npz
+20260417_033A025.npz
+20260429_033A025.npz
+20260511_033A025.npz
+20260523_033A025.npz
+20260604_033A025.npz
+20260616_033A025.npz
+20260628_033A025.npz
+20260710_033A025.npz
+20260722_033A025.npz
+20260815_033A025.npz
+20260827_033A025.npz
+20260908_033A025.npz
+20260920_033A025.npz
+20261002_033A025.npz
+20261014_033A025.npz
+      18
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,80p scripts/07_nisar_extract.py
+"""Step 7: stream every NISAR date (track 033 ascending, frame 025) and compute per-field stats.
+
+Runs several dates in parallel processes; each process streams one ~7 GB granule but only
+reads the chunks over our 12 counties. Safe to re-run: finished dates are skipped.
+
+usage: uv run python scripts/07_nisar_extract.py [--workers 6] [--track 033 --dir A --frame 025]
+"""
+import argparse
+import pathlib
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+
+PROC = ROOT / "data" / "processed"
+
+_fields = _aoi = _bounds = None
+
+
+def _init(with_fields):
+    global _fields, _aoi, _bounds
+    _fields = gpd.read_file(PROC / "fields.gpkg", columns=["field_id"]).to_crs(32614) if with_fields else None
+    counties = gpd.read_file(PROC / "study_counties.gpkg").to_crs(32614)
+    _aoi = counties.union_all().buffer(200)
+    _bounds = _aoi.bounds
+
+
+def _run(url, tag):
+    from ppdetect.extract import extract_granule
+
+    for attempt in range(4):
+        try:
+            extract_granule(url, tag, _fields, _aoi, _bounds, log=lambda m: print(m, flush=True))
+            return tag, "ok"
+        except Exception as e:  # network hiccups on long streams: retry
+            print(f"{tag}: attempt {attempt + 1} failed: {e!r}", flush=True)
+            time.sleep(20 * (attempt + 1))
+    return tag, "FAILED"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--track", default="033")
+    ap.add_argument("--dir", default="A")
+    ap.add_argument("--frame", default="025")
+    ap.add_argument("--images-only", action="store_true", help="save 20 m images; skip per-field stats")
+    a = ap.parse_args()
+    inv = gpd.read_file(PROC / "nisar_gcov_james_2026.gpkg")
+    g = inv[(inv.track == a.track) & (inv.dir == a.dir) & (inv.frame == a.frame)].sort_values("start")
+    g = g.drop_duplicates("date", keep="last")
+    jobs = [(r.https, f"{r.date:%Y%m%d}_{a.track}{a.dir}{a.frame}") for r in g.itertuples()]
+    print(len(jobs), "dates to process", flush=True)
+    with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(not a.images_only,)) as ex:
+        futs = [ex.submit(_run, u, t) for u, t in jobs]
+        for f in as_completed(futs):
+            print("done", *f.result(), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import numpy as np
+z = np.load('data/interim/preview/20260710_033A025.npz')
+print({k: z[k].shape for k in z.files})
+for k in ('res','epsg','x0','y0'):
+    print(k, z[k])
+hh = z['hh']
+print('valid frac all', np.isfinite(hh).mean())
+EOF
+{'hh': (12032, 13568), 'hv': (12032, 13568), 'x0': (), 'y0': (), 'res': (), 'epsg': ()}
+res 20.0
+epsg 32614
+x0 367520.0
+y0 5284240.0
+valid frac all 0.6002712915911343
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && du -sk data/interim/preview data/interim/fieldstats && .venv/bin/python - <<'EOF'
+import os, glob
+tot = 0
+for p in glob.glob('data/interim/preview/*_033A025.npz'):
+    tot += os.path.getsize(p)
+fs = 0
+for p in glob.glob('data/interim/fieldstats/*_033A025.parquet'):
+    fs += os.path.getsize(p)
+print('preview bytes', tot, 'fieldstats bytes', fs, 'sum', tot+fs)
+print('decimal GB', (tot+fs)/1e9, 'GiB', (tot+fs)/2**30)
+print('n preview', len(glob.glob('data/interim/preview/*_033A025.npz')), 'n fs', len(glob.glob('data/interim/fieldstats/*_033A025.parquet')))
+EOF
+5966828	data/interim/preview
+80764	data/interim/fieldstats
+preview bytes 6110004652 fieldstats bytes 82668625 sum 6192673277
+decimal GB 6.192673277 GiB 5.767376420088112
+n preview 18 n fs 18
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import numpy as np, geopandas as gpd
+from rasterio import features
+z = np.load('data/interim/preview/20260710_033A025.npz')
+hh = z['hh']; x0=float(z['x0']); y0=float(z['y0']); res=float(z['res'])
+c = gpd.read_file('data/processed/study_counties.gpkg').to_crs(32614)
+H,W = hh.shape
+# grid cell centers
+xs = x0 + res*(np.arange(W)+0.5)
+ys = y0 - res*(np.arange(H)+0.5)
+import shapely
+geom = c.union_all()
+mask = features.rasterize([(geom,1)], out_shape=(H,W), transform=__import__('affine').Affine(res,0,x0,0,-res,y0), fill=0, dtype='uint8')>0
+print('county px', mask.sum())
+print('valid frac over counties', np.isfinite(hh[mask]).mean())
+# per-date variation
+for d in ['20260312','20260710','20261014']:
+    a = np.load(f'data/interim/preview/{d}_033A025.npz')['hh']
+    print(d, np.isfinite(a[mask]).mean())
+EOF
+county px 94496158
+valid frac over counties 0.9731512788064887
+20260312 0.9729816740274245
+20260710 0.9731512788064887
+20261014 0.9732102970789563
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,80p scripts/08_field_stats.py; grep -rn "n_px" scripts src --include=*.py | head -20
+"""Step 8: per-field statistics from the saved 20 m images (radar every date, NDVI every S2 day).
+
+Outputs
+  data/interim/fieldstats/<date>_033A025.parquet   radar: n, hh/hv linear + dB means, hv speckle sd
+  data/interim/s2/<date>.parquet                   optical: n_total, n_clear, ndvi
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+
+from ppdetect.extract import fieldstats_from_image, load_image, rasterize_fields
+
+PROC = ROOT / "data" / "processed"
+INT = ROOT / "data" / "interim"
+(INT / "fieldstats").mkdir(parents=True, exist_ok=True)
+(INT / "s2").mkdir(parents=True, exist_ok=True)
+
+imgs = sorted((INT / "preview").glob("*_033A025.npz"))
+hh, _, transform, epsg = load_image(imgs[0])
+fields = gpd.read_file(PROC / "fields.gpkg", columns=["field_id"]).to_crs(epsg)
+ids_path = INT / "field_ids_20m.npy"
+if ids_path.exists():
+    ids = np.load(ids_path)
+else:
+    ids = rasterize_fields(fields, hh.shape, transform)
+    np.save(ids_path, ids)
+print("field raster", ids.shape, "fields present:", len(np.unique(ids)) - 1, flush=True)
+
+for p in imgs:
+    out = INT / "fieldstats" / (p.stem + ".parquet")
+    if out.exists():
+        continue
+    _, _, tr, _ = load_image(p)
+    assert np.allclose(tuple(tr), tuple(transform)), f"grid mismatch in {p.name}"
+    df = fieldstats_from_image(p, ids)
+    df.to_parquet(out, index=False)
+    print(p.stem, len(df), "fields; median HV dB", round(df.hv_db.median(), 1), flush=True)
+
+nf = int(ids.max()) + 1
+inside = ids > 0
+n_total = np.bincount(ids[inside], minlength=nf)
+for p in sorted((INT / "s2img").glob("*.npz")):
+    out = INT / "s2" / (p.stem + ".parquet")
+    if out.exists():
+        continue
+    z = np.load(p)
+    ndvi = z["ndvi"].astype(np.float32)
+    ok = inside & np.isfinite(ndvi)
+    n_clear = np.bincount(ids[ok], minlength=nf)
+    s = np.bincount(ids[ok], ndvi[ok].astype(np.float64), minlength=nf)
+    keep = n_total > 0
+    with np.errstate(all="ignore"):
+        df = pd.DataFrame({"field_id": np.arange(nf)[keep], "n_total": n_total[keep], "n_clear": n_clear[keep],
+                           "ndvi": (s / n_clear)[keep]})
+    df.to_parquet(out, index=False)
+    print("S2", p.stem, f"clear fields {(df.n_clear >= 0.8 * df.n_total).mean():.0%}", flush=True)
+scripts/54_model_assets.py:67:F = F[F.n_px >= 20]
+scripts/54_model_assets.py:68:cols = [c for c in F.columns if c != "n_px"]
+scripts/13_robustness.py:82:F = F[F.n_px >= 20]
+scripts/13_robustness.py:83:cols = [c for c in F.columns if c != "n_px"]
+scripts/09c_train_validate_v3.py:71:F = F[F.n_px >= 20]
+scripts/09c_train_validate_v3.py:72:feat_cols = [c for c in F.columns if c != "n_px"]
+scripts/09c_train_validate_v3.py:126:    cols = [c for c in Fc.columns if c != "n_px"]
+scripts/14_early_county.py:44:    return F[F.n_px >= 20].drop(columns="n_px")
+scripts/12_pixel_model.py:93:    rows.append({"fips": g, "county": fields[fields.fips == g].NAME.iloc[0], "n_px": allpx.size,
+scripts/24_sensor_comparison.py:51:    F = F[F.n_px >= 20].drop(columns="n_px")
+scripts/09b_train_validate_v2.py:70:F = F[F.n_px >= 20]
+scripts/09b_train_validate_v2.py:71:feat_cols = [c for c in F.columns if c != "n_px"]
+scripts/09b_train_validate_v2.py:125:    cols = [c for c in Fc.columns if c != "n_px"]
+scripts/09_train_validate.py:47:F_all = F_all[F_all.n_px >= 20]  # need >= 20 clean 20 m pixels (~2 acres) for stable stats
+scripts/09_train_validate.py:48:radar_cols = [c for c in F_all.columns if c.startswith(("hv_", "hh_", "hhhv_", "speckle", "n_px", "hvrel_"))]
+scripts/09_train_validate.py:49:radar_cols = [c for c in radar_cols if c != "n_px"]
+src/ppdetect/features.py:78:    feats["n_px"] = long.groupby("field_id").n.median()
+[0m$ [0mcd /Users/whinz/SI && grep -rn "rasterize_fields\|fieldstats_from_image\|fieldstats_from_arrays" scripts src --include=*.py | head -20
+scripts/21_sentinel1.py:61:from ppdetect.extract import fieldstats_from_image
+scripts/21_sentinel1.py:69:        fieldstats_from_image(p, ids).to_parquet(q, index=False)
+scripts/38_s1_past_year.py:22:from ppdetect.extract import fieldstats_from_arrays, load_image
+scripts/38_s1_past_year.py:55:            fieldstats_from_arrays(vv, vh, ids).to_parquet(q, index=False)
+scripts/20_region_pipeline.py:119:    from ppdetect.extract import fieldstats_from_image, load_image, rasterize_fields
+scripts/20_region_pipeline.py:126:        ids = rasterize_fields(r.fields(columns=["field_id"]).to_crs(epsg), hh.shape, transform)
+scripts/20_region_pipeline.py:136:        fieldstats_from_image(p, ids).to_parquet(out, index=False)
+scripts/08_field_stats.py:17:from ppdetect.extract import fieldstats_from_image, load_image, rasterize_fields
+scripts/08_field_stats.py:31:    ids = rasterize_fields(fields, hh.shape, transform)
+scripts/08_field_stats.py:41:    df = fieldstats_from_image(p, ids)
+src/ppdetect/extract.py:164:def rasterize_fields(fields: gpd.GeoDataFrame, shape, transform) -> np.ndarray:
+src/ppdetect/extract.py:173:def fieldstats_from_image(npz_path, ids: np.ndarray) -> pd.DataFrame:
+src/ppdetect/extract.py:175:    return fieldstats_from_arrays(hh, hv, ids)
+src/ppdetect/extract.py:178:def fieldstats_from_arrays(hh: np.ndarray, hv: np.ndarray, ids: np.ndarray) -> pd.DataFrame:
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,120p src/ppdetect/sentinel2.py && echo ===== && sed -n 1,80p src/ppdetect/harmonized.py
+"""Per-field Sentinel-2 NDVI time series (optical "greenness"), used to build reference labels.
+
+Optical imagery can't see through clouds, which is the whole point of using radar. But by
+mid/late summer there are enough clear days to tell whether a field ever grew a crop canopy.
+We use those clear days to label fields, then train the radar model to recognize the same
+fields *without* optical data, and we check the radar model against FSA county totals
+(which come from farmer reports, not satellites).
+
+Data: Sentinel-2 L2A cloud-optimized GeoTIFFs on AWS, via the Element 84 Earth Search STAC API.
+"""
+from __future__ import annotations
+
+import pathlib
+
+import numpy as np
+import pandas as pd
+import pystac_client
+from odc.stac import load as stac_load
+from rasterio import features
+from rasterio.transform import from_origin
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+STAC = "https://earth-search.aws.element84.com/v1"
+# Scene Classification Layer values we treat as clear land/water observations
+SCL_CLEAR = {4, 5, 6}  # vegetation, not-vegetated (bare), water
+
+
+def search_items(bbox_ll, start, end, max_cloud=60):
+    cat = pystac_client.Client.open(STAC)
+    s = cat.search(
+        collections=["sentinel-2-l2a"],
+        bbox=bbox_ll,
+        datetime=f"{start}/{end}",
+        query={"eo:cloud_cover": {"lt": max_cloud}},
+    )
+    return list(s.items())
+
+
+def field_ndvi_for_date(items, fields_utm, bounds_utm, epsg=32614, res=20):
+    """Load one day's items (same date, possibly several tiles), mosaic, and average NDVI per field.
+
+    Returns DataFrame field_id, n_clear, n_total, ndvi (mean over clear pixels).
+    """
+    xmin, ymin, xmax, ymax = bounds_utm
+    ds = stac_load(
+        items,
+        bands=["red", "nir", "scl"],
+        crs=f"EPSG:{epsg}",
+        resolution=res,
+        bbox=None,
+        x=(xmin, xmax),
+        y=(ymin, ymax),
+        groupby="solar_day",
+        resampling={"scl": "nearest", "*": "average"},
+        fail_on_error=False,
+    )
+    red = ds.red.isel(time=0).values.astype(np.float32)
+    nir = ds.nir.isel(time=0).values.astype(np.float32)
+    scl = ds.scl.isel(time=0).values
+    tr = ds.odc.geobox.transform
+    ids = features.rasterize(
+        zip(fields_utm.geometry, fields_utm.field_id),
+        out_shape=red.shape,
+        transform=tr,
+        fill=0,
+        dtype="int32",
+    )
+    # Earth Search L2A (processing baseline >= 4.0) is already offset-corrected via raster scale/offset
+    # metadata applied by odc-stac only when requested; values here are DN (reflectance * 1e4, +1000 offset
+    # for newer baselines). NDVI is insensitive to a common scale but not to an additive offset, so
+    # subtract the offset explicitly when present.
+    offset = effective_offset(items[0], red)
+    red = red + offset
+    nir = nir + offset
+    with np.errstate(all="ignore"):
+        ndvi = (nir - red) / (nir + red)
+    clear = np.isin(scl, list(SCL_CLEAR)) & np.isfinite(ndvi) & (red > 0) & (nir > 0)
+    nf = int(fields_utm.field_id.max()) + 1
+    inside = ids > 0
+    n_total = np.bincount(ids[inside], minlength=nf)
+    sel = clear & inside
+    n_clear = np.bincount(ids[sel], minlength=nf)
+    s = np.bincount(ids[sel], ndvi[sel].astype(np.float64), minlength=nf)
+    keep = n_total > 0
+    with np.errstate(all="ignore"):
+        return pd.DataFrame(
+            {
+                "field_id": np.arange(nf)[keep],
+                "n_total": n_total[keep],
+                "n_clear": n_clear[keep],
+                "ndvi": (s / n_clear)[keep],
+            }
+        )
+
+
+def effective_offset(item, red_dn: np.ndarray) -> float:
+    """The STAC metadata advertises a -1000 DN offset for processing baseline >= 04.00, but some
+    catalogs serve data with the offset already removed. Decide from the data: with the offset
+    still present, valid land pixels can't be below 1000 DN (a 1st percentile far below 1000 means
+    it's already removed)."""
+    off = _boa_offset(item)
+    v = red_dn[(red_dn > 0)]
+    if off != 0 and v.size and np.percentile(v, 1) < 900:
+        return 0.0
+    return off
+
+
+def _boa_offset(item) -> float:
+    """Return the additive BOA offset (in DN) for this item, e.g. -1000 for baseline >= 04.00."""
+    try:
+        rb = item.assets["red"].extra_fields.get("raster:bands", [{}])[0]
+        off, scale = rb.get("offset", 0.0), rb.get("scale", 1.0)
+        return float(off) / float(scale) if scale else 0.0
+    except Exception:
+        return 0.0
+
+
+def ndvi_image(items, shape, transform, epsg=32614):
+    """Mosaic one day's items onto a given grid (e.g. the NISAR 20 m grid) and return NDVI
+    as float32 with NaN where the pixel is cloudy/shadowed/missing."""
+=====
+"""Date-independent ('harmonized') features and labels, so one model can learn across NISAR frames
+that were imaged on different dates and from different orbits.
+
+Seasonal windows (2026):
+  plant : May 15 - Jun 10   (planting window; only some frames have data -> NaN otherwise)
+  late  : Jun 11 - Jul 05   (final dates + late planting)
+  jul   : Jul 06 - Jul 28   (planted canopies pull ahead)
+  aug   : Jul 29 - Aug 25
+  sep   : Aug 26 - Sep 30
+Everything is also expressed relative to the median of corn/soy-rotation fields in the same
+10 km cell on the same date, which removes viewing-angle and weather differences between frames.
+"""
+from __future__ import annotations
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+
+from .labels_v2 import BEHIND_JUL, BEHIND_JUN30, NORMAL_JUL, NORMAL_JUN30, cell_of
+from .region import Region, load_radar_long_region, load_s2_long_region
+
+WIN = {"plant": ("2026-05-15", "2026-06-10"), "late": ("2026-06-11", "2026-07-05"), "jul": ("2026-07-06", "2026-07-28"),
+       "aug": ("2026-07-29", "2026-08-25"), "sep": ("2026-08-26", "2026-09-30")}
+
+
+def region_fields(r: Region):
+    fg = r.fields().to_crs(r.fields().estimate_utm_crs())
+    rot = fg.crop2025.isin([1, 5]) & fg.crop2024.isin([1, 5])
+    fg = fg[rot].set_index("field_id")
+    cell = cell_of(pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y}))
+    meta = pd.DataFrame(fg.drop(columns="geometry"))[["fips", "NAME", "acres", "n_fallow_years", "fallow_2019", "fallow_2020"]]
+    return meta, cell
+
+
+def win_for(year: int = 2026):
+    """The same seasonal windows in another year (for Sentinel-1 back-archive tests)."""
+    return {w: (a.replace("2026", str(year)), b.replace("2026", str(year))) for w, (a, b) in WIN.items()}
+
+
+def _windowed(long: pd.DataFrame, cols, prefix, year: int = 2026):
+    out = {}
+    for w, (a, b) in win_for(year).items():
+        m = (long.date >= a) & (long.date <= b)
+        if m.any():
+            g = long[m].groupby("field_id")
+            for c in cols:
+                out[f"{prefix}{c}_{w}"] = g[c].mean()
+    return pd.DataFrame(out)
+
+
+def radar_harmonized(r: Region, cell: pd.Series, source="nisar", year: int = 2026) -> pd.DataFrame:
+    if source == "nisar":
+        long = load_radar_long_region(r)
+        pre = "L_"
+    else:  # sentinel-1 stats saved with same column names (hh<-VV, hv<-VH)
+        import re
+        d = r.interim / f"s1stats_{year}"
+        if not d.exists():
+            d = r.interim / "s1stats"  # original 2026 runs (scripts/21)
+        frames = []
+        for p in sorted(d.glob("*.parquet")):
+            df = pd.read_parquet(p)
+            df["date"] = pd.to_datetime(re.match(r"(\d{8})", p.name).group(1))
+            frames.append(df)
+        long = pd.concat(frames)
+        pre = "C_"
+    long = long[long.field_id.isin(cell.index) & (long.n >= 20)].join(cell, on="field_id")
+    for c in ("hv_db", "hh_db"):
+        long[c + "_rel"] = long[c] - long.groupby(["date", "cell"])[c].transform("median")
+    long["hhhv"] = long.hh_db - long.hv_db
+    F = _windowed(long, ["hv_db", "hh_db", "hv_db_rel", "hh_db_rel", "hhhv"], pre, year)
+    early = long[long.date <= f"{year}-07-05"].groupby("field_id")
+    summer = long[(long.date >= f"{year}-07-06") & (long.date <= f"{year}-09-15")].groupby("field_id")
+    F[pre + "hv_growth"] = summer.hv_db.max() - early.hv_db.min()
+    F[pre + "hvrel_summer_min"] = summer.hv_db_rel.min()
+    F[pre + "hvrel_summer_max"] = summer.hv_db_rel.max()
+    F[pre + "hv_sd"] = long.groupby("field_id").hv_db.std()
+    return F
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,80p src/ppdetect/water.py && echo ===== && sed -n 1,60p src/ppdetect/sentinel1.py && echo ===== && sed -n 1,50p scripts/23_soil_moisture.py
+"""OPERA DSWx surface-water maps (30 m) -> per-pixel water counts on a region's 20 m grid.
+
+DSWx-HLS (from Landsat/Sentinel-2 optical; blocked by clouds) and DSWx-S1 (from Sentinel-1 radar;
+works through clouds). WTR layer classes (both products):
+  0 = not water, 1 = open water, 2 = partial surface water (HLS only), 252 = snow/ice,
+  253 = cloud / cloud shadow, 254 = ocean masked, 255 = fill / no data.
+For each window we count valid looks (0/1/2) and water looks (1/2) per pixel, then per field:
+  water_frac = share of the field's pixel-looks that were water.
+Physical idea: prevented planting happens because fields are waterlogged or ponded during the
+planting window, so standing water seen from space in May-June is direct evidence.
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import shutil
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import pandas as pd
+import rasterio
+import requests
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+
+CMR = "https://cmr.earthdata.nasa.gov/search"
+CIDS = {"hls": "C2617126679-POCLOUD", "s1": "C2949811996-POCLOUD"}
+
+
+def search_dswx(kind, bbox, start, end) -> pd.DataFrame:
+    rows, page = [], 1
+    while True:
+        e = requests.get(f"{CMR}/granules.json", params={"collection_concept_id": CIDS[kind], "bounding_box": ",".join(map(str, bbox)),
+                         "temporal": f"{start},{end}", "page_size": 2000, "page_num": page}, timeout=120).json()["feed"]["entry"]
+        rows += e
+        if len(e) < 2000:
+            break
+        page += 1
+    out = []
+    for g in rows:
+        wtr = next((l["href"] for l in g["links"] if l["href"].startswith("https") and l["href"].endswith("_B01_WTR.tif")), None)
+        if wtr:
+            out.append({"title": g["title"], "date": g["time_start"][:10], "tile": re.search(r"_T(\w{5})_", g["title"]).group(1), "wtr": wtr})
+    return pd.DataFrame(out)
+
+
+def accumulate(df: pd.DataFrame, shape, transform, epsg, windows: dict, session, threads=8):
+    """Returns {window: (n_valid uint16, n_water uint16)} on the target grid."""
+    acc = {w: (np.zeros(shape, np.uint16), np.zeros(shape, np.uint16)) for w in windows}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="dswx_"))
+
+    def load(row):
+        p = tmp / pathlib.Path(row.wtr).name
+        for attempt in range(3):
+            try:
+                with session.get(row.wtr, timeout=120) as r:
+                    r.raise_for_status()
+                    p.write_bytes(r.content)
+                break
+            except Exception:
+                if attempt == 2:
+                    return row, None
+        with rasterio.open(p) as src:
+            dst = np.full(shape, 255, np.uint8)
+            reproject(rasterio.band(src, 1), dst, dst_transform=transform, dst_crs=f"EPSG:{epsg}",
+                      resampling=Resampling.nearest, src_nodata=255, dst_nodata=255)
+        p.unlink()
+        return row, dst
+
+    try:
+        with ThreadPoolExecutor(threads) as ex:
+            for row, w in ex.map(load, df.itertuples()):
+                if w is None:
+                    continue
+                valid = w <= 2
+                water = (w == 1) | (w == 2)
+                for name, (a, b) in windows.items():
+                    if a <= row.date <= b:
+                        acc[name][0][valid] += 1
+=====
+"""Sentinel-1 C-band radar (OPERA RTC-S1: terrain-corrected gamma0 backscatter, 30 m bursts).
+
+For each acquisition date of one relative orbit, download the VV/VH burst GeoTIFFs, warp them onto
+the region's 20 m NISAR grid (average where bursts overlap), save like the NISAR images, delete raws.
+C-band (5.5 cm) vs NISAR's L-band (24 cm): C-band interacts mostly with leaves and the top of the
+canopy; L-band reaches stems and soil. Comparing them on identical fields is the paper's core question.
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import shutil
+import tempfile
+
+import numpy as np
+import pandas as pd
+import rasterio
+import requests
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+
+from .nisar_read import TOKEN_FILE
+
+CMR = "https://cmr.earthdata.nasa.gov/search"
+RTC_CID = "C2777436413-ASF"
+
+
+def search_rtc(bbox, start, end) -> pd.DataFrame:
+    rows, page = [], 1
+    while True:
+        r = requests.get(f"{CMR}/granules.json", params={"collection_concept_id": RTC_CID, "bounding_box": ",".join(map(str, bbox)),
+                         "temporal": f"{start},{end}", "page_size": 2000, "page_num": page}, timeout=120).json()["feed"]["entry"]
+        rows += r
+        if len(r) < 2000:
+            break
+        page += 1
+    out = []
+    for e in rows:
+        t = e["title"]
+        links = [l["href"] for l in e["links"] if l["href"].startswith("https") and l["href"].endswith((".tif",))]
+        out.append({"title": t, "track": re.search(r"_T(\d{3})-", t).group(1), "burst": re.search(r"_T(\d{3}-\d+-IW\d)", t).group(1),
+                    "date": e["time_start"][:10], "vv": next((l for l in links if l.endswith("_VV.tif")), None),
+                    "vh": next((l for l in links if l.endswith("_VH.tif")), None),
+                    "mask": next((l for l in links if l.endswith("_mask.tif")), None)})
+    return pd.DataFrame(out)
+
+
+def _session():
+    """earthaccess handles the Earthdata login and the redirect to signed S3 URLs (a plain
+    Authorization header gets forwarded to S3 and rejected with 403)."""
+    import os
+
+    import earthaccess
+
+    if "EARTHDATA_TOKEN" not in os.environ:
+        os.environ["EARTHDATA_TOKEN"] = TOKEN_FILE.read_text().strip()
+    earthaccess.login(strategy="environment")
+    return earthaccess.get_requests_https_session()
+
+
+=====
+"""Step 23: NISAR L3 SME2 soil moisture (200 m, EASE-Grid 2.0) per field, for a region.
+
+For every SME2 granule of the region's NISAR track/frame (Apr - Oct 2026): read soilMoisture
+(m3/m3) remotely, warp (nearest) onto the region's 20 m grid, average per field.
+Output: <region>/sm_fields.parquet (field_id x date), plus neighbor-relative versions are made later.
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import requests
+from affine import Affine
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+
+from ppdetect.extract import load_image
+from ppdetect.nisar_read import open_remote
+from ppdetect.region import Region
+
+CMR = "https://cmr.earthdata.nasa.gov/search"
+r = Region(sys.argv[1])
+hh, _, transform, epsg = load_image(r.images()[0])
+ids = np.load(r.ids_file)
+nf = int(ids.max()) + 1
+inside = ids > 0
+bbox = ",".join(map(str, r.counties().to_crs(4326).total_bounds))
+e = requests.get(f"{CMR}/granules.json", params={"collection_concept_id": "C2854344945-ASF", "bounding_box": bbox,
+                 "temporal": "2026-04-01T00:00:00Z,2026-10-31T23:59:59Z", "page_size": 500}, timeout=60).json()["feed"]["entry"]
+e = [x for x in e if f"_{r.track}_{r.dir}_{r.frame}_" in x["title"]]
+print(len(e), "SME2 granules for", r.tag, flush=True)
+cols = {}
+for x in sorted(e, key=lambda x: x["time_start"]):
+    d = x["time_start"][:10]
+    url = [l["href"] for l in x["links"] if l["href"].startswith("https") and l["href"].endswith(".h5") and "QA" not in l["href"]][0]
+    h = open_remote(url)
+    g = h["science/LSAR/SME2/grids"]
+    xs, ys = g["xCoordinates"][:], g["yCoordinates"][:]
+    sm = g["soilMoisture"][:].astype(np.float32)
+    sm[(sm < 0) | (sm > 0.7)] = np.nan
+    src_tr = Affine(xs[1] - xs[0], 0, xs[0] - (xs[1] - xs[0]) / 2, 0, ys[1] - ys[0], ys[0] - (ys[1] - ys[0]) / 2)
+    dst = np.full(hh.shape, np.nan, np.float32)
+    reproject(sm, dst, src_transform=src_tr, src_crs="EPSG:6933", dst_transform=transform, dst_crs=f"EPSG:{epsg}",
+              resampling=Resampling.nearest, src_nodata=np.nan, dst_nodata=np.nan)
+    ok = inside & np.isfinite(dst)
+    n = np.bincount(ids[ok], minlength=nf)
+    s = np.bincount(ids[ok], dst[ok].astype(np.float64), minlength=nf)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,50p scripts/26_coherence.py
+"""Step 26: NISAR GUNW interferometric coherence (20 m, 12-day pairs) per field, for a region.
+
+Coherence (0-1) measures how similar the ground's radar 'fingerprint' stays between two passes
+12 days apart. Tillage, planting, and fast crop growth scramble it (low coherence); an untouched
+bare field or stable stubble stays coherent (high). A field that was never planted skips the
+planting operation, so its coherence history differs from its neighbors'.
+
+usage: uv run python scripts/26_coherence.py 033A025 [--workers 3]
+Output: <region>/coh/<secondary-date>_<tag>.npz (coh float16 on region grid), <region>/coh_fields.parquet
+"""
+import argparse
+import os
+import pathlib
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np
+import pandas as pd
+import requests
+from affine import Affine
+from rasterio.enums import Resampling
+from rasterio.warp import reproject
+
+from ppdetect.extract import load_image
+from ppdetect.region import Region
+
+CMR = "https://cmr.earthdata.nasa.gov/search"
+G = "/science/LSAR/GUNW/grids/frequencyA/wrappedInterferogram"
+
+
+def one(url, out_path, shape, transform, epsg):
+    from ppdetect.nisar_read import open_remote
+
+    if pathlib.Path(out_path).exists():
+        return out_path, "exists"
+    h = open_remote(url)
+    g = h[G]
+    xs, ys = g["xCoordinates"][:], g["yCoordinates"][:]
+    src_epsg = int(np.asarray(g["projection"]).item()) if "projection" in g else int(h["/science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/projection"][()])
+    dx, dy = xs[1] - xs[0], ys[1] - ys[0]
+    # window of the target grid's bounds (same UTM zone expected; if not, the reproject handles it)
+    H, W = shape
+    xmin, xmax = transform.c, transform.c + W * transform.a
+    ymax, ymin = transform.f, transform.f + H * transform.e
+    c0 = max(0, int((xmin - xs[0]) / dx) - 2)
+    c1 = min(len(xs), int((xmax - xs[0]) / dx) + 2)
+[0m$ [0mcd /Users/whinz/SI && sed -n 29,51p paper/journal_v2/sections/03_methods.tex | cat -A | head -40
+cat: illegal option -- A
+usage: cat [-belnstuv] [file ...]
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=90][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import numpy as np
+# valid fraction over counties for HV, and for all dates average
+import geopandas as gpd
+from rasterio import features
+from affine import Affine
+import glob
+c = gpd.read_file('data/processed/study_counties.gpkg').to_crs(32614).union_all()
+z = np.load('data/interim/preview/20260710_033A025.npz')
+tr = Affine(float(z['res']),0,float(z['x0']),0,-float(z['res']),float(z['y0']))
+m = features.rasterize([(c,1)], out_shape=z['hh'].shape, transform=tr, fill=0, dtype='uint8')>0
+fr=[]
+for p in sorted(glob.glob('data/interim/preview/*_033A025.npz')):
+    zz = np.load(p)
+    fr.append(np.isfinite(zz['hh'][m]).mean())
+print('HH over counties per date: mean %.4f min %.4f max %.4f' % (np.mean(fr), min(fr), max(fr)))
+EOF
+HH over counties per date: mean 0.9732 min 0.9728 max 0.9735
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import numpy as np, glob
+vals = set()
+for p in sorted(glob.glob('data/interim/preview/*_033A025.npz')):
+    z = np.load(p)
+    vals.add((float(z['x0']), float(z['y0']), float(z['res']), int(z['epsg']), z['hh'].shape, z['hv'].shape))
+print(vals)
+EOF
+{(367520.0, 5284240.0, 20.0, 32614, (12032, 13568), (12032, 13568))}
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls -la --time-style=long-iso data/interim/fieldstats 2>/dev/null | head -5 || stat -f "%Sm %N" data/interim/fieldstats/*_033A025.parquet | head -5; stat -f "%Sm %N" data/interim/preview/*_033A025.npz | head -3; stat -f "%Sm %N" data/interim/field_ids_20m.npy
+Dec  2 19:53:36 2026 data/interim/preview/20260312_033A025.npz
+Dec  2 19:53:16 2026 data/interim/preview/20260324_033A025.npz
+Dec  2 19:53:30 2026 data/interim/preview/20260405_033A025.npz
+Dec  2 20:09:58 2026 data/interim/field_ids_20m.npy
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && stat -f "%Sm %N" data/interim/fieldstats/*_033A025.parquet | head -20
+Dec  2 20:10:02 2026 data/interim/fieldstats/20260312_033A025.parquet
+Dec  2 20:10:05 2026 data/interim/fieldstats/20260324_033A025.parquet
+Dec  2 20:10:08 2026 data/interim/fieldstats/20260405_033A025.parquet
+Dec  2 20:10:11 2026 data/interim/fieldstats/20260417_033A025.parquet
+Dec  2 20:10:14 2026 data/interim/fieldstats/20260429_033A025.parquet
+Dec  2 20:10:17 2026 data/interim/fieldstats/20260511_033A025.parquet
+Dec  2 20:10:20 2026 data/interim/fieldstats/20260523_033A025.parquet
+Dec  2 20:10:23 2026 data/interim/fieldstats/20260604_033A025.parquet
+Dec  2 20:10:26 2026 data/interim/fieldstats/20260616_033A025.parquet
+Dec  2 20:10:29 2026 data/interim/fieldstats/20260628_033A025.parquet
+Dec  2 20:10:32 2026 data/interim/fieldstats/20260710_033A025.parquet
+Dec  2 20:10:35 2026 data/interim/fieldstats/20260722_033A025.parquet
+Dec  2 20:10:38 2026 data/interim/fieldstats/20260815_033A025.parquet
+Dec  2 20:10:41 2026 data/interim/fieldstats/20260827_033A025.parquet
+Dec  2 20:10:44 2026 data/interim/fieldstats/20260908_033A025.parquet
+Dec  2 20:10:46 2026 data/interim/fieldstats/20260920_033A025.parquet
+Dec  2 20:10:49 2026 data/interim/fieldstats/20261002_033A025.parquet
+Dec  2 20:10:52 2026 data/interim/fieldstats/20261014_033A025.parquet
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -n "ndvi_image\|field_ndvi_for_date\|transform\|load_image" scripts/06_s2_ndvi.py | head -20
+19:from ppdetect.extract import load_image
+20:from ppdetect.sentinel2 import ndvi_image, search_items
+27:hh, _, transform, epsg = load_image(ref)
+29:print("grid", shape, transform, epsg, flush=True)
+56:            ndvi = ndvi_image(its, shape, transform, epsg)
+58:            np.savez_compressed(tmp, ndvi=ndvi.astype(np.float16), x0=transform.c, y0=transform.f, res=transform.a, epsg=epsg)
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+I found no errors in sections/03_methods.tex lines 29–51 (Radar processing). Nothing in that range is a table or figure, so there was no caption to check.
+
+Verification performed (all read-only):
+
+1. **"12,032×13,568 pixels in UTM zone 14N"** (line 37) — confirmed. `data/interim/preview/*_033A025.npz` all store `hh`/`hv` with shape `(12032, 13568)`, `res = 20.0`, `epsg = 32614` (UTM 14N), identical `x0 = 367520.0`, `y0 = 5284240.0` for all 18 dates (numpy inspection via `/Users/whinz/SI/.venv/bin/python`). The "common grid" wording is supported: all 18 files share the same transform, and `scripts/08_field_stats.py` asserts this (`np.allclose(tuple(tr), tuple(transform))`).
+
+2. **"97.3% of whose pixels over the counties are valid"** (line 37) — confirmed. Rasterizing `data/processed/study_counties.gpkg` onto the preview grid gives 97.315% finite HH pixels on 2026-07-10; across the 18 dates the mean is 97.32% (min 97.28%, max 97.35%). Rounds to 97.3%.
+
+3. **"6.19 GB"** (line 33) — confirmed. Summing the 18 core-frame preview files (6,110,004,652 bytes) and 18 fieldstats parquet files (82,668,625 bytes) gives 6,192,673,277 bytes = 6.1927 decimal GB. (The lab notebook's older "5.9 GB kept" is a rounded binary figure: 5.77 GiB. Not a manuscript error.)
+
+4. **"18-file collection"** (line 34) — confirmed: 18 GCOV dates for 033A025 exist in `data/interim/preview` and match `tab_acq.tex`'s 18 rows / Section 2's "all 18 acquisitions".
+
+5. **"buffered by 200 m"** (line 32) — confirmed: `scripts/07_nisar_extract.py:28` `_aoi = counties.union_all().buffer(200)`.
+
+6. **Validity mask** (lines 34–35) — confirmed: `src/ppdetect/extract.py:31-35` `_valid()` requires finite, positive HH and HV and `(mask > 0) & (mask < 255)` with the same comments (0 = partially focused, 255 = outside swath).
+
+7. **"averaged in linear power over 2×2 blocks"** (line 36) — confirmed: `extract.py:94-99` (`PREVIEW_FACTOR = 2`, `nanmean` over 2×2 of linear power).
+
+8. **"shrunk by 10 m (half a pixel) and rasterized ... pixel-center rule"** (line 41) — confirmed for the field statistics actually used: `extract.py:164-170` `rasterize_fields` buffers by `-abs(transform.a)/2` (= −10 m) and calls `rasterio.features.rasterize` with the default pixel-center rule; `scripts/08_field_stats.py:31-41` uses it, and the fieldstats files were written after `field_ids_20m.npy` by that script (mtimes Dec 2 20:09:58 → 20:10:02+), not by the unbuffered path in `extract_granule`.
+
+9. **Equation (lines 44–47)** and **"within-field standard deviation of the HV values in dB"** (line 48) — confirmed: `extract.py:178-198` computes field means of `10*log10` per pixel and `hv_db_sd = sqrt(max(mean(hv_d²) − mean(hv_d)², 0))`.
+
+10. **"median of fewer than 20 valid pixels per date (0.8 ha) were dropped"** (lines 49–50) — confirmed: `src/ppdetect/features.py:78` `n_px = long.groupby("field_id").n.median()` and `scripts/09c_train_validate_v3.py:71` `F = F[F.n_px >= 20]`. One 20 m pixel = 400 m², so 20 pixels = 8,000 m² = 0.8 ha.
+
+11. **"Sentinel-2 NDVI, NISAR soil moisture and coherence, surface water and Sentinel-1 were resampled onto the same 20 m grid"** (lines 37–39) — confirmed in code: `scripts/06_s2_ndvi.py:27,56` (NDVI onto the NISAR grid), `scripts/23_soil_moisture.py:44-46` (SME2 reprojected to the 20 m grid), `scripts/26_coherence.py` (GUNW 20 m reprojected), `src/ppdetect/water.py` (`accumulate` reprojects DSWx to the target grid), `src/ppdetect/sentinel1.py` (RTC-S1 warped onto the 20 m NISAR grid).
+
+Could not check: the remote HDF5 streaming itself and the 512-row chunk height (`STRIP` in extract.py), since that requires network access to NASA and downloading data, which was out of bounds; and I did not re-run any pipeline step.
+===END===

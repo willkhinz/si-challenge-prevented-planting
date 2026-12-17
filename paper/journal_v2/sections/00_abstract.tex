@@ -1,0 +1,27 @@
+\begin{abstract}
+\noindent Prevented planting is cropland that a farmer intends to plant but cannot, usually because the soil is too wet
+before the insurance deadline. In 2019 a record 19.6 million U.S.\ acres were reported as prevented from planting and
+crop insurance paid more than \$4.2 billion in prevented-planting claims. Official county totals come from farmer
+reports to the USDA Farm Service Agency (FSA) and are first released in August. We tested whether L-band radar from
+the NASA--ISRO NISAR mission, free and repeating every 12 days since 2025, can detect prevented planting at field
+and county scale. In 12 counties of North and South Dakota (56,300 corn--soybean rotation fields; 18 NISAR
+acquisitions from March to October 2026) we labeled fields from Sentinel-2 imagery by comparing each field's
+greenness with that of neighboring rotation fields at the end of the planting window. We then trained gradient-boosted
+decision trees on 107 radar-only features per field: HH and HV backscatter on each date, as measured and relative to
+the median of rotation fields in the same 10~km cell. With every county held out in turn, the county estimates matched
+FSA's corn and soybean prevented-planting shares with a Pearson correlation of 0.90 (bootstrap 95\% interval
+0.69--0.98), and 0.86 using radar acquired through June 29 (evaluated retrospectively because the passes through June 16 were produced only on August 10). At field level the ROC-AUC against the labels was 0.95.
+Fields labeled unplanted were about 4~dB brighter than their neighbors in HV on May 23, consistent with saturated
+soil, and darker from July on, when they lacked a crop canopy. NISAR soil moisture and 12-day interferometric
+coherence carried similar county-level information. Sentinel-1 C-band had a lower Pearson correlation with FSA at all four time horizons tested (rank correlations were similar), although with 12 counties these differences were not tested for significance and may be due to chance. Across 97 counties and 13 NISAR
+frames the optical label rule failed (correlation 0.21); training directly on other counties' FSA totals (learning
+from label proportions) reached 0.77, equal to last year's FSA shares alone, and 0.82 when the two were averaged.
+Sentinel-1 tests in three regions showed that field rankings learned in one year transfer across 2019 and 2020 (ROC-AUC
+0.91--0.98 against USDA's Cropland Data Layer), and multi-year tests including 2026 showed that estimating the overall
+rate in extreme years without same-year data remains unsolved. The NISAR data used are provisional, and the field-level
+method has been validated in one region and one season.
+
+\medskip
+\noindent\textbf{Keywords:} prevented planting; NISAR; L-band SAR; crop insurance; Sentinel-1; Sentinel-2;
+learning from label proportions; gradient boosting; agricultural monitoring
+\end{abstract}

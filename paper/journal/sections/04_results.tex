@@ -1,0 +1,349 @@
+\section{Results}\label{sec:results}
+
+\subsection{Labels: absolute greenness fails, relative greenness works}\label{sec:r_labels}
+
+The ``never green'' rule found only 223 fields (7,744 acres) that stayed bare all summer, against 271,851 acres reported
+as prevented. Most prevented fields in this region did not stay bare: they turned green later in the summer, which we
+attribute to cover crops and weeds, and some prevented planting covered only parts of fields. The rule also pointed
+the wrong way at county level: the share of low-greenness fields in a county \emph{fell} as FSA's prevented share rose
+(correlation about $-0.9$), even among corn and soybean fields. Absolute greenness followed regional conditions instead.
+The wet eastern counties, where most prevented planting occurred, were lush everywhere, while the drier western
+counties had stressed crops and small grains harvested in July.
+
+The neighbor-relative rule (Eq.~\ref{eq:label}) labeled 3,092 of 53,335 rotation fields (5.8\%) as behind their
+neighbors. Aggregated to counties, the share of labeled acres matched FSA's pattern with a correlation of 0.90
+(Table~\ref{tab:counties}), and the labels marked 4.3\% of each county's labeled rotation acres on average against FSA's
+5.1\%. The labels are therefore a reasonable, slightly conservative proxy in this region. Figure~\ref{fig:signatures}
+shows how the labeled fields differ from their neighbors through the season: their NDVI was a median of 0.29 below the
+neighbors on June 30, the label date, and 0.39 below on July 11, before catching up in late July and August.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_signatures.png}
+  \caption{Fields labeled behind their neighbors (blue) and fields planted on time (green), relative to the median of
+  rotation fields in their 10~km cell (median and middle 50\% of fields). Left: NISAR HV backscatter. Right: Sentinel-2
+  NDVI. The grey band marks the final planting dates.}
+  \label{fig:signatures}
+\end{figure}
+
+\subsection{What the radar sees}\label{sec:r_signal}
+
+In the HV backscatter (Figure~\ref{fig:signatures}, left), the labeled fields stood out twice. On May 23,
+in the middle of the planting window, they were about 4~dB brighter than their neighbors in HV and about 3.5~dB
+brighter in HH. A difference of 3~dB is a factor of two in power. At L-band, a strong increase over bare fields is
+expected from wetter soil \cite{ulaby1978}, so we interpret this as waterlogged or ponded soil. From July on, the same
+fields were darker than their neighbors in HV, by more than 2~dB in July: they lacked the crop canopy whose volume
+scattering raises the cross-polarized return of planted fields \cite{steeledunne2017}.
+
+Figure~\ref{fig:timeline} gives, for every acquisition, the field-level ROC-AUC of each relative NISAR measurement
+against the labels; values above 0.5 mean the labeled fields were higher than their neighbors, values below 0.5 lower.
+Relative HV already separated the two groups in late March and early April (ROC-AUC 0.78 on March 24 and 0.80 on April
+5), peaked on May 23 (0.86), and from late June on fell well below 0.5 (0.08 on July 22, equivalent to 0.92 for
+``darker than the neighbors''). NISAR soil moisture showed the labeled fields wetter than their neighbors on May 23
+(0.76) and June 4 (0.71). Coherence gave a separate signal: over the April 29 -- May 11 pair the labeled fields stayed
+more coherent than their neighbors (0.81), which fits fields left untouched while the surrounding fields were tilled
+and planted. From late July on every relative measurement was lower on the labeled fields.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_signal_timeline.pdf}
+  \caption{(A) Field-level ROC-AUC of each neighbor-relative NISAR measurement against the labels, by date (coherence
+  plotted at the middle of each 12-day pair). Above 0.5: labeled fields higher than their neighbors; below 0.5: lower.
+  Shaded: the planting window of Section~\ref{sec:m_llp} (May 15 -- June 10). (B) County correlation with FSA for
+  each input set, full season (Table~\ref{tab:products}). L: backscatter; SM: soil moisture; COH: coherence; W:
+  surface water.}
+  \label{fig:timeline}
+\end{figure}
+
+\subsection{Field model in the 12 core counties}\label{sec:r_core}
+
+Table~\ref{tab:core} summarizes the leave-one-county-out results and Table~\ref{tab:counties} gives them county by
+county.
+
+\textbf{Counties.} The estimated county shares matched FSA's with a correlation of 0.90 (bootstrap 95\% interval
+0.69--0.98; Spearman 0.88; Figure~\ref{fig:county}). Five random seeds gave $0.904 \pm 0.004$. Expressed in acres
+(estimated share times FSA's base), the model estimated 185,432 acres against 255,420 reported, a correlation of 0.96
+across counties and a mean absolute error of 7,300 acres per county. Part of this undercount is inherited from the
+labels, which mark fewer acres than FSA reports, and part is expected from a whole-field model that cannot see
+partially unplanted fields.
+
+\textbf{Pixels.} The pixel model matched the county pattern with a correlation of 0.94 (Spearman 0.94) but estimated
+357,110 acres, more than FSA reports. Its labels also count wet patches inside fields that were planted, for example
+where a crop drowned after emerging, which FSA counts as planted or failed acreage, not prevented. FSA's total lies
+between the field model's and the pixel model's (Table~\ref{tab:counties}), so we report the two as a range: the field
+model for ranking fields to review, the pixel model for ranking counties.
+
+\textbf{Fields.} Against the labels, the out-of-county ROC-AUC was 0.95 and the PR-AUC 0.56 (chance: 0.058). Of the
+fields scored above 0.5, 67\% carried the label, and they included 38\% of the labeled fields. Adding the field's
+fallow history to the radar inputs did not help (ROC-AUC 0.95), and history alone ranked fields at 0.59.
+
+\textbf{Baselines.} The rule without learning (July HV more than 3~dB below the neighbors) reached a county
+correlation of 0.76 and a field ROC-AUC of 0.83.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[height=2.75in]{paper_county_check.png}\hfill
+  \includegraphics[height=2.75in]{paper_timing.png}
+  \caption{Left: each core county estimated by a model trained on the other 11, against the share reported to FSA
+  (correlation 0.90). Right: correlation with FSA when the models may use satellite data only up to each date, for the
+  12 core counties (Table~\ref{tab:timing}) and for the 97-county LLP model (Section~\ref{sec:r_scale}). The labels
+  or FSA totals the models learn from are not limited to that date.}
+  \label{fig:county}
+\end{figure}
+
+\input{sections/tab_counties}
+\input{sections/tab_core}
+
+\textbf{An example.} Figure~\ref{fig:dickey} shows a $20\times20$~km part of Dickey County, the county with the
+highest reported share, scored by the model trained on the other 11 counties. That model learned from 46,351 fields,
+2,303 of them labeled behind (a starting probability of 5.0\%), and estimated 8.4\% of Dickey County's rotation acres
+unplanted, against 12.8\% reported to FSA. Of Dickey's 6,988 scored fields, 514 had a probability above 0.5: 399 of them
+carried the label, 2 met the ``planted'' rule and 113 were in between. Of the 789 Dickey fields carrying the label,
+399 scored above 0.5.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.40\linewidth]{radar_dickey.jpg}\hspace{0.03\linewidth}%
+  \includegraphics[width=0.40\linewidth]{prob_dickey.png}
+  \caption{A $20\times20$~km part of Dickey County, North Dakota. Left: NISAR color composite (red: HV on July 22; green:
+  HV on June 16; blue: HH on May 23); green where a canopy grew by late July, blue where the ground was wet in May.
+  Right: the probability that each rotation field was never planted, from the model that never saw this county (light
+  blue unlikely, darkest 60\% or more; light grey: fields not scored, either not in the rotation or too small).}
+  \label{fig:dickey}
+\end{figure}
+
+\textbf{What the model relies on.} In the model trained on all 12 counties, the single most important input was HV
+relative to the neighbors on July 22 (19.5\% of the total gain), followed by relative HV on May 23 (14.4\%), mean
+relative HV in July (5.5\%) and relative HH on July 10 (5.1\%). Inputs relative to the neighbors accounted for 70\% of
+the total gain, although they are less than half of the inputs. Figure~\ref{fig:model} follows three real fields
+through the model.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_model.png}
+  \caption{Inside the field model. (1) One 68-acre Dickey County field relative to its neighbors (HV: leaf echo; HH:
+  soil echo): far above them on May 23, below them most of the summer. (2) Share of the total gain by date, for
+  relative HV and HH, in the model trained on all 12 counties. (3) The probability of three Dickey fields as trees are
+  added, from the 5\% start to 98\% (the field in panel 1), about 50\%, and under 1\%.}
+  \label{fig:model}
+\end{figure}
+
+\textbf{Sensitivity to the label threshold.} Across the 15 threshold pairs, the out-of-county correlation was 0.76--0.91
+for the 12 pairs with a June threshold of $-0.20$ to $-0.35$, and fell to 0.53--0.77 at the loosest June threshold
+($-0.15$), where the labels start to include ordinary late-planted fields (they then mark 9--15\% of acres on average, against FSA's 5\%). The chosen pair ($-0.25$, $-0.15$) gave 0.91 in this run; the adjacent pairs gave 0.82--0.91. Because the
+threshold was chosen with the FSA data in view, the headline correlation may be slightly optimistic.
+
+\subsection{How early}\label{sec:timing}
+
+\input{sections/tab_timing}
+
+The county pattern appears early in the radar (Table~\ref{tab:timing}, Figure~\ref{fig:county}). Using radar only up
+to May 31 (7 dates), the correlation was already 0.79; up to June 29 it was 0.86, and up to July 11, 0.88, close to the full-season 0.90. The slightly lower values for the July 23 and August 16 cut-offs (0.85 and 0.83) should not be over-interpreted with 12 counties.
+
+Three conditions limit how early an estimate could actually be made. First, the labels use optical images up to July
+19, so a model trained on this year's labels could run at the earliest around July 20, about three weeks before FSA's
+first county data on August 12. Second, the radar files must exist. In 2026 the passes of this frame from June 28 on
+were produced 2 to 12 days after acquisition, but every earlier pass was produced only on August 10
+(Table~\ref{tab:timing}), so in 2026 itself a July estimate using the spring passes was not possible; the three-week
+lead assumes that future seasons are delivered within days. Third, a model trained in another year would remove the
+dependence on same-season labels; Section~\ref{sec:r_s1} tests this with Sentinel-1.
+
+\subsection{Other NISAR products, surface water and C-band}\label{sec:r_products}
+
+Table~\ref{tab:products} compares input sets on the same fields. NISAR soil moisture alone matched the county pattern at
+least as well as backscatter (0.94; Spearman 0.98) but ranked fields poorly (PR-AUC 0.41): its 200~m pixels are coarse
+compared with the fields. Coherence alone reached 0.96 at county level. Combining soil moisture and coherence gave the
+highest county agreement (0.97, Spearman 0.99), and combining all NISAR inputs the best field ranking (PR-AUC 0.60, ROC-AUC
+0.955). Surface water mapped by OPERA did not help: alone it correlated negatively with FSA ($-0.28$) and ranked fields
+at chance (ROC-AUC 0.46), and water covered only a small fraction of field area. The prevented fields were waterlogged
+rather than visibly flooded at the time of the optical and radar water maps. With 12 counties, none of these
+differences in county correlation is statistically significant.
+
+Before the planting window ended, soil moisture looked strongest (county correlation 0.91 with data through April 30).
+But a check without any model showed this to be unstable: the plain county mean of soil moisture correlated with FSA's
+share at $+0.89$ on April 5, $-0.68$ on April 17 and $+0.68$ on April 29, probably because of differences in snowmelt and
+frozen ground between the north and south of the frame. We therefore treat pre-season soil moisture as a possible risk
+signal that is not validated.
+
+\textbf{L-band versus C-band.} Sentinel-1 C-band matched FSA's county pattern less well than NISAR L-band at all four
+horizons tested: 0.85 against 0.90 for the full season, 0.73 against 0.86 through June 30, 0.68 against 0.79 through May
+15, and 0.56 against 0.77 through April 30 (Figure~\ref{fig:lc}). At field level, however, C-band scored higher (PR-AUC
+0.66 against 0.56). The reason is circular. C-band VH on July 2 separated the labeled fields almost perfectly (ROC-AUC
+0.02, that is 0.98 for ``darker''), because C-band, like the optical index that defines the labels, responds mostly to
+green leaves, and the labels are made from NDVI between late June and late July. With every radar date between June 26
+and July 22 removed, C-band fell to a county correlation of 0.77 and a PR-AUC of 0.42, while L-band kept 0.91 and 0.43.
+Against FSA, the reference independent of the labels, L-band was ahead at every horizon. In August and September the two
+wavelengths disagreed: C-band VH was \emph{higher} on the labeled fields than on their neighbors (ROC-AUC 0.72--0.84),
+while L-band HV stayed lower. A plausible explanation is that weeds and cover crops look leafy at C-band while the planted
+crop senesces, whereas L-band still responds to the structure of the planted crop. Combining both bands did not improve
+the county estimate (0.83). With 12 counties these differences are not a statistical test.
+
+\input{sections/tab_products}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_l_vs_c.pdf}
+  \caption{NISAR L-band and Sentinel-1 C-band on the same fields. (A) Field-level ROC-AUC of relative cross-polarized
+  backscatter (L: HV; C: VH) against the labels, by date; shaded: June 26 -- July 22, the period of the optical labels.
+  (B) County correlation with FSA using data up to each horizon, for L, C and both (Table~\ref{tab:products}).}
+  \label{fig:lc}
+\end{figure}
+
+\subsection{Scaling to 97 counties}\label{sec:r_scale}
+
+\textbf{The labels did not transfer.} In the 97 counties the optical label rule failed: a model trained on it reached a
+county correlation of only 0.21 and estimated 1.66 million unplanted acres against 555,126 reported
+(Table~\ref{tab:scale}, Figure~\ref{fig:scale}); the labels themselves correlated with FSA at only 0.28. The radar still
+reproduced the labels (field ROC-AUC 0.93 in the first 43-county run), so the failure was in the labels. We found two
+causes. First, crop mix: on June 30 soybeans are behind corn, more so further north, and fields expected to be soybeans
+in the rotation were labeled behind 11.6\% of the time against 3.3\% for corn. Comparing each field only with fields expected to carry the same crop reduced this imbalance but not the county problem (correlation 0.16). Second,
+``behind'' is not the same as ``not planted'': late planting, replanting, hail and drought also delay a canopy. In the wet James River valley most late fields were prevented; elsewhere many were not. In Clark County, South Dakota, for example, the labels marked 13.5\% of rotation acres where FSA reported 2.5\%, and in Beadle County 12.2\% against 1.2\%. Adding later optical images (still behind in August, or never green by September) did not
+rescue the labels, because optical greenness cannot separate a weedy or cover-cropped prevented field from a late crop.
+
+\textbf{Learning from county totals.} Trained on other counties' FSA shares instead, LLP reached a correlation of 0.77
+(bootstrap interval 0.61--0.90; Spearman 0.86), a mean error of 1.07 percentage points, and 529,837 estimated acres
+against 555,126 reported. The spatial baseline, which copies nearby counties' FSA shares, reached a similar correlation
+(0.76) but a larger error (1.39 points); it squeezes every county into a narrow range and misses the extreme counties,
+which LLP reaches. Holding out a whole frame lowered LLP's correlation to 0.48, about the same as the spatial baseline
+under that test (0.49), so part of LLP's skill comes from neighboring counties imaged on the same dates. Adding SMAP
+soil moisture did not improve LLP (0.75), although SMAP alone reached 0.70.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_97_counties.png}
+  \caption{97 counties, each estimated without its own FSA numbers. Left: the field model trained on optical labels
+  (correlation 0.21). Middle: learning from other counties' totals (LLP, 0.77). Right: the spatial baseline copied from
+  neighboring counties' FSA shares (0.76). The middle and right panels use the same year's FSA report, so neither is
+  available before it is released.}
+  \label{fig:scale}
+\end{figure}
+
+\input{sections/tab_scale}
+
+\textbf{Not yet an early warning, but new information.} LLP learns from other counties' 2026 FSA totals, which FSA
+releases on the same day as each county's own, so it shows that the satellite measurements carry the county pattern
+across a wide area, not that the pattern can be known early. The fair comparison available before the release is
+history. Last year's FSA shares alone also reached 0.77, but estimated only 322,000 acres. The two carry different
+information: the partial correlation of LLP with FSA given last year's shares was 0.42 ($p = 1.5\times10^{-5}$), and
+averaging the two with equal weights gave 0.82 (mean error 0.92 points); averaging LLP with each county's 2015--2025
+median gave 0.84. Both blends improved on LLP alone (bootstrap gains in correlation of $+0.07$ [0.02, 0.13] and $+0.05$
+[0.01, 0.10]); the two blends are not distinguishable from each other. Using only data whose windows had ended, LLP
+reached 0.79 by July 5 (mean error 1.01 points), and SMAP alone reached 0.73 by June 10.
+
+\textbf{LLP is a county estimator.} LLP's field probabilities did not identify the fields carrying the optical label
+(field ROC-AUC 0.45--0.61 across the 12 frames with labels). Its most important inputs in the 43-county run were
+absolute: July NISAR soil moisture (30\% of the gain), August HH (9\%), the spring surface-water fraction from DSWx-HLS
+(8\%), HH minus HV in the planting window (8\%) and planting-window coherence (6\%). Across many counties the county
+signal lives in the absolute wetness of the landscape, not in which fields stand out from their neighbors. In the hybrid
+product, which allots LLP's county acreage to fields in the order of a relative-input model, 35\% of the flagged fields
+in the core frame carried the optical label and 43\% of the labeled fields were flagged; elsewhere the labels are too
+unreliable to score the flags.
+
+\textbf{The county every model missed.} Marshall County, South Dakota, reported 16.0\% prevented, but LLP estimated
+2.8\%, the spatial baseline 4.4\% and SMAP-based models about 2\%; only the optical-label model came close (11.1\%).
+Marshall County is chronically affected: its corn and soybean prevented share was 28\% in 2019, 45\% in 2020 and 29\%
+in 2022. Its NISAR frame (105A025) was first imaged on June 21, after the spring ponding, and the Sentinel-1 water map
+had about 1.5 valid looks per field in the planting window. The optical water map did see more spring water there than
+anywhere else in the frame (1.6\% of field area, against 0.1--0.5\%), but ponds covering under 2\% of the field area cannot explain
+16\% prevented acreage by area alone. A pond may block access to much more of a field than its own area. Field-average
+inputs miss this.
+
+\subsection{Forecasting from past years}\label{sec:r_forecast}
+
+Trained only on earlier years, the forecast with data through July 5 tracked FSA's yearly corn and soybean totals for
+the three states with a correlation of $0.88 \pm 0.03$ over five seeds (2019--2026; 95\% interval 0.48--0.98 for eight
+years; Figure~\ref{fig:forecast}A). In 2019 it forecast 4.9 million acres against 5.7 million reported. The history
+baseline, the mean of past years, correlated at $-0.85$: it is always a year behind. Picking which counties are hit is
+harder. Averaged over the test years 2019--2025, the combined forecast correlated with FSA's county shares at 0.48
+(Figure~\ref{fig:forecast}B), against 0.42 for the model with soil moisture and history and 0.38 for history alone, and
+its mean county error was 3.9 points against 4.3 and 5.8. The forecast beat history on error in 6 of 7 years (paired
+$t$-test $p = 0.03$). The gain from rainfall over soil moisture and history (better in 5 of 7 years) is promising but
+not significant with seven years ($p = 0.25$ for correlation, $0.14$ for error). VIIRS greenness did not help (0.38
+against 0.42; worse in 5 of 7 years, $p = 0.36$): low greenness also occurs in droughts (2017, 2021, 2024), when almost
+nothing goes unplanted, so greenness alone cannot separate ``dry crops'' from ``no crops''. Snow water equivalent did
+not help either (0.43 against 0.48), probably because SMAP's spring soil moisture already records the meltwater.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_forecast.pdf}
+  \caption{Forecasting from past years only. (A) Corn and soybean prevented acres in North Dakota, South Dakota and
+  Minnesota: FSA, the forecast with data through July 5, and the mean of past years. (B) County correlation with FSA in
+  each test year for the combined forecast, the soil-moisture-and-history model and history alone. Both panels show
+  one random seed; the text gives means over five seeds.}
+  \label{fig:forecast}
+\end{figure}
+
+\subsection{Other years with Sentinel-1}\label{sec:r_s1}
+
+\textbf{The flood year.} In 2019 the CDL's fallow share matched FSA's prevented share across counties almost perfectly
+(correlation 0.989 in 171D066, 0.994 in 070D067 and 0.985 in 105A024), which makes the CDL a usable field-level
+reference for the pattern. By acres it counted fewer than FSA: 9 points fewer in 171D066 (25.7\% against 34.4\%), 2 in
+070D067 and 3 in 105A024, plausibly because FSA counts unplanted parts of fields and the CDL labels each 30~m pixel by
+its dominant cover. Comparing each field with its neighbors still worked although more than a third of the fields were
+unplanted (Table~\ref{tab:s1_2019}, Figure~\ref{fig:s1}A): with the relative inputs, the field ROC-AUC was 0.95 and the
+county correlation 0.88 (Fisher 95\% interval 0.56--0.97) in 171D066, and 0.98 and 0.95--0.98 in the two other
+regions. In the cell medians, unplanted fields remain a minority except locally, so the median still describes a planted
+field.
+
+\input{sections/tab_s1_2019}
+
+\textbf{Across years.} Field rankings transferred: models trained on one year ranked the other year's fields with
+ROC-AUC 0.91--0.98, against 0.95--1.00 for models trained in the same year (Table~\ref{tab:s1_cross}). The overall
+level did not transfer without correction. A model trained in 2020 and applied to 2019 under-estimated the flood year
+(for example 5.6\% against 16.7\% in 105A024), and one trained in 2019 over-estimated 2020. The EM prior-shift
+correction moved the level most of the way using no labels from the new year: in 171D066, 2020$\to$2019 gave 37.9\%
+against 34.4\% (county correlation 0.91), and in 070D067, 2019$\to$2020 gave 3.8\% against 4.6\% (0.91). For extreme
+shifts it fell short (070D067, 2020$\to$2019: 41\% against 55\%; 105A024: 13.1\% against 16.7\%). The county pattern transferred into the flood year in every region (0.91--0.96), but less well into 2020 in 171D066, where the counties
+ranged only from 9\% to 25\% (0.32, interval $-0.38$ to 0.79).
+
+\textbf{Small grains.} In 105A024 the model trained on 2019 flagged too much in 2020 in three South Dakota counties
+(Grant, Codington, Deuel). Of the acres it flagged there, 45\% grew small grains in 2020 (spring wheat 32\%, oats 11\%,
+rye and winter wheat 2\%) and only 16\% were fallow. Small grains are harvested in July and look unplanted to late-summer
+radar, and the 2019 model had learned only corn and soybeans as ``planted''. Training with every planted crop as planted
+raised the 2020 county correlation from 0.63 to 0.85 and brought the level from 6.4\% to 0.4\% (FSA 1.3\%).
+
+\textbf{A near-zero year.} In 171D066, where FSA's 2026 share was 2.2\%, a Sentinel-1 model trained on 2019 and 2020
+(all crops planted) ranked the counties with a correlation of 0.70 (0.45 with corn and soybean labels), but its level
+was off (6.8\% uncorrected), and EM collapsed it to 0\%. NISAR LLP, trained on other counties' 2026 totals, reached 0.83
+on the same counties (interval 0.42--0.96) with 1.4\%. Radar supplied the pattern; the level needed another source. In
+the two other regions FSA's 2026 shares were near zero in every county (070D067 0--0.1\%, 105A024 0--1\%), every method
+got the level right (0.0--0.6\%), and there was no pattern to score.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_s1.pdf}
+  \caption{Sentinel-1 in region 171D066 (10 South Dakota counties). (A) 2019, each county estimated by a model that
+  never saw it (relative inputs), against FSA; the CDL fallow share (grey) follows FSA's pattern but counts about 9
+  points fewer acres. (B, C) Trained on one year (corn and soybean labels, all inputs) and applied unchanged to the
+  other, with the unplanted rate re-estimated by EM. Dashed: perfect agreement.}
+  \label{fig:s1}
+\end{figure}
+
+\input{sections/tab_s1_cross}
+
+\subsection{No ground data from the estimated year}\label{sec:r_nolabel}
+
+Table~\ref{tab:nolabel} and Figure~\ref{fig:nolabel} compare estimates that use no ground data from the year being
+estimated. Within a region-year, the Sentinel-1 model trained on another year ranked the counties best (mean
+correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+county history. For the level, the two sources failed in opposite situations. EM was close in big years (171D066 2019)
+but collapsed towards zero in small ones. The forecast was right in small years but far too low locally in 2019: its
+three-state total was close, but these South Dakota counties were the extreme tail. In 105A024 2019, where the
+forecast's level was about right, the two-part estimate (radar pattern, forecast level) beat both parts: 14.6\% against
+16.7\% reported, with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached a
+correlation of 0.95 and an error of 3.5 points, and the pattern scaled to the average of the two levels 0.96 and 3.4,
+but pooled numbers mostly reward getting each year's level right: replacing every county by its region-year mean
+already gives a pooled correlation of 0.88 for radar with EM. With nine region-years, this comparison is exploratory.
+
+\input{sections/tab_nolabel}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_no_labels.pdf}
+  \caption{Estimating county prevented planting with no ground data from the estimated year; each dot is a county in
+  one of three regions in 2019, 2020 or 2026. (A) County history. (B) Forecast from soil moisture, rainfall and history.
+  (C) Sentinel-1 model trained on another year's CDL, level re-estimated by EM. (D) The radar pattern scaled to the
+  average of the forecast and EM levels. Each panel gives the pooled correlation and the mean correlation within
+  region-years (Table~\ref{tab:nolabel}).}
+  \label{fig:nolabel}
+\end{figure}

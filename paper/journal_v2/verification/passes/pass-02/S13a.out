@@ -1,0 +1,552 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=80, limit=70][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "107|n_features|feature" [90min /Users/whinz/SI/src/ppdetect · 12 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect/ && ls /Users/whinz/SI/scripts/ | head -50
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "107" [90min /Users/whinz/SI/src · 0 matches[0m
+[0m✱ [0mGrep "107|hv_peak|hh_min|n_features|F_COLS|feature_cols" [90min /Users/whinz/SI/scripts · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def .*features|feature_columns|FEATURE|feats\[" [90min /Users/whinz/SI/scripts/09c_train_validate_v3.py · 0 matches[0m
+[0m$ [0mls /Users/whinz/SI/scripts/ | tail -40; ls /Users/whinz/SI/paper/journal_v2/
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "hv_growth|speckle_sd_mean|hhhv|hv_peak" [90min /Users/whinz/SI/scripts · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/make_tables.py [90m[limit=120][0m
+[0m✱ [0mGrep "107" [90min /Users/whinz/SI · 7 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "radar_xgb_loco|radar_history_xgb_loco|feature" [90min /Users/whinz/SI/scripts/09c_train_validate_v3.py · 8 matches[0m
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | head -80
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=100][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def cell_of|cell_m|10000" [90min /Users/whinz/SI/src/ppdetect/labels_v2.py · 4 matches[0m
+[0m$ [0mls /Users/whinz/SI/data/interim/fieldstats/ | head -40; echo ---; ls /Users/whinz/SI/data/interim/fieldstats/ | wc -l
+20260312_033A025.parquet
+20260324_033A025.parquet
+20260405_033A025.parquet
+20260417_033A025.parquet
+20260429_033A025.parquet
+20260511_033A025.parquet
+20260523_033A025.parquet
+20260604_033A025.parquet
+20260616_033A025.parquet
+20260628_033A025.parquet
+20260710_033A025.parquet
+20260722_033A025.parquet
+20260815_033A025.parquet
+20260827_033A025.parquet
+20260908_033A025.parquet
+20260920_033A025.parquet
+20261002_033A025.parquet
+20261014_033A025.parquet
+---
+      18
+> build · subq-savant-1.4-free
+[0m$ [0mwc -l /Users/whinz/SI/outputs/tables/feature_importance_v3.csv; cat /Users/whinz/SI/outputs/tables/feature_importance_v3.csv
+108 /Users/whinz/SI/outputs/tables/feature_importance_v3.csv
+,0
+hvR_0722,0.10172761
+hvR_0523,0.07626983
+hvR_jul,0.050434276
+hhR_0710,0.032123294
+hhR_0523,0.024055107
+hv_0722,0.01830497
+hhR_sep,0.017027263
+hvR_0710,0.01511033
+hvR_0604,0.014961823
+hv_0523,0.014246561
+hv_0405,0.013357292
+hhR_0920,0.012755453
+hhR_0908,0.012535942
+hv_db_spring,0.012513417
+hh_0616,0.012299851
+hvR_sep,0.012151553
+hhR_0604,0.012026988
+hhR_0628,0.010923946
+hv_0710,0.010662226
+hvR_aug,0.010491108
+hv_db_jul,0.00978074
+hvR_spring,0.009609392
+hvR_0815,0.009473087
+hhhv_db_spring,0.009040299
+hv_0616,0.0088848965
+hhhv_db_jul,0.008226398
+hh_0920,0.008213145
+hh_0908,0.0080238795
+hhR_0827,0.00795926
+hvR_0920,0.007949687
+hh_min_spring,0.0076686637
+hv_0920,0.0076240953
+hhR_aug,0.007506442
+hvR_0417,0.007098582
+hv_0604,0.00708047
+hv_db_june,0.0069034896
+hh_min_june,0.0067575453
+hhR_0312,0.006655193
+hh_0604,0.0064189737
+hv_1014,0.006386395
+hhhv_db_aug,0.0063576354
+hh_min_aug,0.0062644756
+hhR_0511,0.0062033203
+hv_0815,0.006200114
+hh_db_june,0.0061998884
+hvR_0312,0.006146059
+hvR_0827,0.0061275004
+speckle_sd_mean,0.0060878852
+hvR_0908,0.005999901
+hh_0628,0.005964053
+hh_0710,0.005938437
+hvR_june,0.0059155435
+hhR_0429,0.005895372
+hh_db_aug,0.0057956735
+hvR_0405,0.0057904553
+hv_db_aug,0.0057137446
+hv_0417,0.005697588
+hv_temporal_sd,0.0056830677
+hh_temporal_sd,0.0056414935
+hh_min_jul,0.005623371
+hh_db_jul,0.005618765
+hhR_1014,0.005617261
+hh_db_sep,0.00560542
+hh_0827,0.0055936263
+hh_1002,0.0055789975
+hvR_1014,0.005570609
+hv_peak_jul_sep,0.0055488236
+hvR_0511,0.0055405553
+hh_0511,0.005491121
+hvR_0429,0.0054617045
+hh_0429,0.0054131034
+hhR_0722,0.0054054325
+hvR_1002,0.005394951
+hhhv_db_sep,0.0053563067
+hh_0405,0.005354216
+hhR_0616,0.0053519243
+hv_0908,0.005346424
+hvR_0616,0.005346201
+hh_0815,0.005322673
+hv_1002,0.0053193527
+hhR_jul,0.005299132
+hv_0429,0.0052846475
+hh_1014,0.005231397
+hhR_0815,0.005215867
+hv_0827,0.005170602
+hhhv_db_june,0.0051259506
+hv_0628,0.005104507
+hv_0324,0.005096794
+hh_min_sep,0.005003175
+hvR_0324,0.0049950634
+hhR_1002,0.004898856
+hhR_spring,0.0048777196
+hv_0511,0.0048477063
+hh_0523,0.004820235
+hhR_0405,0.004817992
+hh_0324,0.0047984365
+hhR_0324,0.0047500143
+hh_0722,0.0047202846
+hv_growth,0.0046862992
+hh_0417,0.004649684
+hhR_0417,0.00463898
+hv_0312,0.0046148635
+hvR_0628,0.0045952396
+hhR_june,0.004554731
+hh_db_spring,0.004489067
+hh_0312,0.004020862
+hv_db_sep,0.003969433
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "18 (NISAR|acquisitions|dates|files|images)|18-file|eighteen" [90min /Users/whinz/SI/paper/journal_v2/sections · 8 matches[0m
+[0m$ [0mcd /tmp && (command -v pdftotext && pdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf - | grep -n -A 30 "107 radar inputs" | head -60) || echo no-pdftotext
+/opt/homebrew/bin/pdftotext
+343:      18 dates             (2×2 mean of          56,300 rotation           of rotation fields     107 radar inputs
+344-  HH and HV, 10 m           linear power)             fields               in the 10 km cell         400 trees
+345-
+346-
+347-          train on the
+348-       other 11 counties
+349-
+350-
+351-   Sentinel-2 NDVI    Behind the neighbors      Probability pi for           County share:          Compare with
+352-     clear days         in late June and        every field of the           acre-weighted        FSA county share
+353-    (labels only)       mid-July: label yi       held-out county              mean of pi          (evaluation only)
+354-
+355-
+356-
+357-Figure 2: Workﬂow for the core area. Optical imagery (dashed) is used only to make training labels; the
+358-model’s inputs are radar measurements only. Every accuracy ﬁgure for the core area comes from counties
+359-held out of training.
+360-
+361-
+362-3.2   Radar processing
+363-Reading only what is needed. The GCOV ﬁles are too large to store, so the program opens
+364-each one remotely over HTTPS and reads only the HDF5 chunks that overlap the study counties
+365-(buﬀered by 200 m), strip by strip; the extracted 20 m grids and ﬁeld statistics kept on disk for the
+366-core frame occupy 6.19 GB (avoiding downloading the full 18-ﬁle collection). A 10 m pixel is valid
+367-if its HH and HV values are ﬁnite and positive and its mask value is neither 0 (partially focused)
+368-nor 255 (outside the swath). Valid pixels were averaged in linear power over 2 × 2 blocks, giving
+369-one 20 m image of HH and HV per date on a common grid of 12,032 × 13,568 pixels in UTM zone
+370-14N, 97.3% of whose pixels over the counties are valid. Sentinel-2 NDVI, NISAR soil moisture and
+371-coherence, surface water and Sentinel-1 were resampled onto the same 20 m grid, so all data line
+372-up pixel for pixel.
+373-    Field averages. Each ﬁeld polygon was shrunk by 10 m (half a pixel) and rasterized onto
+--
+444:Table 2: The 107 radar inputs of the ﬁeld model. σ is the ﬁeld-mean backscatter in dB on one date; ∆σ
+445-the same value minus the median of rotation ﬁelds in the same 10 km cell (Eq. 3).
+446-Inputs                                                                       Count                Family
+447-σtHV and σtHH on each of the 18 dates                                           36    per date, measured
+448-∆σtHV and ∆σtHH on each of the 18 dates                                         36      per date, relative
+449-                    HV
+450-Monthly means of σ , σ    HH
+451-                             and σ − σ
+452-                                   HH   HV
+453-                                             (5 periods)                        15   summary, measured
+454-Monthly minima of σ HH (5 periods)                                               5   summary, measured
+455-Monthly means of ∆σ HV and ∆σ HH (5 periods)                                    10     summary, relative
+456-Peak σ HV from July 1 to September 15, and its rise above the minimum from       2   summary, measured
+457-April 1 to June 15
+458-Standard deviation over dates of σ HV and of σ HH ; mean within-ﬁeld SD of       3   summary, measured
+459-HV
+460-Total                                                                          107
+461-
+462-
+463-County), each tree adds a small correction according to which leaf the ﬁeld falls into after up to
+464-ﬁve threshold questions about its inputs, and the sum is converted to a probability pi with the
+465-logistic function. Missing values, for example a date on which a ﬁeld was not imaged, are handled
+466-by XGBoost’s learned default branch. The classes were not re-weighted. An earlier version trained
+467-only on clear-cut cases with class weights reached a ﬁeld-level F1 of 0.90 but estimated 19% of acres
+468-unplanted where FSA reported 5%, because it pushed the in-between ﬁelds towards “unplanted”.
+469-Training on all labeled ﬁelds at their natural prevalence keeps the probabilities usable as expected
+470-shares.
+471-    County estimate. A county’s estimated share is the acre-weighted mean probability over all
+> build · subq-savant-1.4-free
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/model_design.json | head -80
+{
+  "trees": 400,
+  "depth": 5,
+  "inputs": 107,
+  "rate": 0.05,
+  "train_fields": 46351,
+  "train_unplanted": 2303,
+  "counties_trained": 11,
+  "held": "Dickey County, ND",
+  "held_fields": 6988,
+  "held_share": 0.0842,
+  "base": 0.0497,
+  "fam_share": {
+    "leafR": 0.4339,
+    "soilR": 0.1773,
+    "leaf": 0.1169,
+    "soil": 0.0725,
+    "summaryR": 0.0902,
+    "summary": 0.1092
+  },
+  "neighbors_share": 0.7014,
+  "top": [
+    {
+      "name": "Leaf echo vs neighbors, Jul 22",
+      "share": 0.1952
+    },
+    {
+      "name": "Leaf echo vs neighbors, May 23",
+      "share": 0.1437
+    },
+    {
+      "name": "Leaf echo vs neighbors, July average",
+      "share": 0.0551
+    },
+    {
+      "name": "Soil echo vs neighbors, Jul 10",
+      "share": 0.0511
+    },
+    {
+      "name": "Soil echo vs neighbors, May 23",
+      "share": 0.0284
+    },
+    {
+      "name": "Leaf echo vs neighbors, Jul 10",
+      "share": 0.0235
+    },
+    {
+      "name": "Soil echo vs neighbors, Jun 28",
+      "share": 0.0233
+    },
+    {
+      "name": "Leaf echo, Jul 22",
+      "share": 0.0181
+    }
+  ],
+  "check_max_diff": 0.0
+}
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/outputs/tables && awk -F, 'NR>1{name=$1; if(name ~ /^(hv|hh)_[0-9]{4}$/) d[name ~ /^hv_/ ? "perdate_hv":"perdate_hh"]++; else if(name ~ /^(hvR|hhR)_[0-9]{4}$/) d[name ~ /^hvR_/ ? "perdate_hvR":"perdate_hhR"]++; else if(name ~ /^(hv_db|hh_db|hhhv_db)_(spring|june|jul|aug|sep)$/) d["monthmean_" substr(name,1,index(name,"_")-1)]++; else if(name ~ /^hh_min_/) d["hhmin"]++; else if(name ~ /^(hvR|hhR)_(spring|june|jul|aug|sep)$/) d[name ~ /^hvR_/ ? "monthrel_hvR":"monthrel_hhR"]++; else if(name=="hv_peak_jul_sep"||name=="hv_growth") d["peakgrowth"]++; else if(name=="speckle_sd_mean"||name=="hv_temporal_sd"||name=="hh_temporal_sd") d["sd"]++; else d["OTHER:"name]++} END{for(k in d) print k, d[k]; }' feature_importance_v3.csv | sort
+hhmin 5
+monthmean_hh 5
+monthmean_hhhv 5
+monthmean_hv 5
+monthrel_hhR 5
+monthrel_hvR 5
+peakgrowth 2
+perdate_hh 18
+perdate_hhR 18
+perdate_hv 18
+perdate_hvR 18
+sd 3
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=60, offset=149][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "107|72 inputs|35 |97-input" [90min /Users/whinz/SI/paper/journal_v2/sections · 14 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "\\begin\{table\}|\\label\{tab:" [90min /Users/whinz/SI/paper/journal_v2/sections · 26 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf - | grep -n -B2 -A6 "Each ﬁeld is described\|Each field is described"
+432-
+433-3.5   Field model
+434:Inputs. Each ﬁeld is described by 107 numbers computed from its HH and HV backscatter alone
+435-(Table 2): the value on each of the 18 dates, as measured and relative to the neighbors (72), and
+436-35 seasonal summaries. Months are April–May (“spring”), June, July, August and September.
+437-    Model. We used gradient-boosted decision trees (XGBoost [25]) for binary classiﬁcation with
+438-the logistic loss: 400 trees of depth at most 5, learning rate 0.05, row and column subsampling of
+439-0.8, minimum child weight 5, L2 regularization 1, and the histogram tree method. A ﬁeld’s score
+440-starts at the logit of the training prevalence (for example 5.0% in the model that leaves out Dickey
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/outputs/tables && head -3 nisar_033A025_production_dates.csv && /Users/whinz/SI/.venv/bin/python -c "
+import pandas as pd
+d=pd.read_csv('nisar_033A025_production_dates.csv')
+print('rows',len(d),'unique pass dates',d.pass_date.nunique())
+print(sorted(d.pass_date.unique())[:20])
+"
+pass_date,production_date,days_after_pass,granule
+2026-03-12,2026-08-10,151,NISAR_L2_PR_GCOV_015_033_A_025_4005_DHDH_A_20260312T113159_20260312T113238_P05023_N_F_J_001
+2026-03-24,2026-08-10,139,NISAR_L2_PR_GCOV_016_033_A_025_4005_DHDH_A_20260324T113159_20260324T113234_P05023_N_F_J_001
+rows 18 unique pass dates 18
+['2026-03-12', '2026-03-24', '2026-04-05', '2026-04-17', '2026-04-29', '2026-05-11', '2026-05-23', '2026-06-04', '2026-06-16', '2026-06-28', '2026-07-10', '2026-07-22', '2026-08-15', '2026-08-27', '2026-09-08', '2026-09-20', '2026-10-02', '2026-10-14']
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/labels_v2.py 
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES (non-errors)
+- `sections/03_methods.tex:103` "the value on each of the 18 dates" reads awkwardly after "107 numbers"; "values" would be grammatical. Style only.
+- `sections/03_methods.tex:104` "Months are April--May (``spring''), June, ..." calls a two-month window a "month"; the underlying windows are Apr 1--May 31 etc. (`features.py` `W`), so the content is right, only the wording is loose.
+- `sections/03_methods.tex:109-110` the caption reuses $\sigma$ for both per-date backscatter and monthly means/minima, and "$\Delta\sigma$ the same value minus..." is elliptical (missing "is"). Notation/grammar only.
+- `tab:features` is typed by hand in the .tex rather than emitted by `make_tables.py`; its counts match the code exactly, but it is not automatically regenerated.
+
+What I checked
+- The 107 total and every row count against `/Users/whinz/SI/src/ppdetect/features.py` and `scripts/09c_train_validate_v3.py` (features built at lines 44-72), and against the 107 feature rows in `outputs/tables/feature_importance_v3.csv`: grouping that file by prefix gives 18 `hv_` + 18 `hh_` per-date values, 18 `hvR_` + 18 `hhR_` per-date relatives (72 per-date total), 15 monthly means (`hv_db`/`hh_db`/`hhhv_db` x 5 windows), 5 `hh_min_`, 10 monthly relative means, 2 peak/growth, 3 SD terms = 107; the table's 36/36/15/5/10/2/3 sum to 107 as printed. `outputs/tables/model_design.json` also records `"inputs": 107`.
+- "18 dates": `data/interim/fieldstats/` contains exactly 18 `2026*_033A025.parquet` files, and `outputs/tables/nisar_033A025_production_dates.csv` has 18 unique pass dates (Mar 12--Oct 14, 2026), matching `sections/02_data.tex:51` and the abstract.
+- "10 km cell" and the median-of-rotation-fields definition in the caption: `labels_v2.py:28` defaults `cell_m=10000`, and `09c_train_validate_v3.py:46-48` computes the median over rotation fields per date and cell, as in Eq. (3).
+- Window definitions and the peak/rise/SD descriptions against `features.py:54-77`: spring Apr 1--May 31, June--September; peak HV Jul 1--Sep 15; base minimum Apr 1--Jun 15; growth = peak - base; SD over dates of HV and HH and mean within-field HV SD.
+- The rendered table in `main.pdf` (pdftotext): caption, all row labels/counts and "Total 107" appear correctly; the text reference resolves to "Table 2" and the caption's equation reference to "Eq. 3".
+- Consistency with the rest of the paper: abstract ("107 radar-only features"), `tab_core` ("Field model (107 inputs)"), and the "97-input variant" at line 191 (107 - 10 monthly relative means) all agree.
+
+What I could not check
+- Visual table overflow/line-breaking quality in the PDF (I did not build the paper, and no build log is present); the extracted text shows no missing or garbled cells.
+
+===END===

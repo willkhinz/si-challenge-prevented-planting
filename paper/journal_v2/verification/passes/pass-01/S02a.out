@@ -1,0 +1,779 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "@\w+\{(cfr457|fsa2026|crs2020|boryan2011|nisarfacts|nisargcov)" [90min /Users/whinz/SI/paper/journal_v2/refs.bib · 6 matches[0m
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2/ /Users/whinz/SI/docs 2>/dev/null; ls /Users/whinz/SI/outputs/tables | head -50
+/Users/whinz/SI/docs:
+DATA_SOURCES.md
+FACT_SHEET.md
+LAB_NOTEBOOK.md
+LEARNING_GUIDE.md
+PDF_OUTLINE.md
+SUBMISSION_CHECKLIST.md
+VIDEO_PLAN.md
+WORKING_AGREEMENT.md
+
+/Users/whinz/SI/paper/journal_v2/:
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib [90m[limit=40][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib [90m[offset=80, limit=15][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib [90m[offset=150, limit=30][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "618,?767|3,?480,?888" [90min /Users/whinz/SI · 20 matches[0m
+[0m✗ [0mWebFetch https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-C/part-457/subpart-B/section-457.8 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-C/part-457/subpart-B/section-457.8)
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/data; echo ---; find /Users/whinz/SI/data -iname '*fsa*' | head -40; echo ---; find /Users/whinz/SI -name '02_fsa_explore.py' | head
+interim
+processed
+raw
+regions
+---
+/Users/whinz/SI/data/processed/fsa_county_cornsoy_pp_2026.csv
+/Users/whinz/SI/data/processed/fsa_county_cornsoy_pp_2019.csv
+/Users/whinz/SI/data/raw/fsa
+/Users/whinz/SI/data/raw/fsa/fsa_2022_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2017_final
+/Users/whinz/SI/data/raw/fsa/fsa_2017_final/2017_fsa_acres_010418.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2017_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2015_final
+/Users/whinz/SI/data/raw/fsa/fsa_2015_final/2015_fsa_acres_01052016.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2024_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2023_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2019_jan2020
+/Users/whinz/SI/data/raw/fsa/fsa_2019_jan2020/2019_fsa_acres_web_010220.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2016_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2016_final
+/Users/whinz/SI/data/raw/fsa/fsa_2016_final/2016_fsa_acres_010417.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2025_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2015_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2021_final
+/Users/whinz/SI/data/raw/fsa/fsa_2021_final/2021_fsa_acres_web_010322.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2020_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10
+/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2018_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2023_final
+/Users/whinz/SI/data/raw/fsa/fsa_2023_final/2023_fsa_acres_web_010224.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2019_jan2020.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2025_final
+/Users/whinz/SI/data/raw/fsa/fsa_2025_final/2025_fsa_acres_web_010526.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2018_final
+/Users/whinz/SI/data/raw/fsa/fsa_2018_final/2018_fsa_acres_012819.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2022_final
+/Users/whinz/SI/data/raw/fsa/fsa_2022_final/2022_fsa_acres_web_010323.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2021_final.zip
+/Users/whinz/SI/data/raw/fsa/fsa_2020_final
+/Users/whinz/SI/data/raw/fsa/fsa_2020_final/2020_fsa_acres_web_010521.xlsx
+/Users/whinz/SI/data/raw/fsa/fsa_2024_final
+/Users/whinz/SI/data/raw/fsa/fsa_2024_final/2024_fsa_acres_010225.xlsx
+---
+/Users/whinz/SI/scripts/02_fsa_explore.py
+[0m✗ [0mWebFetch https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/pdf/CFR-2025-title7-vol6-sec457-8.pdf failed
+[91m[1mError: [0mUnsupported fetched file content type: application/pdf
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/02_fsa_explore.py 
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+p='/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+xl=pd.ExcelFile(p)
+print(xl.sheet_names)
+df=pd.read_excel(p, sheet_name=0, header=None, nrows=8)
+print(df.to_string())
+EOF
+['plant_and_fail', 'prevent', 'county_summary', 'crop_summary', 'county_data', 'all_farm_count']
+                    0                                                                            1            2            3               4         5           6         7            8            9                    10        11            12
+0                  NaN                                                                          NaN          NaN          NaN             NaN       NaN         NaN       NaN          NaN          NaN                  NaN       NaN           NaN
+1  2026-11-05 00:00:00  2026 PLANTED ACRES (INCLUDING FAILED ACRES) REPORTED TO FARM SERVICE AGENCY          NaN          NaN             NaN       NaN         NaN       NaN          NaN          NaN  2026-11-05 00:00:00       NaN           NaN
+2   Planted and Failed                                                                Column Labels          NaN          NaN             NaN       NaN         NaN       NaN          NaN          NaN                  NaN       NaN           NaN
+3           Row Labels                                                                       BARLEY         CORN  COTTON, ELS  COTTON, UPLAND      OATS        RICE   SORGHUM     SOYBEANS  SUGAR BEETS            SUGARCANE     WHEAT   Grand Total
+4              Alabama                                                                         65.6  335997.8308          NaN       372099.66  31509.25         NaN  9138.602   280128.712          NaN                 1.81  40408.99  1069350.4548
+5               Alaska                                                                      5081.14          NaN          NaN             NaN   2301.07         NaN       NaN          NaN          NaN                  NaN    218.81       7601.02
+6              Arizona                                                                       8176.7     61079.65     13112.35        76406.02  17271.26         NaN  15059.29         6.49       226.67                  NaN  83350.88     274689.31
+7             Arkansas                                                                          NaN  756050.8846          NaN       553787.32   3934.41  891136.265  13217.67  3434840.548          NaN                  NaN  68209.53  5721176.6276
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,200p /Users/whinz/SI/src/ppdetect/fsa.py
+"""Load FSA county crop-acreage spreadsheets into tidy tables."""
+from __future__ import annotations
+
+import pathlib
+
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+FSA_FILES = {
+    2026: ROOT / "data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx",
+    2019: ROOT / "data/raw/fsa/fsa_2019_jan2020/2019_fsa_acres_web_010220.xlsx",
+}
+for _y in range(2015, 2026):  # final (January) releases downloaded by step 01
+    _f = sorted((ROOT / f"data/raw/fsa/fsa_{_y}_final").glob("*.xls*"))
+    if _y not in FSA_FILES and _f:
+        FSA_FILES[_y] = _f[0]
+
+NUM_COLS = ["Planted Acres", "Volunteer Acres", "Failed Acres", "Prevented Acres", "Not Planted Acres"]
+
+
+def load_county_crop(year: int) -> pd.DataFrame:
+    """One row per county x crop x type x use x irrigation, as published by FSA."""
+    f = FSA_FILES[year]
+    raw = pd.read_excel(f, sheet_name="county_data", header=None, dtype=str)
+    # header row is the first row whose first cell is "State Code"
+    hdr = raw.index[raw.iloc[:, 0].str.strip().eq("State Code")][0]
+    df = raw.iloc[hdr + 1 :].copy()
+    df.columns = [str(c).strip() for c in raw.iloc[hdr]]
+    df = df.dropna(subset=["State Code"])
+    for c in NUM_COLS:
+        if c in df:
+            df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0.0)
+    df["fips"] = df["State Code"].str.zfill(2) + df["County Code"].str.zfill(3)
+    df["Crop"] = df["Crop"].str.strip().str.upper()
+    df["year"] = year
+    return df
+
+
+def county_pp(year: int, crops=("CORN", "SOYBEANS")) -> pd.DataFrame:
+    """County totals of planted and prevented acres for the chosen crops."""
+    df = load_county_crop(year)
+    sub = df[df["Crop"].isin(crops)]
+    g = (
+        sub.groupby(["fips", "State", "County"], as_index=False)[["Planted Acres", "Prevented Acres", "Failed Acres"]]
+        .sum()
+        .rename(columns={"Planted Acres": "planted_ac", "Prevented Acres": "pp_ac", "Failed Acres": "failed_ac"})
+    )
+    g["pp_share"] = g["pp_ac"] / (g["planted_ac"] + g["pp_ac"]).where(lambda s: s > 0)
+    g["year"] = year
+    return g
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import sys, pathlib
+sys.path.insert(0,'/Users/whinz/SI/src')
+from ppdetect.fsa import load_county_crop
+df=load_county_crop(2026)
+print('rows',len(df),'national prevented',repr(df['Prevented Acres'].sum()))
+print(df['Prevented Acres'].sum())
+by=df.groupby('State')['Prevented Acres'].sum().sort_values(ascending=False)
+print(by.head(6))
+EOF
+rows 202463 national prevented np.float64(3480888.1728)
+3480888.1728
+State
+North Dakota    618766.988
+Colorado        433164.299
+Kansas          266882.750
+South Dakota    224553.800
+California      218165.540
+Nebraska        195292.310
+Name: Prevented Acres, dtype: float64
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/html/CFR-2025-title7-vol6-sec457-8.htm 
+[0m✗ [0mWeb Search via OpenCode "CRS R46180 Federal Crop Insurance Record Prevent Plant Acres Payments 2019 19.6 million acres $4.2 billion 86 percent corn soybeans" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-7.xml?part=457&section=457.8 
+> build · subq-savant-1.4-free
+[0m⚙ [0mexecute {"code":"const url = \"https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-7.xml?part=457&section=457.8\";\nconst r = await fetch(url);\nlet t = await r.text();\n// strip XML tags crudely for context windows\nconst clean = t.replace(/<[^>]+>/g, \" \").replace(/&quot;/g,'\"').replace(/&amp;/g,'&').replace(/&#x201C;/g,'\"').replace(/&#x201D;/g,'\"');\nfunction contexts(needle, width=900) {\n  const out=[]; let i=-1;\n  const low=clean.toLowerCase(), n=needle.toLowerCase();\n  while((i=low.indexOf(n,i+1))!==-1){ out.push(clean.slice(Math.max(0,i-width), i+width)); }\n  return out;\n}\nreturn {\n  twenty_acres: contexts(\"20 acres\", 700),\n  affected_acres: contexts(\"20 percent of the insured crop\", 700),\n  field_planted: contexts(\"considered acreage of the crop planted\", 900),\n};"} 
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://crsreports.congress.gov/product/pdf/R/R46180 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (403 GET https://crsreports.congress.gov/product/pdf/R/R46180)
+[0m✗ [0mWebFetch https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data failed
+[91m[1mError: [0mRequest timed out
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.everycrsreport.com/reports/R46180.html 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && sed -n 1,80p sections/02_data.tex
+\section{Study areas and data}\label{sec:data}
+
+\subsection{Study areas}\label{sec:areas}
+
+The study uses four county sets across the Upper Midwest (Figure~\ref{fig:areas}, Table~\ref{tab:data}), with the core
+12 counties nested inside the 97-county expansion.
+
+\textbf{Core area: 12 counties, 2026.} Ten counties in North Dakota (Barnes, Dickey, Emmons, Griggs, Kidder, LaMoure,
+Logan, McIntosh, Sargent, Stutsman) and two in South Dakota (Campbell, McPherson), in and near the James River valley.
+Nearly all of the twelve counties' area lies inside a single NISAR frame (track 33, ascending, frame 25; tag 033A025;
+at least 98.9\% of each county), so fields were imaged on the same 18 dates from the same
+geometry. We first examined Ohio, where FSA's 2026 data showed prevented planting under 1\% of corn and soybean acres
+in 70 of 89 counties, so we moved to the Dakotas, where it was large. Farmers in the 12 counties reported 271,851 prevented acres of all crops in 2026, of
+which 255,420 were corn and soybeans (about 197,000 corn and 58,000 soybeans) \cite{fsa2026}. The county share of corn
+and soybean acres prevented from planting ranged from 1.1\% (Emmons, Campbell) to 12.8\% (Dickey)
+(Table~\ref{tab:counties}), which gives a real gradient to test against.
+
+\textbf{Expansion: 97 counties, 13 NISAR frames, 2026.} To test whether the method scales, we added the counties
+assigned to 12 more NISAR frames in North Dakota, South Dakota and western Minnesota, for 97 counties in all (34 in
+North Dakota, 36 in South Dakota, 27 in Minnesota), including the core 12. FSA reported 555,126 prevented acres of
+corn and soybeans in these counties in 2026, with county shares from 0\% to 16\% (Marshall County, South Dakota).
+Unlike the core frame, most of these frames have no NISAR data before mid- to late June 2026, when regular science
+acquisitions over them began.
+
+\textbf{Past-year test regions: Sentinel-1, 2019, 2020 and 2026.} NISAR has flown for only one season, so tests
+across years use Sentinel-1 in three regions, named by the NISAR frame grid used for their fields: 171D066 (10 South
+Dakota counties), 070D067 (Bon Homme, Clay, Hutchinson, Turner and Yankton counties, South Dakota) and 105A024 (16
+Minnesota and 8 South Dakota counties). 2019 was the record prevented-planting year, 2020 a smaller one, and 2026 a
+near-zero year in these regions. Corn and soybean prevented-planting shares reported to FSA were 34.4\%, 18.8\% and
+2.2\% in 171D066; 54.6\%, 4.6\% and 0\% in 070D067; and 16.7\%, 1.3\% and 0.1\% in 105A024.
+
+\textbf{Forecast domain: 2015--2026.} Input records for the county forecasts cover all 206 counties of North Dakota, South
+Dakota and Minnesota for 2015--2026; forecasts are evaluated for 2019--2026 across the 193--195 counties per year
+whose previous-year corn and soybean base was at least 5{,}000 acres.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_study_area.pdf}
+  \caption{Study areas. Left: the 12 core counties, shaded by the share of corn and soybean acres reported to FSA as
+  prevented from planting in 2026; the dashed outline is NISAR frame 033A025. Right: the 97 counties of the 2026
+  expansion (shaded by the same share, on the same color scale) and the three Sentinel-1 test regions used for 2019,
+  2020 and 2026 (outlined).}
+  \label{fig:areas}
+\end{figure}
+
+\subsection{NISAR L-band backscatter}\label{sec:nisar}
+
+We used NISAR's provisional Level-2 Geocoded Polarimetric Covariance product (GCOV;
+collection NISAR\_L2\_GCOV\_PROVISIONAL\_V1) \cite{nisargcov}, which provides the HH and HV backscatter (the diagonal
+terms HHHH and HVHV of the covariance matrix) on a 10~m map grid, with a validity mask. The files used for the core frame are 6.6--7.5~GB each (median 7.3).
+For the core frame we used all 18 acquisitions from March 12 to October 14, 2026:
+March 12 and 24; April 5, 17 and 29; May 11 and 23; June 4, 16 and 28; July 10 and 22; August 15 and 27; September 8
+and 20; October 2 and 14. The 12-day cycle in early August is missing. For each of the 12 expansion frames we used the nine acquisitions from the second half of June to the first half of October 2026 (Table~\ref{tab:frames} in the Appendix).
+
+NASA released validated NISAR data in November 2026, for acquisitions from October 21, 2026 onward \cite{nisarfacts};
+the passes used here exist only in the provisional collection. We also recorded when each provisional file of the core
+frame was produced, from the production date in NASA's catalog: every pass from March 12 to June 16 was produced on
+August 10, 2026, and from June 28 on each pass was produced 2 to 12 days after acquisition
+(Section~\ref{sec:timing}, Table~\ref{tab:acq}).
+
+\subsection{Other NISAR products}\label{sec:nisarother}
+
+\textbf{Soil moisture.} NISAR's provisional Level-3 soil moisture product (SME2) gives volumetric soil moisture on a
+200~m grid \cite{nisarsm}; 16 dates were available for the core frame. \textbf{Interferometric coherence.} The
+provisional Geocoded Unwrapped Interferogram product (GUNW) includes the coherence of consecutive acquisitions
+\cite{nisarsm}; we used 18 pairs for the core frame (17 spanning 12 days and one, July 22 to August 15, spanning 24 days
+across the missing early-August pass), the earliest from February 28 to March 12 and the last from October 2 to October 14.
+
+\subsection{Sentinel-1 C-band backscatter}\label{sec:s1}
+
+For the comparison of wavelengths and for past years we used the OPERA radiometric terrain-corrected backscatter
+product from Sentinel-1 (RTC-S1; VV and VH, 30~m) \cite{opera, torres2012}, which includes historical processing back to 2016.
+Over the core area, two relative orbits (34 and 136) together cover every field, each field being seen on 12 or more
+dates between mid-April and mid-October 2026. For the past-year regions we used orbits 34 and 136 (regions 171D066 and
+070D067) and 63 and 136 (region 105A024) in 2019, 2020 and 2026.
+
+\subsection{Sentinel-2 optical imagery}\label{sec:s2}
+
+Optical imagery is used only to make training labels, never as a model input. We used Sentinel-2 Level-2A surface
+reflectance \cite{drusch2012} from the Earth Search catalog (Element 84) on Amazon Web Services: the red and
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "3,480,888\|3.48\|618,767\|August 12\|19.6\|4.2 billion\|86\\\\%\|86%" sections/ | head -40
+sections/04_results.tex:147:first county data on August 12. Second, the radar files must exist. In 2026 the passes of this frame from June 28 on
+sections/05_discussion.tex:67:LLP (county totals) & NISAR, OPERA surface water; other counties' FSA totals of the same year & FSA's first release (August 12 in 2026) & 97 counties, 2026 \\
+sections/05_discussion.tex:70:FSA county data & Farmer reports & August 12 in 2026 & --- \\
+sections/01_introduction.tex:15:The losses can be large. In 2019, farmers reported a record 19.6 million acres prevented from planting, and crop
+sections/01_introduction.tex:16:insurance paid more than \$4.2 billion in prevented-planting claims, 86\% of it for corn and soybeans
+sections/01_introduction.tex:17:\cite{crs2020}. In 2026, the season studied here, 3,480,888 acres of all crops were reported prevented nationwide,
+sections/01_introduction.tex:18:North Dakota being the most affected state with 618,767 acres \cite{fsa2026}.
+sections/01_introduction.tex:24:crop acreage data. For the 2026 crop year the first county data were released on August 12, 2026, with monthly
+sections/00_abstract.tex:3:before the insurance deadline. In 2019 a record 19.6 million U.S.\ acres were reported as prevented from planting and
+sections/00_abstract.tex:4:crop insurance paid more than \$4.2 billion in prevented-planting claims. Official county totals come from farmer
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://www.tandfonline.com/doi/full/10.1080/10106049.2011.562309 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (403 GET https://www.tandfonline.com/doi/full/10.1080/10106049.2011.562309)
+[0m% [0mWebFetch https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && curl -sL --max-time 60 -o boryan2011.pdf "https://www.nass.usda.gov/Research_and_Science/Cropland/docs/2011_Monitoring%20US%20agriculture.pdf" && ls -la boryan2011.pdf && file boryan2011.pdf && (which pdftotext || /Users/whinz/SI/.venv/bin/python -c "import pypdf; print('pypdf ok')" 2>/dev/null || true)
+-rw-r--r--@ 1 whinz  wheel  34805 Dec  9 20:12 boryan2011.pdf
+boryan2011.pdf: HTML document text, Unicode text, UTF-8 text, with very long lines (926)
+/opt/homebrew/bin/pdftotext
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && head -c 600 boryan2011.pdf; echo; grep -o '<title>[^<]*' boryan2011.pdf | head
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+<link rel="canonical" href="https://www-origin.nass.usda.gov/Research_and_Science/Cropland/docs/County_Pixel_Count.zip" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/nass/assets/icons/favicon.ico" type="image/vnd.microsoft.i
+<title>Page not found | National Agricultural Statistics Service
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.semanticscholar.org/graph/v1/paper/DOI:10.1080/10106049.2011.562309?fields=title,abstract,openAccessPdf 
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data failed
+[91m[1mError: [0mRequest timed out
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+p='/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+raw=pd.read_excel(p,sheet_name='county_data',header=None,dtype=str)
+hdr=raw.index[raw.iloc[:,0].str.strip().eq('State Code')][0]
+df=raw.iloc[hdr+1:].copy(); df.columns=[str(c).strip() for c in raw.iloc[hdr]]
+df=df.dropna(subset=['State Code'])
+df['Prevented Acres']=pd.to_numeric(df['Prevented Acres'],errors='coerce').fillna(0)
+print('rows',len(df),'crops',df.Crop.nunique(),'null crop',df.Crop.isna().sum())
+print('crop values containing all/total:',[c for c in df.Crop.dropna().unique() if 'TOT' in str(c).upper() or 'ALL' in str(c).upper()][:10])
+print('sum county_data prevented:',df['Prevented Acres'].sum())
+print('ND:',df[df.State.str.strip()=='North Dakota']['Prevented Acres'].sum())
+# independent: prevent sheet
+pr=pd.read_excel(p,sheet_name='prevent',header=None,dtype=str)
+print(pr.head(6).to_string())
+EOF
+rows 202463 crops 285 null crop 0
+crop values containing all/total: ['FALLOW', 'SHALLOTS', 'SCALLIONS']
+sum county_data prevented: 3480888.1728
+ND: 618766.9879999999
+                    0                                                     1                  2            3                  4     5     6        7                   8            9                    10     11                  12
+0                  NaN                                                   NaN                NaN          NaN                NaN   NaN   NaN      NaN                 NaN          NaN                  NaN    NaN                 NaN
+1  2026-11-05 00:00:00  2026 PREVENTED ACRES REPORTED TO FARM SERVICE AGENCY                NaN          NaN                NaN   NaN   NaN      NaN                 NaN          NaN  2026-11-05 00:00:00    NaN                 NaN
+2            Prevented                                         Column Labels                NaN          NaN                NaN   NaN   NaN      NaN                 NaN          NaN                  NaN    NaN                 NaN
+3           Row Labels                                                BARLEY               CORN  COTTON, ELS     COTTON, UPLAND  OATS  RICE  SORGHUM            SOYBEANS  SUGAR BEETS            SUGARCANE  WHEAT         Grand Total
+4              Alabama                                                     0  705.7099999999999          NaN  6338.569999999999     0   NaN   623.15  2682.9700000000003          NaN                    0  83.48  10433.879999999997
+5               Alaska                                                633.42                NaN          NaN                NaN     0   NaN      NaN                 NaN          NaN                  NaN      0              633.42
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+p='/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+pr=pd.read_excel(p,sheet_name='prevent',header=None)
+# row 3 header, col0 state names, last col Grand Total
+hdr=3
+body=pr.iloc[hdr+1:].copy()
+body=body[body[0].notna()]
+body[12]=pd.to_numeric(body[12],errors='coerce')
+print(body.tail(6).to_string())
+nd=body[body[0].astype(str).str.strip()=='North Dakota']
+print('ND row total:', nd[12].values)
+# sum all states excluding Grand Total row if present
+states=body[~body[0].astype(str).str.contains('Grand Total',case=False)]
+print('n rows',len(states),'sum:',states[12].sum())
+EOF
+0         1             2          3          4        5         6          7           8         9    10         11            12
+52       Virginia         0       1395.61        NaN     207.99        0       NaN          0      1898.4       NaN  NaN          0  3.502000e+03
+53     Washington         0        621.77        NaN        NaN        0       NaN          0           0         0  NaN      198.6  8.203700e+02
+54  West Virginia         0             0        NaN        NaN        0       NaN          0           0       NaN  NaN          0  0.000000e+00
+55      Wisconsin         0       4052.65        NaN          0    63.79         0          0      902.34         0  NaN      12.91  5.031690e+03
+56        Wyoming    2057.3      26420.38        NaN        NaN   684.92       NaN          0           0   4518.14  NaN     378.73  3.405947e+04
+57    Grand Total  59905.21  1381558.6424  132635.96  197509.89  8439.82  266229.1  227371.74  541025.645  31165.63    0  365958.43  3.211800e+06
+ND row total: [547290.1074]
+n rows 53 sum: 3211800.0674
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+p='/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+raw=pd.read_excel(p,sheet_name='county_data',header=None,dtype=str)
+hdr=raw.index[raw.iloc[:,0].str.strip().eq('State Code')][0]
+df=raw.iloc[hdr+1:].copy(); df.columns=[str(c).strip() for c in raw.iloc[hdr]]
+df=df.dropna(subset=['State Code'])
+df['Prevented Acres']=pd.to_numeric(df['Prevented Acres'],errors='coerce').fillna(0)
+df['Crop']=df['Crop'].str.strip().str.upper()
+s=df.groupby('Crop')['Prevented Acres'].sum().sort_values(ascending=False)
+print(s.head(25).to_string())
+print('...')
+print('other crops sum:', s.drop(index=[c for c in ['BARLEY','CORN','COTTON, ELS','COTTON, UPLAND','OATS','RICE','SORGHUM','SOYBEANS','SUGAR BEETS','SUGARCANE','WHEAT'] if c in s.index]).sum())
+print('main 11 crops sum:', s.reindex(['BARLEY','CORN','COTTON, ELS','COTTON, UPLAND','OATS','RICE','SORGHUM','SOYBEANS','SUGAR BEETS','SUGARCANE','WHEAT']).fillna(0).sum())
+EOF
+Crop
+CORN              1.381559e+06
+SOYBEANS          5.410256e+05
+WHEAT             3.659584e+05
+RICE              2.662291e+05
+SORGHUM           2.273717e+05
+COTTON, UPLAND    1.975099e+05
+COTTON, ELS       1.326360e+05
+POTATOES          6.149684e+04
+BARLEY            5.990521e+04
+CANOLA            5.323032e+04
+SUNFLOWERS        4.896599e+04
+BEANS             4.229807e+04
+SUGAR BEETS       3.116563e+04
+PEANUTS           1.837442e+04
+MILLET            1.023206e+04
+PEAS              1.015214e+04
+OATS              8.439820e+03
+LENTILS           8.143780e+03
+ONIONS            3.229790e+03
+SORGHUM FORAGE    2.110130e+03
+FLAX              1.703920e+03
+MIXED FORAGE      1.379850e+03
+TRITICALE         1.258750e+03
+GRASS             1.086620e+03
+BUCKWHEAT         6.343600e+02
+...
+other crops sum: 269088.10539999994
+main 11 crops sum: 3211800.0673999996
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import sys; sys.path.insert(0,'/Users/whinz/SI/src')
+from ppdetect.fsa import load_county_crop
+df=load_county_crop(2019)
+print('2019 national prevented:', df['Prevented Acres'].sum())
+print(df.groupby('State')['Prevented Acres'].sum().sort_values(ascending=False).head(4))
+EOF
+2019 national prevented: 19845877.1296
+State
+South Dakota    4.029870e+06
+Ohio            1.565873e+06
+Illinois        1.507983e+06
+Missouri        1.402001e+06
+Name: Prevented Acres, dtype: float64
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://archive.org/wayback/available?url=fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data&timestamp=20261201 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch http://web.archive.org/web/20261130215212/https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data 
+> build · subq-savant-1.4-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.nass.usda.gov/Research_and_Science/Cropland/sarsfaqs2.php\");\nlet t = await r.text();\nconst clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/\\s+/g,\" \");\nfunction contexts(needle, width=350) {\n  const out=[]; let i=-1; const low=clean.toLowerCase(), n=needle.toLowerCase();\n  while((i=low.indexOf(n,i+1))!==-1 && out.length<6){ out.push(clean.slice(Math.max(0,i-width), i+width)); }\n  return out;\n}\nreturn {fsa: contexts(\"Farm Service Agency\", 300), fallow: contexts(\"fallow\", 200)};"} 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext -layout "/Users/whinz/SI/paper/journal_v2/main.pdf" main_jv2.txt && sed -n '1,120p' main_jv2.txt
+Detecting Prevented Planting with NISAR L-band
+                       Radar:
+Field- and County-Scale Estimates for the 2026 Season
+            in the Northern Great Plains
+                                        [Author name]
+                               [School or aﬃliation, city, state]
+                                [Corresponding e-mail address]
+
+                                        [Submission date]
+
+
+                                             Abstract
+  Prevented planting is cropland that a farmer intends to plant but cannot, usually because the soil
+  is too wet before the insurance deadline. In 2019 a record 19.6 million U.S. acres were reported
+  as prevented from planting and crop insurance paid more than $4.2 billion in prevented-planting
+  claims. Oﬃcial county totals come from farmer reports to the USDA Farm Service Agency (FSA)
+  and are ﬁrst released in August. We tested whether L-band radar from the NASA–ISRO NISAR
+  mission, free and repeating every 12 days since 2025, can detect prevented planting at ﬁeld and
+  county scale. In 12 counties of North and South Dakota (56,300 corn–soybean rotation ﬁelds;
+  18 NISAR acquisitions from March to October 2026) we labeled ﬁelds from Sentinel-2 imagery
+  by comparing each ﬁeld’s greenness with that of neighboring rotation ﬁelds at the end of the
+  planting window. We then trained gradient-boosted decision trees on 107 radar-only features
+  per ﬁeld: HH and HV backscatter on each date, as measured and relative to the median of
+  rotation ﬁelds in the same 10 km cell. With every county held out in turn, the county estimates
+  matched FSA’s corn and soybean prevented-planting shares with a Pearson correlation of 0.90
+  (bootstrap 95% interval 0.69–0.98), and 0.86 using radar acquired through June 29 (evaluated
+  retrospectively because the passes through June 16 were produced only on August 10). At ﬁeld
+  level the ROC-AUC against the labels was 0.95. Fields labeled unplanted were about 4 dB
+  brighter than their neighbors in HV on May 23, consistent with saturated soil, and darker from
+  July on, when they lacked a crop canopy. NISAR soil moisture and 12-day interferometric
+  coherence carried similar county-level information. Sentinel-1 C-band matched FSA less well
+  at all four time horizons tested, although with 12 counties these diﬀerences are not statistically
+  signiﬁcant. Across 97 counties and 13 NISAR frames the optical label rule failed (correlation
+  0.21); training directly on other counties’ FSA totals (learning from label proportions) reached
+  0.77, equal to last year’s FSA shares alone, and 0.82 when the two were averaged. Sentinel-1 tests
+  in three regions showed that ﬁeld rankings learned in one year transfer across 2019 and 2020
+  (ROC-AUC 0.91–0.98 against USDA’s Cropland Data Layer), and multi-year tests including
+  2026 showed that estimating the overall rate in extreme years without same-year data remains
+  unsolved. The NISAR data used are provisional, and the ﬁeld-level method has been validated
+  in one region and one season.
+  Keywords: prevented planting; NISAR; L-band SAR; crop insurance; Sentinel-1; Sentinel-2;
+  learning from label proportions; gradient boosting; agricultural monitoring
+
+
+
+
+                                                  1
+1     Introduction
+1.1   Prevented planting
+Under the federal Common Crop Insurance Policy, prevented planting is the “failure to plant the
+insured crop by the ﬁnal planting date designated in the Special Provisions for the insured crop
+in the county, or within any applicable late planting period, due to an insured cause of loss that
+is general to the surrounding area and that prevents other producers from planting acreage with
+similar characteristics” [1]. The late planting period begins the day after the ﬁnal planting date and,
+unless the Crop Provisions or Special Provisions say otherwise, ends 25 days after it [1]. Coverage is
+not provided for prevented acreage smaller than 20 acres or 20 percent of the insurable crop acreage
+in the unit, whichever is less, and prevented acreage inside a ﬁeld that also contains planted acreage
+is considered acreage of the crop planted in the ﬁeld unless, among other conditions, it amounts to
+at least 20 acres or 20 percent of the ﬁeld [1]. Prevented planting can therefore cover whole ﬁelds
+or large parts of ﬁelds.
+   The losses can be large. In 2019, farmers reported a record 19.6 million acres prevented from
+planting, and crop insurance paid more than $4.2 billion in prevented-planting claims, 86% of it for
+corn and soybeans [2]. In 2026, the season studied here, 3,480,888 acres of all crops were reported
+prevented nationwide, North Dakota being the most aﬀected state with 618,767 acres [3].
+
+1.2   How prevented planting is counted today
+Prevented acreage is counted from what farmers report. When producers certify their acreage with
+the USDA Farm Service Agency (FSA), they report planted, prevented and failed acres for each
+crop, and FSA publishes the county totals as crop acreage data. For the 2026 crop year the ﬁrst
+county data were released on August 12, 2026, with monthly updates afterwards [3]; in earlier
+years a ﬁnal ﬁle followed in January. Individual insurance claims are checked by loss adjusters.
+The main remote-sensing map of U.S. cropland, the Cropland Data Layer (CDL) of the USDA
+National Agricultural Statistics Service, includes a “fallow/idle cropland” class; it is trained using
+FSA grower-reported data and published early in the following year [4]. During the season, then,
+there is no public, physical estimate of how much land went unplanted or where.
+
+1.3   Why radar
+Satellites observe every ﬁeld in the same way, whatever is reported. Optical vegetation indices such
+as the normalized diﬀerence vegetation index (NDVI) [5], available at 10–20 m from Sentinel-2 [6],
+show whether a crop canopy has developed. But the wet springs that cause prevented planting are
+also cloudy, so optical images of the planting window are often missing. Synthetic aperture radar
+(SAR) transmits its own microwave pulses and records the echo (backscatter), so it observes through
+clouds, day and night. Over bare soil the backscatter rises with soil moisture and surface roughness
+[7]; over crops, the cross-polarized (HV) echo comes mainly from volume scattering in the canopy,
+and the co-polarized (HH) echo also contains contributions from the soil and from interactions
+between stems and the ground [8]. Longer wavelengths penetrate deeper into canopies: L-band
+radar (≈24 cm) interacts with stems and the soil beneath the crop, whereas C-band (≈5.6 cm)
+responds mostly to leaves and the upper canopy [8]. Repeat-pass interferometric coherence, the
+similarity of the radar signal between two acquisitions, falls when the surface changes, for example
+through tillage or vegetation growth [9, 10].
+
+
+                                                  2
+   NISAR, a joint mission of NASA and the Indian Space Research Organisation (ISRO), was
+launched on July 30, 2025 [11]. It carries an L-band SAR that images the same location about
+every 12 days, and its data are free [11, 12]. Its ﬁrst full growing season over U.S. farmland was
+2026, and the data from that season are available as a provisional product [13].
+
+1.4   Related work
+Lawal et al. mapped 2019 prevented planting in South Dakota by combining a ﬂood-likelihood map
+from Sentinel-1 radar and Landsat with fallow pixels in the CDL, and compared their county esti-
+mates with FSA [14]. Because the method uses the CDL of the same year, it is a retrospective map
+rather than an in-season estimate. Murugesan and Mathieu used Sentinel-1 time series to detect
+prevented and failed rice sowing after ﬂoods in coastal India, for crop insurance [15]. Commercial
+services sell prevented-planting analysis to insurers based mainly on radar and historical data, but
+their methods and accuracy are not published [16]. We found no published study that uses NISAR
+for prevented planting, or that compares L-band with C-band radar for it.
+
+1.5   Questions and contributions
+This study asks ﬁve questions.
+Q1. Can a model that sees only NISAR L-band backscatter, trained with labels derived from
+    optical imagery of the same season, reproduce the county pattern of FSA-reported prevented
+    planting in counties it has not seen?
+Q2. How early in the season does the radar signal appear, and which measurements carry it?
+Q3. How do NISAR’s other products (soil moisture, interferometric coherence), surface-water maps
+    and Sentinel-1 C-band compare with NISAR backscatter on the same ﬁelds?
+Q4. Does the approach scale from 12 to 97 counties and from one to 13 NISAR frames, and what
+    can replace ﬁeld labels where they fail?
+Q5. Can models learned in past years estimate a year without that year’s own ground data?
+Questions 1–4 are answered with NISAR in 2026. NISAR has observed only one growing season, so
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://archive.org/wayback/available?url=nass.usda.gov/Research_and_Science/Cropland/docs/2011_Monitoring%20US%20agriculture.pdf 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && curl -sL --max-time 90 -o boryan2011.pdf "http://web.archive.org/web/20260925192416/https://www.nass.usda.gov/Research_and_Science/Cropland/docs/2011_Monitoring%20US%20agriculture.pdf" && file boryan2011.pdf && pdftotext boryan2011.pdf boryan2011.txt && wc -l boryan2011.txt && grep -n -i -E "farm service|FSA|fallow|released|release|annual|public" boryan2011.txt | head -40
+boryan2011.pdf: PDF document, version 1.4, 19 pages
+    1290 boryan2011.txt
+77:publicly disseminated as Geographic Information System (GIS) data layers. Twentyseven state-level CDL products were completed in season and 21 were completed in
+174:and Common Land Unit (CLU) data from the Farm Service Agency (FSA).
+190:ETMþ, MODIS satellite data, the FSA CLU data for agricultural ground truth and
+303:training is the USDA’s FSA CLU data. This standardized GIS data layer of the
+312:their ﬁelds to FSA county oﬃces. The FSA CLU program is operational in over
+313:2300 FSA county oﬃces. The program includes all states and extensive coverage of
+317:known as FSA 578 Administrative Data (Heard 2002). Two important advantages of
+318:the FSA CLU data for CDL processing are the sheer volume of agricultural data and
+319:that the CLU polygons are digitized in the FSA county oﬃces thereby creating a
+321:staﬀ. The FSA CLU data are conﬁdential data sources and are not provided or
+322:shared with anyone outside of NASS. Figure 3 illustrates FSA CLU ground truth
+325:The preparation of FSA CLU data for use in the CDL production occurs in three
+327:software. Certiﬁed CLUs are provided by FSA in shape ﬁle format at the county
+337:Farm service agency common land unit ground truth polygons.
+346:requires processing only once per state annually. Once the FSA CLU county
+348:with the FSA 578 attribute data that includes all crop-speciﬁc information including
+350:Updating the FSA 578 attribute data provides the opportunity to utilize the most
+357:from the ﬁnal ground truth data set. For example, Nebraska FSA 578 attribute data
+361:Once the FSA CLU polygons are linked with the 578 data, the state-level CLU
+368:extent of FSA CLU raster layers are set to match the extent of all other inputs to
+370:For all of the advantages of the FSA data, there still exists a shortcoming. Many
+372:use the FSA data, CLUs with mixed crop types, except certain double crops such as
+375:sheer volume of crop data available from the FSA CLU program. The CLU data
+378:times during the growing season greatly outweighs the disadvantage. Using the FSA
+415:FSA, do not collect non-agricultural ground truth, the NLCD 2001 was deemed to
+432:data is performed using the FSA CLU and NLCD 2001 ground truth sample points
+435:from the FSA CLU data to create agricultural training data and from the NLCD
+444:coverage. FSA and NLCD samples are collected separately. When deriving ground
+445:truth sample points, the FSA CLU data layer (or USGS NLCD 2001 data) is loaded
+466:CDLs with independent validation data extracted from the FSA CLU ground truth
+467:data. During the ground truth preparation phase, 30% of the available FSA data (at
+819:Idle/fallow
+921:reporting deadlines are not released to the public. The CDL products have a spatial
+932:Information Science and Systems, recently released a new interactive visualization
+933:portal called CropScape coincident with the release of the 2010 CDL products.
+940:public.
+1193:Landsat TM and ETMþ; MODIS satellite data; the FSA CLU and NLCD 2001 for
+1241:Craig, M., 2005. Using FSA administrative data in the NASS cropland data layer. Fairfax, VA:
+1242:NASS/RDD/GIB/SARS. Draft as of 9/7/2005; write-up of FSA data used for Nebraska
+1283:cropland classiﬁcation of Nebraska. In: Proceedings of the ASPRS 2007 Annual
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && sed -n '60,100p' boryan2011.txt; echo '-----'; sed -n '905,945p' boryan2011.txt; echo '-----'; sed -n '805,830p' boryan2011.txt
+acreage estimates throughout the growing season as increased quantities of farmer
+reported and satellite data became available. Revised CDLs, for several key states,
+were generated and estimates provided to the ASB and FOs up to six times during
+the growing season to provide input in setting acreage estimate updates.
+The CDL product is a comprehensive, raster-formatted, geo-referenced, cropspeciﬁc land cover classiﬁcation with a spatial resolution of 56 m that utilizes orthorectiﬁed imagery to accurately and geospatially identify ﬁeld crop types. On 4
+January 2010, 48 state-level CDL land cover products, for crop year 2009, were
+*Corresponding author. Email: claire_boryan@nass.usda.gov
+ISSN 1010-6049 print/ISSN 1752-0762 online
+This work was authored as part of the Contributors’ oﬃcial duties as Employees of the United States Government. In
+accordance with 17 U.S.C. 105, no copyright protection is available for such works under U.S. Law.
+DOI: 10.1080/10106049.2011.562309
+http://www.informaworld.com
+
+342
+
+C. Boryan et al.
+
+publicly disseminated as Geographic Information System (GIS) data layers. Twentyseven state-level CDL products were completed in season and 21 were completed in
+the post season. These GIS products are valuable resources for government agencies,
+private sector organizations, scientists, educators, and students who use land cover
+information.
+CDL products have been used in a variety of research applications including
+assessing the utility of 500 m Moderate Resolution Imaging Spectroradiometer
+(MODIS) Time-Series Data for mapping corn and soybeans in the US (Chang et al.
+2007), validating plant functional type maps developed from MODIS data using
+multisource evidential reasoning (Sun et al. 2008), examining the relationship
+between agricultural chemical exposure and cancer (Maxwell et al. 2010) to ﬂood
+mapping assessment with satellite images (Shan et al. 2010). The CDL was also used
+to evaluate the use of high spatial resolution aerial imagery to monitor tree cover in
+agricultural landscapes in North and South Dakota (Liknes et al. 2010) and to assess
+automated determination of management units for precision soil conservation
+(Gelder et al. 2008). Additional reported uses of the CDL products include
+agribusiness, change detection, yield, crop intensity and rotation, education, ethanol,
+epidemiology, as well as assessments of water use, watershed, environmental risk,
+disaster response and forest ﬁre potential.
+This paper provides an overview of the current NASS CDL program, including
+method and inputs used in CDL production. Additionally, the description of CDL
+applications is provided to help users more wisely interpret and take advantage of
+the freely available crop-speciﬁc land cover classiﬁcations for alternative applications. The major inputs to the recent CDL program are detailed including satellite
+and ancillary data, sources of ground truth, software, classiﬁcation and estimation
+procedures, accuracy assessment, results, and metadata. Figure 1 illustrates the 2009
+-----
+354
+
+C. Boryan et al.
+
+Figure 5. A linear regression performed on corn. Pixels classiﬁed to corn in the Cropland
+Data Layer (X axis) are regressed against June Agricultural Survey segment data (Y axis).
+
+15 states for the September PR, 15 states for the Small Grain Summary and 27 states
+and a total of 15 crops for the ﬁnal October PR.
+6.2. The 2009 cropland data layer image products
+In 2009, 27 CDL image products were created during the crop season to provide
+state-level acreage estimates to the NASS ASB and state FOs. Using funds provided
+by the US Environmental Protection Agency Landscape Ecology Branch, 21
+additional CDL state image products were generated in the oﬀ season for a total of
+48 statewide 2009 CDL products. The ﬁnal CDL products are generated at the end
+of the crop season for the October crop report. CDL products created for earlier
+reporting deadlines are not released to the public. The CDL products have a spatial
+resolution of 30 m for CDLs produced prior to 2006 and 56 m for CDLs produced
+from 2007 to 2009. The CDL products on the Geospatial Data Gateway are
+provided in GeoTIFF format, UTM and NAD83 or World Geodetic System 1984
+(WGS84) map projection. The 2009 CDLs are aggregated to standardized categories
+emphasizing agricultural land cover. The 2009 CDL image products, as well as all
+historic CDLS, can be downloaded free of charge from the National Resources
+Conservation Service Geospatial Data Gateway at http://datagateway.nrcs.usda.
+gov. Table 3 summarizes the historic record of statewide CDLs that are available for
+free download.
+The NASS, in cooperation with George Mason University/Centre for Spatial
+Information Science and Systems, recently released a new interactive visualization
+portal called CropScape coincident with the release of the 2010 CDL products.
+CropScape serves all CDL data as a web service-based interactive map visualization,
+
+355
+
+Geocarto International
+Table 3.
+public.
+
+The historic record of state-level cropland data layers (1997–2009) available to the
+Year
+
+State
+-----
+n/a
+
+Cond’l
+k
+
+Note: *Correct pixels represents the total number of independent validation pixels correctly identiﬁed in the error matrix. The shaded areas highlights the Nebraska 2009
+Cropland Data Layer overall accuracy and speciﬁc accuracies for the three major (most acreage) crops grown in Nebraska in 2009.
+
+Potatoes
+Other crops
+Misc. vegetables
+Watermelon
+Peas
+Clover/wildﬂowers
+Idle/fallow
+Grapes
+Christmas trees
+
+Cover Type
+
+1669764
+
+Overall Accuracy
+
+Accuracy
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- `sections/01_introduction.tex:17-18` ("3,480,888 acres ... 618,767 acres"): I reproduced both numbers from the project's own raw FSA file, `/Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx`, with `ppdetect.fsa.load_county_crop(2026)`: total Prevented Acres = 3,480,888.1728 and North Dakota = 618,766.988 (next state, Colorado, 433,164.299), so the roundings and "most affected state" are correct. The file is a snapshot (internal date 2026-11-05; FSA's page, archived 30 Nov 2026, lists releases on Aug 12, Sep 11, Oct 9, Nov 10 and Dec 10, 2026). Since the number is neither the first nor the final release, consider adding "as of November 2026" to the sentence.
+- `sections/01_introduction.tex:15-16` ("19.6 million ... $4.2 billion ... 86%"): CRS R46180 (read via EveryCRSReport) gives 19.6 million FSA-reported acres as of Nov 1, 2019, PPL indemnities of $4,220,329,458, corn 60.6% and soybeans 25.0%, i.e. 85.6%, which correctly rounds to 86%. The project's final 2019 FSA file sums to 19,845,877.13 acres (`load_county_crop(2019)`), a later snapshot; the sentence is faithful to the cited CRS snapshot but does not state its as-of date.
+- `sections/01_introduction.tex:27` ("published early in the following year"): Boryan et al. (2011, p. 342, archived NASS PDF) document the 2009 CDL being publicly disseminated on 4 January 2010, but NASS's current Cropland page says the 2025 CDL was released February 27, 2026. "Early" is loose for recent years.
+- `sections/01_introduction.tex:28-29` ("no public, physical estimate"): absolute wording. FSA's running county totals are public during the season (report-based, not physical) and NASS Crop Progress reports planting progress; a formulation such as "no public in-season map of prevented planting" would be harder to dispute.
+
+The CFR statements in lines 5-13 match the eCFR text of 7 CFR 457.8 (2025-01-01): the definition quote is exact, the late planting period "ends 25 days after the final planting date", and section 17(f)(1) contains the 20-acre/20-percent rule and the field rule. The CDL "fallow/idle" class and FSA-based training are confirmed by the NASS CDL FAQ and Boryan et al. (2011, pp. 351-352).
+
+Checked: lines 1-30 numbers (CRS R46180, FSA 2026 raw xlsx, FSA release page via Wayback), CFR text via the eCFR API, CDL claims via NASS FAQ and Boryan et al. 2011, and consistency with the abstract, results and discussion. Could not check: the paywalled publisher copy of Boryan et al. (used NASS's archived PDF), the live FSA page (direct fetch timed out; used the Nov 30, 2026 snapshot), and FSA's exact "as of" versus "released" labelling.
+===END===

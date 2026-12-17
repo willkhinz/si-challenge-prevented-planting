@@ -1,0 +1,715 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=120, limit=100][0m
+[0m$ [0mls /Users/whinz/SI /Users/whinz/SI/paper/journal_v2 /Users/whinz/SI/paper/journal_v2/sections
+/Users/whinz/SI:
+README.md
+c3d_1440.png
+c3d_360.png
+c3d_390.png
+data
+dist
+docs
+logs
+models
+notebooks
+outputs
+paper
+pyproject.toml
+scripts
+shots
+site
+src
+tools
+uv.lock
+
+/Users/whinz/SI/paper/journal_v2:
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+
+/Users/whinz/SI/paper/journal_v2/sections:
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "pixel" [90min /Users/whinz/SI/src/ppdetect · 23 matches[0m
+[0m$ [0mls /Users/whinz/SI/scripts /Users/whinz/SI/src/ppdetect /Users/whinz/SI/outputs/tables | head -100
+/Users/whinz/SI/outputs/tables:
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+sensor_comparison.csv
+signal_timeline.csv
+site_signatures.csv
+time_to_detect_county_v3.csv
+time_to_detect_v2.csv
+time_to_detect_v3.csv
+top_pp_counties_2019.csv
+top_pp_counties_2026.csv
+two_stage_counties.csv
+two_stage_summary.csv
+
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/pixels.py 
+[0m$ [0mls /Users/whinz/SI/scripts | grep -i -E "pixel|model|train"
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+25_multiregion_model.py
+50_nisar_model.py
+54_model_assets.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/12b_pixel_model_v3.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/results_pixel_v3.json; echo ---; head -20 /Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv
+{
+  "pixel_loco": {
+    "n": 720000,
+    "pos": 54626,
+    "precision": 0.6484658403869408,
+    "recall": 0.3141544319554791,
+    "f1": 0.42325810827475646,
+    "balanced_acc": 0.6500864108065125,
+    "roc_auc": 0.9201923069783505,
+    "pr_auc": 0.5271921579389547
+  },
+  "county_share_r": 0.935411091470765,
+  "county_share_spearman": 0.9440559440559443,
+  "pixel_label_share_r": 0.9278776320649751,
+  "mean_pred_share": 0.0745980612312754,
+  "mean_label_share": 0.07575083727787688,
+  "mean_fsa_share": 0.05125817163100695,
+  "acres_r": 0.9233401090317314,
+  "pred_total_acres": 357109.5566703345,
+  "fsa_total_acres": 255419.6024,
+  "mae_acres": 8504.266109567714
+}---
+fips,county,rot_px,pred_share,label_share,pred_acres_rot,Prevented Acres,Planted Acres,fsa_share,pred_pp_acres
+38003,Barnes,3856001,0.10209289193153381,0.12648820532788216,38911.21875,40322.74,516308.14999999997,0.0724407156059916,56828.05729852349
+38021,Dickey,2832423,0.12707704305648804,0.15726904849800494,35576.84375,51754.83,354095.1114,0.1275220832149663,51574.21047776095
+38029,Emmons,1803775,0.0283784382045269,0.019588686916533444,5059.5634765625,3527.6800000000003,319196.85,0.010930932334148881,9158.418131689987
+38039,Griggs,1064681,0.08362524211406708,0.10575585775039795,8800.33203125,10551.572400000001,217288.8113,0.046311247499887354,19053.20725027444
+38043,Kidder,855991,0.046467334032058716,0.053574170340637405,3931.508056640625,2514.9,183091.72,0.013549624469213437,8624.64481010139
+38045,LaMoure,3586331,0.0942850410938263,0.10484343760594801,33422.2265625,50339.78,496566.7321,0.09204457962423299,51565.10296782971
+38047,Logan,1133908,0.03566037863492966,0.025285546709165444,3996.74072265625,2690.51,190984.56,0.013891875707079905,6906.526328346506
+38051,McIntosh,1323501,0.03948736563324928,0.03302280831697987,5165.64599609375,5370.73,218656.91,0.02397351505376747,8846.261332633943
+38081,Sargent,2470689,0.14974123239517212,0.13436748051207814,36568.0390625,44029.60999999999,329227.37,0.11796058040227404,55891.96018530011
+38093,Stutsman,4804955,0.10168997943401337,0.07552700957727142,48295.8359375,35975.89,683187.88,0.05002461400412315,73131.74898098753
+46021,Campbell,1199204,0.022544216364622116,0.009754152979078109,2672.208984375,1829.48,163686.71,0.011053178544044544,3731.4327992079034
+46089,McPherson,1384096,0.06412757188081741,0.0635336428005456,8773.1025390625,6511.88,177464.93,0.035395113112353674,11797.986107678487
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, json
+ce = pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv')
+print(ce.columns.tolist())
+print(ce[['county','rot_px','pred_share','pred_acres_rot','pred_pp_acres','Prevented Acres']])
+print('sum pred_pp_acres', ce.pred_pp_acres.sum())
+print('sum pred_acres_rot', ce.pred_acres_rot.sum())
+print('sum Prevented Acres', ce['Prevented Acres'].sum())
+print(json.load(open('/Users/whinz/SI/outputs/tables/results_pixel_v3.json')))
+EOF
+['fips', 'county', 'rot_px', 'pred_share', 'label_share', 'pred_acres_rot', 'Prevented Acres', 'Planted Acres', 'fsa_share', 'pred_pp_acres']
+       county   rot_px  ...  pred_pp_acres  Prevented Acres
+0      Barnes  3856001  ...   56828.057299       40322.7400
+1      Dickey  2832423  ...   51574.210478       51754.8300
+2      Emmons  1803775  ...    9158.418132        3527.6800
+3      Griggs  1064681  ...   19053.207250       10551.5724
+4      Kidder   855991  ...    8624.644810        2514.9000
+5     LaMoure  3586331  ...   51565.102968       50339.7800
+6       Logan  1133908  ...    6906.526328        2690.5100
+7    McIntosh  1323501  ...    8846.261333        5370.7300
+8     Sargent  2470689  ...   55891.960185       44029.6100
+9    Stutsman  4804955  ...   73131.748981       35975.8900
+10   Campbell  1199204  ...    3731.432799        1829.4800
+11  McPherson  1384096  ...   11797.986108        6511.8800
+
+[12 rows x 6 columns]
+sum pred_pp_acres 357109.5566703345
+sum pred_acres_rot 231173.26586914062
+sum Prevented Acres 255419.6024
+{'pixel_loco': {'n': 720000, 'pos': 54626, 'precision': 0.6484658403869408, 'recall': 0.3141544319554791, 'f1': 0.42325810827475646, 'balanced_acc': 0.6500864108065125, 'roc_auc': 0.9201923069783505, 'pr_auc': 0.5271921579389547}, 'county_share_r': 0.935411091470765, 'county_share_spearman': 0.9440559440559443, 'pixel_label_share_r': 0.9278776320649751, 'mean_pred_share': 0.0745980612312754, 'mean_label_share': 0.07575083727787688, 'mean_fsa_share': 0.05125817163100695, 'acres_r': 0.9233401090317314, 'pred_total_acres': 357109.5566703345, 'fsa_total_acres': 255419.6024, 'mae_acres': 8504.266109567714}
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def xgb_model" [90min /Users/whinz/SI/src/ppdetect/models.py · 1 match[0m
+[0m$ [0mls /Users/whinz/SI/data/interim/pixels 2>/dev/null | grep '^hv_' | wc -l; ls /Users/whinz/SI/data/interim/pixels 2>/dev/null | grep '^hv_' | head -30; ls /Users/whinz/SI/data/interim/pixels 2>/dev/null | head -10
+18
+hv_0312.npy
+hv_0324.npy
+hv_0405.npy
+hv_0417.npy
+hv_0429.npy
+hv_0511.npy
+hv_0523.npy
+hv_0604.npy
+hv_0616.npy
+hv_0628.npy
+hv_0710.npy
+hv_0722.npy
+hv_0815.npy
+hv_0827.npy
+hv_0908.npy
+hv_0920.npy
+hv_1002.npy
+hv_1014.npy
+field_id.npy
+flat_index.npy
+hh_0312.npy
+hh_0324.npy
+hh_0405.npy
+hh_0417.npy
+hh_0429.npy
+hh_0511.npy
+hh_0523.npy
+hh_0604.npy
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/models.py [90m[offset=1, limit=80][0m
+[0m✱ [0mGrep "eq:label|eq:fsashare" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 6 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=75, offset=55][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=30, offset=30][0m
+[0m✱ [0mGrep "B_c|fsashare" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "fsashare" /Users/whinz/SI/paper/journal_v2/sections/*.tex; grep -rn -B3 -A6 "label{eq:fsashare}" /Users/whinz/SI/paper/journal_v2/sections/*.tex
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:114:  f_c = \frac{P_c}{P_c + A_c}, \label{eq:fsashare}
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:146:$\hat{P}_c = \hat{s}_c B_c$ (Eq.~\ref{eq:fsashare}). The base comes from the same FSA report as the answer, so acre
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:162:soybean base (Eq.~\ref{eq:fsashare}) to yield county prevented acreage (357,110~acres across the 12 counties, versus
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:273:only on earlier years. The target is each county's FSA corn and soybean share (Eq.~\ref{eq:fsashare}) for 2015--2026.
+/Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex:5:soybean base (Eq.~\ref{eq:fsashare}). Labels: acre share of modeled rotation fields behind their neighbors (Eq.~\ref{eq:label}), over all modeled rotation acres in the county. Field and pixel model: estimated share (Eq.~\ref{eq:share}), each county estimated by
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-111-prevented and failed acres by county and crop. For a county $c$ and year we define the corn and soybean
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-112-prevented-planting share
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-113-\begin{equation}
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:114:  f_c = \frac{P_c}{P_c + A_c}, \label{eq:fsashare}
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-115-\end{equation}
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-116-where $P_c$ is the prevented acreage and $A_c$ the planted acreage of corn and soybeans. We call $B_c = P_c + A_c$ the
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-117-county's corn and soybean \emph{base}. For 2026 we used the data as of November 5, 2026 (released November 10); for
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-118-2015--2025 we used the final releases. These data come from farmer reports, not from satellites, so they are independent of every satellite input of our
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-119-models (past years' FSA shares are used as a predictor in the multi-year forecasts, and the core label threshold was
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex-120-selected with 2026 FSA shares in view). They are known only at the county level: field-level FSA data are
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -i "pixel" /Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex; sed -n '1,12p' /Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex
+5:soybean base (Eq.~\ref{eq:fsashare}). Labels: acre share of modeled rotation fields behind their neighbors (Eq.~\ref{eq:label}), over all modeled rotation acres in the county. Field and pixel model: estimated share (Eq.~\ref{eq:share}), each county estimated by
+12:County & Acres & Share (\%) & Labels & Field & Pixel & Field & Pixel \\
+\begin{table}[!htb]
+\centering
+\small
+\caption{The 12 core counties, 2026. FSA: corn and soybean acres reported as prevented and their share of the corn and
+soybean base (Eq.~\ref{eq:fsashare}). Labels: acre share of modeled rotation fields behind their neighbors (Eq.~\ref{eq:label}), over all modeled rotation acres in the county. Field and pixel model: estimated share (Eq.~\ref{eq:share}), each county estimated by
+a model trained on the other 11; and that share times FSA's corn and soybean base. Sorted by FSA share.}
+\label{tab:counties}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{FSA} & \multicolumn{3}{c}{Share (\%)} & \multicolumn{2}{c}{Estimated acres} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}
+County & Acres & Share (\%) & Labels & Field & Pixel & Field & Pixel \\
+[0m$ [0mgrep -n -i "pixel" /Users/whinz/SI/paper/journal_v2/sections/04_results.tex | head -40; grep -n -i "partial" /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex
+69:\textbf{Pixels.} The pixel model matched the county pattern with a correlation of 0.94 (Spearman 0.94) but estimated
+70:357,110 acres when its mean pixel share per county is multiplied by FSA's corn and soybean base (231,173 acres summing
+71:pixel probabilities directly over rotation-field pixels). Its labels also count wet patches inside fields that were planted, for example
+73:between the field model's and the pixel model's base-scaled estimate (Table~\ref{tab:counties}), so we report the two as a range: the field
+74:model for ranking fields to review, the pixel model for ranking counties.
+153:least as well as backscatter (0.94; Spearman 0.98) but ranked fields poorly (PR-AUC 0.41): its 200~m pixels are coarse
+280:070D067 and 3 in 105A024, plausibly because FSA counts unplanted parts of fields and the CDL labels each 30~m pixel by
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "label{sec:intro}" /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex; grep -n -i -E "part|patch|area|acre" /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex | head -30
+1:\section{Introduction}\label{sec:intro}
+7:applicable late planting period, due to an insured cause of loss that is general to the surrounding area and that
+8:prevents other producers from planting acreage with similar characteristics'' \cite{cfr457}. The late planting
+10:after it \cite{cfr457}. Coverage is not provided for prevented acreage smaller than 20 acres or 20 percent of the
+11:insurable crop acreage in the unit, whichever is less, and prevented acreage inside a field that also contains planted
+12:acreage is considered acreage of the crop planted in the field unless, among other conditions, it amounts to at least
+13:20 acres or 20 percent of the field \cite{cfr457}. Prevented planting can therefore cover whole fields or large parts of fields.
+15:The losses can be large. In 2019, farmers reported a record 19.6 million acres prevented from planting, and crop
+17:\cite{crs2020}. In 2026, the season studied here, 3,480,888 acres of all crops were reported prevented nationwide,
+18:North Dakota being the most affected state with 618,767 acres \cite{fsa2026}.
+22:Prevented acreage is counted from what farmers report. When producers certify their acreage with the USDA Farm Service
+23:Agency (FSA), they report planted, prevented and failed acres for each crop, and FSA publishes the county totals as
+24:crop acreage data. For the 2026 crop year the first county data were released on August 12, 2026, with monthly
+84:two-part estimate that needs no ground data from the year being estimated. All inputs are free, public data.
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn -E "60,?000|60000|92 inputs|92 features" /Users/whinz/SI/docs/LAB_NOTEBOOK.md /Users/whinz/SI/docs/FACT_SHEET.md 2>/dev/null | head -20
+(no output, exit code 0)
+[0m$ [0mgrep -n -E "xgb_model|leave_one_county_out|balance" /Users/whinz/SI/scripts/09c_train_validate_v3.py | head -30
+27:from ppdetect.models import leave_one_county_out, metrics, xgb_model
+83:oof_hist = leave_one_county_out(L[HIST], L.y, L.fips, balance=False)
+86:oof = leave_one_county_out(L[feat_cols], L.y, L.fips, balance=False)
+89:oof_rh = leave_one_county_out(L[feat_cols + HIST], L.y, L.fips, balance=False)
+100:    m = xgb_model(scale_pos_weight=1.0)
+128:    o = leave_one_county_out(Lc[cols], Lc.y, Lc.fips, balance=False)
+134:m = xgb_model(scale_pos_weight=1.0)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/data/interim/pixels; for p in hv hh hvrel hhrel; do echo -n "$p: "; ls ${p}_*.npy | wc -l; done; ls *.npy | wc -l
+hv:       18
+hh:       18
+hvrel:       18
+hhrel:       18
+      86
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, pandas as pd
+ce = pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv')
+# verify mean share x base equals pred_pp_acres per county
+calc = ce.pred_share*(ce['Planted Acres']+ce['Prevented Acres'])
+print(np.abs(calc-ce.pred_pp_acres).max())
+print('rot acres sum', ce.pred_acres_rot.sum())
+print('mean share', ce.pred_share.mean(), 'mean fsa', ce.fsa_share.mean())
+EOF
+0.0
+rot acres sum 231173.26586914062
+mean share 0.0745980612312754 mean fsa 0.05125817163100695
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '60,80p' /Users/whinz/SI/paper/journal_v2/sections/04_results.tex
+county.
+
+\textbf{Counties.} The estimated county shares matched FSA's with a correlation of 0.90 (bootstrap 95\% interval
+0.69--0.98; Spearman 0.88; Figure~\ref{fig:county}). Five random seeds gave $0.904 \pm 0.004$. Expressed in acres
+(estimated share times FSA's base), the model estimated 185,432 acres against 255,420 reported, a correlation of 0.96
+across counties and a mean absolute error of 7,300 acres per county. Part of this undercount is inherited from the
+labels, which mark fewer acres than FSA reports, and part is expected from a whole-field model that cannot see
+partially unplanted fields.
+
+\textbf{Pixels.} The pixel model matched the county pattern with a correlation of 0.94 (Spearman 0.94) but estimated
+357,110 acres when its mean pixel share per county is multiplied by FSA's corn and soybean base (231,173 acres summing
+pixel probabilities directly over rotation-field pixels). Its labels also count wet patches inside fields that were planted, for example
+where a crop drowned after emerging, which FSA counts as planted or failed acreage, not prevented. FSA's total (255,420 acres) lies
+between the field model's and the pixel model's base-scaled estimate (Table~\ref{tab:counties}), so we report the two as a range: the field
+model for ranking fields to review, the pixel model for ranking counties.
+
+\textbf{Fields.} Against the labels, the out-of-county ROC-AUC was 0.95 and the PR-AUC 0.56 (chance: 0.058). Of the
+fields scored above 0.5, 67\% carried the label, and they included 38\% of the labeled fields. Adding the field's
+fallow history to the radar inputs did not help (ROC-AUC 0.95), and history alone ranked fields at 0.59.
+
+\textbf{Baselines.} The rule without learning (July HV more than 3~dB below the neighbors) reached a county
+[0m$ [0mls /Users/whinz/SI/data/interim/s2img 2>/dev/null | head -40; ls /Users/whinz/SI/data/interim/s2img 2>/dev/null | wc -l
+20260516.npz
+20260524.npz
+20260526.npz
+20260527.npz
+20260528.npz
+20260601.npz
+20260606.npz
+20260608.npz
+20260610.npz
+20260616.npz
+20260620.npz
+20260623.npz
+20260625.npz
+20260628.npz
+20260630.npz
+20260701.npz
+20260705.npz
+20260710.npz
+20260711.npz
+20260713.npz
+20260715.npz
+20260716.npz
+20260718.npz
+20260720.npz
+20260723.npz
+20260725.npz
+20260726.npz
+20260728.npz
+20260731.npz
+20260802.npz
+20260804.npz
+20260805.npz
+20260806.npz
+20260807.npz
+20260809.npz
+20260810.npz
+20260812.npz
+20260814.npz
+20260817.npz
+20260819.npz
+      54
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "pixel" /Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex | head -20; grep -rn "pixel" /Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex | head -20
+/Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex:15:  \item[Coherence.] How similar the radar signal of a pixel stays between two acquisitions (0 to 1); tillage,
+[0m$ [0mgrep -rn -E "features 92|92 features|train sample" /Users/whinz/SI/logs 2>/dev/null | head -20
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "357,110\|231,173\|357110\|231173" /Users/whinz/SI/paper/journal_v2/sections /Users/whinz/SI/paper/journal_v2/*.py 2>/dev/null
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:70:357,110 acres when its mean pixel share per county is multiplied by FSA's corn and soybean base (231,173 acres summing
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:162:soybean base (Eq.~\ref{eq:fsashare}) to yield county prevented acreage (357,110~acres across the 12 counties, versus
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:163:231,173~acres summing pixel probabilities directly over rotation-field pixels).
+/Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex:27:Total & 255,420 & 6.2 & & & & 185,432 & 357,110 \\
+[0m$ [0mgrep -rn "build_pixel_table\|sample_every" /Users/whinz/SI/scripts /Users/whinz/SI/src/ppdetect | head -20
+Binary file /Users/whinz/SI/scripts/__pycache__/12_pixel_model.cpython-312.pyc matches
+/Users/whinz/SI/scripts/12_pixel_model.py:24:from ppdetect.pixels import PIXEL_ACRES, PX_DIR, build_pixel_labels, build_pixel_table, load_columns
+/Users/whinz/SI/scripts/12_pixel_model.py:34:    build_pixel_table(ids)
+/Users/whinz/SI/src/ppdetect/pixels.py:51:def build_pixel_table(ids: np.ndarray, sample_every: int = 1):
+/Users/whinz/SI/src/ppdetect/pixels.py:56:    if sample_every > 1:
+/Users/whinz/SI/src/ppdetect/pixels.py:58:        sub[::sample_every, ::sample_every] = True
+Binary file /Users/whinz/SI/src/ppdetect/__pycache__/pixels.cpython-313.pyc matches
+Binary file /Users/whinz/SI/src/ppdetect/__pycache__/pixels.cpython-312.pyc matches
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex [90m[offset=12, limit=20][0m
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+ce=pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv')
+for _,r in ce.sort_values('fsa_share').iterrows():
+    print(f"{r.county:10s} {100*r.pred_share:5.1f} {r.pred_pp_acres:10.0f} fsa {100*r.fsa_share:5.1f}")
+EOF
+Emmons       2.8       9158 fsa   1.1
+Campbell     2.3       3731 fsa   1.1
+Kidder       4.6       8625 fsa   1.4
+Logan        3.6       6907 fsa   1.4
+McIntosh     3.9       8846 fsa   2.4
+McPherson    6.4      11798 fsa   3.5
+Griggs       8.4      19053 fsa   4.6
+Stutsman    10.2      73132 fsa   5.0
+Barnes      10.2      56828 fsa   7.2
+LaMoure      9.4      51565 fsa   9.2
+Sargent     15.0      55892 fsa  11.8
+Dickey      12.7      51574 fsa  12.8
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+a=pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_v3.csv')
+b=pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv')
+print(a.columns.tolist())
+print(a[['fips','county']].to_string(index=False))
+print(sorted(a.fips)==sorted(b.fips), len(a), len(b))
+EOF
+['fips', 'county', 'rot_acres', 'pred_share', 'pred_share_prob', 'rule_share', 'optical_label_share', 'Prevented Acres', 'Planted Acres', 'fsa_share', 'pred_pp_acres', 'pred_pp_acres_prob']
+ fips    county
+38003    Barnes
+38021    Dickey
+38029    Emmons
+38039    Griggs
+38043    Kidder
+38045   LaMoure
+38047     Logan
+38051  McIntosh
+38081   Sargent
+38093  Stutsman
+46021  Campbell
+46089 McPherson
+True 12 12
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py [90m[limit=60, offset=90][0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, pandas as pd, geopandas as gpd, pathlib
+ROOT=pathlib.Path('/Users/whinz/SI'); PX=ROOT/'data/interim/pixels'
+flat=np.load(PX/'flat_index.npy'); fid=np.load(PX/'field_id.npy')
+fields=gpd.read_file(ROOT/'data/processed/fields.gpkg', ignore_geometry=True).set_index('field_id')
+rot=fields.crop2025.isin([1,5]) & fields.crop2024.isin([1,5])
+is_rot=rot.reindex(fid).fillna(False).values
+px_fips=fields.fips.reindex(fid).values
+PA=400/4046.8564224
+ce=pd.read_csv(ROOT/'outputs/tables/county_validation_pixel_v3.csv').set_index('fips')
+tot_base=0; tot_direct=0
+for g in sorted(ce.index):
+    p=np.load(PX/f'pred_v3_{g}.npy')
+    n=(is_rot & (px_fips==g)).sum()
+    assert n==p.size, (g,n,p.size)
+    print(g, ce.loc[g,'county'], 'rot_px',p.size,'mean',round(float(p.mean()),6), 'csv',round(ce.loc[g,'pred_share'],6),
+          'direct',round(float(p.sum()*PA),1),'csv',round(ce.loc[g,'pred_acres_rot'],1))
+    tot_direct += p.sum()*PA
+    tot_base += p.mean()*(ce.loc[g,'Planted Acres']+ce.loc[g,'Prevented Acres'])
+print('TOTAL base-scaled',round(tot_base,1),'direct',round(tot_direct,1))
+EOF
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError: (38003, np.int64(0), 3856001)
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, pandas as pd, geopandas as gpd, pathlib
+ROOT=pathlib.Path('/Users/whinz/SI'); PX=ROOT/'data/interim/pixels'
+fid=np.load(PX/'field_id.npy')
+fields=gpd.read_file(ROOT/'data/processed/fields.gpkg', ignore_geometry=True).set_index('field_id')
+print(fid.dtype, fid[:5], fields.index.dtype, fields.index[:5])
+print(fields[['fips','crop2024','crop2025']].head())
+print('unique fips', fields.fips.unique()[:5], fields.fips.dtype)
+print('fid max', fid.max(), 'index max', fields.index.max())
+print('reindex nonnull', fields.crop2025.reindex(fid).notna().sum(), len(fid))
+EOF
+int32 [6993 6993 6993 6993 6993] int64 RangeIndex(start=1, stop=6, step=1, name='field_id')
+           fips  crop2024  crop2025
+field_id                           
+1         38039        23         5
+2         38039         5        23
+3         38039        23         5
+4         38039        23         5
+5         38039         5        23
+unique fips <ArrowStringArray>
+['38039', '38047', '38051', '38081', '38021']
+Length: 5, dtype: str str
+fid max 82615 index max 82615
+reindex nonnull 36446781 36446781
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, pandas as pd, geopandas as gpd, pathlib
+ROOT=pathlib.Path('/Users/whinz/SI'); PX=ROOT/'data/interim/pixels'
+fid=np.load(PX/'field_id.npy')
+fields=gpd.read_file(ROOT/'data/processed/fields.gpkg', ignore_geometry=True).set_index('field_id')
+rot=fields.crop2025.isin([1,5]) & fields.crop2024.isin([1,5])
+is_rot=rot.reindex(fid).fillna(False).values
+px_fips=fields.fips.reindex(fid).astype(str).values
+PA=400/4046.8564224
+ce=pd.read_csv(ROOT/'outputs/tables/county_validation_pixel_v3.csv').astype({'fips':str}).set_index('fips')
+tot_base=0; tot_direct=0
+for g in sorted(ce.index):
+    p=np.load(PX/f'pred_v3_{g}.npy')
+    n=(is_rot & (px_fips==g)).sum()
+    assert n==p.size, (g,n,p.size)
+    print(g, ce.loc[g,'county'], 'rot_px',p.size,'mean',round(float(p.mean()),6), 'csv',round(ce.loc[g,'pred_share'],6),
+          'direct',round(float(p.sum()*PA),1),'csv',round(ce.loc[g,'pred_acres_rot'],1))
+    tot_direct += p.sum()*PA
+    tot_base += p.mean()*(ce.loc[g,'Planted Acres']+ce.loc[g,'Prevented Acres'])
+print('TOTAL base-scaled',round(tot_base,1),'direct',round(tot_direct,1))
+EOF
+38003 Barnes rot_px 3856001 mean 0.102093 csv 0.102093 direct 38911.2 csv 38911.2
+38021 Dickey rot_px 2832423 mean 0.127077 csv 0.127077 direct 35576.8 csv 35576.8
+38029 Emmons rot_px 1803775 mean 0.028378 csv 0.028378 direct 5059.6 csv 5059.6
+38039 Griggs rot_px 1064681 mean 0.083625 csv 0.083625 direct 8800.3 csv 8800.3
+38043 Kidder rot_px 855991 mean 0.046467 csv 0.046467 direct 3931.5 csv 3931.5
+38045 LaMoure rot_px 3586331 mean 0.094285 csv 0.094285 direct 33422.2 csv 33422.2
+38047 Logan rot_px 1133908 mean 0.03566 csv 0.03566 direct 3996.7 csv 3996.7
+38051 McIntosh rot_px 1323501 mean 0.039487 csv 0.039487 direct 5165.6 csv 5165.6
+38081 Sargent rot_px 2470689 mean 0.149741 csv 0.149741 direct 36568.0 csv 36568.0
+38093 Stutsman rot_px 4804955 mean 0.10169 csv 0.10169 direct 48295.8 csv 48295.8
+46021 Campbell rot_px 1199204 mean 0.022544 csv 0.022544 direct 2672.2 csv 2672.2
+46089 McPherson rot_px 1384096 mean 0.064128 csv 0.064128 direct 8773.1 csv 8773.1
+TOTAL base-scaled 357109.6 direct 231173.3
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pathlib
+PX=pathlib.Path('/Users/whinz/SI/data/interim/pixels')
+feat_cols = sorted(p.stem for p in PX.glob('hv_*.npy')) + sorted(p.stem for p in PX.glob('hvrel_*.npy')) + \
+    sorted(p.stem for p in PX.glob('hh_*.npy')) + sorted(p.stem for p in PX.glob('hhrel_*.npy'))
+W = {"spring": ("0401", "0531"), "june": ("0601", "0630"), "jul": ("0701", "0731"), "aug": ("0801", "0831"), "sep": ("0901", "0930")}
+extra=[]
+for pre in ("hv","hvrel","hh","hhrel"):
+    for name,(a,b) in W.items():
+        cs=[c for c in feat_cols if c.startswith(pre+"_") and a <= c.split("_")[1] <= b]
+        if cs: extra.append(f"{pre}_m_{name}")
+print('per-date', len(feat_cols), 'window', len(extra), 'total', len(feat_cols)+len(extra))
+print(extra)
+EOF
+per-date 72 window 20 total 92
+['hv_m_spring', 'hv_m_june', 'hv_m_jul', 'hv_m_aug', 'hv_m_sep', 'hvrel_m_spring', 'hvrel_m_june', 'hvrel_m_jul', 'hvrel_m_aug', 'hvrel_m_sep', 'hh_m_spring', 'hh_m_june', 'hh_m_jul', 'hh_m_aug', 'hh_m_sep', 'hhrel_m_spring', 'hhrel_m_june', 'hhrel_m_jul', 'hhrel_m_aug', 'hhrel_m_sep']
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -i "pixel" /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex /Users/whinz/SI/paper/journal_v2/sections/02_data.tex | head -30
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:81:near-infrared bands, resampled to 20~m, and the scene classification layer (SCL). A pixel counts as clear if its SCL
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:87:negative and caused the reflectance validity check to mask nearly all pixels. We therefore decide from the data whether the offset has already been applied: if the 1st percentile of the valid red-band values is below 900 digital numbers, the offset is treated as already removed.
+[0m$ [0msed -n '1,60p' /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex | grep -n "20~m\|10~m" 
+33:extracted 20~m grids and field statistics kept on disk for the core frame occupy 6.19~GB (avoiding downloading the full
+34:18-file collection). A 10~m pixel is valid if its HH and HV values are finite and
+36:in linear power over $2\times2$ blocks, giving one 20~m image of HH and HV per date on a common grid of
+38:NISAR soil moisture and coherence, surface water and Sentinel-1 were resampled onto the same 20~m grid, so all data
+41:\textbf{Field averages.} Each field polygon was shrunk by 10~m (half a pixel) and rasterized onto the 20~m grid by the
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn -i "rotation field" /Users/whinz/SI/paper/journal_v2/sections/*.tex | head -20; grep -rn -i "rotat" /Users/whinz/SI/paper/journal_v2/sections/02_data.tex | head -20
+/Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex:7:and county scale. In 12 counties of North and South Dakota (56,300 corn--soybean rotation fields; 18 NISAR
+/Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex:9:greenness with that of neighboring rotation fields at the end of the planting window. We then trained gradient-boosted
+/Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex:11:the median of rotation fields in the same 10~km cell. With every county held out in turn, the county estimates matched
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:23:covering 4.07 million acres. For modeling we kept the \emph{corn--soybean rotation fields}: those mapped as corn or
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:62:where $g(i)$ is the cell of field $i$ and $R(g)$ the rotation fields in cell $g$. As long as most fields in a cell were
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:80:rotation fields in its 10~km cell on the same clear day (Eq.~\ref{eq:rel}). Let $r_{\mathrm{Jun}}$ be a field's
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:89:be still behind in mid-July excludes fields that were merely a little late. Of the 56,300 rotation fields, 1,848 lacked radar field statistics on every date and 38 had a median of fewer than 20
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:110:$\Delta\sigma$ the same value minus the median of rotation fields in the same 10~km cell (Eq.~\ref{eq:rel}).}
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:141:rotation fields, labeled or not:
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:7:attribute to cover crops and weeds, and some prevented planting covered only parts of fields. Moreover, low late-summer greenness pointed the wrong way at county level: the share of rotation fields whose August
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:13:The neighbor-relative rule (Eq.~\ref{eq:label}) labeled 3,092 of 53,335 rotation fields (5.8\%) as behind their
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:15:(Table~\ref{tab:counties}), and across all modeled rotation fields the labels marked 4.3\% of each county's rotation
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:25:  rotation fields in their 10~km cell (median and middle 50\% of fields). Left: NISAR HV backscatter. Right: Sentinel-2
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:109:  Right: the probability that each rotation field was never planted, from the model that never saw this county (light
+/Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex:19:  \item[Neighbor-relative.] A field's value minus the median value of corn and soybean rotation fields in the same
+/Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex:5:soybean base (Eq.~\ref{eq:fsashare}). Labels: acre share of modeled rotation fields behind their neighbors (Eq.~\ref{eq:label}), over all modeled rotation acres in the county. Field and pixel model: estimated share (Eq.~\ref{eq:share}), each county estimated by
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=14, offset=17][0m
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn -E "357|231|185,432|255,420" /Users/whinz/SI/paper/journal_v2/sections/*.tex
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:14:which 255,420 were corn and soybeans (about 197,000 corn and 58,000 soybeans) \cite{fsa2026}. The county share of corn
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:25:255,420 of the 271,851 acres (about 94\%) reported as prevented in these counties in 2026, and restricting the
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:162:soybean base (Eq.~\ref{eq:fsashare}) to yield county prevented acreage (357,110~acres across the 12 counties, versus
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:163:231,173~acres summing pixel probabilities directly over rotation-field pixels).
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:64:(estimated share times FSA's base), the model estimated 185,432 acres against 255,420 reported, a correlation of 0.96
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:70:357,110 acres when its mean pixel share per county is multiplied by FSA's corn and soybean base (231,173 acres summing
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:72:where a crop drowned after emerging, which FSA counts as planted or failed acreage, not prevented. FSA's total (255,420 acres) lies
+/Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex:27:Total & 255,420 & 6.2 & & & & 185,432 & 357,110 \\
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/12_pixel_model.py 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn -i "pixel" /Users/whinz/SI/docs/FACT_SHEET.md 2>/dev/null | head -20; grep -rn -i "pixel" /Users/whinz/SI/docs/LAB_NOTEBOOK.md 2>/dev/null | head -20
+/Users/whinz/SI/docs/FACT_SHEET.md:39:     pixel model (357k) and the 97-county totals (1.66M, 530k, 322k). Using the scored fields' own acres instead: 128k. The photo labels themselves mark
+/Users/whinz/SI/docs/FACT_SHEET.md:46:5. **Pixel model (partial fields):** county share r = **0.94** (Spearman 0.94); acres 357k vs 255k
+/Users/whinz/SI/docs/FACT_SHEET.md:47:   (overcounts). Field model undercounts. FSA falls between them. (`results_pixel_v3.json`)
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:26:  intersected with CDL fallow pixels, South Dakota 2019, county totals within 10% of FSA.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:80:**NISAR files are about 6.8 GB each** (36,000 x 36,000 pixels at 10 m, UTM 14N, gzip chunks of 512x512).
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:111:**the exact same 20 m grid**, so radar and optical pixels line up 1:1.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:113:  pixel-level models for the paper.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:136:  97.3% valid pixels over the counties. About 60 GB read from NASA, 5.9 GB kept.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:140:  already had it removed. Subtracting again made every pixel negative, so 99.9% were masked. Caught by
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:195:## 2026-12-02 (late night, cont.): Early detection, pixel model, blind labeling tool
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:212:**Pixel-level model (20 m, same labels per pixel), to catch partial-field PP:**
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:213:- 26.3M corn/soy-rotation pixels; 9.1% of pixels are "behind" (vs 5.8% of whole fields). Partial
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:215:- County share **r = 0.94 (Spearman 0.94)** vs FSA. Pixel F1 0.42, ROC-AUC 0.92 (out-of-county).
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:216:- But acres are **over**estimated: 357k predicted vs 255k FSA. The pixel labels also count wet patches
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:218:- **Field-level undercounts (185k), pixel-level overcounts (357k), FSA = 255k.** Report both as a range.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:219:  Field-level is better for "which fields to review"; pixel-level is better for ranking counties.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:501:For each cropland pixel (pixel center inside a CSB field; 1.21M pixels, 206 counties) NDVI minus that pixel's own
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:502:2015–2026 median → county mean anomaly and share of pixels ≥ 0.2 below normal. (First run hung for 6 h on a remote
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:529:  share of fields with any water pixel 5.1% (others 0.9–2.9%).
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:640:   30 m pixels by their dominant cover) and weedy unplanted ground mapped as the neighbor crop. CDL fallow is a very good
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:758:128.3 mm; Marshall 162.4 vs 162.4; Hennepin 108.2 vs 109.0, boundary approximation). All 120 VIIRS pixel files load with the
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:759:right length, including those from the run that hung; cloudy composites (up to 76% missing) are handled by the 50-pixel
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:792:  field model r 0.90 [0.69, 0.98], 185k vs 255k ac, seeds 0.904 ± 0.004, early warning 0.79/0.86/0.88, pixel model 0.94 / 357k.
+[0m$ [0mgrep -rn -i "pixel model\|pixel version\|60,000\|92 inputs\|500\\\\times500" /Users/whinz/SI/paper/journal_v2/sections/*.tex /Users/whinz/SI/paper/journal_v2/README.md /Users/whinz/SI/docs/LAB_NOTEBOOK.md /Users/whinz/SI/docs/FACT_SHEET.md 2>/dev/null | head -40
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:152:\subsection{Pixel model}\label{sec:m_pixel}
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:155:a planted field. We therefore also trained a 20~m pixel version. Labels follow Eq.~\ref{eq:label} for every rotation
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:156:pixel, relative to the median of rotation pixels in the same $500\times500$-pixel (10~km) tile, using June 30 and the
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:158:speckle), the same values relative to the tile median, and five seasonal-window means (spring Apr 1--May 31 plus June, July, August and September): 92 inputs. For each held-out county,
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:159:the model (same settings as the field model) was trained on up to 60,000 labeled pixels sampled at random from each of
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:69:\textbf{Pixels.} The pixel model matched the county pattern with a correlation of 0.94 (Spearman 0.94) but estimated
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:73:between the field model's and the pixel model's base-scaled estimate (Table~\ref{tab:counties}), so we report the two as a range: the field
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:74:model for ranking fields to review, the pixel model for ranking counties.
+/Users/whinz/SI/paper/journal_v2/sections/tab_core.tex:5:estimated and FSA shares. Field (pixel) metrics: against the optical labels, for the 53,335 labeled fields (pixel model: a sample of 720,000 labeled pixels); precision, recall and F1 at a probability of 0.5. The chance level of PR-AUC is the share
+/Users/whinz/SI/paper/journal_v2/sections/tab_core.tex:14:Pixel model (92 inputs) & 0.94 & 0.94 & 0.92 & 0.53 & 0.65 & 0.31 & 0.42 \\
+/Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex:5:soybean base (Eq.~\ref{eq:fsashare}). Labels: acre share of modeled rotation fields behind their neighbors (Eq.~\ref{eq:label}), over all modeled rotation acres in the county. Field and pixel model: estimated share (Eq.~\ref{eq:share}), each county estimated by
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:195:## 2026-12-02 (late night, cont.): Early detection, pixel model, blind labeling tool
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:792:  field model r 0.90 [0.69, 0.98], 185k vs 255k ac, seeds 0.904 ± 0.004, early warning 0.79/0.86/0.88, pixel model 0.94 / 357k.
+/Users/whinz/SI/docs/FACT_SHEET.md:39:     pixel model (357k) and the 97-county totals (1.66M, 530k, 322k). Using the scored fields' own acres instead: 128k. The photo labels themselves mark
+/Users/whinz/SI/docs/FACT_SHEET.md:46:5. **Pixel model (partial fields):** county share r = **0.94** (Spearman 0.94); acres 357k vs 255k
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+ce=pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_pixel_v3.csv')
+print('unweighted mean label share', ce.label_share.mean())
+print('pixel-weighted label share', (ce.label_share*ce.rot_px).sum()/ce.rot_px.sum())
+print('unweighted mean pred share', ce.pred_share.mean())
+print('pixel-weighted pred share', (ce.pred_share*ce.rot_px).sum()/ce.rot_px.sum())
+EOF
+unweighted mean label share 0.07575083727787688
+pixel-weighted label share 0.09005618360003856
+unweighted mean pred share 0.0745980612312754
+pixel-weighted pred share 0.08887566762936082
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: FAIL
+
+1. sections/03_methods.tex:158 — "and five seasonal-window means (spring Apr 1--May 31 plus June, July, August and September): 92 inputs."
+   Severity: MISLEADING
+   What is wrong: The sentence enumerates only five seasonal features, but the pixel model has twenty. The 18 radar dates give 4 per-date inputs each (HV, HH, HV relative, HH relative = 72); then means are added for all four values in each of five windows (4 × 5 = 20). 72 + 5 = 77, not the stated 92; 72 + 20 = 92.
+   Evidence: scripts/12b_pixel_model_v3.py:62-69 loops `for pre in ("hv", "hvrel", "hh", "hhrel")` over five windows; data/interim/pixels contains 18 `hv_*.npy` dates (and 18 each of hh, hvrel, hhrel); I reconstructed the selection from those files and got 72 per-date + 20 window = 92. sections/tab_core.tex:14 also says "Pixel model (92 inputs)".
+   Correction: "seasonal-window means of the four values over five windows (20 inputs)".
+
+NOTES
+- sections/03_methods.tex:154 "Prevented planting is often partial (Section~\ref{sec:intro})": the cited intro (01_introduction.tex:13) says only that prevented planting "can therefore cover whole fields or large parts of fields"; "often" is a frequency claim the intro does not establish. The FSA rule quoted just above also treats prevented acreage inside a planted field as planted unless it is at least 20 acres or 20% of the field.
+- sections/03_methods.tex:155 "a whole-field model cannot see an unplanted part of a planted field": the field model includes the mean within-field SD of HV as an input (03_methods.tex:122), so it does see within-field heterogeneity, just not where it is.
+- sections/03_methods.tex:157 "the same values relative to the tile median": for features the tile median is over all cropland pixels (src/ppdetect/pixels.py:70, `_tile_median_subtract(db, mask | (ids > 0))`), whereas the label median two lines earlier is over rotation pixels (scripts/12b_pixel_model_v3.py:47-48). "Tile median" is ambiguous about the population; say "cropland-pixel median".
+- sections/03_methods.tex:155-157 "Labels follow Eq.~\ref{eq:label} ... using June 30 and the mean of July 13 and 18": Eq. label is defined on clear-observation windows (June 29--July 1; July 12--19), while the pixel rule uses only the three exact dates. The dates given disclose this, but "follow Eq. label" is loose.
+- sections/03_methods.tex:161-162: "A county's unplanted share is the mean predicted probability ..., multiplied by ... base ... to yield ... acreage" — the multiplication yields acreage, not the share. Minor phrasing.
+
+What I checked: pixel size, tile size, label dates, feature count, 60,000-per-county cap, natural prevalence (no class weights), leave-one-county-out exclusion, mean-probability share, base multiplication, XGBoost settings, and the two acre totals, which I independently recomputed from data/interim/pixels/pred_v3_*.npy (357,109.6 and 231,173.3). What I could not check: whether "often partial" is true in the field (no ground data).
+===END===

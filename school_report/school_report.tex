@@ -1,0 +1,446 @@
+% School version of the NISAR prevented-planting report (Dec 11, 2026), written for Will's school Scientific Method Project
+% Rubric: 1 Problem, 2 Research, 3 Scientific Variables to Model, 4 Experiment, 5 Validity of Conclusion of Model.
+% Separate from the Presidential SI Challenge project: nothing in paper/, site/, scripts/, outputs/ or docs/ was changed.
+% Numbers in tables come from school_report/out/ (sim_school.py, make_tables.py); numbers from the competition project are
+% read from its result tables (outputs/tables/) and named where they are used.
+% Drafted by Claude (Anthropic) at Will's request; see "Use of AI tools". Blue brackets are for Will.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{flafter}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{figs/}{out/}}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\todo}[1]{\textcolor{blue}{[#1]}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\median}{\operatorname{median}}
+\renewcommand{\bibsection}{\section*{References}}
+\setlist{nosep,leftmargin=1.3em}
+
+\title{\textbf{Can Radar Count the Fields That Were Never Planted?}\\[2pt]
+\large A simulation model of prevented planting in the Northern Plains\\[2pt]
+\normalsize Scientific Method Project}
+\author{\todo{Your name}\\ \todo{Course, teacher, period}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{This is the school version of my NISAR prevented-planting project. The same data and results were written up
+separately for the Presidential SI Challenge; this report is rebuilt around the five parts of the Scientific Method Project
+rubric and adds simulation tests made for it. Sections are numbered as in the rubric.}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Rubric section & What the mastery criteria ask for, and where it is here & Where\\\midrule
+1 Problem & One exact, specific problem; a definition and a physical relationship turned into a clear, testable claim & \S1.1--1.3\\
+2 Research & Problem and solution supported by scholarly evidence; predicted dependences between the variables & \S2.1--2.3, Table~\ref{tab:pred}\\
+3 Scientific Variables to Model & Symbolic rules; every variable estimated or calibrated from data and backed by research & \S3.1--3.4, Table~\ref{tab:vars}\\
+4 Experiment & Iterative simulation runs with adjustable calibrations; clear figures; quantitative outputs & \S4.1--4.6, Figs.~\ref{fig:inputs}--\ref{fig:C}\\
+5 Validity of Conclusion & Normal vs.\ extreme scenarios; behaviour near the limits; where the model breaks, with simulation data & \S5.1--5.4, Tables~\ref{tab:ne}--\ref{tab:T}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Problem}
+%=====================================================================
+\subsection{The exact problem}
+Under the federal crop insurance rules, a field is \emph{prevented planting} when the insured crop was not planted by the final
+planting date (or within the late planting period) because of an insured cause of loss, such as a wet spring, that is general to the
+surrounding area \cite{cfr457}. For each county $c$ let $P_c$ be the corn and soybean acres reported as prevented and $L_c$ the acres
+reported as planted. The quantity of interest is the county's unplanted share
+\begin{equation}
+s_c=\frac{P_c}{P_c+L_c}.
+\label{eq:share}
+\end{equation}
+\textbf{The problem:} the first public county values of $s_c$ come from farmer reports published by the USDA Farm Service Agency (FSA),
+and in 2026 that was August 12 \cite{fsa2026}. I want an estimate $\hat s_c$ from satellite measurements alone for the 12 North
+Dakota and South Dakota counties that one NISAR radar frame covers (54{,}414 corn--soybean fields), and I want to know \emph{over which
+range of $s_c$ the estimate can be trusted}. In 2026 the FSA shares of these 12 counties run from 1.1\% to 12.8\% (mean 5.1\%; 255{,}420
+prevented acres in all) \cite{fsa2026}.
+
+\subsection{The relationship that makes it possible}
+Radar measures the echo (backscatter) of its own microwave pulses, so it sees fields through the clouds of a wet spring. The
+cross-polarized (HV) echo of a crop comes mainly from volume scattering inside the canopy \cite{steeledunne2017}, so in July a planted
+field should echo more strongly in HV than a neighbor which was never planted. Echo also depends on the region (soil, crop mix, viewing
+angle), so I compare each field only with the fields around it. Let $x_i$ be the July HV echo of field $i$ in decibels (dB), and let
+$g(i)$ be its $10\times10$~km cell. The relative echo is
+\begin{equation}
+\Delta_i = x_i-\median_{j\in g(i)}x_j ,
+\label{eq:delta}
+\end{equation}
+and a field is \emph{flagged} when $\Delta_i<-T$ for a threshold $T$ (3~dB unless stated).
+
+\subsection{Claims to test}
+\begin{description}
+\item[C1 (works in a normal year).] The acre-weighted share of flagged fields, $\hat s_c$ (Eq.~\ref{eq:est}), follows the FSA share
+$s_c$ across the 12 counties with a correlation above 0.7 when $s_c$ stays below about 13\%, as it did in 2026.
+\item[C2 (neighbors matter).] Comparing with neighbors (Eq.~\ref{eq:delta}) is more reliable than judging each field against a fixed dB
+level, because the region shifts every field's echo together.
+\item[C3 (limit).] Because the reference is a median, $\hat s_c$ cannot keep rising with the true unplanted share $u$: once unplanted
+fields are common, the median itself moves toward them. I claim the rule breaks well before half of a cell is unplanted, and I
+measure where.
+\end{description}
+
+%=====================================================================
+\section{Research}
+%=====================================================================
+\subsection{The problem is large and measured late}
+In 2019 farmers reported a record 19.6 million prevented acres and crop insurance paid more than \$4.2 billion in prevented-planting claims,
+86\% of it for corn and soybeans \cite{crs2020}. In 2026, 3{,}480{,}888 acres of all crops were reported prevented nationwide, 618{,}767 of
+them in North Dakota \cite{fsa2026}. The main remote-sensing crop map, the USDA Cropland Data Layer, has a fallow/idle class that is trained
+on grower-reported data and published early in the following year \cite{boryan2011}. During the season, then, no public estimate based on
+physical measurement tells how much land went unplanted or where.
+
+\subsection{Evidence that radar can supply the missing measurement}
+Over bare soil, radar backscatter rises with soil moisture and surface roughness \cite{ulaby1978}. Over crops the HV echo grows with canopy
+volume, and longer wavelengths penetrate deeper: L-band ($\approx$24~cm) interacts with stems and the soil beneath, C-band ($\approx$5.6~cm)
+mostly with leaves \cite{steeledunne2017}. The similarity of two radar passes (coherence) falls when the surface changes, for example
+through tillage or growth \cite{zebker1992,wegmuller1997}. NISAR, launched on July 30, 2025 by NASA and ISRO, carries an L-band radar which
+images the same ground about every 12 days, and its data are free \cite{nisarfacts,rosen2015,nisargcov}. Optical images need clear
+skies, but the springs that cause prevented planting are cloudy \cite{drusch2012}.
+
+Prior work supports the idea but not the exact problem. Lawal et al.\ mapped 2019 prevented planting in South Dakota from Sentinel-1 radar,
+Landsat and the Cropland Data Layer, which makes it a retrospective map \cite{lawal2021}. Murugesan and Mathieu detected prevented and failed
+rice sowing in India with Sentinel-1 time series \cite{murugesan2025}. A commercial service sells radar-based prevented-planting analysis,
+but its method and accuracy are not published \cite{planetwatchers}. I found no published study using NISAR for prevented planting. I did not
+find or verify a patent for this task, so the evidence in this report is scholarly and governmental only.
+
+\subsection{Predicted dependences between the variables}
+Table~\ref{tab:pred} states how I expect the variables to depend on one another, with the evidence for each. P1--P4 rest on the literature;
+P5 and P6 are consequences of the rules in Section~3 and are tested by simulation.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+ & Prediction & Why & Tested in\\\midrule
+P1 & Wetter bare soil $\Rightarrow$ stronger echo (+) & Backscatter rises with soil moisture \cite{ulaby1978} & Fig.~\ref{fig:sig}: May 23 (project data)\\
+P2 & More canopy $\Rightarrow$ stronger HV; unplanted fields end up below planted neighbors in July ($\delta<0$) & HV is volume scattering \cite{steeledunne2017} & Fig.~\ref{fig:sig}; $\delta$ in \S3.4\\
+P3 & Longer wavelength $\Rightarrow$ deeper penetration; L-band separates better than C-band & \cite{steeledunne2017} & \S5.4 (project result)\\
+P4 & Regional offsets $\mu_g$ shift every field in a cell together; the neighbor rule cancels them, an absolute rule does not & Soil, crop mix and viewing angle differ by place (Eq.~\ref{eq:model}) & \S4.4\\
+P5 & Rule estimate rises with the unplanted share $u$ only while unplanted fields are a minority; it flattens and then falls & The median moves toward the unplanted fields (Eq.~\ref{eq:median}) & \S4.4, \S5.3\\
+P6 & Raising $T$ lowers false alarms and the estimate's level; it also breaks earlier & Fewer fields pass a stricter cut & \S4.3, \S5.3\\
+\bottomrule
+\end{tabularx}
+\caption{Predicted dependences and the evidence for them.}\label{tab:pred}
+\end{table}
+
+\begin{figure}[h]
+\centering\includegraphics[width=.95\textwidth]{paper_signatures.png}
+\caption{Evidence for P1 and P2 from my own data (12 counties, 2026). Left: NISAR HV echo of fields judged unplanted (blue) and planted (green) relative to their neighbors. On May 23 the soaked unplanted fields echo about 4~dB brighter (P1); from July on they stay about 2~dB below (P2). Right: the same fields' greenness from Sentinel-2. Bands show the middle half of fields.}\label{fig:sig}
+\end{figure}
+
+%=====================================================================
+\section{Scientific Variables to Model}
+%=====================================================================
+\subsection{Variables}
+Table~\ref{tab:vars} lists every variable of the model with its units and its calibrated value, and where the value comes from. The
+calibrated values were estimated from the real 2026 fields (the project's field table: July HV echo of each field, its acres, and a
+photo-based label) and are reproduced by \code{school\_report/sim\_school.py}. \textbf{Important:} FSA publishes only county totals, so there
+is no field-level truth. The label $z_i$ is a proxy from Sentinel-2 photos: a field is called unplanted when its greenness was far behind
+its neighbors at the end of the planting window (normalized difference vegetation index, NDVI \cite{tucker1979}, below $-0.25$ relative to the
+cell median around June 30 and below $-0.15$ in mid-July), which marks 3{,}091 of the 54{,}414 fields (5.7\%; two fields have no July echo and are left out of the pools).
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.1cm}X@{}}
+\toprule
+Symbol & Meaning & Units & Calibrated value and source\\\midrule
+$i,\,c,\,g$ & Field, county, 10 km cell & -- & 12 counties, 54{,}414 fields, 381 cells with $\ge20$ fields\\
+$a_i$ & Acres of field $i$ & ac & USDA Crop Sequence Boundaries field outlines\\
+$P_c,\,L_c,\,s_c$ & Prevented and planted acres; FSA share (Eq.~\ref{eq:share}) & ac, -- & 2026: $s_c$ 1.1\%--12.8\%, mean 5.1\% \cite{fsa2026}\\
+$z_i$ & 1 if field $i$ is unplanted (photo proxy), else 0 & -- & 3{,}091 fields (5.7\%); Dickey County 789\\
+$x_i$ & July mean HV echo of field $i$ & dB & NISAR L-band, July passes (Jul 10, Jul 22)\\
+$\mu_g$ & Cell offset of the echo (region effect) & dB & sd 1.27, range $-3.0$ to $+3.7$ over 381 cells\\
+$\Delta_i$ & Echo relative to the cell median, Eq.~\ref{eq:delta} & dB & median $+0.12$ (normal), $-2.27$ (unplanted)\\
+$\delta$ & Separation: unplanted minus normal median $\Delta$ & dB & $-2.39$ (all counties), $-3.32$ (Dickey)\\
+$\sigma_N,\,\sigma_U$ & Lower-tail spread of normal and of unplanted fields & dB & 1.96 and 1.48 (all); 2.87 and 1.53 (Dickey)\\
+$T$ & Flag threshold & dB & 3 (tested 0.5--6)\\
+$u$ & True unplanted share of a cell & -- & 0--0.9 in the simulation\\
+$n$ & Fields per simulated cell & -- & 110 (median of real cells; tested 20--1000)\\
+$f_i,\,\hat s_c$ & Flag; estimated share, Eq.~\ref{eq:est} & --, -- & output\\
+$r,\ \mathrm{MAE}$ & Correlation with FSA; mean miss in percentage points & -- & output\\
+\bottomrule
+\end{tabularx}
+\caption{Variables, units and calibrated values.}\label{tab:vars}
+\end{table}
+
+\subsection{The rule model}
+The model has four rules. A field's July echo is a cell effect, a separation if it was never planted, and noise from field to field:
+\begin{equation}
+x_i=\mu_{g(i)}+\delta\,z_i+\varepsilon_i ,\qquad \delta<0 .
+\label{eq:model}
+\end{equation}
+Its relative echo $\Delta_i$ is Eq.~\ref{eq:delta}, so $\mu_g$ cancels. A field is flagged when $f_i=\ind[\Delta_i<-T]$, and the county estimate is
+the acre-weighted share of flagged fields,
+\begin{equation}
+\hat s_c=\frac{\sum_{i\in c}a_i f_i}{\sum_{i\in c}a_i}.
+\label{eq:est}
+\end{equation}
+An \emph{absolute} rule, for comparison, flags $x_i<m_0-T$ against one fixed level $m_0$ for every cell. Eq.~\ref{eq:model} also gives a
+closed form. If normal fields have $\varepsilon\sim\mathcal N(0,\sigma_N^2)$ and unplanted fields $\mathcal N(\delta,\sigma_U^2)$, the cell
+median $m(u)$ solves
+\begin{equation}
+(1-u)\,\Phi\!\left(\frac{m}{\sigma_N}\right)+u\,\Phi\!\left(\frac{m-\delta}{\sigma_U}\right)=\frac12 ,
+\label{eq:median}
+\end{equation}
+where $\Phi$ is the normal distribution function, and the expected estimate is
+\begin{equation}
+E[\hat s](u)=(1-u)\,\Phi\!\left(\frac{m(u)-T}{\sigma_N}\right)+u\,\Phi\!\left(\frac{m(u)-T-\delta}{\sigma_U}\right).
+\label{eq:closed}
+\end{equation}
+This is the mathematical form of P5: as $u$ rises, $m(u)$ falls from 0 toward $\delta$, which drags the flagging line down with it. In the
+limit $u\to1$ the median sits among the unplanted fields, the rule flags only their own low tail, and $E[\hat s]\to\Phi(-T/\sigma_U)$, a small
+number which no longer carries any information about $u$.
+
+\subsection{The full model this rule sits inside}
+The project's full model replaces the single rule with a learned one. It gives each field a chance $p_i=\sigma(\hat y_i)$ from 400 decision
+trees (depth 5, learning rate 0.05, 107 radar inputs per field) \cite{chen2016}, trained by minimizing the logistic loss, with the county
+estimate $\hat s_c=\sum_{i\in c}w_ip_i$ and acre weights $w_i=a_i/\sum_{j\in c}a_j$. Across 97 counties, where no field labels carry over, it is
+trained only on county totals by minimizing, over the training counties,
+\begin{equation}
+\mathcal L=-\sum_{c}n_c\Big[s_c\ln\hat s_c+(1-s_c)\ln(1-\hat s_c)\Big]
+\label{eq:llp}
+\end{equation}
+\cite{quadrianto2009}, and a flood year without new labels is corrected with the prior-shift method of Saerens et al.\ \cite{saerens2002}.
+Section~4 simulates the rule model because its rules fit in a few symbols and every part can be varied; Section~5 compares it with the
+full model's measured results.
+
+\subsection{How each value was calibrated, and what backs it}
+$\delta$, $\sigma_N$ and $\sigma_U$ were read from the real fields: median $\Delta$ of the 3{,}091 photo-unplanted fields minus that of the other
+51{,}321 fields, and the spread of each group's \emph{lower} half (median minus the 15.9\% quantile), because the rule reads only the low tail and
+the real echo distributions are thinner below the median than above it. The sign and ordering $\delta<0$ follow P2 \cite{steeledunne2017}. $\mu_g$ is the
+spread of the cell medians of July echo; its size is the evidence for P4. $T=3$~dB is the threshold of the project's baseline rule; I did not tune it in this report, and the sweep in \S4.3 shows what that choice does and does not control. Where fields are few, as in a county with few unplanted
+examples, the calibration is noisy, so calibrations are also made county by county (\S4.2).
+
+%=====================================================================
+\section{Experiment}
+%=====================================================================
+\subsection{The simulator and its adjustable calibrations}
+The simulator (\code{school\_report/sim\_school.py}) builds artificial $10\times10$~km cells by resampling real 2026 fields. A cell with $n$
+fields has $\mathrm{Binomial}(n,u)$ unplanted fields drawn from the real unplanted pool and the rest from the real normal pool, each with its
+real acres and its real echo relative to its own cell (Figure~\ref{fig:inputs}); a cell offset $\mu_g$ is drawn from the 381 real cells;
+then Eqs.~\ref{eq:delta}--\ref{eq:est} are applied. Everything in Table~\ref{tab:adj} can be changed on the command line.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.92\textwidth]{B_inputs.pdf}
+\caption{Calibration inputs: each real field's July HV echo minus its cell median, for the 3{,}091 photo-unplanted fields and the 51{,}321 others. Unplanted fields sit about 2.4~dB lower on average, but the distributions overlap heavily, so most unplanted fields fall above the $T=3$~dB line.}
+\label{fig:inputs}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+\toprule
+Calibration & Default & Values run & Option\\\midrule
+Threshold $T$ & 3 dB & 0.5--6 dB (23 steps); 2, 3, 4 in Monte Carlo & \code{--T}\\
+True share $u$ & -- & 0--90\% in 5-point steps & built in\\
+Field pool & all 12 counties & all counties; Dickey County only; each county in turn & built in\\
+Fields per cell $n$ & 110 & 20, 50, 110, 300, 1000 & \code{--ncell}\\
+Cells per setting & 400 & 400 & \code{--reps}\\
+Rule type & neighbor & neighbor; absolute & both reported\\
+Random seed & 2026 & 2026 (check: results repeat exactly) & \code{--seed}\\
+\bottomrule
+\end{tabularx}
+\caption{Adjustable calibrations. Run with \code{.venv/bin/python school\_report/sim\_school.py} then \code{make\_tables.py}.}\label{tab:adj}
+\end{table}
+
+\subsection{Iteration log: calibrating the simulator against the real counties}
+The simulator had to reproduce the real rule before I could use it for scenarios the real data do not contain. It took three runs.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Run & Calibration & Result and decision\\\midrule
+1 & Normal pool = fields photo-labeled \emph{planted}; reference = that group's median & The rule flagged 14.7\% of the fields labeled planted; the real rule flags 1.1\% of them. The labeled-planted subset sits 1.8~dB above the typical field, so it is a biased reference. \textbf{Rejected.}\\
+2 & Normal pool = every field not labeled unplanted (51{,}321); one pool for all counties & Mean simulated rule share 5.3\%, close to the real 4.75\%, but the county-to-county pattern was lost: correlation with the real rule across the 12 counties $r=-0.15$. \textbf{Not enough alone.}\\
+3 & Same pools, but each county's own fields as its pool, run at that county's own photo-unplanted share & $r=0.97$ with the real rule, average miss 0.6 points, mean 4.69\% against 4.75\% (Table~\ref{tab:check}). \textbf{Accepted.} This is a resampling check of the model against the same data, not an independent test.\\
+\bottomrule
+\end{tabularx}
+\caption{Three calibration runs.}\label{tab:cal}
+\end{table}
+
+\begin{table}[h]
+\centering\small\input{out/tab_check.tex}
+\caption{Run 3 against the real counties. The pooled column shows run 2: it cannot reproduce how the rule differs between counties.}\label{tab:check}
+\end{table}
+
+Run 2 versus run 3 is a finding in itself: the rule's response is not the same everywhere. In Dickey County the rule flags 58.6\% of the unplanted fields
+and 14.2\% of the others; over all 12 counties it flags only 35.2\% and 5.2\%. I therefore keep two calibrations in all later tests, ``all counties''
+and ``Dickey''.
+
+\subsection{Test A: the threshold on the real counties}
+The rule was rebuilt exactly (at $T=3$~dB it reproduces the project's published county values for all 12 counties) and run for 23 thresholds
+from 0.5 to 6~dB (Figure~\ref{fig:A}, Table~\ref{tab:A}). The county \emph{pattern} barely depends on $T$: the correlation with FSA stays between
+0.71 and 0.89 for every threshold. The \emph{level} depends on it enormously, from 1.73 million estimated acres at 0.5~dB to 891 acres at 6~dB,
+against 255{,}420 reported. At $T=3$ the rule estimates 212{,}034 acres (83\% of FSA's), and the closest of the tested thresholds is 2.75~dB
+(284{,}871). The highest correlation, 0.89 at $T=5$, comes from only 6{,}420 estimated acres, so it reflects almost no flags, not a better rule.
+This is the first piece of evidence for P6.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.92\textwidth]{A_rule_sweep.pdf}
+\caption{Test A on the real 12 counties. Left: county correlation with FSA against threshold $T$. Right: estimated unplanted acres against $T$; the dashed line is FSA's 255{,}420 acres. Dotted vertical line: $T=3$~dB.}\label{fig:A}
+\end{figure}
+
+\begin{table}[h]
+\centering\small\input{out/tab_A.tex}
+\caption{Test A, selected thresholds. FSA reported 255{,}420 prevented corn and soybean acres in these counties.}\label{tab:A}
+\end{table}
+
+\subsection{Test B: scenarios from normal to extreme}
+For each calibration, true share $u$ from 0 to 90\%, and $T=2,3,4$, I simulated 400 cells (30{,}400 cells in all) and recorded the estimate from
+the neighbor rule and from the absolute rule (Figure~\ref{fig:B}, Table~\ref{tab:B}). The closed form of Eq.~\ref{eq:closed}, with $\delta$, $\sigma_N$ and
+$\sigma_U$ from Table~\ref{tab:vars}, is drawn dotted; it follows the simulation to within 1.6 percentage points (all counties) and 3.7 (Dickey).
+It overshoots the Dickey false-alarm floor (14.8\% against 13.0\%) because real echo distributions are not exactly bell-shaped.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{B_montecarlo.pdf}
+\caption{Test B. Estimated against true unplanted share in a simulated cell. Dashed: a perfect estimate. Solid blue: $T=3$~dB, with the 5--95\% band of 400 cells; grey and purple: $T=2$ and 4~dB. Dotted: closed form (Eq.~\ref{eq:closed}). The grey region is the extreme range (more than half unplanted).}\label{fig:B}
+\end{figure}
+
+\begin{table}[h]
+\centering\small\input{out/tab_B.tex}
+\caption{Test B at $T=3$~dB. The first column of each group is the true acre share of the 400 simulated cells for the chosen $u$ (5\% of fields is about 4.4\% of acres). Bands are 5th--95th percentiles of single cells.}\label{tab:B}
+\end{table}
+
+What the figure shows: the neighbor rule is nearly flat. With the all-county calibration the average estimate stays between 5.3\% and 4.8\% while the true share
+climbs from 0\% to 27\%, and it then falls to 1.9\% at 89\%. With Dickey's calibration it starts at 13.0\% (a high false-alarm floor), peaks at 13.6\% when 4.7\% is truly unplanted, and falls from there. The absolute rule
+keeps rising with $u$, but a single cell's estimate is uncertain by tens of points: at a true 4.4\% the band is 0\%--31\%, because the regional offset $\mu_g$ (sd 1.27~dB) moves every field in the cell together. This supports P4.
+
+\subsection{Test D: how many fields per cell}
+\begin{table}[h]
+\centering\small\input{out/tab_D.tex}
+\caption{Test D: neighbor rule, $T=3$~dB, all-county calibration, 400 cells per row.}\label{tab:D}
+\end{table}
+The average estimate hardly depends on $n$ (about 5\%--6\% at both shares), but the band narrows as $n^{-1/2}$ would suggest: a cell of 20 fields can read anywhere from 0\%
+to 22\%, a cell of 1{,}000 fields from 3.4\% to 7.1\%. A county of several thousand fields is therefore far less noisy than the 110-field cells used in Test B, so
+the bands in Table~\ref{tab:B} are a cautious view of single cells, not of whole counties.
+
+\subsection{Test C: the full pipeline under adjusted calibrations (project results)}
+Two further sweeps were run earlier on the full model of the competition project and are re-plotted here from its result tables (Figure~\ref{fig:C}).
+Moving the photo-label cuts over 15 settings changes the county correlation with FSA between 0.53 and 0.91 (median 0.83; the chosen setting gives 0.91);
+using radar only up to a cutoff date raises it from 0.79 (May 31) to 0.86 (June 29), 0.88 (July 11) and 0.90 (all 18 passes).
+
+\begin{figure}[h]
+\centering\includegraphics[width=.47\textwidth]{C_label_sweep.pdf}\hfill\includegraphics[width=.47\textwidth]{C_cutoff_sweep.pdf}
+\caption{Left: county correlation for 15 settings of the two photo-label cuts (lines: June 30 cut; horizontal axis: July cut). Right: correlation with FSA when radar is used only up to a date. Source: \code{label\_threshold\_sensitivity.csv}, \code{time\_to\_detect\_county\_v3.csv}.}\label{fig:C}
+\end{figure}
+
+%=====================================================================
+\section{Validity of Conclusion of Model}
+%=====================================================================
+\subsection{Normal against extreme scenarios}
+A ``normal'' scenario is one like 2026 in these counties: a minority of fields unplanted ($s_c$ 1.1\%--12.8\%, mean 5.1\%). An ``extreme'' scenario is a flood year, such
+as 2019, when $s_c$ reached 43\%--69\% (mean 53\%) in five South Dakota counties, 18\%--57\% in ten, and 4\%--38\% in 24 counties of Minnesota and South Dakota (FSA 2019 county shares,
+project tables), or a simulated cell with more than half its acres unplanted.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.42\textwidth]{paper_county_check.png}
+\caption{Normal year: each of the 12 counties estimated by the full model without seeing it, against FSA's share (correlation 0.90; project figure).}\label{fig:normal}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}X@{}}
+\toprule
+Scenario & Unplanted share & Simple rule (simulation / data) & Full model (project tables)\\\midrule
+Normal: 2026, 12 counties & 1.1\%--12.8\% & Correlation with FSA 0.76; tracks the ranking & Field model: correlation 0.90 (likely range 0.69--0.98), field ranking score 0.95\\
+Extreme: simulated, $u\ge50\%$ & 47\%--89\% & Estimate 3.7\%--1.9\%: no signal & not simulated\\
+Extreme: 2019, 5 SD counties & 43\%--69\% & not run on 2019 & Same-year model (Sentinel-1): field score 0.98, correlation 0.98\\
+Extreme: 2019, 10 SD counties & 18\%--57\% & not run on 2019 & Field score 0.95, correlation 0.88\\
+Extreme: 2019, 24 MN/SD counties & 4\%--38\% & not run on 2019 & Field score 0.98, correlation 0.95\\
+\bottomrule
+\end{tabularx}
+\caption{Normal and extreme scenarios. 2019 uses Sentinel-1 (C-band) radar, because NISAR did not yet fly, with USDA's Cropland Data Layer as the field answer key; each county is estimated by a model that did not see it (\code{s1\_<region>\_2019\_models.csv}).}\label{tab:ne}
+\end{table}
+
+\subsection{Behavior near the limits}
+Qualitatively, the neighbor rule passes through five regimes as the true share $u$ rises (Figure~\ref{fig:B}):
+\begin{enumerate}
+\item \textbf{$u\to0$: a false-alarm floor.} Even with nothing unplanted the rule flags 5.3\% of acres (13.0\% with Dickey's calibration), because ordinary fields scatter around their median.
+\item \textbf{Small $u$ (up to about 10\%): weakly responsive.} The estimate rises, but only by the share of unplanted fields that actually fall below the line, which is 35\% (all counties) to 59\% (Dickey).
+\item \textbf{$u$ about 10\%--20\%: saturation.} The estimate stops rising and begins to fall (Dickey: peak 13.6\% at 4.7\%, 9.2\% at a true 18.1\%).
+\item \textbf{$u\approx50\%$: the median flips.} The median now lies among the unplanted fields, so the flagging line sits at an unplanted field's own level and only the lowest of them are flagged; the estimate is 3.7\% for a true 46.9\%.
+\item \textbf{$u\to1$: no information.} The estimate approaches the small number $\Phi(-T/\sigma_U)$ (Eq.~\ref{eq:closed}): 1.9\% at a true 88.8\%.
+\end{enumerate}
+The threshold has its own limits. As $T\to0$ the rule flags every field below the median, about half of them: at 0.5~dB it flags 41.9\% of the acres in the real
+counties and estimates 1.73 million acres. As $T\to\infty$ it flags none: 891 acres at 6~dB.
+
+\subsection{Where the model breaks}
+I define the break as the lowest true share $u$ at which the average neighbor-rule estimate falls more than 5 percentage points below the true share. Table~\ref{tab:break} gives it for the
+calibrations tested.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & Break at true share & Compare with\\\midrule
+$T=3$, all-county calibration & 10.2\% of acres ($u\approx11.5\%$ of fields) & 2026 maximum 12.8\%\\
+$T=3$, Dickey calibration & 15.6\% of acres ($u\approx17\%$) & Dickey 2026: 12.8\%\\
+$T=2$, all-county & $u\approx22\%$ & 15.1\% false alarms at $u=0$\\
+$T=4$, all-county & $u\approx7.5\%$ & 1.1\% false alarms at $u=0$\\
+\bottomrule
+\end{tabular}
+\caption{Break points of the neighbor rule from Test B.}\label{tab:break}
+\end{table}
+\begin{table}[h]
+\centering\small\input{out/tab_T.tex}
+\caption{Effect of the threshold in Test B (all-county calibration, neighbor rule).}\label{tab:T}
+\end{table}
+
+\textbf{Reading the result.} The simple rule works in the normal range because the real 2026 shares barely reach its break point (C1), and its ranking of counties
+can still be right while its level is wrong. It fails in an extreme year: past a true share of about 10--17\% its average estimate stays near 5\% while the truth keeps rising, which is far
+below the 43\%--69\% of the worst 2019 counties. No choice of $T$ rescues it: a lower $T$ raises the break point (22\% at 2~dB) only by raising the false-alarm floor to 15\%, and a higher $T$
+lowers both. This confirms C3. The absolute rule does not collapse but cannot be used cell by cell, because the regional offset gives bands as wide as 0\%--31\% (C2).
+
+\subsection{Does the full model survive the extremes?}
+Yes where it has labels from the extreme year, and only partly where it does not. Measured results from the project tables:
+\begin{itemize}
+\item In 2019, each county estimated by a model that never saw it, the field ranking score is 0.95--0.98 and the county correlation 0.88--0.98 (Table~\ref{tab:ne}).
+\item Without labels from the flood year (trained on 2020, applied to 2019), using all features and a base-rate correction \cite{saerens2002}, the five-county region keeps a county correlation of 0.95 but estimates 41\% unplanted against FSA's 55\%, and the ten-county region 0.91 with 37.9\% against 34.4\% (Fig.~\ref{fig:flood}; \code{s1\_cross\_<region>\_2020\_to\_2019.csv}). The ranking survives; the level is off by $-14$ to $+3.5$ points.
+\item L-band against C-band (P3), 12 counties: county correlation with FSA 0.90 against 0.85 for the full season, 0.86 against 0.73 with radar through June 30. By rank order the two are close, and with 12 counties these differences were not tested for significance (\code{sensor\_comparison.csv}).
+\item Across the 97 NISAR counties, with a whole radar frame hidden, the county correlation falls from 0.77 to 0.48, and the first approach (learning from photo labels) fails to transfer (0.21; 1.66 million acres against 555{,}126 reported) (\code{llp\_results.csv}).
+\item Marshall County, SD: FSA 16.0\%, county model 2.8\%; NISAR first imaged the county on June 21, after the wettest weeks (\code{llp\_county\_predictions.csv}).
+\end{itemize}
+The ten-county 2019 test is drawn in Figure~\ref{fig:flood}. Each result supports the same conclusion: the radar signal is real and strong, but any rule or model needs the right reference, enough early passes, and labels or totals that match the regime it is used in.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.485\textwidth]{flood_A.png}\hfill\includegraphics[width=.485\textwidth]{flood_C.png}
+\caption{Extreme year, ten South Dakota counties (project figure, Sentinel-1 radar; two of its three panels). Left: 2019, each county hidden in turn. Right: trained on 2020 and applied to 2019 with no 2019 labels. Grey squares: USDA's cropland map, for reference.}\label{fig:flood}
+\end{figure}
+
+\subsection{Conclusion and limits}
+\textbf{Conclusion.} For a normal year (unplanted share below about 10\%--13\%) comparing fields with their neighbors in July radar reproduces the county ranking of FSA's numbers (correlation 0.76
+for the simple rule, 0.90 for the full model), but the level of the simple rule depends strongly on the threshold (Test A). The simple rule is not valid in an extreme year: the simulation puts its break at a true share of
+roughly 10\%--17\% (Table~\ref{tab:break}), and the 2019 data show shares of 43\%--69\% where the learned model, trained on that year, still works (I did not run the simple rule on 2019). C1 and C2 are supported; C3 is supported with the break points measured here.
+
+\textbf{Limits of this study.} (1) FSA gives county totals only, so the field ``truth'' in the calibration is a photo-based proxy, and the simulation's true share is the proxy's share. (2) Only 12 counties and one season of NISAR data.
+(3) Simulated cells are independent and resampled from real fields: they omit spatial correlation, crop mix and the dependence of the offset on $u$. (4) Run 3 reproduces the real counties by construction (resampling), so it checks the simulator's
+code, not its predictions. (5) The closed form is a bell-curve approximation. (6) Differences between sensors (P3) were not retested here; they are summarized from the project and, with only 12 counties, were not tested for significance.
+
+%=====================================================================
+\section*{Use of AI tools}
+%=====================================================================
+This report and its simulation code were drafted by Claude (Anthropic; Claude Opus 5.5 and Sonnet 5.5, through Claude Code) at my request \cite{claude}, from the project's existing code, result tables and an earlier technical report. The data pipeline, the models and the earlier
+paper were also built with AI help, as described in my Challenge paper, which also names the other AI tools used (Gemini 4 Hydrogen in Google Antigravity and OpenCode reviewer agents). Every simulation number here is written to \code{school\_report/out/} by code, and each table is generated from those files.
+\todo{In your own words: what you decided and did yourself, and what you checked. Read every line until you can explain it; change any wording to your own and follow your school's AI policy.}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

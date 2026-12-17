@@ -1,0 +1,192 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "10000|10 km|10_000|cell" [90min /Users/whinz/SI/src/ppdetect · 45 matches[0m
+[0m$ [0mfind /Users/whinz/SI/src/ppdetect -type f -name "*.py" | head -50
+/Users/whinz/SI/src/ppdetect/nisar_read.py
+/Users/whinz/SI/src/ppdetect/sentinel1.py
+/Users/whinz/SI/src/ppdetect/models.py
+/Users/whinz/SI/src/ppdetect/water.py
+/Users/whinz/SI/src/ppdetect/pixels.py
+/Users/whinz/SI/src/ppdetect/llp.py
+/Users/whinz/SI/src/ppdetect/region.py
+/Users/whinz/SI/src/ppdetect/labels_v2.py
+/Users/whinz/SI/src/ppdetect/fsa.py
+/Users/whinz/SI/src/ppdetect/__init__.py
+/Users/whinz/SI/src/ppdetect/features.py
+/Users/whinz/SI/src/ppdetect/diskguard.py
+/Users/whinz/SI/src/ppdetect/harmonized.py
+/Users/whinz/SI/src/ppdetect/nisar_search.py
+/Users/whinz/SI/src/ppdetect/sentinel2.py
+/Users/whinz/SI/src/ppdetect/multiregion.py
+/Users/whinz/SI/src/ppdetect/extract.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py [90m[offset=100, limit=80][0m
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/harmonized.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def field_relative|centroid|rotation" [90min /Users/whinz/SI/src/ppdetect/features.py · 3 matches[0m
+[0m✱ [0mGrep "add_neighbor_relative" [90min /Users/whinz/SI · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09_train_validate.py [90m[limit=90][0m
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py [90m[limit=100][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "crop2024|crop2025|rotation" [90min /Users/whinz/SI/scripts · 43 matches[0m
+[0m$ [0mgrep -n "fields.gpkg" -r /Users/whinz/SI/scripts /Users/whinz/SI/src | head -30
+/Users/whinz/SI/scripts/27_signal_timeline.py:31:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/54_model_assets.py:36:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/28_l_vs_c.py:34:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/13_robustness.py:51:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/05b_cropland_fields.py:51:f[cols].to_file(PROC / "fields.gpkg", driver="GPKG")
+/Users/whinz/SI/scripts/48_terrain_assets.py:31:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/12b_pixel_model_v3.py:32:fields = gpd.read_file(PROC / "fields.gpkg", ignore_geometry=True).set_index("field_id")
+Binary file /Users/whinz/SI/scripts/__pycache__/08_field_stats.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/09b_train_validate_v2.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/09c_train_validate_v3.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/27_signal_timeline.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/11_figures.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/10_make_labeling_tool.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/05b_cropland_fields.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/07_nisar_extract.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/09_train_validate.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/12b_pixel_model_v3.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/45_extra_analyses.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/13_robustness.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/28_l_vs_c.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/12_pixel_model.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/14_early_county.cpython-312.pyc matches
+Binary file /Users/whinz/SI/scripts/__pycache__/24_sensor_comparison.cpython-312.pyc matches
+/Users/whinz/SI/scripts/45_extra_analyses.py:62:    f = gpd.read_file(ROOT / f"data/regions/{tag}/fields.gpkg", ignore_geometry=True)
+/Users/whinz/SI/scripts/45_extra_analyses.py:106:    J = pd.read_parquet(fp).join(gpd.read_file(ROOT / "data/regions/105A024/fields.gpkg", ignore_geometry=True)
+/Users/whinz/SI/scripts/09c_train_validate_v3.py:32:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/07_nisar_extract.py:26:    _fields = gpd.read_file(PROC / "fields.gpkg", columns=["field_id"]).to_crs(32614) if with_fields else None
+/Users/whinz/SI/scripts/14_early_county.py:24:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+/Users/whinz/SI/scripts/12_pixel_model.py:38:fields = gpd.read_file(PROC / "fields.gpkg", ignore_geometry=True).set_index("field_id")
+/Users/whinz/SI/scripts/11_figures.py:40:fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py [90m[limit=80, offset=28][0m
+[0m→ [0mRead /Users/whinz/SI/scripts/09b_train_validate_v2.py [90m[limit=70, offset=28][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "cell|median|rel" [90min /Users/whinz/SI/src/ppdetect/sentinel1.py · 1 match[0m
+[0m✱ [0mGrep "cell|median|rel" [90min /Users/whinz/SI/scripts/28_l_vs_c.py · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "10.?km|10.\\times10|cell median|median of" [90min /Users/whinz/SI/paper/journal_v2/sections · 14 matches[0m
+[0m✱ [0mGrep "sec:m_rel|Comparing each field" [90min /Users/whinz/SI/paper/journal_v2 · 22 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import geopandas as gpd, pandas as pd
+fg = gpd.read_file('/Users/whinz/SI/data/processed/fields.gpkg').to_crs(32614).set_index('field_id')
+rot = fg[fg.crop2025.isin([1,5]) & fg.crop2024.isin([1,5])]
+cen = rot.geometry.centroid
+cell = (cen.x//10000).astype(int).astype(str)+'_'+(cen.y//10000).astype(int).astype(str)
+vc = cell.value_counts()
+print('rotation fields:', len(rot), 'cells:', len(vc))
+print(vc.describe())
+print('cells with 1 field:', (vc==1).sum(), 'fields in such cells:', (vc==1).sum())
+print('cells with <5 fields:', (vc<5).sum(), 'fields there:', vc[vc<5].sum())
+print('share of rotation fields in cells with <10 fields: %.3f' % (vc[vc<10].sum()/len(rot)))
+EOF
+rotation fields: 56300 cells: 442
+count    442.000000
+mean     127.375566
+std       88.983726
+min        1.000000
+25%       53.250000
+50%      112.000000
+75%      197.750000
+max      383.000000
+Name: count, dtype: float64
+cells with 1 field: 7 fields in such cells: 7
+cells with <5 fields: 13 fields there: 26
+share of rotation fields in cells with <10 fields: 0.003
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/labels_v2.py 
+[0m$ [0mgrep -rn "build_region_table\|sm_harmonized\|coh_harmonized" /Users/whinz/SI/scripts /Users/whinz/SI/src --include=*.py | grep -v __pycache__
+/Users/whinz/SI/scripts/25_multiregion_model.py:23:from ppdetect.harmonized import build_region_table
+/Users/whinz/SI/scripts/25_multiregion_model.py:40:    T = build_region_table(r)
+/Users/whinz/SI/src/ppdetect/harmonized.py:81:def sm_harmonized(r: Region, cell: pd.Series) -> pd.DataFrame | None:
+/Users/whinz/SI/src/ppdetect/harmonized.py:93:def coh_harmonized(r: Region, cell: pd.Series) -> pd.DataFrame | None:
+/Users/whinz/SI/src/ppdetect/harmonized.py:138:def build_region_table(r: Region, with_s1=False) -> pd.DataFrame:
+/Users/whinz/SI/src/ppdetect/harmonized.py:141:    sm = sm_harmonized(r, cell)
+/Users/whinz/SI/src/ppdetect/harmonized.py:144:    coh = coh_harmonized(r, cell)
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "median|cell|rel|sm_|coh" [90min /Users/whinz/SI/scripts/24_sensor_comparison.py · 24 matches[0m
+[0m$ [0mgrep -ln "soil moisture\|coherence\|sm_rel\|coh_rel" /Users/whinz/SI/scripts/*.py | head
+/Users/whinz/SI/scripts/23_soil_moisture.py
+/Users/whinz/SI/scripts/24_sensor_comparison.py
+/Users/whinz/SI/scripts/25_multiregion_model.py
+/Users/whinz/SI/scripts/26_coherence.py
+/Users/whinz/SI/scripts/27_signal_timeline.py
+/Users/whinz/SI/scripts/29_llp.py
+/Users/whinz/SI/scripts/31_smap.py
+/Users/whinz/SI/scripts/32_llp_early.py
+/Users/whinz/SI/scripts/33_smap_counties.py
+/Users/whinz/SI/scripts/34_forecast_multiyear.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/24_sensor_comparison.py [90m[limit=80, offset=24][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "median|relative to|neighbor" [90min /Users/whinz/SI/paper/journal_v2/sections · 58 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mls -la /Users/whinz/SI/paper/journal_v2/ | head -30; command -v pdftotext
+total 4288
+drwxr-xr-x  13 whinz  staff      416 Dec  9 18:33 .
+drwxr-xr-x  17 whinz  staff      544 Dec  9 18:21 ..
+-rw-r--r--   1 whinz  staff     1016 Dec  9 18:32 README.md
+-rw-r--r--   1 whinz  staff     2903 Dec  9 18:33 VERIFIER_GUIDE.md
+drwxr-xr-x   9 whinz  staff      288 Dec  9 18:21 figs
+-rw-r--r--   1 whinz  staff  2115118 Dec  9 21:36 main.pdf
+-r--r--r--   1 whinz  staff     2768 Dec  9 19:28 main.tex
+-r--r--r--   1 whinz  staff    15872 Dec  9 19:30 make_figures_journal.py
+-r--r--r--   1 whinz  staff    17837 Dec  9 21:35 make_tables.py
+-r--r--r--   1 whinz  staff    10988 Dec  9 18:21 refs.bib
+drwxr-xr-x  20 whinz  staff      640 Dec  9 20:01 sections
+drwxr-xr-x   9 whinz  staff      288 Dec  9 20:07 verification
+-rw-r--r--   1 whinz  staff    13897 Dec  9 21:35 verify_stats.py
+/opt/homebrew/bin/pdftotext
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - 2>/dev/null | grep -n -A 14 "Comparing each field with its neighbors" | head -60
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf /tmp/main_pdf.txt && grep -n "Comparing" /tmp/main_pdf.txt | head; grep -n "10" /tmp/main_pdf.txt | grep -i "km" | head -20
+384:3.3   Comparing each ﬁeld with its neighbors
+964:behind 11.3% of the time against 1.8% for corn. Comparing each ﬁeld only with ﬁelds with the
+1167:Comparing each ﬁeld with its neighbors still worked although more than a third of the ﬁelds were
+24:  in the same 10 km cell. With every county held out in turn, the county estimates matched FSA’s
+266:and root-zone (0–100 cm) soil moisture every three hours on a 9 km grid, plus the root-zone moisture
+344:  HH and HV, 10 m           linear power)             fields               in the 10 km cell         400 trees
+388:these. We therefore divided the area into 10 × 10 km cells (from the UTM coordinates of each
+411:median NDVI of the rotation ﬁelds in its 10 km cell on the same clear day (Eq. 3). Let rJun be a
+445:the same value minus the median of rotation ﬁelds in the same 10 km cell (Eq. 3).
+487:every rotation pixel, relative to the median of rotation pixels in the same 500 × 500-pixel (10 km)
+653:and 12 relative to the 10 km cell median. The classiﬁer is XGBoost with 300 trees of depth 4,
+723:median of rotation ﬁelds in their 10 km cell (median and middle 50% of ﬁelds). Left: NISAR HV backscatter.
+1175:the 12 inputs relative to the 10 km neighbors; “all”: all 29 inputs.
+1702:  the same 10 × 10 km cell on the same date.
+> build · subq-savant-1.4-free
+[0m→ [0mRead /tmp/main_pdf.txt [90m[offset=380, limit=30][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import geopandas as gpd, pandas as pd
+fg = gpd.read_file('/Users/whinz/SI/data/processed/fields.gpkg').to_crs(32614).set_index('field_id')
+rot = fg[fg.crop2025.isin([1,5]) & fg.crop2024.isin([1,5])]
+cen = rot.geometry.centroid
+cell = (cen.x//10000).astype(int).astype(str)+'_'+(cen.y//10000).astype(int).astype(str)
+vc = cell.value_counts()
+print('cells:', len(vc), '| singleton cells:', (vc==1).sum(), '| fields in cells with <5 fields:', int(vc[vc<5].sum()))
+EOF
+cells: 442 | singleton cells: 7 | fields in cells with <5 fields: 26
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- 03_methods.tex:56-58: "divided the area into $10\times10$~km cells (from the UTM coordinates of each field's centroid) and, for every date, subtracted the median value of the rotation fields in the same cell". I checked this against the code: `cell_of(centroids, cell_m=10000)` in `src/ppdetect/labels_v2.py:28-29`, and `scripts/09c_train_validate_v3.py:32-48`, which reprojects fields to UTM 14N, takes polygon centroids, floors x and y by 10,000 m, restricts the radar rows to rotation fields (`crop2025`/`crop2024` in [1,5]) and computes `groupby(["date","cell"]).transform("median")` per HH/HV date. The sentence is accurate. The same per-date cell median is used for NDVI labels (`labels_v2.py:32-37`, reference set = rotation fields clear on that day) and for soil moisture, coherence and Sentinel-1 (`src/ppdetect/harmonized.py:69, 89, 104`; `scripts/24_sensor_comparison.py:45, 61, 83`; `scripts/28_l_vs_c.py:40-41`), so the "same operation" sentence also holds.
+- 03_methods.tex:60: the equation writes the median over $R(g(i))$ without saying that fields with no acquisition on date $t$ are skipped; the code's groupby median skips NaN rows. Purely notational; no wrong number.
+- 03_methods.tex:62-63: "As long as most fields in a cell were planted, the median describes a planted field". This is a rationale, not an absolute claim, and it is statistically sound for a median with a planted majority. Sparse-cell caveat: from `data/processed/fields.gpkg` (rotation subset, UTM 14N) there are 442 occupied 10 km cells; 7 cells contain a single rotation field and 26 fields sit in cells with fewer than 5. In a singleton cell the median is the field itself, so $\Delta\sigma=0$ on every date and the relative feature carries no information for those 7 fields (0.01\% of 56,300). Small, but worth one sentence if the authors want to be complete.
+- For coherence the median is grouped by interferometric pair rather than calendar date (`harmonized.py:104`, `24_sensor_comparison.py:83`); this is consistent with the paper's later statement that a pair belongs to the window of its second acquisition (03_methods.tex:206), so no inconsistency.
+- The subsection contains no table, figure or caption, and no citations, so there was nothing to check on those axes. The built PDF (`/tmp/main_pdf.txt` extracted from main.pdf, lines 384-399) reproduces the source text verbatim.
+
+Checked: 03_methods.tex lines 52-66 against `src/ppdetect/features.py`, `labels_v2.py`, `harmonized.py`, `scripts/09_train_validate.py`, `09b_train_validate_v2.py`, `09c_train_validate_v3.py`, `24_sensor_comparison.py`, `28_l_vs_c.py`, the rotation-field cell occupancy computed from `data/processed/fields.gpkg`, and the built PDF. Could not check: satellite-level physical claims about incidence angle and rain effects (background rationale, no data consulted); nothing else in this range required external sources.
+===END===

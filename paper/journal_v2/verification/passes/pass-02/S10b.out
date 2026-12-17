@@ -1,0 +1,544 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex 
+[0m$ [0mls /Users/whinz/SI/src/ppdetect/ /Users/whinz/SI/scripts/ 2>/dev/null
+/Users/whinz/SI/scripts/:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect/:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/nisar_read.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/extract.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/07_nisar_extract.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/08_field_stats.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "12032|12,032|13568|13,568" [90min /Users/whinz/SI · 30 matches[0m
+[0m✱ [0mGrep "6\.19|97\.3|18-file|18 file|18 dates|18 granule" [90min /Users/whinz/SI · 50 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && du -sk data/interim/preview data/interim/fieldstats 2>/dev/null | head; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import glob, os
+tot = 0
+n = 0
+for pat in ['data/interim/preview/*_033A025.npz', 'data/interim/fieldstats/*_033A025.parquet']:
+    fs = glob.glob(pat)
+    s = sum(os.path.getsize(f) for f in fs)
+    print(pat, len(fs), 'files', s, 'bytes', round(s/1e9, 3), 'GB decimal', round(s/2**30, 3), 'GiB')
+    tot += s; n += len(fs)
+print('total', n, tot, round(tot/1e9,3), 'GB', round(tot/2**30,3), 'GiB')
+EOF
+5966828	data/interim/preview
+80764	data/interim/fieldstats
+data/interim/preview/*_033A025.npz 18 files 6110004652 bytes 6.11 GB decimal 5.69 GiB
+data/interim/fieldstats/*_033A025.parquet 18 files 82668625 bytes 0.083 GB decimal 0.077 GiB
+total 36 6192673277 6.193 GB 5.767 GiB
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, glob, os
+p = sorted(glob.glob('data/interim/preview/*_033A025.npz'))
+print(len(p), 'core preview files')
+z = np.load(p[0])
+print(os.path.basename(p[0]), {k: (z[k].shape, z[k].dtype) for k in z.files})
+print('res', float(z['res']), 'epsg', int(z['epsg']))
+# count nan fraction
+hh = z['hh']
+print('hh finite fraction overall', np.isfinite(hh).mean())
+EOF
+18 core preview files
+20260312_033A025.npz {'hh': ((12032, 13568), dtype('float16')), 'hv': ((12032, 13568), dtype('float16')), 'x0': ((), dtype('float64')), 'y0': ((), dtype('float64')), 'res': ((), dtype('float64')), 'epsg': ((), dtype('int64'))}
+res 20.0 epsg 32614
+hh finite fraction overall 0.6001587526619266
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import geopandas as gpd
+g = gpd.read_file('data/processed/nisar_gcov_james_2026.gpkg')
+g = g[(g.track=='033') & (g.dir=='A') & (g.frame=='025')]
+print(len(g), 'rows; unique dates', g['date'].nunique())
+print(g[['date','start']].sort_values('date').head(20).to_string())
+EOF
+18 rows; unique dates 18
+          date                     start
+0   2026-03-12 2026-03-12 11:31:59+00:00
+2   2026-03-24 2026-03-24 11:31:59+00:00
+3   2026-04-05 2026-04-05 11:31:59+00:00
+5   2026-04-17 2026-04-17 11:31:59+00:00
+7   2026-04-29 2026-04-29 11:31:59+00:00
+9   2026-05-11 2026-05-11 11:31:58+00:00
+11  2026-05-23 2026-05-23 11:31:58+00:00
+13  2026-06-04 2026-06-04 11:31:57+00:00
+15  2026-06-16 2026-06-16 11:31:56+00:00
+34  2026-06-28 2026-06-28 11:31:55+00:00
+52  2026-07-10 2026-07-10 11:31:55+00:00
+72  2026-07-22 2026-07-22 11:31:54+00:00
+89  2026-08-15 2026-08-15 11:31:53+00:00
+106 2026-08-27 2026-08-27 11:31:53+00:00
+126 2026-09-08 2026-09-08 11:31:53+00:00
+142 2026-09-20 2026-09-20 11:31:53+00:00
+159 2026-10-02 2026-10-02 11:31:53+00:00
+177 2026-10-14 2026-10-14 11:31:53+00:00
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, glob, os, geopandas as gpd
+from rasterio import features
+from affine import Affine
+z = np.load('data/interim/preview/20260312_033A025.npz')
+hh = z['hh']; res = float(z['res']); x0=float(z['x0']); y0=float(z['y0']); epsg=int(z['epsg'])
+tr = Affine(res,0,x0,0,-res,y0)
+counties = gpd.read_file('data/processed/study_counties.gpkg').to_crs(epsg)
+inside = features.rasterize(zip(counties.geometry, [1]*len(counties)), out_shape=hh.shape, transform=tr, fill=0, dtype='uint8').astype(bool)
+fin = np.isfinite(hh)
+print('county pixels', inside.sum(), 'finite within counties', (fin & inside).sum())
+print('valid fraction over counties (hh finite):', (fin & inside).sum()/inside.sum())
+EOF
+county pixels 94496158 finite within counties 91943030
+valid fraction over counties (hh finite): 0.9729816740274245
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/labels_v2.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "n_px|< 20|>= 20|median" [90min /Users/whinz/SI/scripts · 11 matches[0m
+[0m✱ [0mGrep "n_px|< 20|>= 20" [90min /Users/whinz/SI/src/ppdetect · 5 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "20|resample|warp|reproject|transform" [90min /Users/whinz/SI/scripts · 30 matches[0m
+[0m✱ [0mGrep "20 m|20m|res\b|res=|resolution|resample|warp|reproject" [90min /Users/whinz/SI/scripts · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/06_s2_ndvi.py 
+[0m✗ [0mWeb Search via OpenCode "NISAR GCOV product mask dataset values 0 partially focused 255 outside swath" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "outside swath|partially focused|mask" [90min /Users/whinz/SI · 9 matches[0m
+[0m$ [0mcd /Users/whinz/SI && du -sh data/interim/* 2>/dev/null | sort -h | tail -20; echo; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import geopandas as gpd
+g = gpd.read_file('data/processed/nisar_gcov_james_2026.gpkg')
+print(g.columns.tolist())
+print(g.head(3).drop(columns='geometry').to_string())
+EOF
+4.0M	data/interim/water_fields.parquet
+6.3M	data/interim/water_s1_planting.npz
+6.3M	data/interim/water_s1_summer.npz
+9.3M	data/interim/water_s1_spring.npz
+ 12M	data/interim/sm_fields.parquet
+ 14M	data/interim/coh_fields.parquet
+ 17M	data/interim/water_hls_spring.npz
+ 20M	data/interim/water_hls_planting.npz
+ 21M	data/interim/water_hls_summer.npz
+ 36M	data/interim/imerg
+ 52M	data/interim/s2
+ 79M	data/interim/fieldstats
+ 89M	data/interim/s1stats
+140M	data/interim/viirs
+623M	data/interim/field_ids_20m.npy
+3.9G	data/interim/coh
+5.2G	data/interim/s2img
+5.4G	data/interim/pixels
+5.7G	data/interim/preview
+9.2G	data/interim/s1
+
+['granule', 'start', 'size_mb', 'https', 'cycle', 'track', 'dir', 'frame', 'mode', 'pol', 'date', 'geometry']
+                                                                                       granule                     start      size_mb                                                                                                                                                                                                                                                                    https cycle track dir frame  mode   pol       date
+0  NISAR_L2_PR_GCOV_015_033_A_025_4005_DHDH_A_20260312T113159_20260312T113238_P05023_N_F_J_001 2026-03-12 11:31:59+00:00  7284.635642  https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_015_033_A_025_4005_DHDH_A_20260312T113159_20260312T113238_P05023_N_F_J_001/NISAR_L2_PR_GCOV_015_033_A_025_4005_DHDH_A_20260312T113159_20260312T113238_P05023_N_F_J_001.h5   015   033   A   025  4005  DHDH 2026-03-12
+1  NISAR_L2_PR_GCOV_015_099_D_065_4005_DHDH_A_20260317T014720_20260317T014755_P05023_N_F_J_001 2026-03-17 01:47:20+00:00  6774.558052  https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_015_099_D_065_4005_DHDH_A_20260317T014720_20260317T014755_P05023_N_F_J_001/NISAR_L2_PR_GCOV_015_099_D_065_4005_DHDH_A_20260317T014720_20260317T014755_P05023_N_F_J_001.h5   015   099   D   065  4005  DHDH 2026-03-17
+2  NISAR_L2_PR_GCOV_016_033_A_025_4005_DHDH_A_20260324T113159_20260324T113234_P05023_N_F_J_001 2026-03-24 11:31:59+00:00  6591.104049  https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_016_033_A_025_4005_DHDH_A_20260324T113159_20260324T113234_P05023_N_F_J_001/NISAR_L2_PR_GCOV_016_033_A_025_4005_DHDH_A_20260324T113159_20260324T113234_P05023_N_F_J_001.h5   016   033   A   025  4005  DHDH 2026-03-24
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[offset=30, limit=60][0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import numpy as np, glob, os, geopandas as gpd
+from rasterio import features
+from affine import Affine
+p0 = sorted(glob.glob('data/interim/preview/*_033A025.npz'))[0]
+z = np.load(p0)
+res=float(z['res']); x0=float(z['x0']); y0=float(z['y0']); epsg=int(z['epsg']); shape=z['hh'].shape
+tr = Affine(res,0,x0,0,-res,y0)
+counties = gpd.read_file('data/processed/study_counties.gpkg').to_crs(epsg)
+inside = features.rasterize(zip(counties.geometry, [1]*len(counties)), out_shape=shape, transform=tr, fill=0, dtype='uint8').astype(bool)
+del z
+for p in sorted(glob.glob('data/interim/preview/*_033A025.npz')):
+    z = np.load(p)
+    ok = np.isfinite(z['hh']) & np.isfinite(z['hv'])
+    print(os.path.basename(p), round((ok & inside).sum()/inside.sum(), 4))
+    del z, ok
+EOF
+20260312_033A025.npz 0.973
+20260324_033A025.npz 0.973
+20260405_033A025.npz 0.9728
+20260417_033A025.npz 0.9734
+20260429_033A025.npz 0.9733
+20260511_033A025.npz 0.973
+20260523_033A025.npz 0.973
+20260604_033A025.npz 0.9734
+20260616_033A025.npz 0.9734
+20260628_033A025.npz 0.9735
+20260710_033A025.npz 0.9732
+20260722_033A025.npz 0.9731
+20260815_033A025.npz 0.9732
+20260827_033A025.npz 0.9735
+20260908_033A025.npz 0.9732
+20260920_033A025.npz 0.9731
+20261002_033A025.npz 0.9732
+20261014_033A025.npz 0.9732
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://nisar.jpl.nasa.gov/data/product-specifications/ 
+[0m% [0mWebFetch https://asf.alaska.edu/data-sets/sar-data-sets/nisar/ 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://nisar-docs.asf.alaska.edu/gcov/ 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/sentinel2.py 
+[0m$ [0mcd /Users/whinz/SI && sed -n '1,40p' scripts/03_nisar_inventory.py
+"""Step 3: inventory NISAR GCOV granules over the James River valley study region (2026).
+
+Saves a table of granules and a map of the best repeat tracks over the FSA counties.
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import pandas as pd
+
+from ppdetect.nisar_search import search_gcov
+
+BBOX = (-99.8, 45.4, -97.0, 47.8)  # James River valley, NE South Dakota + SE North Dakota
+df = search_gcov(BBOX, "2026-03-01T00:00:00Z", "2026-10-31T23:59:59Z")
+gdf = gpd.GeoDataFrame(df, geometry="footprint", crs="EPSG:4326")
+out = ROOT / "data" / "processed"
+out.mkdir(parents=True, exist_ok=True)
+gdf.to_file(out / "nisar_gcov_james_2026.gpkg", driver="GPKG")
+print(len(gdf), "granules; size MB median", gdf.size_mb.median(), "total GB", round(gdf.size_mb.sum() / 1024, 1))
+print(gdf.groupby(["mode", "pol"]).size())
+
+summary = (
+    gdf.groupby(["track", "dir", "frame"])
+    .agg(n=("granule", "size"), first=("date", "min"), last=("date", "max"), size_mb=("size_mb", "median"))
+    .sort_values("n", ascending=False)
+)
+print(summary.head(15).to_string())
+summary.to_csv(ROOT / "outputs" / "tables" / "nisar_tracks_james_2026.csv")
+
+for (t, d, f), g in gdf.groupby(["track", "dir", "frame"]):
+    if len(g) >= 15:
+        print(f"\ntrack {t}{d} frame {f}: dates", ", ".join(g.date.dt.strftime("%m-%d")))
+        print("  footprint bounds", [round(v, 2) for v in g.geometry.iloc[0].bounds])
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "size_mb|size" [90min /Users/whinz/SI/src/ppdetect/nisar_search.py · 5 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, geopandas as gpd, numpy as np
+df = pd.read_parquet('data/interim/fieldstats/20260630_033A025.parquet') if __import__('os').path.exists('data/interim/fieldstats/20260630_033A025.parquet') else pd.read_parquet('data/interim/fieldstats/20260628_033A025.parquet')
+print(df.head())
+print('rows', len(df), 'median n', df.n.median(), 'mean n', df.n.mean(), 'sum n', df.n.sum())
+fields = gpd.read_file('data/processed/fields.gpkg', columns=['field_id']).to_crs(32614)
+print('fields', len(fields), 'area m2', fields.area.sum())
+m = fields.merge(df, on='field_id', how='left')
+print('area / n ratio per field (m2 per count) median:', (m.area/m.n).median())
+print('expected 400 if 20m, 100 if 10m')
+EOF
+field_id    n    hh_lin    hv_lin      hh_db      hv_db  hv_db_sd
+0        56   69  0.055006  0.008677 -12.855230 -20.829892  1.373164
+1        57  171  0.052342  0.007395 -13.253165 -21.547577  1.465957
+2        58   80  0.057598  0.007957 -12.734998 -21.185954  1.339149
+3        59  184  0.047133  0.008321 -13.673400 -21.222400  1.756583
+4        60  235  0.057052  0.009362 -12.957059 -20.771056  1.890679
+rows 79777 median n 217.0 mean n 438.9283878812189 sum n 35016390
+fields 82615 area m2 16462619391.82697
+area / n ratio per field (m2 per count) median: 477.2406324910365
+expected 400 if 20m, 100 if 10m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "mask" [90min /Users/whinz/SI/scripts · 5 matches[0m
+[0m$ [0mcd /Users/whinz/SI && ls -la data/interim/field_ids_20m.npy 2>/dev/null; ls paper/journal_v2/main.pdf 2>/dev/null && (command -v pdftotext >/dev/null && pdftotext paper/journal_v2/main.pdf - | sed -n '/Radar processing/,/Comparing each field/p' | head -50 || echo no-pdftotext)
+-rw-r--r--  1 whinz  staff  653000832 Dec  2 20:09 data/interim/field_ids_20m.npy
+paper/journal_v2/main.pdf
+Radar processing
+
+Reading only what is needed. The GCOV ﬁles are too large to store, so the program opens
+each one remotely over HTTPS and reads only the HDF5 chunks that overlap the study counties
+(buﬀered by 200 m), strip by strip; the extracted 20 m grids and ﬁeld statistics kept on disk for the
+core frame occupy 6.19 GB (avoiding downloading the full 18-ﬁle collection). A 10 m pixel is valid
+if its HH and HV values are ﬁnite and positive and its mask value is neither 0 (partially focused)
+nor 255 (outside the swath). Valid pixels were averaged in linear power over 2 × 2 blocks, giving
+one 20 m image of HH and HV per date on a common grid of 12,032 × 13,568 pixels in UTM zone
+14N, 97.3% of whose pixels over the counties are valid. Sentinel-2 NDVI, NISAR soil moisture and
+coherence, surface water and Sentinel-1 were resampled onto the same 20 m grid, so all data line
+up pixel for pixel.
+Field averages. Each ﬁeld polygon was shrunk by 10 m (half a pixel) and rasterized onto
+the 20 m grid by the pixel-center rule, which keeps mixed pixels at ﬁeld edges (roads, ditches,
+neighboring crops) out of the ﬁeld. For ﬁeld i on date t we averaged the backscatter in decibels,
+HV
+σi,t
+=
+
+1 ∑
+10 log10 HVq,t ,
+ni,t q∈i
+
+HH
+σi,t
+=
+
+1 ∑
+10 log10 HHq,t ,
+ni,t q∈i
+
+(2)
+
+over its ni,t valid pixels q, and also recorded the within-ﬁeld standard deviation of the HV values in
+dB. Averaging hundreds of pixels per ﬁeld suppresses speckle. Fields with a median of fewer than
+20 valid pixels per date (0.8 ha) were dropped.
+
+3.3
+
+Comparing each ﬁeld with its neighbors
+
+Radar brightness also depends on things that have nothing to do with planting: the incidence
+angle, which changes across the swath; rain on the day of acquisition, which brightens bare soil;
+and regional diﬀerences in soil and crop development. Fields close to each other share most of
+these. We therefore divided the area into 10 × 10 km cells (from the UTM coordinates of each
+ﬁeld’s centroid) and, for every date, subtracted the median value of the rotation ﬁelds in the same
+cell:
+∆σi,t = σi,t − median σj,t ,
+(3)
+j∈R(g(i))
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, glob, numpy as np
+fs = sorted(glob.glob('data/interim/fieldstats/*_033A025.parquet'))
+import os
+p = 'data/interim/fieldstats/20260628_033A025.parquet'
+df = pd.read_parquet(p)
+for thr in (20, 50, 100, 200, 500):
+    print(f'fraction fields with n < {thr}:', round((df.n < thr).mean(), 3))
+print('median', df.n.median(), 'mean', round(df.n.mean(), 1), 'p10', df.n.quantile(0.1), 'p25', df.n.quantile(0.25))
+# median over dates per field -> n_px; count < 20
+alln = pd.concat([pd.read_parquet(f)[['field_id','n']].assign(date=os.path.basename(f)[:8]) for f in fs])
+med = alln.groupby('field_id').n.median()
+print('fields with median n < 20:', int((med < 20).sum()), 'of', len(med))
+EOF
+fraction fields with n < 20: 0.0
+fraction fields with n < 50: 0.001
+fraction fields with n < 100: 0.144
+fraction fields with n < 200: 0.468
+fraction fields with n < 500: 0.735
+median 217.0 mean 438.9 p10 91.0 p25 123.0
+fields with median n < 20: 50 of 79780
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def date_image|reproject|transform|src_crs|dst_crs" [90min /Users/whinz/SI/src/ppdetect/sentinel1.py · 3 matches[0m
+[0m✱ [0mGrep "def accumulate|reproject|transform|dst_crs|src_crs" [90min /Users/whinz/SI/src/ppdetect/water.py · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcurl -sL --max-time 90 -o /tmp/gcov_spec.pdf "https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/NISAR/NISAR_D-102274_RevF_NASA_SDS_Product_Specification_L2_GCOV_w-esigs.pdf" && ls -la /tmp/gcov_spec.pdf && file /tmp/gcov_spec.pdf
+-rw-r--r--@ 1 whinz  wheel  1976684 Dec  9 21:54 /tmp/gcov_spec.pdf
+/tmp/gcov_spec.pdf: PDF document, version 1.3
+> build · subq-savant-1.4-free
+[0m$ [0mcommand -v pdftotext && pdftotext -layout /tmp/gcov_spec.pdf /tmp/gcov_spec.txt && grep -n -i -A4 -B4 "mask" /tmp/gcov_spec.txt | head -120
+/opt/homebrew/bin/pdftotext
+182-                                                                         “.../metadata/sourceData/swaths”. Sec. 6. Substituted
+183-                                                                         perpendicular baseline with elevation angle
+184-Rev D      May 30, 2024   Sec. 4.3.3, Sec. 5                 N/A         For Release 4.0.2. Added Sec. 3.8 Cloud Optimized HDF5
+185-(R4.0.2)                                                                 Files. Added Sec. 4.2.1 Composite Release Identifier.
+186:                                                                         Added Sec. 4.3.3 Mask. Sec. 5. Updated the description of
+187-                                                                         boundingPolygon, orbit/interpMethod,
+188-                                                                         attitude/attitudeType, and all sourceData algorithms. Sec.
+189-                                                                         5.4. Added parameter rfiLikelihood to all frequencies and
+190-                                                                         polarizations. Sec. 5.6. Added dopplerCentroid LUT in
+--
+194-                          3.7.2, Sec. 4.4.1, Sec.                        pixel spacing for the 77 MHz mode and RSLC azimuth
+195-                          4.4.2, Sec. 5                                  pixel spacing for the 5 MHz mode have been revised in
+196-                                                                         Table 2-3. Added Sec. 3.2.4 Variable Metadata – HDF5
+197-                                                                         Datasets. Added Sec. 3.4 File Naming Convention. Sec.
+198:                                                                         3.7.2. Updated text describing the mask layer. Added Sec.
+199-                                                                         4.4.1 Timing Conventions. Sec. 4.4.2. Substituted H5
+200-                                                                         dataset nes0 with noiseEquivalentBackscatter. Sec. 5.
+201-                                                                         Updated tables to match GCOV product specifications
+202-                                                                         v1.2.1. Added attributes for CEOS ARD compliance.
+--
+293-      4.2.1    Composite Release Identifier ................................................................... 21
+294-    4.3    Geocoded Polarimetric Covariance Terms ...................................................... 22
+295-      4.3.1    Radiometric Terrain Correction Gamma-to-Sigma Factor ........................ 24
+296-      4.3.2    Number of Looks ...................................................................................... 24
+297:      4.3.3    Mask ......................................................................................................... 24
+298-
+299-
+300-
+301-                                                                       vii
+--
+1206-3.7.2 Partially compressed RSLC data
+1207-Partially compressed (processed) data in RSLC products will be provided in the GCOV products.
+1208-In case of constant PRF acquisitions, the RSLC products will contain multiple sub-swaths (4 or 5
+1209-sub-swaths) with fully focused SAR data within each sub-swath and with partially focused SAR
+1210:data between the different sub-swaths. A mask layer geocoded to the same grid of the GCOV
+1211-imagery is provided to the users so that they can distinguish between the fully focused data from
+1212:the partially focused data. See Section 4.3.3 for more information about the mask layer.
+1213-
+1214-
+1215-3.8 Cloud Optimized HDF5 Files
+1216-NISAR science data products utilize several special features of the HDF5 format to optimize file
+--
+1464-looks used for computing each GCOV term sample and it is provided in the same geographic
+1465-grid as the GCOV imagery.
+1466-
+1467-
+1468:4.3.3 Mask
+1469:The mask layer is provided as an unsigned byte (8 bits) HDF5 Dataset located at
+1470:“/science/LSAR/GCOV/grids/frequency[A|B]/mask. It has the same geographic grid as the
+1471:GCOV imagery. Each pixel of the mask layer is associated with the GCOV terms of same
+1472:indexes. The mask layer pixels provide information about the averaging ensemble of radar
+1473-samples that originated the GCOV terms through adaptive multilooking [RD1][RD2]. Possible
+1474:mask layer values are:
+1475-
+1476-                                                              24
+1477-                       This document has been reviewed and determined not to contain export-controlled CUI.
+1478-NISAR L2 GCOV                                                                                                                Rev F
+--
+1482-       sample inside the RSLC image bounds, and at least one sample that is marked as
+1483-       “invalid” or “partially focused”;
+1484-   •   “1” to “5”: Valid – the averaging ensemble contains at least one radar sample inside the
+1485-       RSLC image bounds and all averaged samples are marked as “valid” (“fully focused”).
+1486:       The mask value indicates the sub-swath number from which the majority of radar
+1487-       samples originated, i.e., sub-swath 1 to 5. NISAR RSLC products formed from
+1488-       SweepSAR acquisitions with constant pulse repetition frequency (PRF) will contain 4 to
+1489-       5 sub-swaths. The RSLC products focused from dithered PRF acquisitions, will contain
+1490-       only one sub-swath to cover the scene and accordingly the value of the valid portion of
+1491:       the mask layer in the GCOV metadata will be 1;
+1492-   •   “255”: Fill Value - The geographical extents of the GCOV pixel are outside of the RSLC
+1493-       image bounds.
+1494-
+1495-
+--
+2044-            valid_min                                0
+2045-            _FillValue                               nan
+2046-            grid_mapping                             projection
+2047-            units                                    1
+2048:/science/LSAR/GCOV/grids/frequencyA/mask
+2049-Type: UByte                                         Shape: (frequencyALength, frequencyAWidth)
+2050:Description: Mask indicating the subswath number associated with valid GCOV samples. A GCOV sample is only
+2051-considered valid if it is generated from fully-focused radar samples. If at least one radar sample in the averaging set is
+2052:partially focused or invalid, the corresponding mask pixel will contain the value 0. GCOV pixels outside of the radar acquisition
+2053-extent are filled with the value 255
+2054:            long_name                                Valid samples subswath mask
+2055-            valid_min                                0
+2056-            _FillValue                               255
+2057-            grid_mapping                             projection
+2058:/science/LSAR/GCOV/grids/frequencyA/inputDataExceptionMask
+2059-Type: UByte                                         Shape: (frequencyALength, frequencyAWidth)
+2060-Description: Bitwise OR of input data exception codes for each image pixel (0: no anomaly, 2: NISAR LSAR qFSP-H1
+2061-sample slip)
+2062-            valid_min                                0
+--
+2506-            valid_min                                0
+2507-            _FillValue                               nan
+2508-            grid_mapping                             projection
+2509-            units                                    1
+2510:/science/LSAR/GCOV/grids/frequencyB/mask
+2511-Type: UByte                                         Shape: (frequencyBLength, frequencyBWidth)
+2512:Description: Mask indicating the subswath number associated with valid GCOV samples. A GCOV sample is only
+2513-considered valid if it is generated from fully-focused radar samples. If at least one radar sample in the averaging set is
+2514:partially focused or invalid, the corresponding mask pixel will contain the value 0. GCOV pixels outside of the radar acquisition
+2515-extent are filled with the value 255
+2516:            long_name                                Valid samples subswath mask
+2517-            valid_min                                0
+2518-            _FillValue                               255
+2519-            grid_mapping                             projection
+2520:/science/LSAR/GCOV/grids/frequencyB/inputDataExceptionMask
+2521-Type: UByte                                         Shape: (frequencyBLength, frequencyBWidth)
+2522-Description: Bitwise OR of input data exception codes for each image pixel (0: no anomaly, 2: NISAR LSAR qFSP-H1
+2523-sample slip)
+2524-            valid_min                                0
+--
+4003-Description: Flag to indicate if the post-processing filtering has been applied
+4004-/science/LSAR/GCOV/metadata/processingInformation/parameters/isFullCovariance
+4005-Type: string                                Shape: scalar
+4006-Description: Flag to indicate if the product is full-covariance
+4007:/science/LSAR/GCOV/metadata/processingInformation/parameters/validSamplesSubSwathMaskingApplied
+4008-Type: string                                Shape: scalar
+4009:Description: Flag to indicate if the valid samples subswath masking has been applied
+> build · subq-savant-1.4-free
+I verified my scope (sections/03_methods.tex lines 29–51, Radar processing) against code, on-disk data and the NISAR GCOV product specification.
+
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- 03_methods.tex:33 "6.19~GB": correct in decimal units. I summed the core-frame extraction products on disk (18 `data/interim/preview/*_033A025.npz` + 18 `data/interim/fieldstats/*_033A025.parquet`) with `os.path.getsize`: 6,192,673,277 bytes = 6.19 GB decimal (5.77 GiB). The GB convention is not stated, and the figure excludes `data/interim/field_ids_20m.npy` (653 MB) and the Sentinel-2 products; in the radar context it is unambiguous.
+- 03_methods.tex:34-35 mask semantics: the NISAR L2 GCOV product specification (Rev F, Sec. 4.3.3) says mask 0 means the averaging ensemble contains an invalid or partially focused sample, 1–5 are valid sub-swath numbers and 255 is fill outside the RSLC image bounds. The code (`src/ppdetect/extract.py:34`, `mask > 0 & mask < 255`) and the paper agree; "(partially focused)" is a shorthand and "outside the swath" is close to "outside the RSLC image bounds".
+- 03_methods.tex:42 "keeps mixed pixels ... out of the field": `src/ppdetect/extract.py:165-166` itself says the pixel-center rule "mostly" excludes mixed edge pixels and that the half-pixel buffer "trims mixed edges further"; the absolute wording is slightly stronger than the code.
+- 03_methods.tex:49 "Averaging hundreds of pixels per field": on 2026-06-28 the median field had 217 valid 20 m pixels and 14% of fields had fewer than 100 (mean 439). "Hundreds" is typical, not universal.
+- 03_methods.tex:45-47: the sum is written as q∈i while n_{i,t} counts only valid pixels; the surrounding text resolves this and `fieldstats_from_arrays` applies the validity mask.
+
+Checked: 200 m county buffer (`scripts/07_nisar_extract.py:28`), 512-row strips and chunk-snapped reads (`extract.py`), 18 core granules (`data/processed/nisar_gcov_james_2026.gpkg`, track 033 A frame 025), mask/positivity rule (`_valid`), 2×2 linear-power mean, grid 12,032×13,568 / EPSG 32614 / 97.3% valid (recomputed over county polygons on all 18 preview files: 0.9728–0.9735), 10 m shrink and pixel-center rasterization (`rasterize_fields`, `scripts/08_field_stats.py`; n/area ≈ 477 m² confirms 20 m pixels), dB averaging and HV SD (`fieldstats_from_arrays`), 20-pixel median cutoff (`09c_train_validate_v3.py:71`) and the 0.8 ha arithmetic (20×400 m²), 6.19 GB on disk, and 20 m resampling of S2, soil moisture, coherence, water and Sentinel-1 (`06`, `21`, `22`, `23`, `26` scripts; `sentinel2.py`, `water.py`, `sentinel1.py`).
+Could not check: values inside the remote GCOV files themselves (no Earthdata access was used), beyond the mask semantics now confirmed from the product spec.
+===END===

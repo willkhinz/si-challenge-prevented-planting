@@ -1,0 +1,821 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{flafter}
+\usepackage[colorlinks=true,linkcolor=nisarblue,citecolor=nisarblue,urlcolor=nisarblue]{hyperref}
+
+\graphicspath{{figs/}{../outputs/figures/}}
+
+\definecolor{accent}{HTML}{1B5E20}
+\definecolor{nisarblue}{HTML}{0D47A1}
+\definecolor{s1orange}{HTML}{D84315}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\logit}{\operatorname{logit}}
+
+\title{\vspace{-1.0cm}\textbf{Prevented-Planting Satellite Modeling Suite:}\\
+\large Complete Mathematical Specification, Variable Dictionary, Feature Engineering,\\
+Training Objectives, and Empirical Validation}
+\author{Technical Model Documentation for the \code{ppdetect} Pipeline (\code{/Users/whinz/SI})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.45cm}
+
+\begin{abstract}
+\noindent This technical report formalizes every mathematical symbol, codebase variable identifier, preprocessing transformation, feature family, loss function, calibration procedure, and empirical evaluation metric implemented across the prevented-planting satellite modeling pipeline (\code{src/ppdetect/} and \code{scripts/}). Validated against official USDA Farm Service Agency (FSA) prevented-planting acreage reports across the Northern Plains (North Dakota, South Dakota, and Minnesota), the system spans five core modeling components: (1) a 107-feature field-level L-band NISAR GCOV \code{XGBClassifier} (\code{xgb\_radar\_v3}) trained on neighbor-relative Sentinel-2 optical proxy labels across 12 counties on track/frame \code{033A025} ($N=53{,}335$ labeled rotation fields; leave-one-county-out field ROC-AUC $=0.9482$, county Pearson $r=0.9022$); (2) a 92-feature $20\,\mathrm{m}$ pixel-level NISAR classifier (\code{pixel\_v3}; pixel ROC-AUC $=0.9202$, county $r=0.9354$); (3) a multi-sensor and frequency-band ablation matrix comparing NISAR backscatter ($L$), soil moisture ($SM$), 12-day interferometric coherence ($COH$), surface water ($W$), and Sentinel-1 C-band ($C$); (4) a continental-scale custom-objective Learning from Label Proportions (LLP) gradient-boosted tree solver scaling across 13 NISAR frames, 97 counties, and $293{,}513$ rotation fields ($10$-fold county $r=0.7728$, MAE $=1.07$\,percentage points), paired with a decoupled optical hybrid field-flagging rule; and (5) label-free forward and cross-year estimators combining multi-year \code{XGBRegressor} forecasts (SMAP L4 + IMERG Late Run + LOO FSA history; 2019--2026 regional total $r_{\mathrm{tot}}=0.8930$) with cross-year Sentinel-1 C-band classifiers adapted via Expectation--Maximization (EM) prior shift ($r=0.9461$) and two-stage forecast-level rescaling ($r=0.9571$ across $117$ county-years).
+\end{abstract}
+
+\tableofcontents
+\vspace{0.25cm}
+
+%======================================================================
+\section{Executive System Architecture and Pipeline Map}
+\label{sec:architecture}
+%======================================================================
+
+Prevented planting occurs when excessive spring moisture or flooding prevents producers from seeding insured crops prior to USDA final planting dates \citep{crs2020}. Because spring cloud cover obscures optical sensors during planting and USDA FSA acreage disclosures first appear in August (with finalized county totals published the following January) \citep{fsa2026}, the \code{ppdetect} system extracts multi-sensor physical signatures across L- and C-band synthetic aperture radar (SAR), $9\,\mathrm{km}$ SMAP soil moisture, GPM precipitation, snowpack, and optical canopy timing. Figure~\ref{fig:arch} illustrates the complete variable flow across all five modeling tracks, and Table~\ref{tab:pipeline_summary} inventories their modules, inputs, loss functions, and operational footprints.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{report_arch.pdf}
+\caption{End-to-end architecture, mathematical variable transformations, supervision sources, and validated empirical performance across spatial scales (\code{src/ppdetect/} and \code{scripts/}).}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Model Component & Source Module / Script & Unit & Features ($p$) & Supervision / Loss & Footprint \\
+\midrule
+Field v3 (\code{xgb\_radar\_v3}) & \code{09c\_train\_validate\_v3.py} & Field ($n_{\mathrm{px}} \ge 20$) & $107$ (L-band) & Binary logloss ($y_i$) & 12 cty (\code{033A025}) \\
+Pixel v3 (\code{pixel\_v3}) & \code{12b\_pixel\_model\_v3.py} & $20\,\mathrm{m}$ px & $92$ (L-band) & Binary logloss ($y_q$) & 12 cty (\code{033A025}) \\
+Sensor Ablation & \code{24\_sensor\_comparison.py} & Field ($n_{\mathrm{px}} \ge 20$) & $6$--$270$ & Binary logloss ($y_i$) & 12 cty (\code{033A025}) \\
+Continental LLP & \code{ppdetect/llp.py}, \code{29\_llp.py} & Field $\to$ County & $62$ / $23$ / $77$ & County BCE (+ $\lambda y^{\mathrm{opt}}_i$) & 97 cty, 13 frames \\
+Multi-Year Forecast & \code{34\_forecast\_multiyear.py} & County ($\ge 5\mathrm{k}$ ac) & $6$--$25$ & Weighted MSE ($\sqrt{B_{c,y}}$) & 193--195 ND/SD/MN \\
+S1 Cross-Year + EM & \code{41\_s1\_cross\_year.py}, \code{43\_*} & Field $\to$ County & $29$ / $12$ / $17$ & Logloss (CDL) + EM $\pi^{(k)}$ & 3 frames, 117 cty-yr \\
+\bottomrule
+\end{tabular}
+\caption{Operational inventory of all statistical models implemented in \code{/Users/whinz/SI}.}
+\label{tab:pipeline_summary}
+\end{table}
+
+%======================================================================
+\section{Master Nomenclature and Variable Dictionary}
+\label{sec:nomenclature}
+%======================================================================
+
+Tables~\ref{tab:nom_domain}--\ref{tab:nom_metrics} establish a strict one-to-one dictionary mapping every mathematical symbol used in this report to its exact codebase identifier, physical units or domain, analytical formula, and defining source file.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Symbol & Code Identifier & Domain / Units & Mathematical Definition & Source File \\
+\midrule
+$i \in \mathcal{I}$ & \code{field\_id} & Int $\ge 1$ & USDA CSB field index; rotation filter keeps $\code{crop2025},\code{crop2024}\in\{1,5\}$ & \code{09c} \\
+$q \in \mathcal{Q}$ & \code{flat} (pixel idx) & $20\,\mathrm{m} \times 20\,\mathrm{m}$ & Pixel on NISAR preview grid; area $a_{\mathrm{px}} = 400 / 4046.8564224 \approx 0.09884$\,ac & \code{ppdetect/pixels.py} \\
+$c \in \mathcal{C}$ & \code{fips} & 5-char string & State+County FIPS code (\code{"38"} ND, \code{"46"} SD, \code{"27"} MN) & \code{09c}, \code{29}, \code{34} \\
+$g(i)$ & \code{cell} & $\Z^2$, $10\times 10\,\mathrm{km}$ & Local UTM tile $(\lfloor x_i / 10^4 \rfloor, \lfloor y_i / 10^4 \rfloor)$ from centroid $(x_i,y_i)$ & \code{labels\_v2.py} \\
+$t(q)$ & \code{tile} & $500 \times 500$ px & Pixel-grid $10\,\mathrm{km}$ tile $(\lfloor \mathrm{row}/500 \rfloor, \lfloor \mathrm{col}/500 \rfloor)$ & \code{pixels.py} \\
+$A_i, a_i$ & \code{acres} & Real $>0$ (ac) & Polygon acreage of CSB field $i$ & \code{09c}, \code{29} \\
+$B_{c,y}$ & \code{base} & Acres $>0$ & $\text{Prevented Acres}_{c,y} + \text{Planted Acres}_{c,y}$ for \code{CORN} + \code{SOYBEANS} & \code{34\_forecast\_*.py} \\
+$B^{\mathrm{known}}_{c,y}$ & \code{base\_known} & Acres $\ge 5{,}000$ & Prior-year base $B_{c,y-1}$ (fallback: county median) used in causal inference & \code{34\_forecast\_*.py} \\
+$f_{c,y}$ & \code{fsa\_share}, \code{f} & $[0, 1]$ & Official county prevented-planting share: $\text{Prevented Acres}_{c,y} / B_{c,y}$ & \code{29}, \code{34} \\
+\bottomrule
+\end{tabularx}
+\caption{Nomenclature Part 1: Spatial indexing, domain partitions, and USDA acreage variables.}
+\label{tab:nom_domain}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Symbol & Code Identifier & Domain / Units & Mathematical Definition & Source File \\
+\midrule
+$s^{\mathrm{HH}}_{q}, s^{\mathrm{HV}}_{q}$ & \code{hh}, \code{hv} & Linear power $>0$ & NISAR GCOV \code{HHHH}, \code{HVHV} linear power; valid iff finite, $>0$, $0<\code{mask}<255$ & \code{extract.py} \\
+$n_{i,d}$ & \code{n}, \code{n\_px} & Int $\ge 0$ & Valid $10\,\mathrm{m}$ SAR pixels inside field $i$ on pass $d$; models require $n_{\mathrm{px}} \ge 20$ & \code{extract.py}, \code{09c} \\
+$\bar{\sigma}^{\mathrm{HH}}_{i,d}, \bar{\sigma}^{\mathrm{HV}}_{i,d}$ & \code{hh\_db}, \code{hv\_db} & dB & Field mean of pixelwise log-power: $\frac{1}{n_{i,d}}\sum_{q \in \mathcal{I}_{i,d}} 10\log_{10}(s^{\mathrm{pol}}_{q,d})$ & \code{extract.py} \\
+$\Delta^{\mathrm{pol}}_{i,d}$ & \code{hhhv\_db}, \code{hhhv} & dB & Co-to-cross polarization difference: $\bar{\sigma}^{\mathrm{HH}}_{i,d} - \bar{\sigma}^{\mathrm{HV}}_{i,d}$ & \code{features.py} \\
+$s^{\mathrm{spk}}_{i,d}$ & \code{hv\_db\_sd} & dB $\ge 0$ & Within-field sample SD of $10\log_{10}(s^{\mathrm{HV}}_{q,d})$ on date $d$ & \code{extract.py} \\
+$\tilde{\sigma}^{\mathrm{HV}}_{i,d}, \tilde{\sigma}^{\mathrm{HH}}_{i,d}$ & \code{hv\_db\_rel}, \code{hh\_db\_rel} & dB & Neighbor-relative dB: $\bar{\sigma}^{\mathrm{pol}}_{i,d} - \median_{j \in \mathcal{I}^{\mathrm{rot}}_{g(i),d}}(\bar{\sigma}^{\mathrm{pol}}_{j,d})$ & \code{09c}, \code{features.py} \\
+$\hat{\sigma}^{\mathrm{pol}}_{q,d}$ & px \code{hv}, \code{hh} & dB & $3\times 3$ NaN-aware linear-power mean converted via $10\log_{10}(\bar{s}^{\mathrm{pol}}_{q,d})$ & \code{pixels.py} \\
+$\tilde{\sigma}^{\mathrm{pol}}_{q,d}$ & px \code{hvrel}, \code{hhrel} & dB & $\hat{\sigma}^{\mathrm{pol}}_{q,d}$ minus $500\times 500$\,px tile median ($>200$ valid ref.\ pixels) & \code{pixels.py} \\
+$\mathrm{sm}_{i,d}, \tilde{\mathrm{sm}}_{i,d}$ & \code{sm}, \code{sm\_rel} & \% / m$^3$m$^{-3}$ & NISAR SME2 field soil moisture and $10\,\mathrm{km}$ cell-centered anomaly & \code{harmonized.py} \\
+$\gamma_{i,p}, \tilde{\gamma}_{i,p}$ & \code{coh}, \code{coh\_rel} & $[0,1]$ & NISAR GUNW 12-day interferometric coherence (indexed by later pass) & \code{harmonized.py} \\
+$W^{\mathrm{frac}}, W^{\mathrm{any}}$ & \code{s1/hls\_water\_*} & $[0,1]$, $\{0,1\}$ & Fraction and indicator of OPERA DSWx inundated pixels inside field $i$ & \code{harmonized.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Nomenclature Part 2: SAR backscatter, pixel filtering, moisture, coherence, and water variables.}
+\label{tab:nom_sar}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Symbol & Code Identifier & Domain / Units & Mathematical Definition & Source File \\
+\midrule
+$\bar{\nu}_{i,d}$ & \code{ndvi} & $[-1, 1]$ & Clear-sky mean of $(\mathrm{NIR}+o_{\mathrm{eff}}-\mathrm{Red}-o_{\mathrm{eff}})/(\mathrm{NIR}+\mathrm{Red}+2o_{\mathrm{eff}})$, $\mathrm{SCL}\in\{4,5,6\}$ & \code{sentinel2.py} \\
+$\tilde{\nu}^{\mathrm{Jun30}}_i, \tilde{\nu}^{\mathrm{Jul}}_i$ & \code{rel\_jun30}, \code{rel\_jul} & $[-2, 2]$ & Cell-relative NDVI in Jun~29--Jul~1 and Jul~12--19 (\code{033A025}) or Jun~26--Jul~5 / Jul~8--22 & \code{labels\_v2.py} \\
+$y_i \in \{0,1\}$ & \code{y}, \code{label} & $\{0, 1\}$ & v3 optical proxy: $\ind[\tilde{\nu}^{\mathrm{Jun30}}_i < -0.25 \land \tilde{\nu}^{\mathrm{Jul}}_i < -0.15]$ (non-null pairs) & \code{labels\_v2.py}, \code{09c} \\
+$y^{\mathrm{CDL}}_{i,Y}$ & \code{y} (Step 41) & $\{0, 1, \mathrm{NaN}\}$ & Historical label: $1$ if $\mathrm{CDL}_Y=61$; $0$ if $\mathrm{CDL}_Y\in\{1,5\}$ (or all crops with flag) & \code{41\_s1\_*.py} \\
+$\theta_{\mathrm{rz}}, \theta_{\mathrm{pctl}}, \theta_{\mathrm{surf}}$ & \code{sm\_rootzone*}, \code{sm\_surface} & m$^3$m$^{-3}$, \%ile & SMAP L4 $9\,\mathrm{km}$ root-zone moisture, climatological percentile, and surface moisture & \code{33\_smap\_*.py} \\
+$R_{c,w}, R^{\ge 25}_{c}$ & \code{rain\_<w>}, \code{rain\_heavy\_spring} & mm, days & GPM IMERG v07 county rainfall accumulation in window $w$ and days $\ge 25$\,mm & \code{37\_imerg\_*.py} \\
+$\mathrm{SWE}_{c,t}$ & \code{swe\_mar01/mar15/apr01} & mm & NOAA SNODAS $1\,\mathrm{km}$ county mean snow water equivalent (product 1034) & \code{40\_snodas\_*.py} \\
+$V^{\mathrm{anom}}, V^{\mathrm{low}}$ & \code{vi\_anom\_*}, \code{vi\_low\_*} & NDVI, $[0,1]$ & VIIRS VNP13A1 cropland NDVI anomaly vs $12$-yr median and share $<-0.2$ & \code{36\_viirs\_*.py} \\
+$h^{\mathrm{LOO}}_{c,Y}$ & \code{hist\_share} & $[0,1]$ & County mean FSA PP share over years $<Y$ (excluding own row in training) & \code{34\_forecast\_*.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Nomenclature Part 3: Optical proxy labels, CDL historical labels, and hydrometeorological inputs.}
+\label{tab:nom_aux}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Symbol & Code Identifier & Domain / Units & Mathematical Definition & Source File \\
+\midrule
+$\hat{y}_i, p_i$ & margin, \code{p}, \code{p\_unplanted\_loco} & $\R$, $(0,1)$ & Logit margin $\hat{y}_i = \logit(b_0) + \sum_{m=1}^{M} \eta f_m(\mathbf{x}_i)$ and posterior $p_i = \sigma(\hat{y}_i)$ & \code{models.py}, \code{llp.py} \\
+$w_i$ & \code{w} & $(0,1]$ & Normalized within-county acreage weight: $w_i = A_i / \sum_{j \in \mathcal{I}_c} A_j$ & \code{llp.py} \\
+$s_c, s^{\mathrm{bin}}_c$ & \code{pred\_share\_prob}, \code{pred\_share} & $[0,1]$ & Acre-weighted soft mean $\sum_{i \in \mathcal{I}_c} w_i p_i$ and thresholded $\sum_{i \in \mathcal{I}_c} w_i \ind[p_i \ge 0.5]$ & \code{09c}, \code{llp.py} \\
+$g_i, h_i, \lambda$ & \code{grad}, \code{hess}, \code{lam} & $\R, \R_{\ge 0}, \R_{\ge 0}$ & Custom LLP first/second derivatives wrt logit $\hat{y}_i$ and optical penalty ($\lambda=0.05$) & \code{llp.py} \\
+$\pi_{\mathrm{tr}}, \pi^{(k)}, \tilde{p}_i^{(k)}$ & \code{pi\_tr}, \code{pi}, \code{p\_em} & $(0,1)$ & Source base rate, EM target prior at iteration $k$, and recalibrated probability & \code{41\_s1\_*.py} \\
+$k, \hat{f}^{\mathrm{comb}}_c$ & \code{k}, \code{combined} & $\R_{>0}, [0,1]$ & Multiplicative two-stage rescaling matching spatial pattern to external regional total & \code{34\_*}, \code{43\_*} \\
+$r, \rho, \mathrm{MAE}_{\mathrm{pts}}$ & \code{r}, \code{spearman}, \code{mae\_pts} & $[-1,1], \R_{\ge 0}$ & Pearson $r$, Spearman rank $\rho$, and $100 \times \frac{1}{|\mathcal{C}|}\sum_c |f_c - s_c|$ (pct.\ pts) & \code{29}, \code{34}, \code{43} \\
+$\mathrm{AUC}_{\mathrm{ROC}}, \mathrm{AUC}_{\mathrm{PR}}$ & \code{roc\_auc}, \code{pr\_auc} & $[0,1]$ & Area under ROC curve and average precision (\code{average\_precision\_score}) & \code{models.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Nomenclature Part 4: Classifier outputs, LLP derivatives, EM prior adaptation, and accuracy metrics.}
+\label{tab:nom_metrics}
+\end{table}
+
+%======================================================================
+\section{Input Data Pipeline and Radiometric/Spatial Preprocessing}
+\label{sec:preprocessing}
+%======================================================================
+
+\subsection{NISAR GCOV Linear-Power Ingestion and Field Aggregation}
+
+NASA/ISRO NISAR Level-2 Geocoded Polarimetric Covariance (GCOV) HDF5 granules \citep{nisargcov} are processed at $10\,\mathrm{m}$ spatial posting along track \code{033A025} ($18$ passes from March~12 to October~14, 2026) and $12$ additional tracks. In \code{src/ppdetect/extract.py}, valid samples on pass date $d$ satisfy:
+\begin{equation}
+\mathcal{V}_d = \Big\{ q \;\Big|\; s^{\mathrm{HH}}_{q,d} > 0 \;\land\; s^{\mathrm{HV}}_{q,d} > 0 \;\land\; \text{finite}(s^{\mathrm{HH}}_{q,d}, s^{\mathrm{HV}}_{q,d}) \;\land\; 0 < \code{mask}_{q,d} < 255 \Big\},
+\end{equation}
+where \code{mask} $=0$ indicates partially focused edge samples and $255$ indicates pixels outside the radar swath. To eliminate mixed road/ditch border contamination, \code{rasterize\_fields()} applies an inward polygon buffer of width $|\Delta x|/2$ (half a grid spacing) prior to rasterizing \code{field\_id}. For every field $i$ and pass date $d$, five sample statistics are accumulated in float64 precision over the $n_{i,d}$ valid pixels inside field $i$:
+\begin{align}
+\bar{s}^{\mathrm{pol}}_{i,d} &= \frac{1}{n_{i,d}} \sum_{q \in \mathcal{I}_{i,d}} s^{\mathrm{pol}}_{q,d}, \qquad \mathrm{pol} \in \{\mathrm{HH}, \mathrm{HV}\}, \label{eq:lin_mean} \\
+\bar{\sigma}^{\mathrm{pol}}_{i,d} &= \frac{1}{n_{i,d}} \sum_{q \in \mathcal{I}_{i,d}} 10 \log_{10}\!\left(s^{\mathrm{pol}}_{q,d}\right), \label{eq:db_mean} \\
+s^{\mathrm{spk}}_{i,d} &= \sqrt{\max\!\left( \frac{1}{n_{i,d}}\sum_{q \in \mathcal{I}_{i,d}} \big(10\log_{10} s^{\mathrm{HV}}_{q,d}\big)^2 - \big(\bar{\sigma}^{\mathrm{HV}}_{i,d}\big)^2,\; 0 \right)}. \label{eq:speckle_sd}
+\end{align}
+Notice that Eq.~\eqref{eq:db_mean} averages log-transformed pixel decibels rather than taking $10\log_{10}(\bar{s}^{\mathrm{pol}}_{i,d})$. Simultaneously, $2 \times 2$ block averages of linear covariance power create compressed $20\,\mathrm{m}$ float16 previews (\code{preview/*.npz}). Field-level modeling in \code{09c\_train\_validate\_v3.py} and \code{ppdetect/harmonized.py} enforces $n_{\mathrm{px}} \ge 20$ to control finite-sample speckle noise.
+
+\subsection{20\,m Pixel-Grid Boxcar Filtering}
+
+For pixel-resolution modeling (\code{src/ppdetect/pixels.py}), $20\,\mathrm{m}$ linear-power previews undergo NaN-aware $3 \times 3$ spatial uniform filtering (\code{\_smooth\_db}, $60\,\mathrm{m} \times 60\,\mathrm{m}$ window) prior to log conversion:
+\begin{equation}
+\hat{\sigma}^{\mathrm{pol}}_{q,d} = 10 \log_{10}\!\left( \frac{\sum_{q' \in \mathcal{N}_{3\times 3}(q)} \ind[s^{\mathrm{pol}}_{q',d} > 0]\, s^{\mathrm{pol}}_{q',d}}{\sum_{q' \in \mathcal{N}_{3\times 3}(q)} \ind[s^{\mathrm{pol}}_{q',d} > 0]} \right),
+\end{equation}
+returning \code{NaN} if no positive values fall inside $\mathcal{N}_{3\times 3}(q)$.
+
+\subsection{Sentinel-2 Radiometric Offset Detection and NDVI Aggregation}
+
+Optical canopy reference imagery comes from Sentinel-2 L2A COGs via Element 84 Earth Search STAC (\code{eo:cloud\_cover} $< 35\%$ in \code{06\_s2\_ndvi.py}) projected onto the $20\,\mathrm{m}$ NISAR grid \citep{drusch2012}. Because Sentinel-2 baseline $\ge 04.00$ adds a $+1000\;\mathrm{DN}$ offset that is inconsistently pre-removed across STAC assets, \code{effective\_offset()} inspects positive Red DN values: if an offset $o \neq 0$ is declared in metadata yet $Q_{0.01}(\mathrm{Red}_{\mathrm{DN}} > 0) < 900$, it treats the offset as already removed ($o_{\mathrm{eff}} = 0$); otherwise $o_{\mathrm{eff}} = o$ ($-1000$). Retaining only clear pixels with $\mathrm{SCL} \in \{4, 5, 6\}$ (vegetation, bare, water) and strictly positive offset-adjusted bands gives:
+\begin{equation}
+\nu_{q,d} = \frac{(\mathrm{NIR}_{q,d} + o_{\mathrm{eff}}) - (\mathrm{Red}_{q,d} + o_{\mathrm{eff}})}{\mathrm{NIR}_{q,d} + \mathrm{Red}_{q,d} + 2 o_{\mathrm{eff}}}, \qquad
+\bar{\nu}_{i,d} = \frac{1}{n^{\mathrm{clr}}_{i,d}} \sum_{q \in \mathcal{I}_{i,d} \cap \mathcal{C}^{\mathrm{S2}}_d} \nu_{q,d}.
+\end{equation}
+
+\subsection{10\,km Neighbor-Relative Spatial Normalization}
+
+To decouple field planting anomalies from broad soil dielectric gradients, regional storms, and tillage backgrounds, field centroids $(x_i, y_i)$ in UTM projection map onto $10\,\mathrm{km} \times 10\,\mathrm{km}$ grid cells (\code{cell\_of()} in \code{ppdetect/labels\_v2.py}):
+\begin{equation}
+g(i) = \left( \left\lfloor \frac{x_i}{10{,}000\,\mathrm{m}} \right\rfloor,\; \left\lfloor \frac{y_i}{10{,}000\,\mathrm{m}} \right\rfloor \right).
+\end{equation}
+On each date $d$ and observable $z_{i,d} \in \{\bar{\sigma}^{\mathrm{HV}}_{i,d}, \bar{\sigma}^{\mathrm{HH}}_{i,d}, \bar{\nu}_{i,d}, \mathrm{sm}_{i,d}, \gamma_{i,p}\}$, neighbor-relative quantities subtract the median across contemporaneous corn/soy rotation fields inside $g(i)$:
+\begin{equation}
+\tilde{z}_{i,d} = z_{i,d} - \median_{j \in \mathcal{I}^{\mathrm{rot}}_{g(i), d}} \left( z_{j,d} \right). \label{eq:neighbor_center}
+\end{equation}
+In \code{pixels.py} (\code{\_tile\_median\_subtract}), each $20\,\mathrm{m}$ pixel subtracts the median over valid cropland reference pixels inside its $500 \times 500$ pixel ($10\,\mathrm{km}$) tile wherever $>200$ valid reference pixels exist. While neighbor centering renders the feature representation robust across regional soil shifts, it forces cell medians near zero, preventing relative features alone from recovering county-level base rates without county supervision (Section~\ref{sec:llp}).
+
+%======================================================================
+\section{Optical Proxy Labels, Calibration Evolution (v1 $\to$ v2/v3), and Threshold Sensitivity}
+\label{sec:labels}
+%======================================================================
+
+\subsection{Label Evolution from Absolute Greenness (v1) to Neighbor-Relative Timing (v2/v3)}
+
+Because parcel-level FSA prevented-planting records are non-public, field supervision relies on optical greenness trajectories calibrated against aggregate county FSA truth. Table~\ref{tab:label_evolution} contrasts all three labeling regimes.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Version & Module / Script & Positive Rule ($y_i=1$) & Ambiguous Band & $N_{\mathrm{lab}}$ ($N_{y=1}$) & County $r$ / Acres \\
+\midrule
+v1 & \code{ppdetect/features.py} & $\mathrm{NDVI}_{\max,\text{Jun15--Jul}} \le 0.35 \land \mathrm{NDVI}_{\max,\text{Aug}} \le 0.45$ & Drops ambiguous & --- & --- \\
+v2 & \code{labels\_v2.py}, \code{09b} & $\tilde{\nu}^{\mathrm{Jun30}}_i < -0.25 \land \tilde{\nu}^{\mathrm{Jul}}_i < -0.15$ & Drops middle band & $33{,}676$ ($3{,}092$) & $0.6308$ / $808{,}413$\,ac \\
+v3 & \code{09c\_train\_validate\_v3.py} & Same thresholds, \code{balance=False} & Keeps as $y_i=0$ & $53{,}335$ ($3{,}092$) & $0.9022$ / $185{,}432$\,ac \\
+\bottomrule
+\end{tabular}
+\caption{Progression of optical proxy labeling rules on frame \code{033A025} ($12$ counties; FSA ground truth $= 255{,}420$\,ac).}
+\label{tab:label_evolution}
+\end{table}
+
+Figure~\ref{fig:signatures} shows why v1 failed and why v2 overpredicted: unplanted fields often grow lush weeds or cover crops by August (\code{Caught up in August}), violating static August NDVI ceilings. In \code{labels\_v2.py}, clear-sky cell-relative NDVI is averaged across two diagnostic windows on frame \code{033A025}:
+\begin{equation}
+\tilde{\nu}^{\mathrm{Jun30}}_i = \frac{1}{|\mathcal{D}_{\text{Jun29--Jul01}}|} \sum_{d \in \mathcal{D}_{\text{Jun29--Jul01}}} \tilde{\nu}_{i,d}, \qquad
+\tilde{\nu}^{\mathrm{Jul}}_i = \frac{1}{|\mathcal{D}_{\text{Jul12--Jul19}}|} \sum_{d \in \mathcal{D}_{\text{Jul12--Jul19}}} \tilde{\nu}_{i,d},
+\end{equation}
+defining three field classes:
+\begin{equation}
+\text{label}_i = \begin{cases}
+\code{"unplanted"} & \text{if } \tilde{\nu}^{\mathrm{Jun30}}_i < \tau_{\mathrm{Jun30}} \;\land\; \tilde{\nu}^{\mathrm{Jul}}_i < \tau_{\mathrm{Jul}}, \quad (\tau_{\mathrm{Jun30}}=-0.25,\ \tau_{\mathrm{Jul}}=-0.15), \\
+\code{"planted"} & \text{if } \tilde{\nu}^{\mathrm{Jun30}}_i > -0.10 \;\land\; \tilde{\nu}^{\mathrm{Jul}}_i > -0.05, \\
+\code{"uncertain"} & \text{otherwise (missing if either window lacks clear S2 pixels)}.
+\end{cases}
+\end{equation}
+Version v2 discarded the $19{,}659$ \code{"uncertain"} fields and applied class-imbalance reweighting, producing deceptively high field ROC-AUC ($0.9947$) while tripling predicted prevented-planting area ($808{,}413$\,ac vs $255{,}420$\,ac FSA) and compressing county correlation to $r=0.6308$ (\code{results\_v2.json}). Version v3 (\code{09c\_train\_validate\_v3.py}) retains all $53{,}335$ fields with non-null $(\tilde{\nu}^{\mathrm{Jun30}}_i, \tilde{\nu}^{\mathrm{Jul}}_i)$ pairs, sets $y_i = \ind[\text{label}_i = \code{"unplanted"}]$ so ambiguous canopies serve as $y_i=0$ negatives, and removes class reweighting (\code{scale\_pos\_weight=1.0}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{paper_signatures.png}
+\caption{Physical SAR and optical signatures on frame \code{033A025}. Left: Neighbor-relative HV backscatter $\tilde{\sigma}^{\mathrm{HV}}_{i,d}$ surges $+4$\,dB above neighbors in late May (\code{hvR\_0523}, bare soaked soil) before dropping $\approx 2$\,dB below neighbors across July--October (\code{hvR\_jul}, \code{hvR\_0722}) when planted corn and soybean canopies emerge. Right: Neighbor-relative Sentinel-2 NDVI $\tilde{\nu}_{i,d}$ reaches $\approx -0.4$ in mid-July (\code{rel\_jul}) before late-summer weeds or cover crops erase the difference by August.}
+\label{fig:signatures}
+\end{figure}
+
+\subsection{Label Threshold Sensitivity Grid}
+
+Running full 12-fold LOCO retraining across all $15$ combinations of $\tau_{\mathrm{Jun30}} \in \{-0.15, -0.20, -0.25, -0.30, -0.35\}$ and $\tau_{\mathrm{Jul}} \in \{-0.10, -0.15, -0.20\}$ (\code{13\_robustness.py}, Table~\ref{tab:thresh_sens}) confirms that county Pearson $r$ stays across $0.7598\text{--}0.9072$ for every setting with $\tau_{\mathrm{Jun30}} \le -0.20$, degrading only when the late-June boundary weakens to $-0.15$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\tau_{\mathrm{Jun30}}$ & $\tau_{\mathrm{Jul}}$ & Radar County $r$ & Radar Spearman $\rho$ & Radar Mean Share & Optical Label $r$ & Label Mean Share \\
+\midrule
+$-0.15$ & $-0.10$ & $0.7684$ & $0.8881$ & $0.1550$ & $0.7336$ & $0.1536$ \\
+$-0.15$ & $-0.15$ & $0.6839$ & $0.8601$ & $0.1270$ & $0.6133$ & $0.1234$ \\
+$-0.15$ & $-0.20$ & $0.5320$ & $0.6154$ & $0.0973$ & $0.5590$ & $0.0918$ \\
+$-0.20$ & $-0.10$ & $0.8607$ & $0.8951$ & $0.0934$ & $0.8599$ & $0.0944$ \\
+$-0.20$ & $-0.15$ & $0.8475$ & $0.8741$ & $0.0806$ & $0.8418$ & $0.0795$ \\
+$-0.20$ & $-0.20$ & $0.7598$ & $0.8252$ & $0.0643$ & $0.8224$ & $0.0634$ \\
+$-0.25$ & $-0.10$ & $\mathbf{0.9072}$ & $0.8811$ & $0.0458$ & $0.8951$ & $0.0483$ \\
+$-0.25^{\dagger}$ & $-0.15^{\dagger}$ & $0.9060$ & $0.8811$ & $0.0415$ & $0.8918$ & $0.0434$ \\
+$-0.25$ & $-0.20$ & $0.8984$ & $0.8671$ & $0.0345$ & $0.8882$ & $0.0366$ \\
+$-0.30$ & $-0.10$ & $0.8252$ & $0.8112$ & $0.0172$ & $0.9144$ & $0.0193$ \\
+$-0.30$ & $-0.15$ & $0.8193$ & $0.8182$ & $0.0163$ & $0.9150$ & $0.0181$ \\
+$-0.30$ & $-0.20$ & $0.8500$ & $0.8462$ & $0.0138$ & $0.9316$ & $0.0159$ \\
+$-0.35$ & $-0.10$ & $0.8125$ & $0.8182$ & $0.0041$ & $0.9170$ & $0.0066$ \\
+$-0.35$ & $-0.15$ & $0.8347$ & $0.8182$ & $0.0039$ & $0.9237$ & $0.0063$ \\
+$-0.35$ & $-0.20$ & $0.8551$ & $0.8252$ & $0.0037$ & $0.9355$ & $0.0058$ \\
+\bottomrule
+\end{tabular}
+\caption{15-grid threshold sensitivity sweep (\code{outputs/tables/label\_threshold\_sensitivity.csv}; $^{\dagger}$v3 defaults $\tau_{\mathrm{Jun30}}=-0.25,\ \tau_{\mathrm{Jul}}=-0.15$).}
+\label{tab:thresh_sens}
+\end{table}
+
+%======================================================================
+\section{Primary 12-County NISAR Models: Field (\code{xgb\_radar\_v3}) and Pixel (\code{pixel\_v3})}
+\label{sec:primary_models}
+%======================================================================
+
+\subsection{Classifier Formulation and Hyperparameters}
+
+Both \code{xgb\_radar\_v3} (\code{09c\_train\_validate\_v3.py}) and \code{pixel\_v3} (\code{12b\_pixel\_model\_v3.py}) fit histogram-binned XGBoost binary logistic ensembles (\code{src/ppdetect/models.py}; \citealt{chen2016}):
+\begin{equation}
+\min_{\{f_m\}_{m=1}^{M}} \sum_{i \in \mathcal{I}_{\mathrm{tr}}} \Big[ -y_i \ln \sigma(\hat{y}_i) - (1-y_i) \ln\big(1-\sigma(\hat{y}_i)\big) \Big] + \sum_{m=1}^{M} \frac{\lambda_{\mathrm{reg}}}{2} \sum_{\ell=1}^{T_m} \omega_{m,\ell}^2, \qquad \hat{y}_i = \logit(b_0) + \eta \sum_{m=1}^{M} f_m(\mathbf{x}_i).
+\end{equation}
+Setting \code{scale\_pos\_weight=1.0} keeps predicted probabilities calibrated to training prevalence ($b_0 = 0.057973187$ across all $53{,}335$ fields in \code{xgb\_radar\_v3.json}). Table~\ref{tab:xgb_params} records every hyperparameter across all ensembles in the repository.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Parameter & Field / Pixel v3 (\code{models.py}) & 97-County LLP (\code{llp.py}) & Forecast (\code{34\_*}) & S1 Cross-Yr (\code{41\_*}) \\
+\midrule
+Estimator API & \code{XGBClassifier} & \code{xgb.train} (custom obj) & \code{XGBRegressor} & \code{XGBClassifier} \\
+Objective / Metric & \code{binary:logistic} / \code{aucpr} & Eq.~\eqref{eq:llp_loss} ($g_i, h_i$) / \code{mae} & \code{reg:squarederror} & \code{binary:logistic} / \code{logloss} \\
+\code{n\_estimators} ($M$) & $400$ & $300$ (\code{num\_boost\_round}) & $400$ & $300$ \\
+\code{max\_depth} & $5$ & $4$ & $3$ & $4$ \\
+\code{learning\_rate} ($\eta$) & $0.05$ & $0.05$ & $0.03$ & $0.05$ \\
+\code{subsample} & $0.8$ & $0.8$ & $0.8$ & $0.8$ \\
+\code{colsample\_bytree} & $0.8$ & $0.8$ & $0.8$ & $0.8$ \\
+\code{min\_child\_weight} & $5$ & $1.0$ & $5$ & $1$ (default) \\
+\code{reg\_lambda} ($\lambda_{\mathrm{reg}}$) & $1.0$ & $5.0$ & $5.0$ & $5.0$ \\
+Sample / Class Weight & \code{scale\_pos\_weight=1.0} & $w_i = A_i / \sum_{j \in \mathcal{I}_c} A_j$ & $\sqrt{B_{c,y}}$ & unweighted \\
+Tree method / seed & \code{hist} / \code{seed=0} (\code{3} px) & \code{hist} / \code{seed=0} & default / \code{SEED=0} & default \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameter registry across all XGBoost models in \code{src/ppdetect/} and \code{scripts/}.}
+\label{tab:xgb_params}
+\end{table}
+
+\subsection{Feature Representation: 107 Field Features vs.\ 92 Pixel Features}
+
+On frame \code{033A025}, $18$ NISAR acquisitions span dates $\mathcal{D}_{\mathrm{NISAR}} = \{\code{0312}, \code{0324}, \code{0405}, \dots, \code{1014}\}$ grouped into five monthly windows $\mathcal{W}_{\mathrm{v3}} = \{\code{spring}\; [0401,0531],\; \code{june}\; [0601,0630],\; \code{jul}\; [0701,0731],\; \code{aug}\; [0801,0831],\; \code{sep}\; [0901,0930]\}$. The field vector $\mathbf{x}_i \in \R^{107}$ (\code{data/processed/xgb\_radar\_v3.json}, listed in Appendix~\ref{app:features}) consists of:
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Seasonal raw means and minima ($20$):} For each $w \in \mathcal{W}_{\mathrm{v3}}$, window means $\code{hv\_db\_<w>}$, $\code{hh\_db\_<w>}$, $\code{hhhv\_db\_<w>}$, and window minimum $\code{hh\_min\_<w>} = \min_{d \in w} \bar{\sigma}^{\mathrm{HH}}_{i,d}$.
+  \item \textbf{Whole-season trajectory and speckle ($5$):} \code{hv\_peak\_jul\_sep} $= \max_{d \in [0701,0915]} \bar{\sigma}^{\mathrm{HV}}_{i,d}$; amplitude \code{hv\_growth} $= \code{hv\_peak\_jul\_sep} - \min_{d \in [0401,0615]} \bar{\sigma}^{\mathrm{HV}}_{i,d}$; temporal standard deviations \code{hv\_temporal\_sd} and \code{hh\_temporal\_sd}; and season mean internal speckle \code{speckle\_sd\_mean}.
+  \item \textbf{Per-pass raw backscatter ($36$):} $\code{hv\_<mmdd>}$ and $\code{hh\_<mmdd>}$ across all $18$ passes.
+  \item \textbf{Neighbor-relative seasonal means ($10$):} $\code{hvR\_<w>}$ and $\code{hhR\_<w>}$ for $w \in \mathcal{W}_{\mathrm{v3}}$.
+  \item \textbf{Neighbor-relative per-pass means ($36$):} $\code{hvR\_<mmdd>}$ and $\code{hhR\_<mmdd>}$ across all $18$ passes.
+\end{enumerate}
+The pixel vector $\mathbf{x}_q \in \R^{92}$ (\code{12b\_pixel\_model\_v3.py}) omits ratios, minima, temporal SD, and speckle, retaining $18 \times 4 = 72$ pass bands (\code{hv\_<mmdd>}, \code{hvrel\_<mmdd>}, \code{hh\_<mmdd>}, \code{hhrel\_<mmdd>}) plus $5 \times 4 = 20$ window means (\code{hv\_m\_<w>}, \code{hvrel\_m\_<w>}, \code{hh\_m\_<w>}, \code{hhrel\_m\_<w>}). By comparison, \code{24\_sensor\_comparison.py}'s L-band baseline uses $97$ features (derived from \code{ppdetect/features.py:relative\_features()} plus per-pass relative joins).
+
+\subsection{Leave-One-County-Out Validation and Baselines}
+
+Each of the $12$ counties ($10$ in ND, $2$ in SD) is held out in turn, trained exclusively on fields from the remaining $11$ counties, and evaluated across all rotation fields in the held-out county. County shares and predicted totals are aggregated by polygon acres (or $a_{\mathrm{px}} \approx 0.09884$\,ac/px for pixel predictions):
+\begin{equation}
+s_c = \frac{\sum_{i \in \mathcal{I}_c} A_i p_i}{\sum_{i \in \mathcal{I}_c} A_i}, \qquad
+s^{\mathrm{bin}}_c = \frac{\sum_{i \in \mathcal{I}_c} A_i \ind[p_i \ge 0.5]}{\sum_{i \in \mathcal{I}_c} A_i}, \qquad
+\widehat{\mathrm{PP}}_c = s_c \cdot B_c.
+\label{eq:county_agg}
+\end{equation}
+Tables~\ref{tab:v3_loco_summary} and \ref{tab:county12} report pooled and per-county LOCO validation against the single-feature July anomaly rule ($\tilde{\sigma}^{\mathrm{HV}}_{i,\mathrm{jul}} < -3$\,dB) and crop-history-only baseline (\code{n\_fallow\_years}, \code{fallow\_2019}, \code{fallow\_2020}), alongside 5{,}000-replicate bootstrap and 5-seed checks (\code{13\_robustness.py}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model (12 Counties LOCO) & $N$ & ROC-AUC & PR-AUC & Field F1 & Cty $r$ & Cty $\rho$ & Pred.\ ac & MAE (ac) \\
+\midrule
+Rule ($\tilde{\sigma}^{\mathrm{HV}}_{\mathrm{jul}} < -3$\,dB) & $53{,}335$ & $0.8304$ & $0.1379$ & $0.3139$ & $0.7590$ & $0.6084$ & --- & --- \\
+History only (\code{fallow\_*}) & $53{,}335$ & $0.5942$ & $0.0955$ & $0.0000$ & --- & --- & --- & --- \\
+Optical label share ($y_i$) & $53{,}335$ & --- & --- & --- & $0.8980$ & $0.8322$ & --- & --- \\
+Field \code{xgb\_radar\_v3} (prob $s_c$) & $53{,}335$ & $0.9482$ & $0.5607$ & $0.4857$ & $0.9022$ & $0.8811$ & $185{,}432$ & $7{,}327$ \\
+Field \code{xgb\_radar\_v3} ($p_i \ge 0.5$) & $53{,}335$ & $0.9482$ & $0.5607$ & $0.4857$ & $0.9172$ & $0.8462$ & $111{,}987$ & $11{,}953$ \\
+Field Radar + History ($110$ feats) & $53{,}335$ & $0.9490$ & $0.5702$ & $0.4926$ & --- & --- & --- & --- \\
+Pixel \code{pixel\_v3} ($20\,\mathrm{m}$, $92$ feats) & $720{,}000$ & $0.9202$ & $0.5272$ & $0.4233$ & $0.9354$ & $0.9441$ & $357{,}110$ & $8{,}504$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Stability (\code{robustness\_v3.json}):} 5{,}000-rep bootstrap $r$ 95\% CI $= [0.6857, 0.9799]$;\; 5-seed $r = 0.9045 \pm 0.0037$;\; $r_{\mathrm{ac}} = 0.9621$;\; FSA $= 255{,}420$\,ac.} \\
+\bottomrule
+\end{tabular}
+\caption{Pooled LOCO field, pixel, and county validation on track \code{033A025} (\code{results\_v3.json}, \code{results\_pixel\_v3.json}, \code{robustness\_v3.json}).}
+\label{tab:v3_loco_summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+FIPS & County & Rot.\ ac & FSA $f_c$ & Opt.\ Label & Field $s_c$ & Field $s_c^{\mathrm{bin}}$ & Rule $<-3$\,dB & Pixel $s_c^{\mathrm{px}}$ & FSA PP ac \\
+\midrule
+\code{38003} & Barnes, ND & $369{,}209$ & $0.0724$ & $0.0631$ & $0.0502$ & $0.0283$ & $0.0487$ & $0.1021$ & $40{,}323$ \\
+\code{38021} & Dickey, ND & $317{,}719$ & $0.1275$ & $0.1025$ & $0.0842$ & $0.0668$ & $0.1351$ & $0.1271$ & $51{,}755$ \\
+\code{38029} & Emmons, ND & $198{,}026$ & $0.0109$ & $0.0313$ & $0.0080$ & $0.0000$ & $0.0294$ & $0.0284$ & $3{,}528$ \\
+\code{38039} & Griggs, ND & $107{,}138$ & $0.0463$ & $0.0702$ & $0.0561$ & $0.0362$ & $0.0157$ & $0.0836$ & $10{,}552$ \\
+\code{38043} & Kidder, ND & $96{,}166$ & $0.0135$ & $0.0127$ & $0.0248$ & $0.0044$ & $0.0348$ & $0.0465$ & $2{,}515$ \\
+\code{38045} & LaMoure, ND & $397{,}973$ & $0.0920$ & $0.0563$ & $0.0435$ & $0.0277$ & $0.0280$ & $0.0943$ & $50{,}340$ \\
+\code{38047} & Logan, ND & $125{,}973$ & $0.0139$ & $0.0123$ & $0.0242$ & $0.0013$ & $0.0349$ & $0.0357$ & $2{,}691$ \\
+\code{38051} & McIntosh, ND & $146{,}937$ & $0.0240$ & $0.0088$ & $0.0225$ & $0.0037$ & $0.0384$ & $0.0395$ & $5{,}371$ \\
+\code{38081} & Sargent, ND & $237{,}502$ & $0.1180$ & $0.0760$ & $0.0841$ & $0.0724$ & $0.0886$ & $0.1497$ & $44{,}030$ \\
+\code{38093} & Stutsman, ND & $535{,}805$ & $0.0500$ & $0.0353$ & $0.0383$ & $0.0152$ & $0.0479$ & $0.1017$ & $35{,}976$ \\
+\code{46021} & Campbell, SD & $131{,}783$ & $0.0111$ & $0.0093$ & $0.0106$ & $0.0026$ & $0.0106$ & $0.0225$ & $1{,}829$ \\
+\code{46089} & McPherson, SD & $153{,}689$ & $0.0354$ & $0.0349$ & $0.0498$ & $0.0298$ & $0.0580$ & $0.0641$ & $6{,}512$ \\
+\midrule
+Mean / Sum & 12 Counties & $2{,}817{,}920$ & $0.0513$ & $0.0427$ & $0.0414$ & $0.0240$ & $0.0475$ & $0.0746$ & $255{,}420$ \\
+\bottomrule
+\end{tabular}
+\caption{Per-county LOCO results on frame \code{033A025} (\code{county\_validation\_v3.csv} and \code{county\_validation\_pixel\_v3.csv}). Pixel validation scores $26{,}356{,}664$ valid pixels ($2{,}605{,}190$ buffered rotation acres).}
+\label{tab:county12}
+\end{table}
+
+\subsection{Feature Attribution, Dickey County Tree Audit, and Early-Warning Dynamics}
+
+Feature attribution on \code{xgb\_radar\_v3.json} concentrates heavily in neighbor-relative SAR passes (Table~\ref{tab:feat_imp}). By normalized \code{total\_gain} (\code{54\_model\_assets.py}, \code{model\_design.json}), neighbor-relative features contribute $70.14\%$ of total explanatory gain (\code{leafR} $= 43.39\%$, \code{soilR} $= 17.73\%$, \code{summaryR} $= 9.02\%$), versus $29.86\%$ for uncentered features (\code{leaf} $= 11.69\%$, \code{soil} $= 7.25\%$, \code{summary} $= 10.92\%$). Two dates, \code{hvR\_0722} ($19.52\%$) and \code{hvR\_0523} ($14.37\%$), generate $33.89\%$ of all ensemble gain.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Rank & Variable Code & Mathematical Symbol & Feature Family & Total-Gain Share & Avg-Gain Share \\
+\midrule
+1 & \code{hvR\_0722} & $\tilde{\sigma}^{\mathrm{HV}}_{i,\text{Jul 22}}$ & Neighbor-rel.\ leaf (\code{leafR}) & $0.19523$ & $0.10173$ \\
+2 & \code{hvR\_0523} & $\tilde{\sigma}^{\mathrm{HV}}_{i,\text{May 23}}$ & Neighbor-rel.\ leaf (\code{leafR}) & $0.14366$ & $0.07627$ \\
+3 & \code{hvR\_jul} & $\frac{1}{|\mathcal{D}_{\mathrm{jul}}|}\sum_{d \in \mathrm{jul}} \tilde{\sigma}^{\mathrm{HV}}_{i,d}$ & Neighbor-rel.\ summary (\code{summaryR}) & $0.05512$ & $0.05043$ \\
+4 & \code{hhR\_0710} & $\tilde{\sigma}^{\mathrm{HH}}_{i,\text{Jul 10}}$ & Neighbor-rel.\ soil (\code{soilR}) & $0.05109$ & $0.03212$ \\
+5 & \code{hhR\_0523} & $\tilde{\sigma}^{\mathrm{HH}}_{i,\text{May 23}}$ & Neighbor-rel.\ soil (\code{soilR}) & $0.02843$ & $0.02406$ \\
+6 & \code{hvR\_0710} & $\tilde{\sigma}^{\mathrm{HV}}_{i,\text{Jul 10}}$ & Neighbor-rel.\ leaf (\code{leafR}) & $0.02349$ & $0.01511$ \\
+7 & \code{hhR\_0628} & $\tilde{\sigma}^{\mathrm{HH}}_{i,\text{Jun 28}}$ & Neighbor-rel.\ soil (\code{soilR}) & $0.02329$ & $0.01092$ \\
+8 & \code{hv\_0722} & $\bar{\sigma}^{\mathrm{HV}}_{i,\text{Jul 22}}$ & Raw leaf (\code{leaf}) & $0.01805$ & $0.01831$ \\
+9 & \code{hh\_0616} & $\bar{\sigma}^{\mathrm{HH}}_{i,\text{Jun 16}}$ & Raw soil (\code{soil}) & $0.01574$ & $0.01230$ \\
+10 & \code{hhR\_0908} & $\tilde{\sigma}^{\mathrm{HH}}_{i,\text{Sep 08}}$ & Neighbor-rel.\ soil (\code{soilR}) & $0.01559$ & $0.01254$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Family sums (\code{model\_design.json}):} \code{leafR} $0.4339$, \code{soilR} $0.1773$, \code{summaryR} $0.0902$ ($\sum=0.7014$); \code{leaf} $0.1169$, \code{soil} $0.0725$, \code{summary} $0.1092$.} \\
+\bottomrule
+\end{tabular}
+\caption{Top 10 features of \code{xgb\_radar\_v3.json} by normalized \code{total\_gain} (\code{54\_model\_assets.py}) vs split-average gain (\code{feature\_importance\_v3.csv}).}
+\label{tab:feat_imp}
+\end{table}
+
+Figure~\ref{fig:tree0} diagrams the exact Tree~0 traversal on the Dickey County LOCO model ($46{,}351$ training fields, $2{,}303$ positive, base prior $b_0=0.0497$, evaluated on $6{,}988$ held-out fields; \code{check\_max\_diff} $=0.0$) for three real Dickey fields from \code{site/assets/model.js}: a $68$-acre unplanted field ($p=0.9829$, Tree~0 leaf $=+0.4402$, reaching $\sigma(\logit(0.0497)+0.4402)=0.0751$ after Tree~1), a $156$-acre optically unlabeled borderline field ($p=0.4983$, leaf $=+0.0984$), and a $69$-acre timely planted field ($p=0.0004$, leaf $=-0.0511$). Figure~\ref{fig:model_inside} displays their trajectories across all $18$ passes and $400$ boosting trees.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{report_tree0.pdf}
+\caption{Exact Tree~0 decision splits and leaf increments ($\omega$) traversed by three real Dickey County test fields (\code{54\_model\_assets.py}, \code{site/assets/model.js}; base prior $b_0=0.0497$).}
+\label{fig:tree0}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{paper_model.png}
+\caption{Dickey County held-out \code{xgb\_radar\_v3} model internals (\code{54\_model\_assets.py}). Left: Pass-by-pass neighbor-relative HV and HH anomalies for the $68$-acre unplanted field ($p=0.9829$). Center: Share of total split gain by pass date. Right: Sequential posterior trajectory across $400$ boosting rounds.}
+\label{fig:model_inside}
+\end{figure}
+
+Causal truncation tests (Figs.~\ref{fig:county_check}--\ref{fig:timing}; \code{time\_to\_detect\_v3.csv}, \code{time\_to\_detect\_\allowbreak county\_v3.csv}) show that by \code{2026-05-31} ($7$ passes), out-of-county Pearson correlation reaches $r=0.7936$; \code{2026-06-29} ($10$ passes) yields $r=0.8602$ ($\mathrm{AUC}_{\mathrm{ROC}}=0.9203$, $\mathrm{PR}=0.4131$); and \code{2026-07-11} ($11$ passes) yields $r=0.8751$ ($\mathrm{AUC}_{\mathrm{ROC}}=0.9354$, $\mathrm{PR}=0.4855$) four weeks ahead of FSA's Aug~12 report. However, \code{nisar\_033A025\_production\_dates.csv} documents that provisional Mar~12--Jun~16 granules shipped retroactively on \code{2026-08-10} ($55$--$151$\,days post-pass), whereas post-June passes shipped within $2$--$12$\,days.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{paper_county_check.png}
+  \caption{LOCO predicted share $s_c$ vs FSA share $f_c$ across $12$ counties ($r=0.9022$, 95\% CI $[0.6857, 0.9799]$).}
+  \label{fig:county_check}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{paper_timing.png}
+  \caption{Causal cutoff accuracy $r$ vs FSA as seasonal passes arrive ($12$-county \code{xgb\_radar\_v3} and $97$-county LLP from \code{llp\_early.csv}).}
+  \label{fig:timing}
+\end{minipage}
+\end{figure}
+
+%======================================================================
+\section{Multi-Sensor Fusion and Frequency-Band Ablations ($L$, $SM$, $COH$, $W$, $C$)}
+\label{sec:sensors}
+%======================================================================
+
+Script \code{24\_sensor\_comparison.py} compares five sensor blocks over four causal horizons across the $12$ counties (Table~\ref{tab:sensor_ablation}, Fig.~\ref{fig:l_vs_c}):
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Early physical skill from soil moisture ($SM$) and coherence ($COH$):} Even truncated at April~30 ($6$ inputs), NISAR SME2 soil moisture attains county $r=0.9102$ ($\rho=0.9650$), rising to $r=0.9401$ full-season; 12-day interferometric coherence $COH$ achieves $r=0.9644$ full-season, and $SM+COH$ reaches $r=0.9660$ ($\rho=0.9930$). Combining all NISAR layers (\code{L+SM+W+COH}, $177$ inputs) balances parcel separation ($\mathrm{AUC}_{\mathrm{ROC}}=0.9546$, $\mathrm{PR}=0.5984$) and county accuracy ($r=0.9502$, $\rho=0.9650$). Surface water masks ($W$) alone fail ($r=-0.2847$, $\mathrm{F1}=0.0$) because wet unplanted soil rarely exhibits persistent standing surface water.
+  \item \textbf{Label-window leakage control between NISAR L-band and Sentinel-1 C-band:} Although Sentinel-1 C-band ($129$ feats) achieves higher full-season field $\mathrm{AUC}_{\mathrm{ROC}}=0.9642$ ($\mathrm{PR}=0.6558$) than L-band ($0.9483 / 0.5609$), C-band trails at county scale ($r=0.8539$ vs $0.9042$). Dropping all passes inside the optical label window (Jun~26--Jul~22; \code{l\_vs\_c\_no\_label\_window.csv}) tests whether either sensor depends on coincident July canopy gaps: NISAR L-band ($15$ remaining dates, $81$ feats) maintains or improves county agreement ($r=0.9117$, $\rho=0.9161$), whereas Sentinel-1 C-band ($23$ remaining dates, $117$ feats) falls to $r=0.7728$ because C-band sensitivity degrades once late-summer canopies close or senesce.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Feature Block & Horizon & $p$ & Cty $r$ & Spearman $\rho$ & Mean Share & ROC-AUC & PR-AUC \\
+\midrule
+$L$ (NISAR \code{HH}/\code{HV}) & full season & $97$ & $0.9042$ & $0.8601$ & $0.0415$ & $0.9483$ & $0.5609$ \\
+$SM$ (NISAR SME2, \code{sm\_*}, \code{smR\_*}) & full season & $32$ & $0.9401$ & $0.9790$ & $0.0404$ & $0.9019$ & $0.4063$ \\
+$COH$ (NISAR 12d coh, \code{coh\_*}, \code{cohR\_*}) & full season & $36$ & $0.9644$ & $0.9720$ & $0.0387$ & $0.9085$ & $0.4534$ \\
+$W$ (OPERA DSWx water masks) & full season & $12$ & $-0.2847$ & $-0.1189$ & $0.0561$ & $0.4615$ & $0.0545$ \\
+$SM + COH$ & full season & $68$ & $0.9660$ & $0.9930$ & $0.0358$ & $0.9296$ & $0.4977$ \\
+$L + COH$ & full season & $133$ & $0.9270$ & $0.9091$ & $0.0382$ & $0.9546$ & $0.5942$ \\
+$L + SM + W + COH$ & full season & $177$ & $0.9502$ & $0.9650$ & $0.0373$ & $0.9546$ & $0.5984$ \\
+$C$ (Sentinel-1 \code{VV}/\code{VH}) & full season & $129$ & $0.8539$ & $0.8811$ & $0.0394$ & $0.9642$ & $0.6558$ \\
+$L + C$ & full season & $226$ & $0.8273$ & $0.8531$ & $0.0408$ & $0.9678$ & $0.6801$ \\
+$L + C + SM + W$ & full season & $270$ & $0.8521$ & $0.8601$ & $0.0395$ & $0.9680$ & $0.6854$ \\
+\midrule
+NISAR $L$ & Jun 30 & $51$ & $0.8602$ & $0.9091$ & $0.0440$ & $0.9206$ & $0.4128$ \\
+Sentinel-1 $C$ & Jun 30 & $51$ & $0.7303$ & $0.8671$ & $0.0461$ & $0.8269$ & $0.2544$ \\
+Soil Moisture ($SM$) & Jun 30 & $16$ & $0.8977$ & $0.9650$ & $0.0415$ & $0.8645$ & $0.2886$ \\
+Coherence ($COH$) & Jun 30 & $20$ & $0.7939$ & $0.8462$ & $0.0410$ & $0.8554$ & $0.3271$ \\
+Harmonized $L+SM+W+COH$ & Jun 30 & $95$ & $0.8887$ & $0.9510$ & $0.0411$ & $0.9290$ & $0.4504$ \\
+\addlinespace[2pt]
+NISAR $L$ & May 15 & $31$ & $0.7865$ & $0.7762$ & $0.0460$ & $0.7975$ & $0.2121$ \\
+Sentinel-1 $C$ & May 15 & $35$ & $0.6766$ & $0.7972$ & $0.0440$ & $0.7680$ & $0.1839$ \\
+Soil Moisture ($SM$) & May 15 & $8$ & $0.9032$ & $0.9720$ & $0.0449$ & $0.6864$ & $0.1214$ \\
+NISAR $L + COH$ & May 15 & $43$ & $0.8263$ & $0.8322$ & $0.0438$ & $0.8339$ & $0.2505$ \\
+\addlinespace[2pt]
+NISAR $L$ & Apr 30 & $27$ & $0.7697$ & $0.7622$ & $0.0476$ & $0.7737$ & $0.1874$ \\
+Sentinel-1 $C$ & Apr 30 & $19$ & $0.5566$ & $0.7832$ & $0.0443$ & $0.6872$ & $0.1212$ \\
+Soil Moisture ($SM$) & Apr 30 & $6$ & $0.9102$ & $0.9650$ & $0.0452$ & $0.6580$ & $0.1082$ \\
+Coherence ($COH$) & Apr 30 & $10$ & $0.8104$ & $0.8531$ & $0.0447$ & $0.7091$ & $0.1443$ \\
+\midrule
+NISAR $L$ (Jun~26--Jul~22 removed) & 15 dates & $81$ & $0.9117$ & $0.9161$ & $0.0413$ & $0.9097$ & $0.4305$ \\
+Sentinel-1 $C$ (Jun~26--Jul~22 removed) & 23 dates & $117$ & $0.7728$ & $0.8252$ & $0.0402$ & $0.9211$ & $0.4229$ \\
+\bottomrule
+\end{tabular}
+\caption{Multi-sensor and band ablations on frame \code{033A025} (\code{sensor\_comparison.csv}, \code{l\_vs\_c\_no\_label\_window.csv}).}
+\label{tab:sensor_ablation}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig9_l_vs_c.png}
+\caption{NISAR L-band vs.\ Sentinel-1 C-band comparison (\code{24\_sensor\_comparison.py}). Panel A plots single-date field ROC-AUC ($\tilde{\sigma}^{\mathrm{HV}}$ vs $\tilde{\sigma}^{\mathrm{VH}}$). Panel B plots out-of-county Pearson $r$ across four temporal cutoffs.}
+\label{fig:l_vs_c}
+\end{figure}
+
+%======================================================================
+\section{Continental Scaling via LLP Across 97 Counties and 13 NISAR Frames}
+\label{sec:llp}
+%======================================================================
+
+\subsection{Harmonized Multi-Frame Covariates and Failure of Optical Proxy Labels}
+
+Scaling across $13$ NISAR frames ($97$ counties, $293{,}513$ rotation fields, $555{,}126$\,ac FSA prevented planting) aligns asynchronous passes into five fixed windows in \code{ppdetect/harmonized.py}:
+\begin{equation}
+\mathcal{W}_{\mathrm{harm}} = \big\{ \code{plant}: [05\text{-}15,06\text{-}10],\; \code{late}: [06\text{-}11,07\text{-}05],\; \code{jul}: [07\text{-}06,07\text{-}28],\; \code{aug}: [07\text{-}29,08\text{-}25],\; \code{sep}: [08\text{-}26,09\text{-}30] \big\},
+\end{equation}
+yielding $62$ base inputs ($29$ \code{L\_*}, $10$ \code{sm*}, $11$ \code{coh*}, $12$ \code{s1/hls\_water}) plus $15$ county-matched SMAP L4 window means. Under continental evaluation across all $97$ counties, optical supervision collapses (\code{optical | county 10-fold}: $r=0.2084$, MAE $=5.18$\,pts, predicting $1{,}658{,}315$\,ac vs $555{,}126$\,ac FSA; \code{leave-one-frame-out}: $r=-0.0001$) because regional phenology shifts trigger false positives outside frame \code{033A025}.
+
+\subsection{Exact Derivation of the LLP Bag-Proportion Loss, Gradient, and Diagonal Hessian}
+
+Using aggregate county FSA proportions $\{f_c\}_{c \in \mathcal{C}_{\mathrm{tr}}}$ \citep{quadrianto2009}, \code{src/\allowbreak ppdetect/\allowbreak llp.py} trains field-level trees via a custom XGBoost objective (\code{LLPObjective}). For county $c$ with $n_c = |\mathcal{I}_c|$ fields and acreage weights $w_i = A_i / \sum_{j \in \mathcal{I}_c} A_j$ ($\sum_{i \in \mathcal{I}_c} w_i = 1$), booster logits $\hat{y}_i$ initialized at $\logit(\bar{b})$ map to $p_i = \sigma(\hat{y}_i)$, county share $s_c$, and weighted county binomial cross-entropy:
+\begin{equation}
+s_c = \clip\!\left( \sum_{i \in \mathcal{I}_c} w_i p_i,\; 10^{-6},\; 1 - 10^{-6} \right), \qquad
+\mathcal{L}_c(s_c, f_c) = -n_c \Big[ f_c \ln s_c + (1 - f_c) \ln(1 - s_c) \Big].
+\label{eq:llp_loss}
+\end{equation}
+Differentiating $\mathcal{L}_{\mathrm{LLP}} = \sum_{c \in \mathcal{C}_{\mathrm{tr}}} \mathcal{L}_c(s_c, f_c)$ wrt $\hat{y}_i$ yields the exact gradient and Fisher-scaled diagonal Hessian implemented in \code{llp.py}:
+\begin{align}
+g_i &= \frac{\partial \mathcal{L}_c}{\partial \hat{y}_i}
+= n_c \frac{s_c - f_c}{s_c(1-s_c)} \, w_i \, p_i(1-p_i), \label{eq:llp_grad} \\
+h_i &= \frac{n_c}{s_c(1-s_c)} \, w_i \, \big(p_i(1-p_i)\big)^2 + 10^{-6}. \label{eq:llp_hess}
+\end{align}
+Using linear $w_i$ rather than quadratic $w_i^2 = O(n_c^{-2})$ in $h_i$ preserves scale-invariant Newton steps across counties of varying field count $n_c$. With optional hybrid optical labels $y^{\mathrm{opt}}_i$ weighted by $\lambda = 0.05$:
+\begin{equation}
+g^{\mathrm{hyb}}_i = g_i + \lambda \ind[y^{\mathrm{opt}}_i \neq \mathrm{NaN}]\,(p_i - y^{\mathrm{opt}}_i), \qquad
+h^{\mathrm{hyb}}_i = h_i + \lambda \ind[y^{\mathrm{opt}}_i \neq \mathrm{NaN}]\,p_i(1-p_i).
+\label{eq:llp_hybrid}
+\end{equation}
+Figure~\ref{fig:llp_flow} illustrates this coupled county--field optimization loop and hybrid quota assignment.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{report_llp_flow.pdf}
+\caption{Exact LLP gradient/Hessian flow (\code{src/ppdetect/llp.py}) and decoupled optical hybrid flagging (\code{scripts/29\_llp.py}).}
+\label{fig:llp_flow}
+\end{figure}
+
+\subsection{Cross-Validation, Hybrid Field Flagging, and Regional Transfer Limits}
+
+\begin{sloppypar}
+Table~\ref{tab:llp_results} and Fig.~\ref{fig:97counties} report 10-fold county CV and Leave-One-Frame-Out (LOFO) validation (\code{llp\_results.csv}, \code{llp\_field\_check.csv}, \code{llp\_history\_blend.csv}). Pure \code{LLP} reaches $r=0.7728$ ($95\%$ CI $[0.6051, 0.8995]$, MAE $=1.07$\,pts, predicting $529{,}837$\,ac vs $555{,}126$\,ac FSA). However, field validation (\code{llp\_field\_check.csv}) shows pure county supervision yields near-random field ranking on frame \code{033A025} (ROC-AUC $=0.4575$), whereas neighbor-relative features with $\lambda=0.05$ optical supervision (\code{LLP rel+\allowbreak opt 0.05}) retain field ROC-AUC $=0.8594$ at lower county accuracy ($r=0.5638$). Combining both in \code{29\_llp.py}'s hybrid flagger (setting county quotas from \code{LLP} and ranking fields by descending predicted probability from \code{LLP rel+\allowbreak opt 0.05}) flags $3{,}582$ fields against $2{,}925$ optically labeled positives on \code{033A025} (precision $0.3490$, recall $0.4274$). Under Leave-One-Frame-Out, \code{LLP} drops to $r=0.4751$ (slightly below geographic IDW baseline \code{spatial}: $w_{c,c'}=(\max(d_{c,c'},1000\,\mathrm{m}))^{-2}$, $r=0.4876$).
+\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model & Split & $n$ & Cty $r$ [95\% CI] & $\rho$ & MAE (pts) & Acres $r$ & Pred.\ ac \\
+\midrule
+\code{optical} (XGBoost on $y_i$) & 10-fold cty & $97$ & $0.2084$ $[0.073, 0.361]$ & $0.4437$ & $5.182$ & $0.3443$ & $1{,}658{,}315$ \\
+\code{LLP} ($62$ harmonized feats) & 10-fold cty & $97$ & $0.7728$ $[0.605, 0.900]$ & $0.8606$ & $1.072$ & $0.8929$ & $529{,}837$ \\
+\code{LLP rel+opt 0.05} ($23$ rel) & 10-fold cty & $97$ & $0.5638$ $[0.333, 0.770]$ & $0.7784$ & $1.675$ & $0.7793$ & $591{,}655$ \\
+\code{LLP+SMAP} ($77$ feats) & 10-fold cty & $97$ & $0.7514$ $[0.561, 0.908]$ & $0.8676$ & $1.055$ & $0.8768$ & $477{,}848$ \\
+\code{SMAP only} ($15$ feats) & 10-fold cty & $97$ & $0.6981$ $[0.532, 0.857]$ & $0.8510$ & $1.135$ & $0.8406$ & $490{,}660$ \\
+\code{spatial} (IDW $d^{-2}$) & 10-fold cty & $97$ & $0.7624$ $[0.690, 0.838]$ & $0.8891$ & $1.390$ & $0.8114$ & $544{,}178$ \\
+\code{frame mean} baseline & 10-fold cty & $97$ & $0.4864$ $[0.300, 0.666]$ & $0.6524$ & $1.591$ & $0.6655$ & $499{,}379$ \\
+\midrule
+\code{LLP} / \code{LLP rel+opt} / \code{spatial} & LOFO (13 fr) & $97$ & $.475 / .024 / .488$ & $.641 / .224 / .508$ & $1.64 / 2.13 / 2.06$ & $.615 / .413 / .550$ & $378{,}606$ (\code{LLP}) \\
+\midrule
+Blend \code{(LLP + last)/2} & 10-fold + 2025 & $97$ & $0.8187$ & --- & $0.921$ & --- & $425{,}670$ \\
+Blend \code{(LLP + median)/2} & 10-fold + med & $97$ & $0.8409$ & --- & $0.985$ & --- & $489{,}731$ \\
+Blend \code{(LLP + last + med)/3} & 10-fold + hist & $97$ & $0.8410$ & --- & $0.925$ & --- & $433{,}655$ \\
+\bottomrule
+\end{tabular}
+\caption{97-county LLP validation, baselines, and history blends (\code{llp\_results.csv}, \code{llp\_history\_blend.csv}; FSA truth $= 555{,}126$\,ac). In early cutoffs (\code{llp\_early.csv}), \code{NISAR+OPERA} reaches $r=0.7910$ ($\rho=0.8901$) by Jul~5.}
+\label{tab:llp_results}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{paper_97_counties.png}
+\caption{97-county evaluation (\code{29\_llp.py}). Left: optical proxy training fails regionally ($r=0.208$). Center: \code{LLP} ($r=0.773$, MAE $=1.07$\,pts). Right: geographic IDW baseline \code{spatial} ($r=0.762$, MAE $=1.39$\,pts), showing outlier compression at Marshall County, SD (\code{46091}: FSA $16.00\%$, \code{LLP} $2.75\%$).}
+\label{fig:97counties}
+\end{figure}
+
+%======================================================================
+\section{Multi-Year Early-Warning Forecast Model (2015--2026)}
+\label{sec:forecast}
+%======================================================================
+
+\subsection{Leak-Free Causal Forecasting and Two-Stage Rescaling}
+
+Script \code{34\_forecast\_multiyear.py} trains an \code{XGBRegressor} ($400$ trees, \code{max\_depth=3}, $\eta=0.03$, \code{reg\_lambda=5.0}) exclusively on strictly past years $y < Y$ across $193$--$195$ ND/SD/MN counties ($B^{\mathrm{known}}_{c,y} \ge 5{,}000$\,ac), weighting training rows by $\sqrt{B_{c,y}}$ and clipping $\hat{f}_{c,Y} \in [0,1]$. Strict leak prevention guarantees: (i) training rows compute leave-one-year-out history $h^{\mathrm{LOO}}_{c,y}$; and (ii) test acreage totals weight by prior-year base $B^{\mathrm{known}}_{c,Y} = B_{c,Y-1}$. Predictors include SMAP L4 $9\,\mathrm{km}$ moisture (\code{33\_smap\_counties.py}; \citealt{reichle2019}), GPM IMERG Late Run v07 daily rainfall (\code{37\_imerg\_counties.py}; \citealt{imerg}), NOAA SNODAS $1\,\mathrm{km}$ snow water equivalent (\code{40\_snodas\_counties.py}), and VIIRS $500\,\mathrm{m}$ NDVI anomalies (\code{36\_viirs\_counties.py}).
+
+Combining the within-year spatial allocation of \code{SMAP + rain + history} ($\hat{f}^{\mathrm{rain}}_{c,Y}$) with the macro-regional total predicted by \code{SMAP + history} ($\hat{f}^{\mathrm{smap}}_{c,Y}$) yields the two-stage forecaster:
+\begin{equation}
+k_Y = \frac{\sum_{c} \hat{f}^{\mathrm{smap}}_{c,Y} B^{\mathrm{known}}_{c,Y}}{\max\!\left(\sum_{c} \hat{f}^{\mathrm{rain}}_{c,Y} B^{\mathrm{known}}_{c,Y},\; 1.0\right)}, \qquad
+\hat{f}^{\mathrm{comb}}_{c,Y} = \clip\!\left( k_Y \hat{f}^{\mathrm{rain}}_{c,Y},\; 0,\; 1 \right).
+\label{eq:forecast_twostage}
+\end{equation}
+As detailed in Table~\ref{tab:forecast_res} and Fig.~\ref{fig:forecast}, at \code{Jul 5}, \code{combined} lowers 2019--2025 mean MAE by $34\%$ ($3.82$\,pts vs $5.82$\,pts history baseline) and achieves $r_{\mathrm{tot}}=0.8930$ across 2019--2026 regional totals (vs $-0.8548$ history). Incorporating SNODAS SWE or VIIRS NDVI degrades mean skill ($r=0.4333$ and $0.3691$).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model Variant & Cutoff & \multicolumn{3}{c}{2019--2025 Mean ($193$--$195$ cty)} & 2019--26 & \multicolumn{2}{c}{5-Seed Check (Jul~5)} \\
+\cmidrule(lr){3-5} \cmidrule(lr){7-8}
+& & $r$ & $\rho$ & MAE (pts) & $r_{\mathrm{tot}}$ & $r$ (mean$\pm$sd) & $r_{\mathrm{tot}}$ (mean$\pm$sd) \\
+\midrule
+History baseline (\code{hist\_share}) & --- & $0.3816$ & $0.4543$ & $5.8240$ & $-0.8548$ & $0.3816 \pm 0.0$ & --- \\
+Last year baseline ($f_{c,Y-1}$) & --- & $0.3593$ & $0.4377$ & $7.5985$ & $-0.0414$ & $0.3593 \pm 0.0$ & --- \\
+\midrule
+\code{SMAP forecast} & Jun 10 / Jul 5 & $.363 / .331$ & $.394 / .356$ & $4.69 / 4.74$ & $.454 / .851$ & $0.3259 \pm .0044$ & $0.8601 \pm .0205$ \\
+\code{SMAP + history} & Jun 10 / Jul 5 & $.454 / .409$ & $.498 / .458$ & $4.43 / 4.41$ & $.451 / \mathbf{.893}$ & $0.4174 \pm .0115$ & $0.8840 \pm .0298$ \\
+\code{SMAP + rain + history} & Jun 10 / Jul 5 & $\mathbf{.489} / .476$ & $.544 / .547$ & $4.62 / 4.40$ & $.390 / .615$ & $0.4766 \pm .0015$ & $0.5915 \pm .0167$ \\
+\code{combined (rain pat., SMAP tot.)} & Jul 5 / Jul 31 & $.476 / .466$ & $\mathbf{.547} / .524$ & $\mathbf{3.82} / 3.82$ & $\mathbf{.893} / .881$ & $0.4766 \pm .0015$ & $0.8840 \pm .0298$ \\
+\code{SMAP + rain + snow + history} & Jul 5 & $0.4333$ & $0.4823$ & $4.568$ & $0.6829$ & $0.4341 \pm .0114$ & $0.6693 \pm .0246$ \\
+\code{SMAP + VIIRS + history} & Jul 5 & $0.3691$ & $0.4307$ & $4.811$ & $0.5964$ & $0.3787 \pm .0066$ & $0.6535 \pm .0408$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{2026 out-of-sample (Jul 5):} All $195$ cty \code{combined}: $r=0.4324$, $\rho=0.5946$, MAE $=1.229$\,pts ($463{,}750$ vs $682{,}493$\,ac); Study $97$: $r=0.4797$.} \\
+\bottomrule
+\end{tabular}
+\caption{Forward-year county forecast validation (\code{forecast\_multiyear.csv}, \code{forecast\_seed\_check.csv}).}
+\label{tab:forecast_res}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig11_forecast_multiyear.png}
+\caption{Multi-year causal forecast performance through Jul~5 (\code{34\_forecast\_multiyear.py}). Left: Regional total acres (2019--2026, $r_{\mathrm{tot}} = 0.8930$). Right: Year-by-year county correlation $r$.}
+\label{fig:forecast}
+\end{figure}
+
+%======================================================================
+\section{Historical Cross-Year Radar Transfer and No-Label Two-Stage Estimation}
+\label{sec:s1_transfer}
+%======================================================================
+
+\subsection{Cross-Year Sentinel-1 Transfer, All-Crops Negatives, and EM Prior Shift}
+
+Historical flood-year transfer tests (2019, 2020, 2026) evaluate harmonized Sentinel-1 C-band \code{XGBClassifier} models \citep{opera} across three frames (\code{171D066}, \code{070D067}, \code{105A024}) supervised by USDA CDL labels \citep{boryan2011} (\code{41\_s1\_cross\_year.py}). Across single predictors in 2019, top field separation comes from \code{C\_hvrel\_summer\_min} ($\mathrm{AUC}=0.9243$ on \code{105A024} and $0.8534$ on \code{171D066}) and \code{C\_hv\_db\_aug} ($\mathrm{AUC}=0.8823$ on \code{070D067}). Training negatives restricted to corn/soy ($\mathrm{CDL}_Y \in \{1, 5\}$) cause small grains to register false positives ($44.2\%$ of flagged acres in Grant+Codington+Deuel SD in 2020 were wheat, oats, or rye; \code{s1\_false\_alarm\_crops\_105A024.csv}); activating \code{--neg-all-crops} ($\mathrm{CDL}_Y \in [1,60]\cup[200,\infty)$) cuts \code{105A024} cross-year MAE ($2019 \to 2020$) from $8.58$ to $3.79$\,pts before EM adaptation.
+
+To adjust probabilities from a high-incidence training year ($\pi_{\mathrm{tr}}$) to an unlabeled test year, \code{41\_s1\_cross\_year.py} runs Expectation--Maximization prior-shift calibration \citep{saerens2002} for up to $200$ iterations until $|\pi^{(k+1)} - \pi^{(k)}| < 10^{-5}$:
+\begin{equation}
+o_i^{(k)} = \frac{p_i^{\mathrm{cross}}}{1 - p_i^{\mathrm{cross}}} \cdot \frac{\pi^{(k)} / (1 - \pi^{(k)})}{\pi_{\mathrm{tr}} / (1 - \pi_{\mathrm{tr}})}, \qquad
+\tilde{p}_i^{(k)} = \frac{o_i^{(k)}}{1 + o_i^{(k)}}, \qquad
+\pi^{(k+1)} = \clip\!\left( \frac{1}{|\mathcal{I}_{\mathrm{te}}|} \sum_{i \in \mathcal{I}_{\mathrm{te}}} \tilde{p}_i^{(k)},\; 10^{-6},\; 1 - 10^{-6} \right).
+\label{eq:em_saerens}
+\end{equation}
+
+\subsection{Pooled Two-Stage No-Label Synthesis (117 County-Years)}
+
+\begin{sloppypar}
+Combining the unweighted cross-year radar spatial pattern $s^{\mathrm{pat}}_c = \sum_i w_i p_i^{\mathrm{cross}}$ with causal Jul~31 forecast level $L^{\mathrm{fc}} = \sum_c \hat{f}^{\mathrm{fc}}_c B^{\mathrm{known}}_c / \sum_c B^{\mathrm{known}}_c$ or the forecast+EM midpoint level $L^{\mathrm{avg}} = \frac{1}{2}(L^{\mathrm{fc}} + \sum_c w^{\mathrm{cty}}_c s^{\mathrm{EM}}_c)$ (\code{43\_two\_stage\_\allowbreak no\_labels.py}) yields strong pooled accuracy across $117$ county-years without target-year labels (Table~\ref{tab:s1_cross}, Figs.~\ref{fig:s1_flood}--\ref{fig:two_stage}): \code{two\_stage\_\allowbreak avg\_level} achieves $r=0.9571$ (MAE $=3.41$\,pts), outperforming \code{radar\_em} ($r=0.9461$, MAE $=3.55$\,pts), \code{two\_stage} ($r=0.8860$, MAE $=4.43$\,pts), \code{forecast} ($r=0.8033$, MAE $=5.74$\,pts), and historical mean ($r=-0.1484$, MAE $=11.58$\,pts).
+\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Region & Transfer (Variant) & Features & Field AUC & Cty $r$ & MAE (pts) & Pred.\ Tot & FSA Tot \\
+\midrule
+\code{171D066} (10 cty) & $2019 \to 2020$ (\code{allcrops}) & \code{all} / EM & $0.9186$ / $0.9186$ & $0.434 / 0.686$ & $4.45 / 9.63$ & $.161 / .078$ & $0.1882$ \\
+\code{171D066} (10 cty) & $2020 \to 2019$ (\code{allcrops}) & \code{all} / EM & $0.9094$ / $0.9094$ & $0.939 / 0.927$ & $6.15 / 5.42$ & $.268 / .357$ & $0.3437$ \\
+\code{070D067} (5 cty) & $2020 \to 2019$ (\code{allcrops}) & \code{all} / EM & $0.9401$ / $0.9401$ & $0.913 / 0.957$ & $32.6 / 12.6$ & $.209 / .414$ & $0.5455$ \\
+\code{105A024} (24 cty) & $2019 \to 2020$ (corn/soy) & \code{all} / EM & $0.9827$ / $0.9827$ & $0.544 / 0.631$ & $8.58 / 5.37$ & $.096 / .064$ & $0.0127$ \\
+\code{105A024} (24 cty) & $2019 \to 2020$ (\code{allcrops}) & \code{all} / EM & $0.9702$ / $0.9702$ & $0.623 / 0.846$ & $3.79 / 1.25$ & $.049 / .004$ & $0.0127$ \\
+\code{105A024} (24 cty) & $2020 \to 2019$ (\code{allcrops}) & \code{all} / EM & $0.9506$ / $0.9506$ & $0.950 / 0.944$ & $12.9 / 5.58$ & $.044 / .117$ & $0.1665$ \\
+\midrule
+Pooled ($117$ cty-yr) & \multicolumn{2}{l}{\code{history} / \code{forecast} / \code{radar\_pattern}} & --- & $-.148 / .803 / .774$ & $11.6 / 5.74 / 6.87$ & $.035 / .072 / .077$ & $0.1063$ \\
+Pooled ($117$ cty-yr) & \multicolumn{2}{l}{\code{two\_stage} / \code{radar\_em} / \code{two\_stage\_avg}} & --- & $.886 / .946 / \mathbf{.957}$ & $4.43 / 3.55 / \mathbf{3.41}$ & $.072 / .078 / .075$ & $0.1063$ \\
+\bottomrule
+\end{tabular}
+\caption{Sentinel-1 cross-year transfer (\code{s1\_cross\_*}) and 117-county-year no-label synthesis (\code{two\_stage\_summary.csv}).}
+\label{tab:s1_cross}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig12_s1_flood_year.png}
+\caption{Historical Sentinel-1 cross-year flood transfer on frame \code{171D066} ($10$ SD counties, \code{41\_s1\_cross\_year.py}).}
+\label{fig:s1_flood}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig13_no_labels.png}
+\caption{Zero-label estimation across $117$ SD/MN county-years (\code{43\_two\_stage\_no\_labels.py}). Notice how \code{radar\_em} and \code{two\_stage\_avg\_level} eliminate year-shift bias across both 2019 ($34\%$--$55\%$ flood) and 2026 ($<2\%$).}
+\label{fig:two_stage}
+\end{figure}
+
+%======================================================================
+\section{Known Biases, Limitations, and Operational Caveats}
+\label{sec:limitations}
+%======================================================================
+
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Field probability shrinkage vs.\ pixel inflation:} Field \code{xgb\_radar\_v3} ($s_c$) predicts $185{,}432$\,ac vs FSA's $255{,}420$\,ac ($72.6\%$) because early-failed planted crops count as planted in FSA while resembling bare/unplanted signatures, and because uncertain optical cases act as $y_i=0$ negatives; pixel \code{pixel\_v3} predicts $357{,}110$\,ac ($139.8\%$) due to unbuffered wet headlands and pixel noise.
+  \item \textbf{Rotational crop boundary:} Field models score only CSB corn/soy rotation fields, scaling $s_c$ proportionally to $B_c$ and omitting prevented planting on small grains or minor crops.
+  \item \textbf{LLP Leave-One-Frame-Out drop:} Out-of-frame LLP achieves $r=0.4751$ vs $r=0.7728$ within-frame 10-fold CV, reflecting incidence-angle and schedule shifts on unseen orbital frames.
+  \item \textbf{Outlier risk (Marshall County, SD):} Underrepresented wet/small-grain anomalies inside frame \code{105A025} caused a $13.25$\,pt LLP underprediction ($2.75\%$ vs $16.00\%$ FSA).
+  \item \textbf{EM collapse near zero prevalence:} At true shares $<0.5\%$ (dry 2026 tracks \code{070D067}, \code{105A024}), unweighted EM drives $\pi^{(k)}$ down to the $10^{-6}$ floor (\code{1.3e-7}--\code{1.3e-5}).
+  \item \textbf{Reverse-chronological 2019 test:} Evaluating 2019 in \code{43\_two\_stage\_no\_labels.py} trains the S1 model on 2020 labels; 2020 and 2026 transfers are strictly forward-causal.
+  \item \textbf{Provisional NISAR delivery latency:} While post-July GCOV products arrived in $2$--$12$ days, spring/early-summer granules shipped retroactively on \code{2026-08-10}.
+\end{enumerate}
+
+%======================================================================
+\appendix
+\section{Complete Enumerated Feature Catalogs}
+\label{app:features}
+%======================================================================
+
+\subsection{All 107 Features of Field Model (\code{data/processed/xgb\_radar\_v3.json})}
+
+Over the $18$ track-\code{033A025} passes $\mathcal{D}_{\mathrm{NISAR}}$ (enumerated below) and five windows $\mathcal{W}_{\mathrm{v3}} = \{\code{spring}, \code{june}, \code{jul}, \code{aug}, \code{sep}\}$:
+
+{\scriptsize
+\begin{longtable}{@{}p{2.6cm}p{0.9cm}>{\raggedright\arraybackslash}p{13.4cm}@{}}
+\toprule
+Group & Count & Exact Code Column Names \\
+\midrule
+\endhead
+Seasonal Raw & $20$ & \code{hv\_db\_spring}, \code{hh\_db\_spring}, \code{hhhv\_db\_spring}, \code{hh\_min\_spring}, \code{hv\_db\_june}, \code{hh\_db\_june}, \code{hhhv\_db\_june}, \code{hh\_min\_june}, \code{hv\_db\_jul}, \code{hh\_db\_jul}, \code{hhhv\_db\_jul}, \code{hh\_min\_jul}, \code{hv\_db\_aug}, \code{hh\_db\_aug}, \code{hhhv\_db\_aug}, \code{hh\_min\_aug}, \code{hv\_db\_sep}, \code{hh\_db\_sep}, \code{hhhv\_db\_sep}, \code{hh\_min\_sep} \\
+Whole-Season Stats & $5$ & \code{hv\_peak\_jul\_sep}, \code{hv\_growth}, \code{hv\_temporal\_sd}, \code{hh\_temporal\_sd}, \code{speckle\_sd\_mean} \\
+Per-Pass Raw HV & $18$ & \code{hv\_0312}, \code{hv\_0324}, \code{hv\_0405}, \code{hv\_0417}, \code{hv\_0429}, \code{hv\_0511}, \code{hv\_0523}, \code{hv\_0604}, \code{hv\_0616}, \code{hv\_0628}, \code{hv\_0710}, \code{hv\_0722}, \code{hv\_0815}, \code{hv\_0827}, \code{hv\_0908}, \code{hv\_0920}, \code{hv\_1002}, \code{hv\_1014} \\
+Per-Pass Raw HH & $18$ & \code{hh\_0312}, \code{hh\_0324}, \code{hh\_0405}, \code{hh\_0417}, \code{hh\_0429}, \code{hh\_0511}, \code{hh\_0523}, \code{hh\_0604}, \code{hh\_0616}, \code{hh\_0628}, \code{hh\_0710}, \code{hh\_0722}, \code{hh\_0815}, \code{hh\_0827}, \code{hh\_0908}, \code{hh\_0920}, \code{hh\_1002}, \code{hh\_1014} \\
+Seasonal Rel.\ Means & $10$ & \code{hvR\_spring}, \code{hhR\_spring}, \code{hvR\_june}, \code{hhR\_june}, \code{hvR\_jul}, \code{hhR\_jul}, \code{hvR\_aug}, \code{hhR\_aug}, \code{hvR\_sep}, \code{hhR\_sep} \\
+Per-Pass Rel.\ HV & $18$ & \code{hvR\_0312}, \code{hvR\_0324}, \code{hvR\_0405}, \code{hvR\_0417}, \code{hvR\_0429}, \code{hvR\_0511}, \code{hvR\_0523}, \code{hvR\_0604}, \code{hvR\_0616}, \code{hvR\_0628}, \code{hvR\_0710}, \code{hvR\_0722}, \code{hvR\_0815}, \code{hvR\_0827}, \code{hvR\_0908}, \code{hvR\_0920}, \code{hvR\_1002}, \code{hvR\_1014} \\
+Per-Pass Rel.\ HH & $18$ & \code{hhR\_0312}, \code{hhR\_0324}, \code{hhR\_0405}, \code{hhR\_0417}, \code{hhR\_0429}, \code{hhR\_0511}, \code{hhR\_0523}, \code{hhR\_0604}, \code{hhR\_0616}, \code{hhR\_0628}, \code{hhR\_0710}, \code{hhR\_0722}, \code{hhR\_0815}, \code{hhR\_0827}, \code{hhR\_0908}, \code{hhR\_0920}, \code{hhR\_1002}, \code{hhR\_1014} \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{All 92 Features of Pixel Model (\code{scripts/12b\_pixel\_model\_v3.py})}
+\begin{itemize}[leftmargin=1.4em,nosep]
+  \item $72$ per-pass $20\,\mathrm{m}$ bands ($d \in \mathcal{D}_{\mathrm{NISAR}}$): \code{hv\_<mmdd>}, \code{hvrel\_<mmdd>}, \code{hh\_<mmdd>}, \code{hhrel\_<mmdd>}.
+  \item $20$ seasonal window means ($w \in \mathcal{W}_{\mathrm{v3}}$): \code{hv\_m\_<w>}, \code{hvrel\_m\_<w>}, \code{hh\_m\_<w>}, \code{hhrel\_m\_<w>}.
+\end{itemize}
+
+\subsection{All 77 Harmonized Features of 97-County LLP}
+From \code{ppdetect/harmonized.py} and \code{scripts/29\_llp.py}, let $w \in \{\code{plant}, \code{late}, \code{jul}, \code{aug}, \code{sep}\}$ and SMAP windows $u \in \{\code{apr}, \code{may1}, \code{may2}, \code{jun}, \code{jul}\}$:
+{\scriptsize
+\begin{longtable}{@{}p{2.6cm}p{0.9cm}>{\raggedright\arraybackslash}p{13.4cm}@{}}
+\toprule
+Modality & Count & Exact Code Column Names \\
+\midrule
+\endhead
+NISAR L-band ($L$) & $29$ & \code{L\_hv\_db\_<w>} ($5$), \code{L\_hh\_db\_<w>} ($5$), \code{L\_hv\_db\_rel\_<w>} ($5$), \code{L\_hh\_db\_rel\_<w>} ($5$), \code{L\_hhhv\_<w>} ($5$), \code{L\_hv\_growth}, \code{L\_hvrel\_summer\_min}, \code{L\_hvrel\_summer\_max}, \code{L\_hv\_sd} \\
+NISAR Soil Moisture & $10$ & \code{sm\_<w>} ($5$), \code{sm\_rel\_<w>} ($5$) \\
+NISAR Coherence & $11$ & \code{coh\_<w>} ($5$), \code{coh\_rel\_<w>} ($5$), \code{coh\_rel\_postjul\_mean} \\
+OPERA Water Extent & $12$ & \code{s1\_water\_frac\_\{spring, planting, summer\}}, \code{s1\_water\_anypx\_\{spring, planting, summer\}}, \code{hls\_water\_frac\_\{spring, planting, summer\}}, \code{hls\_water\_anypx\_\{spring, planting, summer\}} \\
+SMAP L4 County Blend & $15$ & \code{smap\_sm\_rootzone\_<u>} ($5$), \code{smap\_sm\_rootzone\_pctl\_<u>} ($5$), \code{smap\_sm\_surface\_<u>} ($5$) \\
+\bottomrule
+\end{longtable}
+}
+Subset \code{feat\_rel} selects the $23$ columns containing \code{"rel"}. Sentinel-1 cross-year transfer (\code{41\_s1\_cross\_year.py}) replaces \code{L\_} with the matching $29$ \code{C\_*} summaries stripped of their prefix ($12$ \code{rel}, $17$ absolute).
+
+\subsection{Multi-Year County Forecast Predictors (\code{scripts/33}, \code{34}, \code{36}, \code{37}, \code{40})}
+\begin{itemize}[leftmargin=1.4em,nosep]
+  \item \textbf{SMAP L4 ($15$ full / $12$ Jul~5 / $9$ Jun~10):} \code{sm\_rootzone\_<u>}, \code{sm\_rootzone\_pctl\_<u>}, \code{sm\_surface\_<u>} over $u \in \{\code{apr}, \code{may1}, \code{may2}, \code{jun}, \code{jul}\}$.
+  \item \textbf{GPM IMERG ($8$ full / $7$ Jul~5 / $6$ Jun~10):} \code{rain\_fall}, \code{rain\_mar}, \code{rain\_apr}, \code{rain\_may1}, \code{rain\_may2}, \code{rain\_jun}, \code{rain\_jul}, \code{rain\_heavy\_spring}.
+  \item \textbf{VIIRS VNP13A1 ($10$ Jul~31 / $4$ Jul~5):} \code{vi\_anom\_<doy>}, \code{vi\_low\_<doy>} for $\mathrm{doy} \in \{161, 169, 177, 185, 193\}$.
+  \item \textbf{SNODAS SWE ($3$):} \code{swe\_mar01}, \code{swe\_mar15}, \code{swe\_apr01}; plus LOO county baseline \code{hist\_share} ($1$).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

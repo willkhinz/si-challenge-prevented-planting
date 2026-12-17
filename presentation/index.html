@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which fields never got planted? · Physics 2</title>
+<meta name="description" content="A five-minute Physics 2 presentation: using NISAR radar echoes to find farm fields that were never planted, with an adjustable model.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2310181f'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='%23c9d1d9'/%3E%3Crect x='13' y='5' width='6' height='6' rx='1' fill='%23c9d1d9'/%3E%3Crect x='5' y='13' width='6' height='6' rx='1' fill='%23c9d1d9'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%238944ab'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="present.css">
+</head>
+<body>
+<!-- Will's Physics 2 presentation (about five minutes). A separate page from the competition site (../site): own folder, own
+     styles, own copy of the simulation engine (simcore.js) and the real 2026 fields it samples (sim-data.js, written by
+     scripts/60_sim_assets.py). It works from a file or any static host; the only thing fetched from the web is the font. -->
+
+<main class="deck" id="deck" aria-label="Presentation">
+
+<!-- 1 · title -->
+<section class="slide dark" id="title" data-name="Title" aria-label="Title" data-end="0:15">
+<div class="t-grid">
+<div class="t-copy">
+<p class="eyebrow">Physics 2 &nbsp;·&nbsp; <span id="who">Will Hinz</span></p>
+<h1>Which fields never got planted?</h1>
+<p class="lede">Finding them from orbit, with radar.</p>
+<p class="meta">NISAR L-band radar &nbsp;·&nbsp; North and South Dakota &nbsp;·&nbsp; spring and summer 2026</p>
+</div>
+<figure class="t-fig">
+<svg id="hero" role="img" aria-label="A map of simulated farm fields drawn in grey by how strongly each one echoed a radar pulse. After a moment, violet dots mark the fields that were never planted."></svg>
+<figcaption>Each tile is a field, sized by its acres, shaded by its radar echo. <span class="reveal-t">Violet dots: never planted.</span></figcaption>
+</figure>
+</div>
+<aside class="cue" hidden><h2>Slide 1 · about 0:15</h2><ul><li>Say the question out loud, then the answer in one line: radar can see it.</li><li>The tiles are real 2026 fields from my data, rearranged into a simulated 10 km area. The dots appear in a few seconds.</li><li>Then: “First, what is prevented planting?”</li></ul></aside>
+</section>
+
+<!-- 2 · the question -->
+<section class="slide" id="question" data-name="The question" aria-label="The question" data-end="0:50">
+<div class="wrap">
+<p class="eyebrow">The question</p>
+<h2>A wet spring can keep a field from ever being planted.</h2>
+<div class="q-grid">
+<div class="q-copy">
+<p>When fields are too wet to plant by the deadline, a farmer with crop insurance can be paid for the acres left empty. That is called <b>prevented planting</b>.</p>
+<p>The official count comes from farmers’ own reports to the USDA’s Farm Service Agency (FSA). The first 2026 numbers came out on <b>August 12</b>.</p>
+</div>
+<ul class="stats" aria-label="How large prevented planting gets">
+<li><b>19.6 million</b><span>acres in 2019, the US record, about $4.2 billion in insurance payments</span></li>
+<li><b>3.5 million</b><span>acres in 2026, with 619,000 in North Dakota alone</span></li>
+</ul>
+</div>
+<p class="ask"><span>My question</span>Can a radar satellite tell, from space, which fields were never planted, and early enough to matter?</p>
+<p class="src">Sources: Congressional Research Service report R46180 (2019); FSA crop acreage data as of Nov 5, 2026 (2026).</p>
+</div>
+<aside class="cue" hidden><h2>Slide 2 · about 0:35</h2><ul><li>Prevented planting = insured, but too wet to plant. Money is paid for empty acres.</li><li>2019 was the record: 19.6 million acres, about $4.2 billion. 2026: 3.5 million acres, 619,000 in North Dakota.</li><li>The count relies on farmers’ reports, and arrives in August. Read the question box.</li></ul></aside>
+</section>
+
+<!-- 3 · the physics -->
+<section class="slide" id="physics" data-name="The physics" aria-label="The physics" data-end="1:45">
+<div class="wrap">
+<p class="eyebrow">The physics</p>
+<h2>Radar reads water and plants.</h2>
+<p class="p-lede">NISAR (NASA and ISRO, launched July 30, 2025) sends its own microwave pulse, <b>L-band, wavelength about 24&nbsp;cm</b>, and records the echo in <b>decibels</b>. Every 3&nbsp;dB is a doubling of the returned power. A pulse that long passes through clouds and reaches down among the stems.</p>
+<div class="scenes" role="group" aria-label="Three radar echoes compared with neighboring fields">
+<figure class="scene"><svg id="sc-a" role="img" aria-label="Radar pulse hitting soaked bare ground and returning a strong echo"></svg>
+<figcaption><span class="when">May 23 · soaked, still bare</span><b class="db up">+4 dB</b><p>Water’s dielectric constant is about 80; dry soil’s is 3 to 5. Soaked ground reflects more. Fields that stayed unplanted echoed about 4&nbsp;dB brighter than their neighbors (HV; 3.5&nbsp;dB in HH).</p></figcaption></figure>
+<figure class="scene"><svg id="sc-b" role="img" aria-label="Radar pulse scattering inside a green crop canopy and returning a medium echo"></svg>
+<figcaption><span class="when">July · a planted field</span><b class="db">0 dB</b><p>The wave bounces between stems and leaves and comes back twisted: sent horizontal, part returns vertical (<b>HV</b>, “cross-polarized”). This is the reference: the neighbors.</p></figcaption></figure>
+<figure class="scene"><svg id="sc-c" role="img" aria-label="Radar pulse over bare ground with a few weeds returning a weak echo"></svg>
+<figcaption><span class="when">July · a field never planted</span><b class="db down">−2 to −3 dB</b><p>Little canopy means little twisted return. Unplanted fields stayed about 2 to 3&nbsp;dB darker in HV than their neighbors all summer.</p></figcaption></figure>
+</div>
+<p class="src">Schematic, not to scale; arrow thickness shows relative echo power. Numbers are medians from the 2026 data (HV = leaf echo, HH = soil echo).</p>
+</div>
+<aside class="cue" hidden><h2>Slide 3 · about 0:55</h2><ul><li>Radar makes its own light: 24 cm microwaves, so clouds, rain and night don’t matter.</li><li>Two effects. Wet soil reflects more (ε about 80 vs 3 to 5). A crop scatters the wave around and flips some of it to the other polarization (HV).</li><li>3 dB is a factor of 2 in power. The whole project is about spotting a 2 to 3 dB difference.</li></ul></aside>
+</section>
+
+<!-- 4 · the solution and the model -->
+<section class="slide" id="solution" data-name="The solution" aria-label="The solution and the model" data-end="2:35">
+<div class="wrap">
+<p class="eyebrow">The solution and the model</p>
+<h2>Compare every field with its neighbors.</h2>
+<div class="s-grid">
+<ol class="steps">
+<li><b>Measure.</b> 18 NISAR passes from March to October 2026: one echo number per field, per date, in HV and HH.</li>
+<li><b>Compare.</b> Subtract the median echo of the fields within 10&nbsp;km. Rain, soil type and crop mix shift all the neighbors together, so they cancel.</li>
+<li><b>Learn.</b> Satellite photos (Sentinel-2) show which fields were still bare in mid-July. Those labels teach a model of <b>400 small decision trees</b> that vote.</li>
+<li><b>Add up.</b> Each field’s chance of being unplanted, times its acres, gives a county total.</li>
+</ol>
+<figure class="tree">
+<svg viewBox="0 0 600 300" role="img" aria-label="Schematic of one decision tree: if the July 22 echo is well below its neighbors, ask whether the May 23 echo was above its neighbors; the answers lead to very likely unplanted, maybe, or likely planted.">
+<g class="ln"><path d="M300 63 V86 H150 V127"/><path d="M300 63 V86 H470 V227"/><path d="M150 173 V198 H80 V227"/><path d="M150 173 V198 H250 V227"/></g>
+<g class="lbl"><text x="214" y="80">yes</text><text x="384" y="80">no</text><text x="108" y="192">yes</text><text x="203" y="192">no</text></g>
+<g class="nd"><rect x="160" y="17" width="280" height="46" rx="10"/><text x="300" y="45">July 22 echo well below its neighbors?</text></g>
+<g class="nd"><rect x="25" y="127" width="250" height="46" rx="10"/><text x="150" y="155">May 23 echo above its neighbors?</text></g>
+<g class="lf u"><rect x="0" y="227" width="160" height="46" rx="10"/><text x="80" y="255">very likely unplanted</text></g>
+<g class="lf m"><rect x="190" y="227" width="120" height="46" rx="10"/><text x="250" y="255">maybe</text></g>
+<g class="lf p"><rect x="400" y="227" width="140" height="46" rx="10"/><text x="470" y="255">likely planted</text></g>
+</svg>
+<figcaption>One tree, simplified. The real model has 400, each up to five questions deep, over 107 radar measurements per field. Their votes add up to a chance from 0 to 100%.</figcaption></figure>
+</div>
+<ul class="res" aria-label="How well it works">
+<li><b>r = 0.90</b><span>county pattern matches FSA, each county predicted by a model that never saw it (1 is perfect, 0 is none)</span></li>
+<li><b>r = 0.76</b><span>the same idea with no model, just “3&nbsp;dB below the neighbors”. You can adjust that one next.</span></li>
+<li><b>185,000 acres</b><span>estimated, against 255,000 reported: the right pattern, a total that is too low</span></li>
+</ul>
+<p class="src">12 counties in North Dakota and South Dakota, one season. r is the correlation between each county’s estimated and reported share of corn and soybean acres.</p>
+</div>
+<aside class="cue" hidden><h2>Slide 4 · about 0:50</h2><ul><li>Key move: compare each field with its neighbors, so weather and soil cancel.</li><li>Photos from another satellite label the training fields; 400 small trees vote. This is a standard method (XGBoost).</li><li>Results: r = 0.90 across 12 counties; the simple rule gets 0.76. Say the limit: total acres too low, one season, 12 counties.</li><li>“So how do I know it works? Next slide: the tests.”</li></ul></aside>
+</section>
+
+<!-- 5 · the research -->
+<section class="slide" id="research" data-name="The research" aria-label="The research" data-end="3:15">
+<div class="wrap">
+<p class="eyebrow">The research</p>
+<h2>I tried to break it before I trusted it.</h2>
+<div class="r-grid">
+<figure class="rplot">
+<figcaption><b>How closely the estimate follows the official county numbers</b><span>r: 1 is a perfect match, 0 is no relation. Each county is estimated by a method that was not given its own official number.</span></figcaption>
+<div class="rg" role="group" aria-labelledby="rg1"><h3 id="rg1">The same 12 counties, NISAR, 2026</h3>
+<ul>
+<li class="ok"><span class="nm">Full model: 400 trees</span><span class="tr" aria-hidden="true"><i class="dot" style="--v:.90"></i></span><b class="v lf" style="--v:.90">0.90</b></li>
+<li class="base"><span class="nm">Simple rule: 3&nbsp;dB below neighbors</span><span class="tr" aria-hidden="true"><i class="dot" style="--v:.76"></i></span><b class="v" style="--v:.76">0.76</b></li>
+</ul></div>
+<div class="rg" role="group" aria-labelledby="rg2"><h3 id="rg2">A flood year, another satellite: Sentinel-1, 2019</h3>
+<ul>
+<li class="ok"><span class="nm">10 South Dakota counties</span><span class="tr" aria-hidden="true"><i class="dot" style="--v:.88"></i></span><b class="v lf" style="--v:.88">0.88</b></li>
+<li class="ok"><span class="nm">Second region, 5 counties</span><span class="tr" aria-hidden="true"><i class="rng" style="--lo:.97;--hi:.98"></i></span><b class="v lf" style="--lo:.97">0.97 to 0.98</b></li>
+<li class="ok"><span class="nm">Third region, 24 counties</span><span class="tr" aria-hidden="true"><i class="rng" style="--lo:.95;--hi:.96"></i></span><b class="v lf" style="--lo:.95">0.95 to 0.96</b></li>
+</ul></div>
+<div class="rg" role="group" aria-labelledby="rg3"><h3 id="rg3">Scaled up to 97 counties, NISAR, 2026</h3>
+<ul>
+<li class="bad"><span class="nm">Same photo-label method: <em>did not carry over</em></span><span class="tr" aria-hidden="true"><i class="dot" style="--v:.21"></i></span><b class="v" style="--v:.21">0.21</b></li>
+<li class="ok"><span class="nm">Learns from other counties’ totals</span><span class="tr" aria-hidden="true"><i class="dot" style="--v:.77"></i></span><b class="v" style="--v:.77">0.77</b></li>
+</ul></div>
+<div class="axis" aria-hidden="true"><span></span><span class="ticks"><i>0</i><i>0.25</i><i>0.5</i><i>0.75</i><i>1</i></span></div>
+<div class="legend"><span><i class="dot ok"></i>worked</span><span><i class="dot base"></i>simple baseline</span><span><i class="dot bad"></i>did not carry over</span></div>
+</figure>
+<div class="rcards">
+<div class="rc ok"><h3>What held</h3><p>The neighbor comparison still separated unplanted from planted fields in a flood year, with a different satellite: <b>AUC 0.95 to 0.99</b> in three regions (0.5 is a coin flip, 1 is perfect).</p></div>
+<div class="rc bad"><h3>What failed</h3><p>“Never turned green” caught only 7,744 of 271,851 acres. The photo-label model gave r&nbsp;0.21 on 97 counties. The version that learns from other counties reached 0.77, no better than copying the neighboring counties (0.76), which you can’t do in real time.</p></div>
+<div class="rc lim"><h3>What I can’t claim</h3><p>One season; the field-level model was tested in 12 counties, so the 95% range around 0.90 is <b>0.69 to 0.98</b>. NISAR’s 2026 files are NASA’s provisional release. The labels come from photos, not the fields themselves: FSA’s field-level data is confidential.</p></div>
+</div>
+</div>
+<p class="src">Data: NISAR L2 GCOV (provisional), NASA and ISRO via the Alaska Satellite Facility; Sentinel-1 and Sentinel-2, ESA; FSA crop acreage; USDA NASS Crop Sequence Boundaries and Cropland Data Layer. Method: XGBoost (Chen and Guestrin, 2016). Closest earlier work: Lawal et al. (2021) mapped 2019 prevented planting in South Dakota, but needs the crop map that comes out the next year.</p>
+</div>
+<aside class="cue" hidden><h2>Slide 5 · about 0:40</h2><ul><li>One sentence: I tested it on counties it had never seen, then on a different year and satellite, then on more counties.</li><li>Point at the top: 0.90 for the full model against 0.76 for the simple rule. Then the flood year: 0.88 to 0.98, a 2019 test with Sentinel-1.</li><li>Say the failure out loud: at 97 counties the photo-label method did not carry over (r 0.21). That is why “what I can’t claim” is on the slide.</li><li>Skip the card text unless asked. “Now the simple rule, so you can break it.”</li></ul></aside>
+</section>
+
+<!-- 6 · the adjustable model -->
+<section class="slide" id="model" data-name="The adjustable model" aria-label="The adjustable model" data-end="4:30">
+<div class="wrap wide">
+<div class="m-head">
+<div><p class="eyebrow">The adjustable model</p>
+<h2>Now break it.</h2></div>
+<p class="m-sub">The simple rule: <b>flag a field when its July echo is more than T&nbsp;dB below its neighbors’.</b> The fields are real 2026 fields; the areas are simulated. Change anything.</p>
+</div>
+<div class="m-grid">
+<form class="ctl" id="ctl" onsubmit="return false" aria-label="Model settings">
+<p class="h pre-l" id="pre-l">Start from a year (share of fields unplanted)</p>
+<div class="pre" role="group" aria-labelledby="pre-l">
+<button type="button" data-pre="normal">Normal year<span>5%</span></button>
+<button type="button" data-pre="bad">Bad year<span>15%</span></button>
+<button type="button" data-pre="flood">Flood year<span>50%</span></button>
+</div>
+<label class="f"><span class="l">Threshold <output id="o-T">3 dB</output></span><input id="i-T" type="range" min="0.5" max="6" step="0.25" value="3"><span class="h">How far below its neighbors a field must echo to be flagged.</span></label>
+<label class="f"><span class="l">Truly unplanted <output id="o-u">10%</output></span><input id="i-u" type="range" min="0" max="90" step="1" value="10"><span class="h">Share of the area’s fields that were never planted.</span></label>
+<details class="more"><summary>More settings</summary>
+<label class="f"><span class="l">Fields in the area <output id="o-n">110</output></span><input id="i-n" type="range" min="20" max="400" step="10" value="110"></label>
+<label class="f"><span class="l">Whose fields</span><select id="i-c" aria-label="Whose fields"></select></label>
+<label class="f"><span class="l">Area-to-area echo differences <output id="o-o">1×</output></span><input id="i-o" type="range" min="0" max="2" step="0.25" value="1"><span class="h">Only the fixed-level rule feels this.</span></label>
+<label class="f"><span class="l">Areas simulated per point <output id="o-r">300</output></span><input id="i-r" type="range" min="50" max="1000" step="50" value="300"></label>
+<div class="row"><label class="seed"><span class="l">Seed</span><input id="i-s" type="number" min="1" max="999999" value="2026" inputmode="numeric"></label><button type="button" class="btn" id="b-new">New random draw</button><button type="button" class="btn ghost" id="b-reset">Reset</button></div>
+</details>
+</form>
+
+<div class="stage" id="stage">
+<div class="tabs" role="tablist" aria-label="What to look at">
+<button role="tab" id="t-area" aria-selected="true" aria-controls="p-area">One area</button>
+<button role="tab" id="t-sweep" aria-selected="false" aria-controls="p-sweep" tabindex="-1">Where it breaks</button>
+<button role="tab" id="t-real" aria-selected="false" aria-controls="p-real" tabindex="-1">Real counties</button>
+</div>
+
+<div class="panel" id="p-area" role="tabpanel" aria-labelledby="t-area">
+<p class="what" id="area-t"></p>
+<div class="chart mosaic-wrap" id="c-area"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="row2"><div class="tg" role="group" aria-label="Overlays"><button type="button" id="g-flag" aria-pressed="true"><i class="k flag"></i>Show what the rule flags</button><button type="button" id="g-truth" aria-pressed="true"><i class="k truth"></i>Show the truth</button></div><button type="button" class="btn" id="b-cell">Draw another area</button></div>
+<div class="read" id="area-r"></div>
+</div>
+
+<div class="panel" id="p-sweep" role="tabpanel" aria-labelledby="t-sweep" hidden>
+<p class="what" id="sweep-t"></p>
+<div class="seg" role="group" aria-label="Range shown"><button type="button" id="z-full" aria-pressed="true">0–90% unplanted</button><button type="button" id="z-zoom" aria-pressed="false">Zoom in on 0–25%</button></div>
+<div class="chart" id="c-sweep"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="key" id="sweep-k"></div>
+<div class="read" id="sweep-r"></div>
+</div>
+
+<div class="panel" id="p-real" role="tabpanel" aria-labelledby="t-real" hidden>
+<p class="what" id="real-t"></p>
+<div class="chart" id="c-real"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="read" id="real-r"></div>
+<p class="try">Try <button type="button" class="chip" data-T="5">5 dB</button> or <button type="button" class="chip" data-T="2">2 dB</button>: the pattern and the number of acres move in different ways.</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="cue" hidden><h2>Slide 6 · about 1:15</h2><ul><li><b>One area:</b> drag the threshold. Fewer flags = fewer false alarms but more misses. Show the truth with the violet dots.</li><li><b>Where it breaks:</b> drag “truly unplanted” (or press Flood year). Once about 10% of fields are unplanted, the neighbors are unplanted too, so the comparison stops working. With 3 dB the break is at about 10% of the acres.</li><li><b>Real counties:</b> try 2 dB and 5 dB; r and acres move differently.</li><li>Takeaway: the rule needs most neighbors to be planted. That is why the full model uses more than one clue.</li></ul></aside>
+</section>
+
+<!-- 7 · why this matters -->
+<section class="slide dark" id="why" data-name="Why this matters" aria-label="Why this matters" data-end="5:00">
+<div class="wrap">
+<p class="eyebrow">Why this matters</p>
+<h2>A new satellite, in a wet spring, seeing what the clouds hide.</h2>
+<ul class="why">
+<li><b>Money moves on these acres.</b><p>About $4.2 billion in 2019. An independent, field-by-field estimate helps insurers, lenders and USDA see where the damage is.</p></li>
+<li><b>Rain and clouds don’t block it.</b><p>The wet springs that cause prevented planting are also cloudy, which blinds photo satellites. Microwaves go through.</p></li>
+<li><b>It could come before the paperwork.</b><p>An estimate around July 20, about three weeks before FSA’s first report on August 12, if the radar data arrives within days of each pass. In 2026 the early passes were processed late, so this is a goal, not yet a fact.</p></li>
+<li><b>It is NISAR’s first spring.</b><p>The satellite launched July 30, 2025. I found no published study using it for prevented planting.</p></li>
+</ul>
+<p class="limits"><b>The honest limits:</b> one season, 12 counties for the field-level model, and a total that is too low (185,000 of 255,000 acres). It finds a pattern early. It is not an audit.</p>
+<p class="close">Questions?</p>
+</div>
+<aside class="cue" hidden><h2>Slide 7 · about 0:30</h2><ul><li>Pick two of the four: money, and radar sees through clouds (it ties back to the physics).</li><li>Say the limits yourself before someone asks.</li><li>End on the question slide. If there is time, flip back to slide 5 and take a “what if” from the class.</li></ul></aside>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slides">
+<button class="nb" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<ol class="dots" id="dots"></ol>
+<button class="nb" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="tx" id="b-notes" aria-pressed="false" aria-controls="notes">Notes</button>
+<button class="tx" id="b-full" aria-label="Full screen">Full screen</button>
+</nav>
+
+<aside class="notes" id="notes" hidden aria-label="Speaker notes">
+<div class="n-top"><b id="n-clock">0:00</b><span id="n-target"></span><button type="button" class="tx" id="n-reset">Restart clock</button></div>
+<div id="n-body"></div>
+<p class="n-keys">← → or space: slides &nbsp;·&nbsp; N: notes &nbsp;·&nbsp; F: full screen</p>
+</aside>
+
+<script src="sim-data.js"></script>
+<script src="simcore.js"></script>
+<script src="deck.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

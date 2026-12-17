@@ -1,0 +1,647 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=170, limit=80][0m
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2/ /Users/whinz/SI/outputs/tables/ | head -80
+/Users/whinz/SI/outputs/tables/:
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "97-input|32 inputs|36 inputs|12 inputs|April 30|May 15|June 30" [90min /Users/whinz/SI/paper/journal_v2 · 100 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect /Users/whinz/SI/scripts | head -100
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/24_sensor_comparison.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/26_coherence.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/27_signal_timeline.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/22_surface_water.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/28_l_vs_c.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/23_soil_moisture.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/sensor_comparison.csv
+features,horizon,n_features,county_r,county_spearman,mean_share,field_roc_auc,field_pr_auc,field_f1
+L,full season,97,0.9041509573539734,0.8601398601398602,0.04149087099679632,0.9483228939437129,0.5608772707034831,0.48142031379025596
+SM,full season,32,0.9400618675150392,0.9790209790209792,0.0403930841791429,0.9018910301626204,0.4063210072050066,0.27951688439733796
+W,full season,12,-0.2846830710295968,-0.1188811188811189,0.056117642215080456,0.46153463571956205,0.054531766677310634,0.0
+L+SM,full season,129,0.9343410774893675,0.9440559440559443,0.04032459301524178,0.9492909414965132,0.5698112005759998,0.47789080340460866
+L+W,full season,109,0.9069068144923517,0.8601398601398602,0.04084805006063446,0.948545859490277,0.565306658480663,0.4800332778702163
+L+SM+W,full season,141,0.9391541434934894,0.9370629370629372,0.03953991245254261,0.9493569692433196,0.5681918053493653,0.47732497387669803
+COH,full season,36,0.9643724735138063,0.9720279720279721,0.038655454288923564,0.9084502262085179,0.4534311905083264,0.3461080695072602
+L+COH,full season,133,0.9270098303814528,0.9090909090909092,0.03815432647313135,0.9546211524539252,0.5941765745385703,0.4951072246512596
+SM+COH,full season,68,0.9660164506729827,0.9930069930069931,0.03584921749309452,0.9296026775588622,0.49772232665510147,0.3807763401109057
+L+SM+W+COH,full season,177,0.9502002384246946,0.965034965034965,0.037321899845392664,0.9546135921723141,0.5983686118753616,0.4935550935550936
+C,full season,129,0.8538665072320034,0.8811188811188813,0.03944184438570374,0.9642051112833543,0.6557688016992499,0.5459598967639467
+L+C,full season,226,0.8272892633970428,0.8531468531468532,0.04084248864653795,0.967830425632075,0.6801339359078751,0.5803228285933897
+L+C+SM+W,full season,270,0.8521437467899794,0.8601398601398602,0.039546690736140026,0.968005564109785,0.6854325329842648,0.5815164962377002
+L,through Jun 30,51,0.8601886679744136,0.9090909090909092,0.044018789587344086,0.9206376512091725,0.4128155653068764,0.3314543404735062
+SM,through Jun 30,16,0.8976967404883383,0.965034965034965,0.041500038571881316,0.8645090616396036,0.2885773818160776,0.13919213973799127
+W,through Jun 30,8,-0.35030879058795206,-0.1958041958041958,0.05695457499592754,0.4443253652707093,0.053742830192198346,0.0
+L+SM,through Jun 30,67,0.8557284221872967,0.9510489510489512,0.04381529018113275,0.9207677047891362,0.4102510424603482,0.3263205013428827
+L+W,through Jun 30,59,0.8684153770013705,0.9090909090909092,0.04358309978020086,0.9208904201647263,0.41353752056752896,0.32847860183732913
+L+SM+W,through Jun 30,75,0.8746544575913502,0.9580419580419581,0.042882433911912876,0.9210982426184937,0.41137207410496246,0.3224498986714704
+COH,through Jun 30,20,0.7939031016387021,0.8461538461538463,0.04104311051849981,0.8554134957148362,0.3270670795901512,0.2226857887874837
+L+COH,through Jun 30,71,0.8876146289439167,0.9370629370629372,0.04169075107259029,0.9278254577964545,0.45608037853770106,0.3598120384873574
+SM+COH,through Jun 30,36,0.9034894645466373,0.9230769230769231,0.0397623623474937,0.9011274063162988,0.40265536028710003,0.2868369351669941
+L+SM+W+COH,through Jun 30,95,0.8886655103733496,0.9510489510489512,0.04110439227506377,0.9289699473237941,0.4504261405121619,0.3573345259391771
+C,through Jun 30,51,0.7303416312707507,0.8671328671328673,0.046061629337265854,0.826937519618432,0.2543640345261801,0.1254450835387565
+L+C,through Jun 30,102,0.8610897578278116,0.9090909090909092,0.0420286798701831,0.921803698321114,0.4311016286457067,0.34458100558659216
+L+C+SM+W,through Jun 30,126,0.8623217744964053,0.9090909090909092,0.04148628829299978,0.9234145242993566,0.4266856501084196,0.3350480876761351
+L,through May 15,31,0.7865368949717513,0.7762237762237763,0.045992714590192586,0.7975176485165117,0.21206159767630156,0.05578884223155369
+SM,through May 15,8,0.9032032383249988,0.9720279720279721,0.04491688225238799,0.6864387395498498,0.12136208518037991,0.005106926268751995
+L+SM,through May 15,39,0.8389378845109055,0.8181818181818183,0.045262993955577195,0.7954465206924962,0.20602168002860913,0.05342136854741897
+COH,through May 15,12,0.7314249067808056,0.8111888111888113,0.04259017675248521,0.7884684830172968,0.18315965922386473,0.02669978267618752
+L+COH,through May 15,43,0.8262778762465952,0.8321678321678322,0.04380183576210225,0.8339138563349577,0.2505460817194569,0.11252473847893696
+SM+COH,through May 15,20,0.8709645494659394,0.9510489510489512,0.04114071335490293,0.7991832205185257,0.20783559814825026,0.06505520740077589
+C,through May 15,35,0.6766155625539312,0.7972027972027973,0.04398330117053576,0.7680334859774253,0.18393026159815884,0.03216826476956387
+L+C,through May 15,66,0.7554956726124791,0.7972027972027973,0.043675510040239944,0.8154173708322147,0.23698881372229266,0.08690647482014388
+L,pre-season (through Apr 30),27,0.7697085450970349,0.7622377622377624,0.04755614749188721,0.773653035577319,0.18741032728939297,0.027649769585253458
+SM,pre-season (through Apr 30),6,0.9102180473481738,0.965034965034965,0.04524435388180368,0.6579848874959289,0.10822152968076175,0.0032123353678123997
+L+SM,pre-season (through Apr 30),33,0.8340470426791454,0.8251748251748254,0.046422106351409476,0.7750465718847727,0.19294489668816892,0.04603270745003028
+COH,pre-season (through Apr 30),10,0.8103748698726826,0.8531468531468532,0.04470902058169326,0.7090555360199109,0.14432840658557738,0.010200828817341408
+L+COH,pre-season (through Apr 30),37,0.8131447572596334,0.7972027972027973,0.046122090740600856,0.7827649788702559,0.19672639394249233,0.0397796817625459
+SM+COH,pre-season (through Apr 30),16,0.8900042221913468,0.965034965034965,0.04344597414720156,0.7246800085864715,0.15572429612042277,0.012654223347042075
+C,pre-season (through Apr 30),19,0.5566432126699243,0.7832167832167832,0.04431534345937995,0.6872182047685184,0.12122717818256189,0.009551098376313277
+L+C,pre-season (through Apr 30),46,0.7100419218659524,0.8391608391608393,0.0433937733980174,0.7797747285773355,0.19285603063464712,0.03779335568424261
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/21_sentinel1.py 
+[0m$ [0mcd /Users/whinz/SI && grep -rn "no_label_window" --include=*.py . | head; echo ---; cat outputs/tables/l_vs_c_no_label_window.csv
+./paper/journal/make_tables.py:135:nl = pd.read_csv(TAB / "l_vs_c_no_label_window.csv")
+./paper/journal_v2/make_tables.py:133:nl = pd.read_csv(TAB / "l_vs_c_no_label_window.csv")
+./logs/journal_verify/before_run1/make_tables.py:135:nl = pd.read_csv(TAB / "l_vs_c_no_label_window.csv")
+./scripts/24b_label_window_check.py:8:Writes outputs/tables/l_vs_c_no_label_window.csv.
+./scripts/24b_label_window_check.py:46:out.to_csv(ROOT / "outputs/tables/l_vs_c_no_label_window.csv", index=False)
+---
+sensor,dates,n_features,county_r,county_spearman,mean_share,field_roc_auc,field_pr_auc,field_f1,dates_used
+NISAR L-band,all dates,97,0.9041509573539734,0.8601398601398602,0.04149087099679632,0.9483228939437129,0.5608772707034831,0.48142031379025596,18
+NISAR L-band,label-window dates removed,81,0.9117120203135898,0.9160839160839163,0.04132845774881234,0.9096874909397122,0.43045750074123035,0.3284072249589491,15
+Sentinel-1 C-band,all dates,129,0.8538665072320034,0.8811188811188813,0.03944184438570374,0.9642051112833543,0.6557688016992499,0.5459598967639467,26
+Sentinel-1 C-band,label-window dates removed,117,0.7728233904773437,0.8251748251748254,0.040236388242457316,0.9210518156017896,0.4228514431276331,0.2917669715936447,23
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/24b_label_window_check.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/water.py 
+[0m$ [0mcd /Users/whinz/SI && ls data/processed | head -40; echo ---; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+r = pd.read_parquet('data/processed/033A025/interim/sm_fields.parquet') if False else None
+import pathlib
+p = pathlib.Path('data/regions')
+print("regions:", [x.name for x in p.iterdir()][:20] if p.exists() else "none")
+EOF
+csb_study_raw.gpkg
+expansion_candidates.csv
+field_predictions_v2.parquet
+field_predictions_v3.parquet
+fields.gpkg
+fsa_county_cornsoy_pp_2019.csv
+fsa_county_cornsoy_pp_2026.csv
+imerg_county.parquet
+labeled_oof_v2.parquet
+labeled_oof_v3.parquet
+llp_field_predictions.parquet
+multiregion_predictions.parquet
+nisar_033A025_common_footprint.gpkg
+nisar_gcov_james_2026.gpkg
+nisar_gcov_ndsdmn_2026.gpkg
+s1_field_pred_070D067_2019+2020_to_2026.parquet
+s1_field_pred_070D067_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_070D067_2019_to_2020.parquet
+s1_field_pred_070D067_2019_to_2020_allcrops.parquet
+s1_field_pred_070D067_2020_to_2019.parquet
+s1_field_pred_070D067_2020_to_2019_allcrops.parquet
+s1_field_pred_105A024_2019+2020_to_2026.parquet
+s1_field_pred_105A024_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_105A024_2019_to_2020.parquet
+s1_field_pred_105A024_2019_to_2020_allcrops.parquet
+s1_field_pred_105A024_2020_to_2019.parquet
+s1_field_pred_105A024_2020_to_2019_allcrops.parquet
+s1_field_pred_171D066_2019+2020_to_2026.parquet
+s1_field_pred_171D066_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_171D066_2019_to_2020.parquet
+s1_field_pred_171D066_2019_to_2020_allcrops.parquet
+s1_field_pred_171D066_2020_to_2019.parquet
+s1_field_pred_171D066_2020_to_2019_allcrops.parquet
+smap_county
+smap_fields.parquet
+snodas_county.parquet
+study_counties.gpkg
+table_027D064.parquet
+table_033A025.parquet
+table_070D066.parquet
+---
+regions: ['171D064', '105A024', '105A025', '134A026', '099D064', '105A026', '171D066', '134A025', '134A024', '070D066', '070D067', '027D064']
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "core area|SME2|soil moisture|coherence pair|Sentinel-1" [90min /Users/whinz/SI/paper/journal_v2/sections · 80 matches[0m
+[0m$ [0mcd /Users/whinz/SI && find data -name "coh_fields.parquet" -o -name "sm_fields.parquet" -o -name "water_fields.parquet" | head; echo ---; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, pathlib
+for name in ("sm_fields","coh_fields","water_fields"):
+    hits = list(pathlib.Path("data").rglob(name+".parquet"))
+    for h in hits:
+        df = pd.read_parquet(h)
+        print(h, df.shape)
+        print(list(df.columns)[:40])
+EOF
+data/regions/171D064/water_fields.parquet
+data/regions/171D064/sm_fields.parquet
+data/regions/171D064/coh_fields.parquet
+data/regions/105A024/water_fields.parquet
+data/regions/105A024/sm_fields.parquet
+data/regions/105A024/coh_fields.parquet
+data/regions/105A025/water_fields.parquet
+data/regions/105A025/sm_fields.parquet
+data/regions/105A025/coh_fields.parquet
+data/regions/134A026/water_fields.parquet
+---
+data/interim/sm_fields.parquet (82615, 16)
+['2026-04-05', '2026-04-17', '2026-04-29', '2026-05-11', '2026-05-23', '2026-06-04', '2026-06-16', '2026-06-28', '2026-07-10', '2026-07-22', '2026-08-15', '2026-08-27', '2026-09-08', '2026-09-20', '2026-10-02', '2026-10-14']
+data/regions/171D064/sm_fields.parquet (39939, 9)
+['2026-06-26', '2026-07-08', '2026-07-20', '2026-08-13', '2026-08-25', '2026-09-06', '2026-09-18', '2026-09-30', '2026-10-12']
+data/regions/105A024/sm_fields.parquet (101360, 10)
+['2026-06-21', '2026-07-03', '2026-07-15', '2026-07-27', '2026-08-20', '2026-09-01', '2026-09-13', '2026-09-25', '2026-10-07', '2026-10-19']
+data/regions/105A025/sm_fields.parquet (54076, 10)
+['2026-06-21', '2026-07-03', '2026-07-15', '2026-07-27', '2026-08-20', '2026-09-01', '2026-09-13', '2026-09-25', '2026-10-07', '2026-10-19']
+data/regions/134A026/sm_fields.parquet (19801, 10)
+['2026-06-23', '2026-07-05', '2026-07-17', '2026-08-10', '2026-08-22', '2026-09-03', '2026-09-15', '2026-09-27', '2026-10-09', '2026-10-21']
+data/regions/099D064/sm_fields.parquet (14465, 10)
+['2026-06-21', '2026-07-03', '2026-07-15', '2026-07-27', '2026-08-20', '2026-09-01', '2026-09-13', '2026-09-25', '2026-10-07', '2026-10-19']
+data/regions/105A026/sm_fields.parquet (72076, 10)
+['2026-06-21', '2026-07-03', '2026-07-15', '2026-07-27', '2026-08-20', '2026-09-01', '2026-09-13', '2026-09-25', '2026-10-07', '2026-10-19']
+data/regions/171D066/sm_fields.parquet (45535, 9)
+['2026-06-26', '2026-07-08', '2026-07-20', '2026-08-13', '2026-08-25', '2026-09-06', '2026-09-18', '2026-09-30', '2026-10-12']
+data/regions/134A025/sm_fields.parquet (23410, 10)
+['2026-06-23', '2026-07-05', '2026-07-17', '2026-08-10', '2026-08-22', '2026-09-03', '2026-09-15', '2026-09-27', '2026-10-09', '2026-10-21']
+data/regions/134A024/sm_fields.parquet (20935, 10)
+['2026-06-23', '2026-07-05', '2026-07-17', '2026-08-10', '2026-08-22', '2026-09-03', '2026-09-15', '2026-09-27', '2026-10-09', '2026-10-21']
+data/regions/070D066/sm_fields.parquet (13857, 10)
+['2026-06-19', '2026-07-01', '2026-07-13', '2026-07-25', '2026-08-18', '2026-08-30', '2026-09-11', '2026-09-23', '2026-10-05', '2026-10-17']
+data/regions/070D067/sm_fields.parquet (20984, 10)
+['2026-06-19', '2026-07-01', '2026-07-13', '2026-07-25', '2026-08-18', '2026-08-30', '2026-09-11', '2026-09-23', '2026-10-05', '2026-10-17']
+data/regions/027D064/sm_fields.parquet (23878, 9)
+['2026-06-28', '2026-07-10', '2026-07-22', '2026-08-15', '2026-08-27', '2026-09-08', '2026-09-20', '2026-10-02', '2026-10-14']
+data/interim/coh_fields.parquet (82615, 18)
+['20260312_20260228', '20260324_20260312', '20260405_20260324', '20260417_20260405', '20260429_20260417', '20260511_20260429', '20260523_20260511', '20260604_20260523', '20260616_20260604', '20260628_20260616', '20260710_20260628', '20260722_20260710', '20260815_20260722', '20260827_20260815', '20260908_20260827', '20260920_20260908', '20261002_20260920', '20261014_20261002']
+data/regions/171D064/coh_fields.parquet (39939, 8)
+['20260708_20260626', '20260720_20260708', '20260813_20260720', '20260825_20260813', '20260906_20260825', '20260918_20260906', '20260930_20260918', '20261012_20260930']
+data/regions/105A024/coh_fields.parquet (101360, 9)
+['20260703_20260621', '20260715_20260703', '20260727_20260715', '20260820_20260727', '20260901_20260820', '20260913_20260901', '20260925_20260913', '20261007_20260925', '20261019_20261007']
+data/regions/105A025/coh_fields.parquet (54076, 9)
+['20260703_20260621', '20260715_20260703', '20260727_20260715', '20260820_20260727', '20260901_20260820', '20260913_20260901', '20260925_20260913', '20261007_20260925', '20261019_20261007']
+data/regions/134A026/coh_fields.parquet (19801, 9)
+['20260705_20260623', '20260717_20260705', '20260810_20260717', '20260822_20260810', '20260903_20260822', '20260915_20260903', '20260927_20260915', '20261009_20260927', '20261021_20261009']
+data/regions/099D064/coh_fields.parquet (14465, 9)
+['20260703_20260621', '20260715_20260703', '20260727_20260715', '20260820_20260727', '20260901_20260820', '20260913_20260901', '20260925_20260913', '20261007_20260925', '20261019_20261007']
+data/regions/105A026/coh_fields.parquet (72076, 9)
+['20260703_20260621', '20260715_20260703', '20260727_20260715', '20260820_20260727', '20260901_20260820', '20260913_20260901', '20260925_20260913', '20261007_20260925', '20261019_20261007']
+data/regions/171D066/coh_fields.parquet (45535, 8)
+['20260708_20260626', '20260720_20260708', '20260813_20260720', '20260825_20260813', '20260906_20260825', '20260918_20260906', '20260930_20260918', '20261012_20260930']
+data/regions/134A025/coh_fields.parquet (23410, 9)
+['20260705_20260623', '20260717_20260705', '20260810_20260717', '20260822_20260810', '20260903_20260822', '20260915_20260903', '20260927_20260915', '20261009_20260927', '20261021_20261009']
+data/regions/134A024/coh_fields.parquet (20935, 9)
+['20260705_20260623', '20260717_20260705', '20260810_20260717', '20260822_20260810', '20260903_20260822', '20260915_20260903', '20260927_20260915', '20261009_20260927', '20261021_20261009']
+data/regions/070D066/coh_fields.parquet (13857, 9)
+['20260701_20260619', '20260713_20260701', '20260725_20260713', '20260818_20260725', '20260830_20260818', '20260911_20260830', '20260923_20260911', '20261005_20260923', '20261017_20261005']
+data/regions/070D067/coh_fields.parquet (20984, 9)
+['20260701_20260619', '20260713_20260701', '20260725_20260713', '20260818_20260725', '20260830_20260818', '20260911_20260830', '20260923_20260911', '20261005_20260923', '20261017_20261005']
+data/regions/027D064/coh_fields.parquet (23878, 8)
+['20260710_20260628', '20260722_20260710', '20260815_20260722', '20260827_20260815', '20260908_20260827', '20260920_20260908', '20261002_20260920', '20261014_20261002']
+data/interim/water_fields.parquet (82615, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/171D064/water_fields.parquet (39939, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/105A024/water_fields.parquet (101360, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/105A025/water_fields.parquet (54076, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/134A026/water_fields.parquet (19801, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/099D064/water_fields.parquet (14465, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/105A026/water_fields.parquet (72076, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/171D066/water_fields.parquet (45535, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/134A025/water_fields.parquet (23410, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/134A024/water_fields.parquet (20935, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/070D066/water_fields.parquet (13857, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/070D067/water_fields.parquet (20984, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+data/regions/027D064/water_fields.parquet (23878, 18)
+['s1_water_frac_spring', 's1_water_anypx_spring', 's1_looks_spring', 's1_water_frac_planting', 's1_water_anypx_planting', 's1_looks_planting', 's1_water_frac_summer', 's1_water_anypx_summer', 's1_looks_summer', 'hls_water_frac_spring', 'hls_water_anypx_spring', 'hls_looks_spring', 'hls_water_frac_planting', 'hls_water_anypx_planting', 'hls_looks_planting', 'hls_water_frac_summer', 'hls_water_anypx_summer', 'hls_looks_summer']
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/models.py 
+[0m$ [0mcd /Users/whinz/SI && cat outputs/tables/results_v3.json | head -50; echo ---; grep -n "xgb_model\|def xgb" scripts/09c_train_validate_v3.py | head -20
+{
+  "rule_hvR_jul_lt_-3": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.30557256582976117,
+    "recall": 0.32276843467011646,
+    "f1": 0.31393519974834855,
+    "balanced_acc": 0.6388139090334043,
+    "roc_auc": 0.8304131313794262,
+    "pr_auc": 0.13789045183621923
+  },
+  "history_only_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "balanced_acc": 0.5,
+    "roc_auc": 0.5941966447978736,
+    "pr_auc": 0.09553999954923476
+  },
+  "radar_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6696986924388857,
+    "recall": 0.3809831824062096,
+    "f1": 0.4856730571016285,
+    "balanced_acc": 0.6847096912369404,
+    "roc_auc": 0.9482219646669837,
+    "pr_auc": 0.5607334484217309
+  },
+  "radar_history_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6703786191536748,
+    "recall": 0.38939197930142305,
+    "f1": 0.49263502454991814,
+    "balanced_acc": 0.6888046216989571,
+    "roc_auc": 0.9490009472463181,
+    "pr_auc": 0.5701988923635987
+  },
+  "county_pred_share": {
+    "pearson_r": 0.91715028247162,
+    "p": 2.671610777683568e-05,
+    "spearman": 0.8461538461538463,
+    "p_spearman": 0.0005211337004810047,
+    "mean_share": 0.02402912877511471,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_share_prob": {
+---
+27:from ppdetect.models import leave_one_county_out, metrics, xgb_model
+100:    m = xgb_model(scale_pos_weight=1.0)
+134:m = xgb_model(scale_pos_weight=1.0)
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=80, offset=40][0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+S = pd.read_csv('outputs/tables/signal_timeline.csv')
+print(S.groupby('signal').size())
+print(S.groupby('signal').auc.agg(['min','max']))
+T = pd.read_csv('outputs/tables/l_vs_c_timeline.csv')
+print(T.groupby('sensor').size())
+print(T.groupby('sensor').auc.agg(['min','max']))
+# available dates
+sm = pd.read_parquet('data/interim/sm_fields.parquet')
+coh = pd.read_parquet('data/interim/coh_fields.parquet')
+print("sm dates", len(sm.columns), "coh pairs", len(coh.columns))
+import glob, re
+print("s1 files", len(glob.glob('data/interim/s1stats/*.parquet')))
+EOF
+signal
+12-day coherence (NISAR InSAR)    18
+L-band HV backscatter             18
+Soil moisture (NISAR L3)          16
+dtype: int64
+                                     min       max
+signal                                            
+12-day coherence (NISAR InSAR)  0.165759  0.813414
+L-band HV backscatter           0.076996  0.861751
+Soil moisture (NISAR L3)        0.157483  0.755628
+sensor
+NISAR L-band HV         18
+Sentinel-1 C-band VH    26
+dtype: int64
+                           min       max
+sensor                                  
+NISAR L-band HV       0.076996  0.861751
+Sentinel-1 C-band VH  0.015755  0.835206
+sm dates 16 coh pairs 18
+s1 files 27
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=50, offset=145][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=50, offset=35][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_products.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=60, offset=120][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+w = pd.read_parquet('data/interim/water_fields.parquet')
+print(w.notna().sum().to_string())
+sm = pd.read_parquet('data/interim/sm_fields.parquet')
+print("SM nonnull per date:", sm.notna().sum().tolist())
+coh = pd.read_parquet('data/interim/coh_fields.parquet')
+print("COH nonnull per pair:", coh.notna().sum().tolist())
+EOF
+s1_water_frac_spring        82615
+s1_water_anypx_spring       82615
+s1_looks_spring             82615
+s1_water_frac_planting      82615
+s1_water_anypx_planting     82615
+s1_looks_planting           82615
+s1_water_frac_summer        82615
+s1_water_anypx_summer       82615
+s1_looks_summer             82615
+hls_water_frac_spring       82614
+hls_water_anypx_spring      82615
+hls_looks_spring            82615
+hls_water_frac_planting     82615
+hls_water_anypx_planting    82615
+hls_looks_planting          82615
+hls_water_frac_summer       82615
+hls_water_anypx_summer      82615
+hls_looks_summer            82615
+SM nonnull per date: [79734, 79779, 79769, 79743, 79753, 79781, 79789, 79794, 79741, 79751, 79766, 79787, 79763, 79763, 79763, 79767]
+COH nonnull per pair: [82595, 82592, 82592, 82592, 82595, 82594, 82592, 82592, 82595, 82595, 82595, 82593, 82593, 82595, 82595, 82594, 82593, 82594]
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && head -40 sections/tab_core.tex; echo ---; grep -rn "0.904\|0.917\|same county correlation" sections/ | head
+\begin{table}[!htb]
+\centering
+\small
+\caption{Accuracy in the 12 core counties, leave one county out. County: Pearson $r$ and Spearman $\rho$ between
+estimated and FSA shares. Field (pixel) metrics: against the optical labels, for the 53,335 labeled fields (pixel model: a sample of 720,000 labeled pixels); precision, recall and F1 at a probability of 0.5. The chance level of PR-AUC is the share
+of labeled positives (0.058 for fields).}
+\label{tab:core}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method & County $r$ & $\rho$ & ROC-AUC & PR-AUC & Precision & Recall & F1 \\
+\midrule
+Field model (107 inputs) & 0.90 & 0.88 & 0.95 & 0.56 & 0.67 & 0.38 & 0.49 \\
+Field model + history & & & 0.95 & 0.57 & 0.67 & 0.39 & 0.49 \\
+Pixel model (92 inputs) & 0.94 & 0.94 & 0.92 & 0.53 & 0.65 & 0.31 & 0.42 \\
+Rule: July relative HV $< -3$~dB & 0.76 & 0.61 & 0.83 & 0.14 & 0.31 & 0.32 & 0.31 \\
+Field history only & & & 0.59 & 0.10 & & & \\
+Optical labels themselves & 0.90 & 0.83 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+---
+sections/04_results.tex:63:0.69--0.98; Spearman 0.88; Figure~\ref{fig:county}). Five random seeds gave $0.904 \pm 0.004$. Expressed in acres
+sections/03_methods.tex:192:of the relative values; over the full season it reaches the same county correlation as the 107-input model.
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=45, offset=1][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -n "2026-07-02" outputs/tables/l_vs_c_timeline.csv; head -3 outputs/tables/l_vs_c_timeline.csv
+30:Sentinel-1 C-band VH,2026-07-02,0.015754967341209583
+sensor,date,auc
+NISAR L-band HV,2026-03-12,0.6197053461734096
+NISAR L-band HV,2026-03-24,0.7786216606935341
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls data/interim/fieldstats/ | head -30; ls data/interim/fieldstats/ | wc -l
+20260312_033A025.parquet
+20260324_033A025.parquet
+20260405_033A025.parquet
+20260417_033A025.parquet
+20260429_033A025.parquet
+20260511_033A025.parquet
+20260523_033A025.parquet
+20260604_033A025.parquet
+20260616_033A025.parquet
+20260628_033A025.parquet
+20260710_033A025.parquet
+20260722_033A025.parquet
+20260815_033A025.parquet
+20260827_033A025.parquet
+20260908_033A025.parquet
+20260920_033A025.parquet
+20261002_033A025.parquet
+20261014_033A025.parquet
+      18
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && ls -la main.pdf 2>/dev/null && (pdftotext main.pdf - 2>/dev/null | grep -n -A6 "Other NISAR products" | head -40 || echo "pdftotext not available")
+-rw-r--r--  1 whinz  staff  2115118 Dec  9 21:36 main.pdf
+285:Other NISAR products
+286-
+287-Soil moisture. NISAR’s provisional Level-3 soil moisture product (SME2) gives volumetric soil
+288-moisture on a 200 m grid [17]; we used 16 dates for the core frame (April 5 to October 14). Interferometric coherence. The provisional Geocoded Unwrapped Interferogram product (GUNW)
+289-includes the coherence of consecutive acquisitions [17]; we used 18 pairs for the core frame (17
+290-spanning 12 days and one, July 22 to August 15, spanning 24 days across the missing early-August
+291-pass), the earliest from February 28 to March 12 and the last from October 2 to October 14.
+--
+733:Other NISAR products, surface water and C-band
+734-
+735-With the same labels, the same leave-one-county-out test and the same model settings, we compared
+736-input sets on the core area: L-band backscatter (the 97-input variant above); NISAR soil moisture
+737-on each date, as measured and relative to the cell median (32 inputs); 12-day coherence for each
+738-pair, measured and relative (36 inputs); DSWx surface-water fractions from the optical and radar
+739-products in a spring (April 15 – May 20), planting (May 21 – June 25) and summer (June 26 –
+--
+1437:Other NISAR products, surface water and C-band
+1438-
+1439-Table 6 compares input sets on the same ﬁelds. NISAR soil moisture alone matched the county
+1440-pattern at least as well as backscatter (0.94; Spearman 0.98) but ranked ﬁelds poorly (PR-AUC
+1441-0.41): its 200 m pixels are coarse compared with the ﬁelds. Coherence alone reached 0.96 at
+1442-county level. Combining soil moisture and coherence gave the highest county agreement (0.97,
+1443-Spearman 0.99), and combining all inputs (NISAR and OPERA surface water) the best PR-AUC
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls data/interim/s1stats/*.parquet | sed 's/.*\/\([0-9]\{8\}\)_.*/\1/' | sort -u | wc -l; ls data/interim/s1stats/*.parquet | wc -l
+27
+      27
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, glob, re
+T = pd.read_csv('outputs/tables/l_vs_c_timeline.csv')
+s1 = T[T.sensor.str.startswith('Sentinel')].date
+files = sorted(glob.glob('data/interim/s1stats/*.parquet'))
+dates = sorted({re.match(r'(\d{8})', f.split('/')[-1]).group(1) for f in files})
+have = {d.replace('-','') for d in s1}
+print("missing:", [d for d in dates if d not in have])
+# check field coverage on missing date
+f = [x for x in files if re.match(r'(\d{8})', x.split('/')[-1]).group(1) in [d for d in dates if d not in have]]
+for x in f:
+    df = pd.read_parquet(x)
+    print(x, df.shape, df.n.median() if 'n' in df else None)
+EOF
+missing: ['20260625']
+data/interim/s1stats/20260625_T034.parquet (0, 7) nan
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -n "radar_features\|relative_features\|hv_rel_summer\|107\|drop(" scripts/09c_train_validate_v3.py | head -40
+24:from ppdetect.features import load_radar_long, load_s2_long, radar_features
+34:fields = pd.DataFrame(fg.drop(columns="geometry"))
+54:    F = radar_features(long.drop(columns=["hv_db_rel", "hh_db_rel", "cell"]), cutoff=None)
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py [90m[limit=70, offset=30][0m
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES (non-errors)
+
+1. `03_methods.tex:202` "12-day coherence for each pair": 17 of the 18 pairs span 12 days; the pair `20260815_20260722` spans 24 days (`data/interim/coh_fields.parquet` column names; the paper's data section already discloses this: `02_data.tex:133`, "18 pairs ... 17 at 12 days"). The "(36 inputs)" count is correct (18 pairs x 2). Consider "coherence for each pair" to match the data section.
+
+2. `03_methods.tex:203-204` "in a spring (April 15 -- May 20), planting (May 21 -- June 25) and summer (June 26 -- August 15) window": three windows with a singular noun; "windows" is grammatical. The window dates themselves match `scripts/22_surface_water.py:25` exactly.
+
+3. `03_methods.tex:201` "NISAR soil moisture on each date": this is the 16 SME2 dates (April 5 to October 14; `data/interim/sm_fields.parquet` has 16 date columns), not the 18 NISAR radar dates. The "(32 inputs)" disambiguates, but "on each of its 16 dates" would be exact.
+
+4. Early horizons: `scripts/24_sensor_comparison.py:143-144` drops every water-containing set at the May 15 and April 30 cutoffs ("water windows extend past these cutoffs, and water carries no signal: drop it"). The sentence "(and, for some sets, up to April 30 and May 15)" is accurate, but it does not say which sets or that the DSWx windows (`scripts/22_surface_water.py:25`) extend past those cutoffs; part of the code's stated reason is result-based. Naming the excluded sets and the leakage reason would be more transparent.
+
+Checked: all in-scope numbers against `outputs/tables/sensor_comparison.csv` (full-season inputs L 97, SM 32, COH 36, W 12; per-horizon counts 51/16/20/8 through June 30, 31/8/12/no-W through May 15, 27/6/10/no-W through April 30); DSWx window dates against `scripts/22_surface_water.py:25` and `data/interim/water_fields.parquet`; feature construction against `src/ppdetect/features.py:40-80`, `scripts/24_sensor_comparison.py:40-100` and `scripts/09c_train_validate_v3.py:51-72`; the coherence-pair availability rule against `scripts/24_sensor_comparison.py:74-86` and `coh_fields.parquet`; the June 26-July 22 removal against `scripts/24b_label_window_check.py:26,40-44` and `outputs/tables/l_vs_c_no_label_window.csv`; timeline coverage against `outputs/tables/signal_timeline.csv` (18 L-band dates, 16 soil-moisture dates, 18 pairs) and `outputs/tables/l_vs_c_timeline.csv` (18 L-band, 26 Sentinel-1 dates; the 27th `s1stats` file, `20260625_T034.parquet`, is empty); the S1 polarization mapping against `scripts/21_sentinel1.py:5`.
+
+Could not check: the actual model fits (I did not re-run the pipeline or any model), and there are no external references in this scope to verify.
+
+===END===

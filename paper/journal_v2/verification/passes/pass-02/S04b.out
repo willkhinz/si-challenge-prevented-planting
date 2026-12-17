@@ -1,0 +1,503 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex 
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2/ /Users/whinz/SI/paper/journal_v2/sections/
+/Users/whinz/SI/paper/journal_v2/:
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+
+/Users/whinz/SI/paper/journal_v2/sections/:
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "97|12 counties|13 frames|frames" [90min /Users/whinz/SI/paper/journal_v2/sections/04_results.tex · 16 matches[0m
+[0m✱ [0mGrep "2019|2020|2026|2015" [90min /Users/whinz/SI/paper/journal_v2/sections/04_results.tex · 26 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[offset=185, limit=70][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_scale.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_frames.tex 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_core.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_acq.tex 
+[0m✱ [0mGrep "frame|counties|core" [90min /Users/whinz/SI/paper/journal_v2/sections/02_data.tex · 31 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "threshold|label proportions|LLP|gradient|neighbor|relative|forecast|greenness|snow" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 44 matches[0m
+[0m✱ [0mGrep "threshold|snow|greenness|forecast" [90min /Users/whinz/SI/paper/journal_v2/sections/02_data.tex · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=120, offset=52][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=140, offset=172][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "43-county|43 county|early run|before the full run" [90min /Users/whinz/SI/paper/journal_v2/sections · 2 matches[0m
+[0m✱ [0mGrep "screen|multi-region|feature selection" [90min /Users/whinz/SI/paper/journal_v2/sections · 1 match[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "screen|feature_sel|importance" [90min /Users/whinz/SI/src · 0 matches[0m
+[0m✱ [0mGrep "screen|feature_sel" [90min /Users/whinz/SI/scripts · 6 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "selected_features|feature_subset|keep_features|columns_to" [90min /Users/whinz/SI/src · 0 matches[0m
+[0m✱ [0mGrep "multi-region|multi_region|feature screening|screening" [90min /Users/whinz/SI · 5 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "def .*obj|hess|custom|llp|label_proportion" [90min /Users/whinz/SI/src/ppdetect · 6 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect/ /Users/whinz/SI/scripts | head -80
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect/:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/25_multiregion_model.py [90m[limit=60][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_products.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=45, offset=40][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "hybrid|lam|lambda|rank|flag" [90min /Users/whinz/SI/scripts/29_llp.py · 14 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/29_llp.py [90m[limit=70, offset=90][0m
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "NISAR L-band radar prevented planting study" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode ""prevented planting" radar L-band C-band comparison study" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.openalex.org/works?search=NISAR%20prevented%20planting&per-page=10 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=50, offset=312][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=80, offset=85][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "input|include" [90min /Users/whinz/SI/paper/journal_v2/main.tex · 8 matches[0m
+[0m✱ [0mGrep "tab_frames|13 NISAR frames|97 counties" [90min /Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex · 1 match[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "dropna|notna|subset|fields|T\[" [90min /Users/whinz/SI/scripts/24_sensor_comparison.py · 6 matches[0m
+[0m✱ [0mGrep "dropna|notna|subset|fields|common" [90min /Users/whinz/SI/scripts/28_l_vs_c.py · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/24_sensor_comparison.py [90m[limit=80, offset=100][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "growing season|first full" [90min /Users/whinz/SI/paper/journal_v2/sections · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "frames|scale|tabular|csv" [90min /Users/whinz/SI/paper/journal_v2/make_tables.py · 47 matches[0m
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | head -100
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+sensor_comparison.csv
+signal_timeline.csv
+site_signatures.csv
+time_to_detect_county_v3.csv
+time_to_detect_v2.csv
+time_to_detect_v3.csv
+top_pp_counties_2019.csv
+top_pp_counties_2026.csv
+two_stage_counties.csv
+two_stage_summary.csv
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+d = pd.read_csv('/Users/whinz/SI/outputs/tables/llp_county_predictions.csv', dtype={'fips':str})
+print(d.shape)
+print(d.columns.tolist())
+print('counties', d.fips.nunique())
+if 'frame' in d: print(d.groupby('frame').size().to_string())
+EOF
+(97, 12)
+['fips', 'optical', 'LLP', 'LLP rel+opt 0.05', 'LLP+SMAP', 'SMAP only', 'spatial', 'frame mean', 'Prevented Acres', 'Planted Acres', 'f', 'frame']
+counties 97
+frame
+027D064     3
+033A025    12
+070D066     3
+070D067     5
+099D064     2
+105A024    24
+105A025     9
+105A026     9
+134A024     6
+134A025     5
+134A026     2
+171D064     7
+171D066    10
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+d = pd.read_csv('/Users/whinz/SI/outputs/tables/forecast_multiyear.csv')
+print(d.columns.tolist())
+print(d.head())
+print(sorted(d['year'].unique()) if 'year' in d else 'no year col')
+EOF
+['model', 'test_year', 'cutoff', 'counties', 'n', 'r', 'spearman', 'mae_pts', 'pred_total', 'fsa_total']
+                          model  test_year  ...    pred_total     fsa_total
+0  history (mean of past years)       2019  ...  2.984957e+05  5.719206e+06
+1                     last year       2019  ...  2.942962e+05  5.719206e+06
+2                 SMAP forecast       2019  ...  1.077562e+06  5.719206e+06
+3                SMAP + history       2019  ...  9.590181e+05  5.719206e+06
+4                rain + history       2019  ...  4.026643e+05  5.719206e+06
+
+[5 rows x 10 columns]
+no year col
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+d = pd.read_csv('/Users/whinz/SI/outputs/tables/forecast_multiyear.csv')
+print(sorted(d.test_year.unique()))
+print(d.groupby('test_year').n.first())
+EOF
+[np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025), np.int64(2026)]
+test_year
+2019    193
+2020    193
+2021    193
+2022    195
+2023    194
+2024    195
+2025    195
+2026    195
+Name: n, dtype: int64
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+d = pd.read_csv('/Users/whinz/SI/outputs/tables/two_stage_summary.csv')
+print(d.to_string())
+EOF
+region  year               method    n         r    mae_pts    pred_share  fsa_share
+0   070D067  2019            two_stage    5  0.912769  32.572703  2.087051e-01   0.545542
+1   070D067  2019  two_stage_avg_level    5  0.912769  22.671099  3.109716e-01   0.545542
+2   070D067  2019             forecast    5  0.156230  32.057899  2.083405e-01   0.545542
+3   070D067  2019        radar_pattern    5  0.912769  32.570032  2.087326e-01   0.545542
+4   070D067  2019             radar_em    5  0.956549  12.563734  4.130317e-01   0.545542
+5   070D067  2019              history    5  0.323857  49.440268  3.250382e-02   0.545542
+6   070D067  2020            two_stage    5  0.935510   2.261667  2.112657e-02   0.046290
+7   070D067  2020  two_stage_avg_level    5  0.935510   2.934279  1.434020e-02   0.046290
+8   070D067  2020             forecast    5  0.920173   2.523215  2.110375e-02   0.046290
+9   070D067  2020        radar_pattern    5  0.935510   9.168069  1.364475e-01   0.046290
+10  070D067  2020             radar_em    5  0.764805   3.586613  7.551373e-03   0.046290
+11  070D067  2020              history    5  0.858050   8.872069  1.350318e-01   0.046290
+12  070D067  2026            two_stage    5 -0.014074   0.040317  4.873560e-04   0.000329
+13  070D067  2026  two_stage_avg_level    5 -0.014074   0.035568  2.444483e-04   0.000329
+14  070D067  2026             forecast    5 -0.207773   0.061031  4.866872e-04   0.000329
+15  070D067  2026        radar_pattern    5 -0.014074   5.034449  5.245691e-02   0.000329
+16  070D067  2026             radar_em    5  0.085546   0.036677  1.540869e-06   0.000329
+17  070D067  2026              history    5 -0.244490   6.731267  6.921501e-02   0.000329
+18  105A024  2019            two_stage   24  0.949713   2.942613  1.463655e-01   0.166504
+19  105A024  2019  two_stage_avg_level   24  0.949713   3.765978  1.312983e-01   0.166504
+20  105A024  2019             forecast   24  0.070663   8.303554  1.463080e-01   0.166504
+21  105A024  2019        radar_pattern   24  0.949713  12.944860  4.427888e-02   0.166504
+22  105A024  2019             radar_em   24  0.944264   5.584675  1.162132e-01   0.166504
+23  105A024  2019              history   24  0.276241  17.376849  2.574809e-03   0.166504
+24  105A024  2020            two_stage   24  0.622926   1.637954  1.579745e-02   0.012739
+25  105A024  2020  two_stage_avg_level   24  0.622926   1.406619  9.867994e-03   0.012739
+26  105A024  2020             forecast   24  0.945354   1.173030  1.579650e-02   0.012739
+27  105A024  2020        radar_pattern   24  0.622926   3.786223  4.858478e-02   0.012739
+28  105A024  2020             radar_em   24  0.846132   1.248865  3.919714e-03   0.012739
+29  105A024  2020              history   24  0.346110   2.903104  3.526910e-02   0.012739
+30  105A024  2026            two_stage   24  0.681999   0.166290  2.167759e-03   0.001233
+31  105A024  2026  two_stage_avg_level   24  0.681999   0.142880  1.083944e-03   0.001233
+32  105A024  2026             forecast   24  0.736053   0.156084  2.170803e-03   0.001233
+33  105A024  2026        radar_pattern   24  0.681999   0.422477  4.853841e-03   0.001233
+34  105A024  2026             radar_em   24  0.704427   0.160697  1.293369e-07   0.001233
+35  105A024  2026              history   24  0.527684   2.044671  2.026126e-02   0.001233
+36  171D066  2019            two_stage   10  0.938726  17.043032  1.740559e-01   0.343701
+37  171D066  2019  two_stage_avg_level   10  0.938726   6.520510  2.672934e-01   0.343701
+38  171D066  2019             forecast   10  0.309374  19.665528  1.738442e-01   0.343701
+39  171D066  2019        radar_pattern   10  0.938726   6.154322  2.713531e-01   0.343701
+40  171D066  2019             radar_em   10  0.927346   5.422460  3.607636e-01   0.343701
+41  171D066  2019              history   10  0.434505  34.905789  1.709878e-02   0.343701
+42  171D066  2020            two_stage   10  0.434261   4.618562  1.577167e-01   0.188215
+43  171D066  2020  two_stage_avg_level   10  0.434261   6.300315  1.179916e-01   0.188215
+44  171D066  2020             forecast   10  0.135382   5.840832  1.582292e-01   0.188215
+45  171D066  2020        radar_pattern   10  0.434261   4.452376  1.616422e-01   0.188215
+46  171D066  2020             radar_em   10  0.685824   9.626258  7.834766e-02   0.188215
+47  171D066  2020              history   10 -0.075917   8.996149  8.203153e-02   0.188215
+48  171D066  2026            two_stage   10  0.700058   1.397866  6.674208e-03   0.021552
+49  171D066  2026  two_stage_avg_level   10  0.700058   1.471807  3.343624e-03   0.021552
+50  171D066  2026             forecast   10  0.370738   1.189018  6.676144e-03   0.021552
+51  171D066  2026        radar_pattern   10  0.700058   5.202253  6.787029e-02   0.021552
+52  171D066  2026             radar_em   10  0.555630   1.552942  1.303656e-05   0.021552
+53  171D066  2026              history   10  0.149774   5.509128  7.184228e-02   0.021552
+54   pooled   all            two_stage  117  0.886469   4.434979  7.164862e-02   0.106284
+55   pooled   all  two_stage_avg_level  117  0.957092   3.407714  7.459562e-02   0.106284
+56   pooled   all             forecast  117  0.803334   5.738022  7.164749e-02   0.106284
+57   pooled   all        radar_pattern  117  0.774003   6.868698  7.689447e-02   0.106284
+58   pooled   all             radar_em  117  0.946093   3.545414  7.755298e-02   0.106284
+59   pooled   all              history  117 -0.148419  11.582219  3.527471e-02   0.106284
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - 2>/dev/null | grep -n -A3 "Questions and contributions" | head -40
+120:Questions and contributions
+121-
+122-This study asks ﬁve questions.
+123-Q1. Can a model that sees only NISAR L-band backscatter, trained with labels derived from
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - 2>/dev/null | sed -n '120,190p'
+Questions and contributions
+
+This study asks ﬁve questions.
+Q1. Can a model that sees only NISAR L-band backscatter, trained with labels derived from
+optical imagery of the same season, reproduce the county pattern of FSA-reported prevented
+planting in counties it has not seen?
+Q2. How early in the season does the radar signal appear, and which measurements carry it?
+Q3. How do NISAR’s other products (soil moisture, interferometric coherence), surface-water maps
+and Sentinel-1 C-band compare with NISAR backscatter on the same ﬁelds?
+Q4. Does the approach scale from 12 to 97 counties and from one to 13 NISAR frames, and what
+can replace ﬁeld labels where they fail?
+Q5. Can models learned in other years estimate a year without that year’s own ground data?
+Questions 1–4 are answered with NISAR in 2026. NISAR has observed only one growing season, so
+question 5 is tested with Sentinel-1 in 2019, 2020 and 2026 (for 2019, with a model trained on 2020)
+and with county forecasts for 2019–2026 built from soil moisture, rainfall and past FSA shares (and
+tested with greenness and snow) over 2015–2026.
+The contributions are: (i) the ﬁrst test, to our knowledge, of NISAR L-band radar for prevented
+planting, at ﬁeld and county scale, with every predictive model evaluated on counties, frames,
+regions or years it did not see (the two optical-label thresholds and earlier multi-region feature
+screening were chosen with 2026 data in view); (ii) a neighbor-relative formulation, comparing each
+ﬁeld with nearby ﬁelds of the same rotation on the same date, used both to create labels and to
+build radar features; (iii) a documented failure of that label rule at larger scale and a replacement
+that learns ﬁeld-level scores from county totals (learning from label proportions) through a custom
+gradient-boosting objective; (iv) side-by-side comparisons of NISAR backscatter, soil moisture,
+coherence, surface-water maps and Sentinel-1 C-band on identical ﬁelds; and (v) tests of transfer
+across years and of a two-part estimate that needs no ground data from the year being estimated.
+All inputs are free, public data.
+
+3
+
+2
+
+Study areas and data
+
+2.1
+
+Study areas
+
+The study uses four county sets across the Upper Midwest (Figure 1, Table 1), with the core 12
+counties nested inside the 97-county expansion.
+Core area: 12 counties, 2026. Ten counties in North Dakota (Barnes, Dickey, Emmons,
+Griggs, Kidder, LaMoure, Logan, McIntosh, Sargent, Stutsman) and two in South Dakota (Campbell, McPherson), in and near the James River valley. Nearly all of the twelve counties’ area lies
+inside a single NISAR frame (track 33, ascending, frame 25; tag 033A025; at least 98.9% of each
+county), so ﬁelds were imaged on the same 18 dates from the same geometry. We ﬁrst examined
+Ohio, where FSA’s 2026 data showed prevented planting under 1% of corn and soybean acres in
+69 of its 88 counties, so we moved to the Dakotas, where it was large. Farmers in the 12 counties
+reported 271,851 prevented acres of all crops in 2026, of which 255,420 were corn and soybeans
+(about 197,000 corn and 58,000 soybeans) [3]. The county share of corn and soybean acres prevented from planting ranged from 1.1% (Emmons, Campbell) to 12.8% (Dickey) (Table 3), which
+gives a real gradient to test against.
+Expansion: 97 counties, 13 NISAR frames, 2026. To test whether the method scales, we
+added the counties assigned to 12 more NISAR frames in North Dakota, South Dakota and western
+Minnesota, for 97 counties in all (34 in North Dakota, 36 in South Dakota, 27 in Minnesota),
+including the core 12. FSA reported 555,126 prevented acres of corn and soybeans in these counties
+in 2026, with county shares from 0% to 16% (Marshall County, South Dakota). Unlike the core
+frame, most of these frames have no NISAR data before mid- to late June 2026, when regular
+science acquisitions over them began.
+Past-year test regions: Sentinel-1, 2019, 2020 and 2026. NISAR has ﬂown for only one
+season, so tests across years use Sentinel-1 in three regions, named by the NISAR frame grid used
+for their ﬁelds: 171D066 (10 South Dakota counties), 070D067 (Bon Homme, Clay, Hutchinson,
+Turner and Yankton counties, South Dakota) and 105A024 (16 Minnesota and 8 South Dakota
+counties). 2019 was the record prevented-planting year, 2020 a smaller one, and 2026 a near-zero
+year in these regions. Corn and soybean prevented-planting shares reported to FSA were 34.4%,
+18.8% and 2.2% in 171D066; 54.6%, 4.6% and 0% in 070D067; and 16.7%, 1.3% and 0.1% in
+105A024.
+Forecast domain: 2015–2026. Input records for the county forecasts cover all 206 counties of
+North Dakota, South Dakota and Minnesota for 2015–2026; forecasts are evaluated for 2019–2026
+across the 193–195 counties per year whose previous-year corn and soybean base was at least 5,000
+acres.
+
+2.2
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "fsa|share|fit|train|level|pattern" [90min /Users/whinz/SI/scripts/43_two_stage_no_labels.py · 21 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "greenness|VIIRS|snow|SNODAS|NDVI anomal" [90min /Users/whinz/SI/paper/journal_v2/sections · 21 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "in-sample|trained on all|same counties|chosen after|after seeing|with FSA" [90min /Users/whinz/SI/paper/journal_v2/sections · 30 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex [90m[limit=30, offset=95][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=35, offset=108][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=20, offset=255][0m
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- 01_introduction.tex:74 "NISAR has observed only one growing season": NISAR has acquired data since late 2025; 2026 is the first full growing season, as the paper itself says at 01_introduction.tex:48 and 02_data.tex ("flown for only one season"). Correct as shorthand for full seasons, literally it has seen parts of two.
+- 01_introduction.tex:77 "every predictive model evaluated on counties, frames, regions or years it did not see": true for every reported metric I traced (core leave-one-county-out, 97-county grouped 10-fold and leave-one-frame-out, cross-year Sentinel-1, per-test-year forecasts, two-part estimate per region-year). Two caveats: Figure 10 panel 3 (04_results.tex:125) shows probabilities for three Dickey fields from the model trained on all 12 counties, i.e. fields it saw - an illustration, not a metric; and the parenthetical omits the two post-hoc choices in the two-part comparison disclosed at 03_methods.tex:330 and 05_discussion.tex:110-112.
+- 01_introduction.tex:70 "from one to 13 NISAR frames": the core 12 counties are "nearly all" in one frame (at least 98.9% of each county, 02_data.tex:10), so "one" is a rounding. The 13-frame/97-county figure is exact: outputs/tables/llp_county_predictions.csv has 97 rows and 13 distinct frame values summing to 97 (12 for 033A025).
+- 01_introduction.tex:84 "All inputs are free, public data": matches Table 1 (02_data.tex:132-142); NISAR provisional data need a free Earthdata account (03_methods.tex:337), and field-level FSA data are confidential but are not an input.
+- 01_introduction.tex:74 "(for 2019, with a model trained on 2020)": a later year is used for 2019, which 03_methods.tex:326-327 and 05_discussion.tex:109 also state; the intro discloses it, so not an overclaim.
+
+Checked: lines 61-84 against 02_data.tex, 03_methods.tex, 04_results.tex, 05_discussion.tex, tab_frames, tab_scale, tab_products, main.pdf text, outputs/tables/llp_county_predictions.csv (97 counties, 13 frames), forecast_multiyear.csv (test years 2019-2026), two_stage_summary.csv (9 region-years, 117 county-years), src/ppdetect/llp.py (custom XGBoost objective with gradient/Hessian), scripts/25_multiregion_model.py (feature-set screening against 2026 FSA) and scripts/24_sensor_comparison.py (same labeled fields across input sets). Could not check the external "first test" claim: web search returned HTTP 402; an OpenAlex query for NISAR prevented planting found no counterexample, and NISAR product availability needs Earthdata access I did not use.
+===END===

@@ -1,0 +1,64 @@
+% Full journal manuscript: "Detecting prevented planting with NISAR L-band radar".
+% Written by Claude (Anthropic) at Will's request (Dec 9, 2026: "rewrite the paper in much more detail ... this is going to
+% be actually published ... This needs to be a full scientific publication"), from the project's code, result tables
+% (outputs/tables/), docs/FACT_SHEET.md and docs/LAB_NOTEBOOK.md. Disclosed in the "Use of AI tools" section.
+% The competition PDF (../main.tex: 10 pages + title page, fixed section names) is a separate document and is unchanged.
+%
+% Venue: not chosen yet. Generic research-article structure (IMRaD). When a journal is chosen, apply its rules here
+% (word/page limit, section order and names, reference style, figure format, AI and authorship policy).
+% Authorship: most journals do not allow an AI as an author, so Claude is credited in "Use of AI tools" and the
+% acknowledgements, not on the author line.
+% Rules for every sentence: each number comes from a table the code wrote (outputs/tables/) or the cited source;
+% limitations sit next to the results they limit; post-hoc choices are disclosed where their results appear.
+% Blue [brackets] (\todo) are what only Will can fill in.
+% Build:  cd ~/SI/paper/journal && tectonic main.tex
+
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{flafter}   % a figure never floats above the text that introduces it
+
+\graphicspath{{figs/}{../figs/}{../../outputs/figures/}{../../site/assets/}}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlength{\bibsep}{1.5pt}
+\renewcommand{\bibfont}{\small\raggedright}
+\newcommand{\todo}[1]{\textcolor{blue}{[#1]}}   % only the author can fill these in
+\newcommand{\dB}{\,dB}
+
+\title{\textbf{Detecting Prevented Planting with NISAR L-band Radar:\\Field- and County-Scale Estimates for the 2026
+Season in the Northern Great Plains}}
+\author{\todo{Author name}\\ \todo{School or affiliation, city, state}\\ \todo{Corresponding e-mail address}}
+\date{\todo{Submission date}}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_data}
+\input{sections/03_methods}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_backmatter}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/07_appendix}
+
+\end{document}

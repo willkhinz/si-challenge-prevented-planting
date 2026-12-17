@@ -1,0 +1,32 @@
+\section{Additional tables}\label{app:tables}
+
+\input{sections/tab_frames}
+\input{sections/tab_acq}
+
+\section{Glossary}\label{app:glossary}
+
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+  \item[Backscatter.] The strength of the radar echo returned to the satellite, expressed in decibels (dB); a
+        difference of 3~dB is a factor of two in power.
+  \item[HH, HV (and VV, VH).] Polarizations: the first letter is the polarization transmitted, the second the one
+        received (H horizontal, V vertical). Cross-polarized returns (HV, VH) come mostly from volume scattering in
+        vegetation; co-polarized returns (HH, VV) also depend strongly on the soil.
+  \item[L-band, C-band.] Radar wavelengths of about 24~cm (NISAR) and 5.6~cm (Sentinel-1).
+  \item[Coherence.] How similar the radar signal of a pixel stays between two acquisitions (0 to 1); tillage,
+        planting and fast growth lower it.
+  \item[NDVI.] Normalized difference vegetation index, a measure of green vegetation from red and near-infrared
+        reflectance.
+  \item[Neighbor-relative.] A field's value minus the median value of corn and soybean rotation fields in the same
+        $10\times10$~km cell on the same date.
+  \item[Leave one county out.] Each county is estimated by a model trained on all the other counties (or in 10 county-grouped folds for the 97-county expansion; frames are also held out whole in leave-one-frame-out tests).
+  \item[Pearson $r$, Spearman $\rho$.] Correlations between estimated and reported shares; 1 is a perfect match, 0 no
+        relation. Spearman's uses ranks only.
+  \item[ROC-AUC.] The probability that a randomly chosen positive field scores above a randomly chosen negative one;
+        0.5 is chance.
+  \item[PR-AUC.] Area under the precision--recall curve (average precision); its chance level equals the share of
+        positives.
+  \item[Learning from label proportions (LLP).] Training a field-level model from the known share of positives in
+        each group (here, each county) instead of field labels.
+  \item[EM prior-shift correction.] Re-estimating the share of positives in a new data set from a classifier's own
+        outputs, and adjusting its probabilities accordingly \cite{saerens2002}.
+\end{description}

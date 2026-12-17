@@ -1,0 +1,392 @@
+% Presidential SI Challenge 2027, Trailblazer Track (High School): project PDF.
+% Drafted and revised by Claude (Anthropic) from the project's notes at Will's request (Dec 4, 2026); disclosed under
+% References and Acknowledgements. Every number comes from docs/FACT_SHEET.md (each with its source table in
+% outputs/tables/) or, for the background, from the cited source.
+% Rules: one PDF, <= 30 MB, 10 pages + title page, 12-pt font or larger, required sections in this order with these names.
+% Build:  cd ~/SI/paper && tectonic main.tex      (writes main.pdf; see README.md)
+% Blue [brackets] are what only Will can fill in (name, school, Team Leader, video link, his own account).
+
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}   % captions at 12 pt too: the rule says 12-pt or larger
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figs/}{../site/assets/}}   % figs/: paper versions of the charts (make_figures.py)
+\usepackage{flafter}   % a figure never floats above the text that introduces it
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=1.5pt,parsep=0pt,topsep=2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\bibsep}{1pt}
+\renewcommand{\bibsection}{\subsection*{References}}
+\renewcommand{\bibfont}{\raggedright}   % long web addresses would stretch justified lines
+% The required headings, unnumbered and exactly as the rules name them
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-12pt plus -3pt minus -2pt}{5pt}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -2pt minus -2pt}{3pt}{\normalfont\large\bfseries}}
+\makeatother
+
+\newcommand{\todo}[1]{\textcolor{blue}{[#1]}}   % only Will can fill these in
+
+\begin{document}
+
+% ======================================================================== Title page
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\LARGE\bfseries Seeing the Fields That Never Got Planted\par}
+  \vspace{0.4cm}
+  {\Large Detecting Prevented-Planting Cropland with NISAR L-band Radar\par}
+  \vspace{1.6cm}
+  {\large \todo{Your name}\par}
+  \todo{Grade}, \todo{School}\par
+  \vspace{0.5cm}
+  Team Leader: \todo{Teacher's name}, \todo{School}\par
+  \vspace{0.9cm}
+  With Claude (Anthropic), an AI assistant, which wrote most of the code, made the figures\\
+  and drafted this paper with me. Details under ``Use of SI tools'' (page~\pageref{sitools}).\par
+  \vspace{1.2cm}
+  Presidential SI Challenge 2027\par
+  High School Trailblazer Track, solo entry\par
+  \vspace{0.8cm}
+  Video: \todo{link, no password}\par
+  Project website: \url{https://unsown.hinzwilliam52.workers.dev}\par
+  \vfill
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+% ======================================================================== Summary
+\section*{Summary}
+
+Some springs are so wet that farmers cannot plant. Crop insurance calls this \emph{prevented planting}, and it pays
+farmers for those fields. In the record wet year of 2019, farmers reported 19.6 million unplanted acres, and crop insurance paid over \$4.2 billion in
+prevented-planting claims \cite{crs2020}. Unplanted acres are counted from what farmers report, and the
+government's first county numbers come out in August \cite{fsa2026}. I wanted to know whether a satellite could count
+them sooner, and independently.
+
+My project uses radar from NISAR, a joint NASA and Indian Space Research Organisation (ISRO) satellite launched in July
+2025 \cite{nisarfacts}. Radar sees through the clouds of a wet spring, and NISAR passes over the same fields about every 12 days. Working with Claude, an AI assistant which wrote most of the code (see ``Use of SI tools''), we measured the
+radar echo of every field in a corn and soybean rotation in 12 counties of North and South Dakota, compared each
+field with its neighbors, and trained a machine-learning model (400 decision trees) to give each field a chance
+that it was never planted. Adding up those chances gives each county's share of unplanted land.
+
+Every county was estimated by a model which never saw its labels or its numbers from the USDA Farm Service Agency (FSA); one label setting was chosen with all counties' FSA numbers. Over the whole season, the radar estimates matched the county pattern FSA later reported with a correlation of 0.90 (1.0 would be a perfect
+match, 0 no relation). The radar signal shows up early: using radar only up to June 29, the correlation was already
+0.86. Because the model learns from satellite photos taken up to mid-July, an estimate could be ready about three weeks
+before FSA's first county numbers, as long as the radar data arrive within days of each pass (in 2026 that was true
+only from late June on). When we scaled up to 97 counties, our labels failed, so we changed the method: the model now
+learns directly from other counties' official totals. It reached 0.77 across all 97, the same as last year's FSA numbers (0.82 when the two are combined), and because it needs other counties' totals from the same year it is not yet an early warning. We also tested the idea on the 2019 flood year with another radar satellite, and on forecasting from past years. We found no published study that uses NISAR for prevented planting, or that compares its long-wave L-band radar with shorter-wave C-band radar for it, so this is a new approach to a national problem.
+
+What I learned about using SI responsibly: labels can mislead (our first labels found only 3\% of the reported
+acres), and labels which work in one place can fail in another (at 97 counties a model trained on them reached a correlation of only 0.21), so
+every result has to be checked on places the model never saw, against independent data. The model's field list is a list of fields worth a second look, never proof that anyone did something
+wrong, and only county-level maps should be public.
+
+% ======================================================================== The Objective
+\section*{The Objective}
+
+\textbf{The problem.} When fields are too wet to plant by the final planting date, farmers can file a
+prevented-planting claim with their crop insurance. In 2019 farmers reported a record 19.6 million unplanted acres to
+FSA, and crop insurance paid over \$4.2 billion in prevented-planting claims, 86\% of it for corn and soybeans,
+the two crops in this project \cite{crs2020}. In 2026, the year studied here, 3.48 million acres went unplanted nationwide, and North Dakota was hit hardest with 618,767 acres
+\cite{fsa2026}.
+
+\textbf{Why it is hard to count.} Prevented planting is counted field by field from what farmers report, and
+insurance adjusters check claims by hand. FSA publishes county totals months later: the first 2026 county data came out on August 12, 2026, with monthly updates after that \cite{fsa2026}. USDA's national
+crop map, which marks fallow and idle fields, comes out early the next year \cite{boryan2011}. Before that map, no public count from physical measurements shows how big a bad year is, or where.
+
+\textbf{Why satellites, and why radar.} A satellite sees every field the same way and does not depend on what anyone
+reports. But a wet spring is a cloudy spring, so ordinary cameras in space often see only clouds during planting
+season. Radar sends its own microwave signal and measures the echo, so it sees through clouds, day or night. NISAR,
+launched on July 30, 2025, carries an L-band radar with long waves (about 24 cm) that reach down to the stems and the
+soil, and it images the same farmland about every 12 days, with free data \cite{nisarfacts, nisargcov}.
+
+\textbf{Who benefits.} An earlier, independent estimate could help insurers plan where to send adjusters, help FSA
+county offices see a bad year coming, and help farmers by making checks faster and fairer. 
+
+\textbf{My objective.} \emph{Can NISAR radar estimate each county's share of unplanted corn and soybean acres,
+weeks before the official count, and point to the fields most worth reviewing?}
+
+% ======================================================================== The Solution
+\section*{The Solution}
+
+\subsection*{Study area and data}
+
+We studied 12 counties in and near the James River valley of North and South Dakota, where farmers reported 271,851 unplanted
+acres in 2026, 255,420 of them corn and soybeans \cite{fsa2026}. The counties range from 1\% to 13\% of their corn and
+soybean acres unplanted, a real range to test against. All 12 lie almost entirely (at least 98.9\% of each) in one NISAR image area, with data from 18 passes between
+March 12 and October 14, 2026 \cite{nisargcov}. Each NISAR file here is about 7 GB, too big to keep on a laptop, so the program reads only the parts it needs over the internet and keeps about 6 GB in all, mostly one 20 m map per pass. Field outlines come from USDA's Crop Sequence Boundaries \cite{csb}: of 82,615 actively farmed fields, we studied the 56,300 in a corn and soybean rotation (2.93 million acres). Figure~\ref{fig:dickey} shows what the radar sees.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.31\linewidth]{radar_dickey.jpg}\hspace{0.03\linewidth}%
+  \includegraphics[width=0.31\linewidth]{prob_dickey.png}
+  \caption{A 20 $\times$ 20 km patch of Dickey County, North Dakota. Left: NISAR radar, green where crops were leafy on
+  July 22 and blue where the ground was wet on May 23. Right: the model's chance that each corn or soybean field was
+  never planted (light blue unlikely, darkest at 60\% or more; light grey fields were not scored: not in a corn and soybean rotation, or too small for the radar), from a model which never saw this county.}
+  \label{fig:dickey}
+\end{figure}
+
+\subsection*{The key idea: compare each field with its neighbors}
+
+Our first attempt failed in a useful way. We labeled a field ``unplanted'' if it never turned green all summer in
+Sentinel-2 satellite photos \cite{drusch2012}. Only 223 fields (7,744 acres) qualified, against 271,851 reported acres,
+because most unplanted fields turn green later from cover crops or weeds. Worse, the share of low-greenness fields in
+a county \emph{fell} as the official numbers rose (correlation $-0.82$): the wettest counties were lush, while drier counties had stressed crops and wheat cut in July.
+
+The fix was to compare each field with its neighbors on the same day. At the end of June, after the final planting
+dates, a field planted on time is about as green as the other corn and soybean fields in its 10 km square, and an
+unplanted field is behind. We labeled a field ``behind the neighbors'' if its greenness was at least 0.25 below theirs on June 30 and
+still 0.15 below in mid-July. That gave 3,092 of 53,335 fields (5.8\%), and these labels matched FSA's county pattern with a correlation of 0.90.
+We chose the 0.25 setting after comparing a few settings with FSA's county numbers, so we later tested 15 settings
+(see ``How we checked the results'').
+
+The radar sees the same thing (Figure~\ref{fig:signatures}). On May 23 the future unplanted fields echoed about 4
+decibels (dB) more than their neighbors (+3 dB is about double the echo), because soaked soil reflects radar
+strongly. From July on they stayed below their neighbors (by more than 2 dB in July), because there was no crop
+canopy to scatter the signal.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_signatures.png}
+  \caption{Fields labeled unplanted, compared with their neighbors through the 2026 season. Left: the radar's
+  ``leaf'' echo (HV), above the neighbors when the soil was soaked in May and below them from July on. Right: greenness
+  from Sentinel-2, up to about 0.4 behind in early to mid July before cover crops and weeds caught up in late July and August.}
+  \label{fig:signatures}
+\end{figure}
+
+\subsection*{The model}
+
+The photos are only the teacher. The model itself sees only radar, so it works under clouds. For each field it gets
+107 numbers: the ``leaf'' echo (HV) and the ``soil'' echo (HH) on each of the 18 passes, both as measured and compared
+with the typical field nearby, plus month averages and season summaries. The model is gradient-boosted decision trees
+(XGBoost \cite{chen2016}): 400 small trees, each sorting a field with up to five yes-or-no questions about those numbers. Every field starts at the average chance of being unplanted (5\% in the model which left out Dickey County, used in
+Figure~\ref{fig:model}), each tree nudges it up or down, and the total is turned into the field's chance. A county's estimate is the acre-weighted average of its fields' chances.
+
+Why not use the photos alone? In 2026 the key dates happened to be clear, but a wet spring is often cloudy. A radar
+model can learn wherever the photos are clear and then score every field, under clouds or not, and it can be trained in one year and used in another (see ``Beyond one season'').
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_model.png}
+  \caption{Inside the model. Left: one real 68-acre Dickey County field compared with the typical field nearby: far
+  above it on May 23, below it for most of the summer. Middle: which passes the 400 trees rely on most, in the model trained on all 12 counties. Right: three fields'
+  chance of never being planted as trees are added, from the 5\% start to 98\%, 50\% and under 1\%.}
+  \label{fig:model}
+\end{figure}
+
+In the model trained on all 12 counties, the trees rely most on the leaf echo compared with the neighbors on July 22 (19.5\% of what the model learned) and on
+May 23 (14.4\%), the soaked-soil date. In all, 70\% of it comes from numbers compared with the neighbors, supporting the key idea.
+
+\subsection*{Results in the 12 counties}
+
+Every result here comes from leave-one-county-out testing: each county is estimated by a model trained on the other 11, which never sees that county's labels or FSA numbers
+(the one exception is the label setting, chosen once with all counties' FSA numbers).
+
+\begin{itemize}
+  \item \textbf{County pattern:} correlation 0.90 with FSA's county shares (95\% confidence range 0.69--0.98;
+        Figure~\ref{fig:counties}). Five different random seeds gave 0.904 $\pm$ 0.004.
+  \item \textbf{Acres:} multiplying each county's estimated share by its corn and soybean acres in FSA's report
+        gives 185,000 unplanted acres against 255,000 reported (this checks the shares; the acre base comes from
+        FSA). Part of the gap comes from the photo labels,
+        which mark fewer acres than FSA reports (4.3\% against 5.1\% per county on average), and a whole-field model likely also misses fields that were only partly unplanted. A pixel-by-pixel version estimated 357,000 on the same base (correlation 0.94), so FSA's number falls
+        between the two.
+  \item \textbf{Single fields:} the chance that a field labeled unplanted ranks above a field without that label (ROC-AUC; 0.5 is a coin
+        flip) is 0.95. Of the fields scored above 50\%, 67\% carry the unplanted label, and they include 38\% of all
+        fields with that label.
+  \item \textbf{Simpler methods:} a plain radar rule without machine learning (leaf echo 3 dB below the neighbors in
+        July) reaches 0.76 for counties. Fallow history alone ranks fields at only 0.59.
+  \item \textbf{How early:} using radar only up to May 31, the county correlation is 0.79; up to June 29, 0.86; up to
+        July 11, 0.88 (Figure~\ref{fig:counties}, right). That is when the radar signal appears. This test and the next use a slightly simpler model, without the month averages of the neighbor comparison, which also reaches 0.90 over the full season. The labels the model
+        learns from use photos up to July 19, so with this year's labels an estimate could be made around July 20, about
+        three weeks before FSA's first county data on August 12. That also needs the radar data quickly: in NASA's catalog
+        this area's passes from June 28 on were produced 2 to 12 days after each pass, but all earlier 2026 passes only
+        on August 10, so in 2026 itself the full estimate could not have been made that early.
+  \item \textbf{Long waves vs short waves:} the same method on Europe's Sentinel-1 radar (C-band, 5.6 cm waves)
+        \cite{opera} had a lower correlation with FSA's county pattern at all four dates we tested: 0.85 vs NISAR's 0.90 for the full season, 0.73 vs 0.86 up to June 30, 0.68 vs 0.79 up to May 15, and 0.56 vs 0.77 up to April 30. Ranked by order alone (Spearman), the two were close, and C-band was slightly ahead at three of the four dates; with 12 counties none of this was tested for significance. For single fields C-band scored higher (see Learning Achievements).
+\end{itemize}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[height=2.6in]{paper_county_check.png}\hfill
+  \includegraphics[height=2.6in]{paper_timing.png}
+  \caption{Left: each of the 12 counties estimated by a model which never saw it, against the share FSA reported
+  (correlation 0.90). Right: how well the county estimates match FSA when the models may use satellite data only up to each
+  date (the photo labels or FSA totals they learn from are not limited to that date), for the 12 counties and for the 97-county model
+  below. The signal is close to its final level by early July.}
+  \label{fig:counties}
+\end{figure}
+
+NISAR also measures soil moisture and how much the ground changed between passes \cite{nisarsm}. On their own, each tracked the
+county pattern at least as well as the echo did (soil moisture 0.94, ground change 0.96; soil moisture's 200 m pixels are too
+coarse for single fields), and between April 29 and May 11 the unplanted fields stood out because they stayed
+untouched while their neighbors were planted. With 12 counties these differences were not tested and may be chance.
+
+\subsection*{Scaling up to 97 counties}
+
+We expanded to 97 counties in North Dakota, South Dakota and Minnesota: 13 NISAR image areas and 293,513 corn and
+soybean fields. The ``behind the neighbors'' labels did not transfer. A model trained on them reached only 0.21 and
+estimated 1.66 million unplanted acres against 555,000 reported (acres again from each county's share and FSA's
+corn and soybean acres), because elsewhere late-planted fields and a different crop mix look like unplanted fields to a camera.
+
+So we changed what the model learns from. Instead of field labels, it learns from what we can trust: other counties'
+official FSA totals. This is called \emph{learning from label proportions} \cite{quadrianto2009}. The model still
+scores every field, but it is trained so that each training county's acre-weighted average chance matches that county's reported share. Claude wrote this as a custom training objective for XGBoost. The first version broke (it predicted zero acres)
+until each field was given its share of the county's update. Besides the radar echo, this model also uses NISAR's
+soil moisture and ground-change measurements and NASA's OPERA maps of surface water, which are made from Sentinel-1
+radar and from Landsat and Sentinel-2 photos.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{paper_97_counties.png}
+  \caption{97 counties, each estimated without its own FSA numbers. Left: the model taught by camera-made labels
+  (correlation 0.21). Middle: learning from other counties' totals (0.77). Right: a baseline copied from neighboring
+  counties' FSA numbers. The middle and right panels both use the same year's FSA report, so neither is available
+  before it comes out.}
+  \label{fig:scale}
+\end{figure}
+
+Holding counties out about ten at a time, it reached a correlation of 0.77 (95\% range 0.61--0.90), missed each
+county's share by 1.07 percentage points on average, and estimated 530,000 acres against 555,000 reported
+(Figure~\ref{fig:scale}). Data up to July 5 was already enough for 0.79. This test shows that the satellite measurements carry the county pattern across a wide area, but it is not yet an early warning: like the neighbor baseline, the model learned
+from other counties' 2026 totals, which FSA releases on the same day as each county's own. It misses by less than that
+baseline (1.07 against 1.39 points). The fair comparison that is available early is last year's FSA shares, which also
+reach 0.77 but would have estimated only 322,000 acres. The satellite model adds information beyond them: combined with last year's shares it reaches 0.82, and with each county's 2015--2025 median 0.84. Two more limits: this model is a
+county estimator, since its field scores do not pick out single fields, and when a whole NISAR image area is held out
+at once, the correlation drops to 0.48, so part of its skill comes from nearby counties imaged on the same dates.
+
+\subsection*{Beyond one season}
+
+NISAR has flown for only one growing season, so we tested other years with other satellites.
+\begin{itemize}
+  \item \textbf{Forecasting from past years only.} We trained a model on earlier years only, using NASA SMAP soil
+        moisture \cite{reichle2019}, GPM IMERG rainfall \cite{imerg} and FSA records since 2015. Across about 195 counties, its forecast of each year's total tracked FSA with a correlation of 0.88 over 2019--2026, using data up to July 5 (2019: 4.6 million acres forecast, the average of five runs, against 5.7 million reported). Picking the hardest-hit counties is harder: over 2019--2025, 0.48 against 0.38 for each county's history, with an average miss of 3.9 points against 5.8.
+  \item \textbf{The 2019 flood year.} NISAR did not exist yet, so we used Sentinel-1 radar \cite{opera} in 10 South Dakota counties,
+        with USDA's 2019 crop map \cite{boryan2011} as the answer key for single fields (made without radar but partly from farmers' FSA reports; its county pattern matches FSA at 0.99). With about a third of the fields unplanted, comparing with neighbors still worked: a ranking score (ROC-AUC) of 0.95 and a county correlation of 0.88 (0.96
+        and 0.85 with all inputs). Two more regions gave ranking scores of 0.98--0.99
+        and county correlations of 0.95--0.98.
+  \item \textbf{A year without its own data.} A Sentinel-1 model trained on a \emph{different} year's crop map (for 2019, the later 2020 map), with the
+        overall rate re-estimated by a standard correction \cite{saerens2002}, ranked the counties within each region and year, with a mean correlation of 0.81 (0.56 to 0.96, over the 7 region-years where county shares differ by over a point), against 0.42 for the forecast and 0.33 for history. Two choices here were made after comparing with FSA: the training labels count every crop as planted, not only corn and soybeans (wheat and oats cut in July had looked unplanted; with corn and soybean labels one region-year scored 0.63 instead of 0.85), and region-years with almost no spread are left out.
+  \item \textbf{What did not help:} in the forecast, plant greenness from the VIIRS satellite (drought also makes
+        crops look thin) and snowpack; and in the 12-county field model, maps of standing water (the unplanted fields
+        were waterlogged, not flooded).
+\end{itemize}
+
+\textbf{What this adds up to.} The evidence supports a product with two parts: a county estimate of unplanted acres,
+and within each county a ranked list of fields worth reviewing (tested in the 12 counties). A model trained in another year would need no ground data from the year being estimated, which so far we could test only with Sentinel-1.
+
+% ======================================================================== Safety
+\section*{Safety}
+
+\begin{itemize}
+  \item \textbf{Fields are flagged for review, never accused.} One in three fields scored above 50\% did not carry the
+        unplanted label (precision 0.67), so a flag can only mean ``worth a second look by a person''. A claim should
+        never be denied because of this model.
+  \item \textbf{It can miss.} In Marshall County, South Dakota, FSA reported 16\% unplanted but our main county model estimated
+        2.8\%, and we do not fully know why. A low estimate is not proof that a
+        county had no losses.
+  \item \textbf{Privacy.} Field outlines are public USDA data with no names or owners. Single-field results could still point to a farm, so only county maps should be public, and field lists belong only with people who already handle claims. We collected no personal data and did no fieldwork.
+  \item \textbf{Honest limits stated.} Each limit is stated next to its result. Also: the NISAR passes used (March to October 2026) are from NASA's provisional release, since fully validated data begin with passes from October 21, 2026 \cite{nisarfacts}. My NASA login token is kept out of the code.
+\end{itemize}
+
+% ======================================================================== Research supporting the novel approach
+\section*{Research Supporting the Novel Approach}
+
+\textbf{What others have done.} Lawal et al.\ (2021) mapped 2019 prevented planting in South Dakota by combining a
+flood map from Sentinel-1 radar and Landsat with fallow fields from USDA's crop map, and compared their county
+estimates with FSA's \cite{lawal2021}. Because it needs the crop map, published early the next year, it looks back
+rather than estimating early. Murugesan and Mathieu (2025) used Sentinel-1 radar time series to detect prevented and
+failed rice sowing after floods in coastal India, for crop insurance \cite{murugesan2025}. Companies such as PlanetWatchers sell prevented-planting analysis to insurers, based mainly on radar (SAR) and historical data, but their methods and accuracy are not public \cite{planetwatchers}. The gap: the U.S. study needs the next year's crop map, commercial services do not publish their accuracy, and the published studies use shorter-wave C-band radar.
+
+\textbf{Methods we built on} are cited where they are used \cite{chen2016, quadrianto2009, saerens2002, boryan2011}.
+
+\textbf{What is new in this project.}
+\begin{enumerate}
+  \item \textbf{NISAR L-band for U.S. prevented planting.} We found no published study that uses NISAR, launched in
+        2025, for this. In the 12 counties its long waves had a higher correlation with FSA's county pattern than the shorter C-band waves at all four dates we tested (by rank order the two were close, and 12 counties are too few for a statistical test).
+  \item \textbf{Early and independent.} To run, the field model needs neither this year's crop map nor any FSA numbers (its
+        label setting was chosen once with FSA numbers; see ``How we checked the results''): it learns from satellite
+        photos of the same summer, so its estimate can be ready about three weeks before FSA's first release once the radar data arrive within days,
+        and the radar signal itself is clear by late June (0.86).
+  \item \textbf{The neighbor comparison.} Comparing each field with nearby fields on the same date reduced the regional wetness and crop mix which made raw measurements mislead, though at 97 counties the gap between corn and soybeans still fooled the photo labels.
+  \item \textbf{Honest scaling.} Every accuracy result is tested on counties, regions or years the model never saw
+        (some settings were chosen after seeing such results; see ``How we checked the results''), including a
+        documented failure at 97 counties and how we changed the method.
+  \item \textbf{Public and free.} Free data and fully described field-level methods, not a closed, paid service.
+\end{enumerate}
+
+% ======================================================================== Learning achievements
+\section*{Learning Achievements}
+
+\textbf{What I learned.} How radar works (the HH and HV echoes, decibels, why wet soil is bright and crops are
+``leafy''); reading only the needed parts of huge files over the internet; putting radar, photos and field outlines on one 20 m grid; how labels are made and why they mislead; testing a model only on places it never saw;
+and reporting results honestly, with confidence ranges and limits.
+
+\textbf{Challenges, and what we did about them.}
+\begin{itemize}
+  \item \textbf{The wrong study area.} We first chose northwest Ohio, where May 2026 was wet. The official FSA file
+        showed Ohio's prevented planting was small (under 1\% in most counties), so we moved to the Dakotas, where it was large and one NISAR image area covers 12 counties.
+  
+  \item \textbf{A silent data bug.} The Sentinel-2 files said to subtract an offset, but it had already been removed;
+        subtracting it again hid 99.9\% of the pixels. We found it by checking the actual values instead of trusting
+        the description.
+  \item \textbf{Labels that failed, three times.} ``Never green'' labels pointed the wrong way, which led to the
+        neighbor comparison. An early model trained only on clear-cut fields overestimated county shares (19\% against
+        5\%), so the final model trains on all fields. At 97 counties the labels failed again, which led to learning
+        from county totals.
+  \item \textbf{A result that looked too good.} Sentinel-1 at first beat NISAR for single fields, until we found its early-July echo nearly copies the camera label it is scored against. Without those dates the two were even for single fields and NISAR led for counties (0.91 vs 0.77).
+\end{itemize}
+
+\textbf{How we checked the results.} Every accuracy result is tested on counties, regions or years the model never
+saw; results were
+repeated with different random seeds; because we chose the label rule's 0.25 setting after looking at FSA's county numbers, we varied it over 15 settings (correlation 0.76--0.91 for 12 of them, 0.53--0.77 for the three with the loosest June setting); other settings were also chosen after seeing results (for example in ``A year without its own data''), so the scores may be slightly optimistic; and every number in this paper was checked against the result tables and the lab notebook. \todo{Blind check: you labeled
+150 fields by hand without seeing the model's scores. Add how often you agreed with the labels and with the model,
+from scripts/15\_score\_blind\_labels.py.}
+
+\textbf{How my Team Leader helped.} \todo{In your own words.}
+
+% ======================================================================== Next steps
+\section*{Next Steps}
+
+\begin{itemize}
+  \item \textbf{Final numbers.} Rerun every county result on FSA's December update and its final numbers (in past
+        years a final file came out in January), and
+        check single fields against USDA's 2026 crop map when it comes out early in 2027.
+  \item \textbf{Ask the people who would use it.} Show the county estimates and the review list to a crop-insurance
+        agent and an FSA county office, and learn what they need in order to trust it.
+    \item \textbf{A second NISAR season.} Test whether a model trained on 2026 works in 2027 without new labels, which
+        so far we could only test with Sentinel-1.
+  \item \textbf{For the regional round.} Add the updates above and a step-by-step county example online.
+  \item \textbf{What a working tool needs.} A pipeline that reads each new NISAR pass as soon as NASA releases it, a
+        model trained in an earlier year so no same-season photos are needed, a county map updated after every pass,
+        and a review list shared only with claim handlers.
+\end{itemize}
+
+% ======================================================================== References and acknowledgements
+\section*{References and Acknowledgements}
+
+NISAR data courtesy of NASA/JPL-Caltech and ISRO through the Alaska Satellite Facility; data from the EU Copernicus program (Sentinel-1 and Sentinel-2); Landsat data from the USGS; field outlines, crop maps and acreage data from USDA NASS and FSA; soil
+moisture, rainfall and VIIRS greenness from NASA; snowpack from NOAA. Software: Python, XGBoost, scikit-learn, SciPy, GeoPandas, rasterio,
+h5py and earthaccess. Thanks to my Team Leader, \todo{name}.
+
+\textbf{Use of SI tools.}\label{sitools} In this paper, ``we'' means Claude and me. I worked with Claude (Anthropic), an AI assistant, through Claude Code, using the Claude Opus 5.5, Claude
+Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 \cite{claude}. Claude wrote and ran most of the
+code for the data pipeline and the models, helped me design and check the analyses, made the figures, built the
+project website, and drafted and revised this paper from the project notes and result tables. Every number in the paper was checked against the result tables the code produced and the lab notebook. A longer version of this paper was also checked by reviewer agents in OpenCode (model subq-savant-1.4-free), directed by Gemini 4 Hydrogen in Google Antigravity, which also reviewed and fixed that version; Claude checked each reported error and fix against the data, and the real errors were corrected here too. Gemini in Antigravity also commented on a draft, put the website on Cloudflare and linked the longer paper from it. \todo{In your own words: what you decided and did yourself, for example
+choosing the question, the decisions when methods failed, the blind field check, and what you learned well enough to
+explain.}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

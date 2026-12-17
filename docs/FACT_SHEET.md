@@ -12,14 +12,14 @@ Source files are in `outputs/tables/`.
 | 2026 worst state | North Dakota, 618,767 ac | same |
 | Study counties PP, all crops | 271,851 ac | same |
 | Study counties PP, corn+soy | 255,420 ac (corn 197k, soy 58k) | same |
-| FSA first 2026 data release | Aug 12, 2026 | FSA Crop Acreage Data page |
+| FSA first 2026 data release | Aug 12, 2026 | FSA Crop Acreage Data page (2026 schedule: Aug 12, Sep 11, Oct 9, Nov 10, Dec 10; no January date listed yet, though the 2025 crop year had a Jan 12, 2026 file) |
 | Final planting dates ND/SD | corn May 25–31, soybeans Jun 10 | DTN (2025 article); confirm with RMA 2026 |
 
 ## Data
 | Item | Value |
 |---|---|
 | NISAR acquisitions used | 18 (Mar 12 – Oct 14, 2026), track 033 ascending, frame 025, every ~12 days |
-| NISAR file size | about 6.8 GB each; about 60 GB streamed, 5.9 GB kept |
+| NISAR file size | core-frame files 6.6–7.5 GB each (median 7.3; "about 7 GB"); about 6 GB kept in all (6.19 GB of grids and field statistics). The old "about 60 GB read" has no record outside the notebook (Dec 10) |
 | Grid | 20 m, 12,032 x 13,568 px, UTM 14N; 97.3% valid over counties |
 | Sentinel-2 days | 54 (May 16 – Sep 29); clearest: Jun 30, Jul 13, Jul 18, Aug 7, Aug 27, Sep 8 |
 | Fields (USDA CSB 2018–2025) | 205,399 polygons, 82,615 farmed fields (4.07M ac); 56,300 corn/soy rotation (2.93M ac) |
@@ -29,12 +29,16 @@ Source files are in `outputs/tables/`.
 1. **"Never green" fails.** Only 223 fields (7,744 ac) never greened up, against 271,851 FSA PP acres.
    PP fields green up later (cover crops, weeds).
 2. **Absolute greenness is confounded** by regional moisture and crop mix: county correlation with FSA
-   was about −0.9.
+   was −0.82 (rotation fields; −0.75 across all cropland fields). Corrected Dec 10 from "about −0.9".
 3. **"Behind the neighbors at the end of the planting window" works.** Optical labels vs FSA county share:
    r = 0.90 (`results_v3.json`, county_optical_label_share).
 4. **Radar alone reproduces it (field model v3):**
    - county share r = **0.90** (95% CI 0.69–0.98; Spearman 0.88) (`robustness_v3.json`)
-   - acres: predicted 185k vs FSA 255k; r = 0.96; mean abs. error 7,300 ac per county
+   - acres: predicted 185k vs FSA 255k; r = 0.96; mean abs. error 7,300 ac per county. Acres = each county's estimated
+     share x its FSA corn+soy base (planted + prevented) from the same 2026 report (`13_robustness.py`); the same for the
+     pixel model (357k) and the 97-county totals (1.66M, 530k, 322k). Using the scored fields' own acres instead: 128k. The photo labels themselves mark
+     4.3% of each county's corn/soy acres on average vs FSA's 5.1% (`results_v3.json`, county_optical_label_share
+     mean_share 0.0427 vs fsa_mean_share 0.0513), so part of the undercount is inherited from the labels
    - seeds: 0.904 ± 0.004; label thresholds −0.20 to −0.35: r = 0.76–0.91; at the loosest threshold tested (−0.15),
      r falls to 0.53–0.77 (`label_threshold_sensitivity.csv`)
    - field level (all rotation fields): ROC-AUC 0.95, PR-AUC 0.56, precision 0.67, recall 0.38 at 0.5
@@ -42,13 +46,28 @@ Source files are in `outputs/tables/`.
 5. **Pixel model (partial fields):** county share r = **0.94** (Spearman 0.94); acres 357k vs 255k
    (overcounts). Field model undercounts. FSA falls between them. (`results_pixel_v3.json`)
 6. **Early warning:** county r = 0.79 with radar through May 31; 0.86 by Jun 29; 0.88 by Jul 11
-   (`time_to_detect_county_v3.csv`). On May 23, future-PP fields were about +4 dB (HV) and +3.5 dB (HH)
+   (`time_to_detect_county_v3.csv`). Data delivery (step 55, `nisar_033A025_production_dates.csv`, NASA CMR ProductionDateTime): this
+   frame's 2026 passes Mar 12 - Jun 16 were all produced on Aug 10, 2026; from Jun 28 on, 2-12 days after each pass. So
+   in 2026 itself the early estimate was not possible; the ~3-week lead assumes delivery within days. With this year's labels
+   (photos to Jul 19) the earliest estimate is about Jul 20; the 97-county July 5 number (0.79) uses other counties' same-year
+   FSA totals, so it is not an early warning. Say "the signal is there by late June", never "ready by Jul 5" (Dec 10). On May 23, future-PP fields were about +4 dB (HV) and +3.5 dB (HH)
    brighter than their neighbors: radar saw the soaked soil.
 7. **Baselines:** simple radar rule (HV 3 dB below neighbors in July): county r = 0.76. Field history
    alone (past fallow years): ROC-AUC 0.59.
 8. **Most important radar features:** HV relative to neighbors on Jul 22 and in July overall; HV and HH
    relative on May 23 (`feature_importance_v3.csv`).
 
+8b. **The model's design** (`model_design.json`, step 54; step 9c's settings): XGBoost, **400 trees**, up to **5** questions
+   deep, learning rate 0.05, 80% row and column sampling; **107** radar inputs per field (leaf/HV and soil/HH echo on 18
+   passes, raw and vs neighbors = 72; 35 month averages and season summaries). Final 12-county model, share of total gain:
+   leaf echo vs neighbors Jul 22 **19.5%**, May 23 **14.4%**, July average 5.5%, soil echo vs neighbors Jul 10 5.1%; inputs
+   compared with the neighbors **70%** of the total. Dickey County's model (other 11 counties): 46,351 training fields,
+   2,303 examples of unplanted; starting chance 5.0%; 6,988 Dickey fields, acre-weighted estimate 8.4% (FSA 12.75%);
+   rebuilt exactly (max difference 0 from step 9c). Website examples: fields 56222 (68 ac, 98%), 23359 (69 ac, <1%),
+   22469 (156 ac, 50%).
+   3D view on the model page (`site/assets/model3d.js`, step 54): of the 6,988 Dickey fields, **514** have a chance
+   above 50%: **399** on the camera's unplanted list, **2** on its planted list, **113** the camera couldn't call. Of the
+   **789** fields on the unplanted list, 399 are above 50%.
 9. **Other satellite data, same out-of-county test** (`sensor_comparison.csv`, `signal_timeline.csv`):
    - NISAR L3 soil moisture alone: county r 0.94 (Spearman 0.98), but field PR-AUC only 0.41 (200 m is too coarse).
    - NISAR 12-day InSAR coherence alone: county r 0.96; Apr 29→May 11 pair separates PP fields with AUC 0.81
@@ -58,13 +77,16 @@ Source files are in `outputs/tables/`.
    - OPERA surface water (DSWx): no help (county r −0.28; field AUC ~0.5). PP fields were waterlogged, not ponded.
    - Pre-season (data through Apr 30): soil moisture r 0.91 but unstable date to date (the plain county
      average flips from +0.89 to −0.68 between Apr 5 and Apr 17): a risk signal, not validated.
-   - 12 counties only: these differences are not statistically significant. The ~100-county expansion is the test.
+   - 12 counties only: these differences were not tested for significance and may be due to chance. The ~100-county expansion is the test.
 
 10. **L-band (NISAR) vs C-band (Sentinel-1)** (`sensor_comparison.csv`, `l_vs_c_timeline.csv`, fig 9):
    county r vs FSA, L vs C: full season 0.90 vs 0.85; through Jun 30 0.86 vs 0.73; through May 15 0.79 vs 0.68;
-   through Apr 30 0.77 vs 0.56. C has the higher field PR-AUC (0.66 vs 0.56), but only because C-band VH on Jul 2
+   through Apr 30 0.77 vs 0.56 (Pearson). By Spearman the two are close and C is slightly higher at three of four horizons
+   (0.88 vs 0.86 full; 0.87 vs 0.91 Jun 30; 0.80 vs 0.78 May 15; 0.78 vs 0.76 Apr 30): say "higher correlation", not "better at every
+   horizon" (Dec 10). C has the higher field PR-AUC (0.66 vs 0.56), but only because C-band VH on Jul 2
    nearly copies the optical label (AUC 0.98 inverted). With label-window dates removed: C county r 0.77 /
-   PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43.
+   PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43 (re-run Dec 4 as a table: `l_vs_c_no_label_window.csv`, step 24b,
+   radar dates Jun 26 - Jul 22 removed: L 0.912 / 0.430, C 0.773 / 0.423; with all dates L 0.904, C 0.854).
 
 11. **Scaling to 97 counties / 13 frames / 293,513 fields** (`llp_results.csv`, `multiregion_results.csv`, fig 10):
    - Optical-label model: county r 0.21, predicted 1.66M acres vs FSA 555k. **Doesn't transfer.**
@@ -74,8 +96,9 @@ Source files are in `outputs/tables/`.
    - Top LLP inputs: July soil moisture (absolute), August HH, spring DSWx water fraction, planting-window HH−HV and coherence.
    - LLP's field map is not meaningful (field AUC ≈ 0.5 vs labels): it's a county estimator.
 
-12. **Forecast from past years only** (`forecast_multiyear.csv`, fig 11): SMAP L4 + FSA 2015–2025, 206 counties.
-   Yearly totals, data through Jul 5: r 0.88 ± 0.03 over 5 seeds (8 years: 95% CI 0.48–0.98; 2019: 4.9M vs 5.7M);
+12. **Forecast from past years only** (`forecast_multiyear.csv`, fig 11): SMAP L4 + FSA 2015–2025, 206 counties with data;
+   scored on the 193–195 per year with at least 5,000 corn+soy acres (column n).
+   Yearly totals, data through Jul 5: r 0.88 ± 0.03 over 5 seeds (8 years: 95% CI 0.48–0.98; 2019: 4.6M vs 5.7M, the five-seed mean; 4.9M is seed 0 only, as drawn in the journal's fig 11; the site chart and slide 13 draw the five-seed mean);
    history baseline r −0.85. Forecast vs history, county error: 3.9 vs 5.8 pts, better in 6 of 7 years (paired t p = 0.03).
    (Acres use each county's *previous-year* corn+soy base, since this year's base comes from the same FSA report.)
    SMAP + history county pattern 2019–2025: r 0.42 (Jul 5) to 0.46 (Jun 10), 5-seed means (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
@@ -89,7 +112,8 @@ Source files are in `outputs/tables/`.
    2019 total 1.9M vs 5.7M. Low greenness
    happens in droughts (2017, 2021, 2024) too, so greenness alone can't tell "dry crops" from "no crops".
    Snowpack (NOAA SNODAS) also adds nothing (county r 0.48 -> 0.43): SMAP soil moisture already sees the meltwater.
-14. **Marshall County, SD** (FSA 16%, models 2–4%): chronic PP county (28/45/29% in 2019/20/22; long-run mean 12%); its NISAR frame starts
+14. **Marshall County, SD** (FSA 16%; main 97-county model (LLP) 2.8%, neighbor baseline 4.4%, SMAP 2.1%, forecasts 1-6%,
+   but the camera-label model 11.1%; `llp_county_predictions.csv`, `forecast_2026_counties.csv`; so not "every model 2-4%"): chronic PP county (28/45/29% in 2019/20/22; long-run mean 12%); its NISAR frame starts
    Jun 21 (after spring ponding); Sentinel-1 water maps (OPERA DSWx-S1) had ~1.5 valid looks in the planting window; optical water shows the most
    spring ponding in the frame (1.6% of field area vs 0.1–0.5%).
 
@@ -125,7 +149,8 @@ Source files are in `outputs/tables/`.
 - **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
 - **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
   Soaked fields light up on May 23. Behind fields stay 2–3 dB darker in HV all summer and are about
-  0.4 NDVI behind on Jun 30, then catch up in August (cover crops and weeds).
+  0.4 NDVI behind by mid-July (median −0.39 on Jul 11; −0.29 on Jun 30, the label date), then catch up in August
+  (cover crops and weeds). Corrected Dec 4: this line said "0.4 on Jun 30", a misreading of fig2 (outputs/tables/site_signatures.csv).
 - **Fig 3:** County validation: predicted vs FSA PP acres; each county predicted by a model that never saw it.
 - **Fig 4:** How early radar can tell, at county and field level, vs. FSA's first data release.
 - **Fig 5:** Map of P(not planted) for 56,000 corn/soy fields.
@@ -163,7 +188,9 @@ in small ones) and, within a year, picks out which counties are hit hardest (r 0
   CDL 2026 (early 2027) gives a field-level fallow/idle check.
 - 1 season. Field-level method validated only in the original 12 counties; county method on 97.
 - The field-label rule did not transfer to new regions (late planting and crop mix look the same to optical).
-- NISAR 2026 data is "provisional."
+- NISAR data used is from the "provisional" collection (NISAR_L2_GCOV_PROVISIONAL_V1). NASA released validated data on
+  Nov 6, 2026, but it covers L-band passes from Oct 21, 2026 on (science.nasa.gov/mission/nisar), so the study passes
+  (Mar 12 - Oct 14) exist only as provisional data for now.
 - The label threshold was informed by county data; the result holds for thresholds −0.20 to −0.35 (r 0.76–0.91) but
   weakens at −0.15 (r 0.53–0.77).
 - Transfer across years is tested only with Sentinel-1 C-band in 3 regions (NISAR has one season so far).
@@ -174,3 +201,14 @@ in small ones) and, within a year, picks out which counties are hit hardest (r 0
   numbers averaged over several region-years; pooled numbers across years mostly measure the yearly level.
 - The multi-year forecast has only 7 test years (2019–2025) trained on 4–10 years; rainfall's gain is not significant yet.
 - 2026 FSA numbers are the Nov 5 data (released Nov 10); FSA updates monthly and finalizes in January 2027.
+
+## Simulation page (simulate.html, Dec 15, 2026)
+Source: school_report/sim_school.py (tests A, B); the page repeats them in the browser (site/js/simcore.js) on the fields in
+site/assets/sim/data.js (scripts/60_sim_assets.py). At the default settings (T = 3 dB, all 12 counties, 110 fields per area):
+- 54,412 of the 54,414 scored fields in the 12 counties have a July radar echo and are used (the other two count only in the
+  rule's acre totals); 381 real 10 km areas give the cell-to-cell offsets; 110 fields is the real median per area.
+- Real-data rule, T = 3 dB: pattern match r 0.76 (0.759), 212,013 acres flagged vs 255,422 FSA reported. The report's table gives
+  212,034 acres; the 21-acre difference is the page storing each echo to 0.001 dB.
+- False-alarm floor 5% (5.3% in the report, 4.8-5.1% across browser runs); the neighbor rule's average estimate falls more than
+  5 points below the truth at about 10% of acres truly unplanted (11.5% of fields set unplanted), Dickey's own fields about 15% of acres (17% set).
+- 2026 FSA shares of the 12 counties: 1.1% to 12.8%. 2019 flood: Hutchinson County, SD, 69% (site: counties page).

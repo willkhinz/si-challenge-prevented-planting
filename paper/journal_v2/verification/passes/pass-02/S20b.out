@@ -1,0 +1,614 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=230, limit=110][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/scripts/ && ls /Users/whinz/SI/src/ppdetect/
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+[0m✱ [0mGrep "forecast|Forecast" [90min /Users/whinz/SI/scripts · 48 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/34_forecast_multiyear.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/37_imerg_counties.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/33_smap_counties.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "ttest|paired|seeds|SEED" [90min /Users/whinz/SI/scripts · 11 matches[0m
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | grep -i forecast; ls /Users/whinz/SI/outputs/tables/seeds/ 2>/dev/null | head -30
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+forecast_multiyear_seed1.csv
+forecast_multiyear_seed2.csv
+forecast_multiyear_seed3.csv
+forecast_multiyear_seed4.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "ttest|t_test|paired" [90min /Users/whinz/SI · 6 matches[0m
+[0m$ [0mcd /Users/whinz/SI && head -5 outputs/tables/forecast_seed_check.csv && echo '---' && head -4 outputs/tables/forecast_multiyear.csv && echo '---' && grep -rn "forecast_seed_check" scripts/ src/ | head
+model,cutoff,r_mean,r_sd,mae_mean,mae_sd,tot_mean,tot_sd
+SMAP + VIIRS + history,Jul 31,0.3905,0.0067,4.5918,0.0317,0.4036,0.0176
+SMAP + VIIRS + history,Jul 5,0.3787,0.0066,4.6983,0.0642,0.6535,0.0408
+SMAP + history,Jul 31,0.4258,0.0088,4.1941,0.0376,0.8948,0.0139
+SMAP + history,Jul 5,0.4174,0.0115,4.3443,0.081,0.884,0.0298
+---
+model,test_year,cutoff,counties,n,r,spearman,mae_pts,pred_total,fsa_total
+history (mean of past years),2019,-,all,193,0.3377786648923523,0.3955233509053178,13.069720084557886,298495.72826470155,5719206.4024
+last year,2019,-,all,193,0.3566427556446936,0.4845153660529583,13.266269778955797,294296.225,5719206.4024
+SMAP forecast,2019,Jun 10,all,193,0.38644324278589764,0.6110364764184141,11.616364883732912,1077561.8988120672,5719206.4024
+---
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/verify_stats.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/36_viirs_counties.py 
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np
+from scipy import stats
+TAB = "outputs/tables"
+R = pd.read_csv(f"{TAB}/forecast_multiyear.csv")
+# counties per test year
+n = R[(R.counties=="all") & (R.model=="history (mean of past years)")].groupby("test_year").n.first()
+print("n per test year:\n", n)
+# seed files
+seed_files = [f"{TAB}/forecast_multiyear.csv"] + sorted(pd.io.common.stringify_path(p) for p in [])
+import glob
+files = [f"{TAB}/forecast_multiyear.csv"] + sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+print("seed files:", files)
+cat = pd.concat([pd.read_csv(x) for x in files])
+m = cat[cat.counties=="all"].groupby(["model","cutoff","test_year"])[["r","mae_pts"]].mean().reset_index()
+m1925 = m[m.test_year.between(2019,2025)]
+comb = m1925[(m1925.model=="combined (rain pattern, SMAP total)") & (m1925.cutoff=="Jul 5")].sort_values("test_year")
+smh = m1925[(m1925.model=="SMAP + history") & (m1925.cutoff=="Jul 5")].sort_values("test_year")
+his = m1925[m1925.model=="history (mean of past years)"].sort_values("test_year")
+print("comb r by year:", comb.r.round(3).tolist(), "mean", comb.r.mean())
+print("smh r by year:", smh.r.round(3).tolist(), "mean", smh.r.mean())
+print("his r by year:", his.r.round(3).tolist(), "mean", his.r.mean())
+print("paired t r comb vs smh:", stats.ttest_rel(comb.r, smh.r))
+print("paired t mae comb vs smh:", stats.ttest_rel(comb.mae_pts, smh.mae_pts))
+print("paired t mae comb vs history:", stats.ttest_rel(comb.mae_pts, his.mae_pts))
+# 0.91 vs 0.88
+fcp = pd.read_csv(f"{TAB}/forecast_county_preds.csv")
+j5 = fcp[fcp.cutoff=="Jul 5"]
+col_comb = [c for c in j5.columns if "combined" in c and "snow" not in c][0]
+print("col:", col_comb)
+yr = j5.groupby("year").apply(lambda d_: pd.Series({"fsa": d_["Prevented Acres"].sum(), "known": (d_[col_comb]*d_["base_known"]).sum(), "true": (d_[col_comb]*d_["base"]).sum()}), include_groups=False)
+print(yr)
+print("r true base:", stats.pearsonr(yr.fsa, yr.true)[0])
+print("r known base:", stats.pearsonr(yr.fsa, yr.known)[0])
+EOF
+n per test year:
+ test_year
+2019    193
+2020    193
+2021    193
+2022    195
+2023    194
+2024    195
+2025    195
+2026    195
+Name: n, dtype: int64
+seed files: ['outputs/tables/forecast_multiyear.csv', 'outputs/tables/seeds/forecast_multiyear_seed1.csv', 'outputs/tables/seeds/forecast_multiyear_seed2.csv', 'outputs/tables/seeds/forecast_multiyear_seed3.csv', 'outputs/tables/seeds/forecast_multiyear_seed4.csv']
+comb r by year: [0.658, 0.679, -0.036, 0.707, 0.584, 0.384, 0.361] mean 0.4765705010028441
+smh r by year: [0.439, 0.7, -0.04, 0.634, 0.372, 0.341, 0.477] mean 0.4174353497735774
+his r by year: [0.338, 0.153, 0.414, 0.292, 0.528, 0.453, 0.493] mean 0.3815972004916953
+paired t r comb vs smh: TtestResult(statistic=np.float64(1.2809851093368623), pvalue=np.float64(0.24748090645139548), df=np.int64(6))
+paired t mae comb vs smh: TtestResult(statistic=np.float64(-1.6839723703070777), pvalue=np.float64(0.14317171441958598), df=np.int64(6))
+paired t mae comb vs history: TtestResult(statistic=np.float64(-2.7437184430927988), pvalue=np.float64(0.03356987661953308), df=np.int64(6))
+col: combined_(rain_pattern,_SMAP_total)
+               fsa         known          true
+year                                          
+2019  5.719206e+06  4.850984e+06  4.976609e+06
+2020  4.505852e+06  3.040835e+06  3.093202e+06
+2021  9.227551e+04  2.798685e+05  3.111222e+05
+2022  2.792960e+06  4.429375e+06  4.304824e+06
+2023  1.047209e+06  7.243058e+05  7.536128e+05
+2024  1.690377e+06  2.112889e+06  2.125914e+06
+2025  4.066349e+05  6.549990e+05  6.663456e+05
+2026  6.824929e+05  4.637496e+05  4.749401e+05
+r true base: 0.9066681353471129
+r known base: 0.8929720623561301
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast|Forecast|seed|t-test|paired" [90min /Users/whinz/SI/paper/journal_v2/sections/04_results.tex · 20 matches[0m
+[0m✱ [0mGrep "eq:fsashare|fsashare" [90min /Users/whinz/SI/paper/journal_v2/sections · 5 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[offset=248, limit=30][0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+from scipy import stats
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+for f in files:
+    R=pd.read_csv(f)
+    c=R[(R.counties=="all")&(R.model=="combined (rain pattern, SMAP total)")&(R.cutoff=="Jul 5")].sort_values("test_year")
+    c=c[c.test_year.between(2019,2026)]
+    r=stats.pearsonr(c.fsa_total,c.pred_total)[0]
+    r25=stats.pearsonr(c[c.test_year<=2025].fsa_total,c[c.test_year<=2025].pred_total)[0]
+    print(f, "r 2019-26:",round(r,4), "r 2019-25:", round(r25,4), "pred 2019:", round(c[c.test_year==2019].pred_total.iloc[0]/1e6,2))
+# mean/sd over seeds
+rs=[]
+for f in files:
+    R=pd.read_csv(f)
+    c=R[(R.counties=="all")&(R.model=="combined (rain pattern, SMAP total)")&(R.cutoff=="Jul 5")].sort_values("test_year")
+    c=c[c.test_year.between(2019,2026)]
+    rs.append(stats.pearsonr(c.fsa_total,c.pred_total)[0])
+print("mean",np.mean(rs),"sd",np.std(rs,ddof=1),"min",min(rs),"max",max(rs))
+EOF
+outputs/tables/forecast_multiyear.csv r 2019-26: 0.893 r 2019-25: 0.8838 pred 2019: 4.85
+outputs/tables/seeds/forecast_multiyear_seed1.csv r 2019-26: 0.8311 r 2019-25: 0.815 pred 2019: 3.76
+outputs/tables/seeds/forecast_multiyear_seed2.csv r 2019-26: 0.8989 r 2019-25: 0.8904 pred 2019: 4.77
+outputs/tables/seeds/forecast_multiyear_seed3.csv r 2019-26: 0.8946 r 2019-25: 0.8861 pred 2019: 4.7
+outputs/tables/seeds/forecast_multiyear_seed4.csv r 2019-26: 0.9025 r 2019-25: 0.8944 pred 2019: 5.09
+mean 0.8840261081226537 sd 0.029829886941091146 min 0.8310855697109205 max 0.9025406584987118
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/40_snodas_counties.py [90m[limit=80][0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+from scipy import stats
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+cat=pd.concat([pd.read_csv(x) for x in files])
+cat=cat[cat.counties=="all"]
+# five-seed mean per model/year at Jul 5
+m=cat[cat.cutoff=="Jul 5"].groupby(["model","test_year"])[["r","mae_pts"]].mean().reset_index()
+m=m[m.test_year.between(2019,2025)]
+for mod in ["combined (rain pattern, SMAP total)","SMAP + history","history (mean of past years)","SMAP + VIIRS + history","SMAP + rain + history"]:
+    s=m[m.model==mod]
+    print(mod, "r", round(s.r.mean(),3), "mae", round(s.mae_pts.mean(),3))
+# seed0 only
+R=pd.read_csv(files[0]); R=R[(R.counties=="all")&(R.cutoff=="Jul 5")&(R.test_year.between(2019,2025))]
+for mod in ["combined (rain pattern, SMAP total)","SMAP + history","history (mean of past years)"]:
+    s=R[R.model==mod]
+    print("seed0",mod,"r",round(s.r.mean(),3),"mae",round(s.mae_pts.mean(),3))
+# true-base r over 2019-25
+fcp=pd.read_csv(f"{TAB}/forecast_county_preds.csv"); j5=fcp[fcp.cutoff=="Jul 5"]
+col=[c for c in j5.columns if "combined" in c and "snow" not in c][0]
+yr=j5.groupby("year").apply(lambda d_: pd.Series({"fsa":d_["Prevented Acres"].sum(),"known":(d_[col]*d_["base_known"]).sum(),"true":(d_[col]*d_["base"]).sum()}),include_groups=False)
+for rng in [(2019,2026),(2019,2025)]:
+    s=yr.loc[rng[0]:rng[1]]
+    print(rng,"true",round(stats.pearsonr(s.fsa,s.true)[0],4),"known",round(stats.pearsonr(s.fsa,s.known)[0],4))
+# p values
+m2=cat[cat.cutoff=="Jul 5"].groupby(["model","test_year"])[["r","mae_pts"]].mean().reset_index()
+m2=m2[m2.test_year.between(2019,2025)]
+def get(mod,col): return m2[m2.model==mod].sort_values("test_year")[col].to_numpy()
+print("p comb vs hist mae", stats.ttest_rel(get("combined (rain pattern, SMAP total)","mae_pts"),get("history (mean of past years)","mae_pts")).pvalue)
+print("p comb vs smh r", stats.ttest_rel(get("combined (rain pattern, SMAP total)","r"),get("SMAP + history","r")).pvalue)
+print("p rain+hist vs smh mae", stats.ttest_rel(get("SMAP + rain + history","mae_pts"),get("SMAP + history","mae_pts")).pvalue)
+print("p viirs vs smh r", stats.ttest_rel(get("SMAP + VIIRS + history","r"),get("SMAP + history","r")).pvalue)
+EOF
+combined (rain pattern, SMAP total) r 0.477 mae 3.881
+SMAP + history r 0.417 mae 4.344
+history (mean of past years) r nan mae nan
+SMAP + VIIRS + history r 0.379 mae 4.698
+SMAP + rain + history r 0.477 mae 4.479
+seed0 combined (rain pattern, SMAP total) r 0.476 mae 3.818
+seed0 SMAP + history r 0.409 mae 4.406
+seed0 history (mean of past years) r nan mae nan
+(2019, 2026) true 0.9067 known 0.893
+(2019, 2025) true 0.8991 known 0.8838
+Traceback (most recent call last):
+  File "<stdin>", line 29, in <module>
+  File "/Users/whinz/SI/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py", line 541, in axis_nan_policy_wrapper
+    samples = _broadcast_arrays(samples, axis=axis if not paired else None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whinz/SI/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py", line 55, in _broadcast_arrays
+    new_shapes = _broadcast_shapes(shapes, axis)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whinz/SI/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py", line 114, in _broadcast_shapes
+    raise ValueError("Array shapes are incompatible for broadcasting.")
+ValueError: Array shapes are incompatible for broadcasting.
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast" [90min /Users/whinz/SI/paper/journal_v2/make_figures_journal.py · 5 matches[0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+from scipy import stats
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+cat=pd.concat([pd.read_csv(x) for x in files]); cat=cat[cat.counties=="all"]
+# history has cutoff '-'
+m=cat.groupby(["model","cutoff","test_year"])[["r","mae_pts"]].mean().reset_index()
+m=m[m.test_year.between(2019,2025)]
+comb=m[(m.model=="combined (rain pattern, SMAP total)")&(m.cutoff=="Jul 5")].sort_values("test_year")
+his=m[m.model=="history (mean of past years)"].sort_values("test_year")
+print("history r",round(his.r.mean(),3),"mae",round(his.mae_pts.mean(),3))
+print("comb mae per year",comb.mae_pts.round(2).tolist(),"hist",his.mae_pts.round(2).tolist())
+print("years comb mae < hist:",(comb.mae_pts.values<his.mae_pts.values).sum())
+print("p",stats.ttest_rel(comb.mae_pts,his.mae_pts).pvalue)
+EOF
+history r 0.382 mae 5.824
+comb mae per year [8.37, 5.42, 0.83, 5.23, 1.78, 3.99, 1.55] hist [13.07, 7.91, 4.54, 5.92, 3.0, 3.13, 3.2]
+years comb mae < hist: 6
+p 0.03356987661953308
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/make_figures_journal.py [90m[offset=200, limit=60][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[offset=100, limit=25][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast|Forecast" [90min /Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex · 0 matches[0m
+[0m$ [0mcd /Users/whinz/SI && ls data/processed/smap_county/ && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+R=pd.read_csv("outputs/tables/forecast_multiyear.csv")
+print(R[R.counties=="all"].groupby("test_year").n.first().to_dict())
+print("cutoffs:", R.cutoff.unique())
+print("models:", R.model.unique()[:20])
+EOF
+2015.parquet
+2016.parquet
+2017.parquet
+2018.parquet
+2019.parquet
+2020.parquet
+2021.parquet
+2022.parquet
+2023.parquet
+2024.parquet
+2025.parquet
+2026.parquet
+{2019: 193, 2020: 193, 2021: 193, 2022: 195, 2023: 194, 2024: 195, 2025: 195, 2026: 195}
+cutoffs: <ArrowStringArray>
+['-', 'Jun 10', 'Jul 5', 'Jul 31']
+Length: 4, dtype: str
+models: <ArrowStringArray>
+[            'history (mean of past years)',
+                                'last year',
+                            'SMAP forecast',
+                           'SMAP + history',
+                           'rain + history',
+                    'SMAP + rain + history',
+             'SMAP + rain + snow + history',
+      'combined (rain pattern, SMAP total)',
+ 'combined (rain+snow pattern, SMAP total)',
+                   'SMAP + VIIRS + history',
+            'SMAP + rain + VIIRS + history']
+Length: 11, dtype: str
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast|five seeds|five random" [90min /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex · 0 matches[0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+from scipy import stats
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+cat=pd.concat([pd.read_csv(x) for x in files]); cat=cat[cat.counties=="all"]
+m=cat.groupby(["model","cutoff","test_year"])[["r","mae_pts"]].mean().reset_index()
+m=m[m.test_year.between(2019,2025)]
+def get(mod,col,cut=None):
+    d=m[m.model==mod]
+    if cut: d=d[d.cutoff==cut]
+    return d.sort_values("test_year")[col].to_numpy()
+a=get("combined (rain pattern, SMAP total)","r","Jul 5"); b=get("SMAP + history","r","Jul 5")
+print("r higher comb in",(a>b).sum(),"of",len(a),"p",stats.ttest_rel(a,b).pvalue)
+a=get("combined (rain pattern, SMAP total)","mae_pts","Jul 5"); b=get("SMAP + history","mae_pts","Jul 5")
+print("mae lower comb in",(a<b).sum(),"of",len(a),"p",stats.ttest_rel(a,b).pvalue)
+a=get("SMAP + rain + history","mae_pts","Jul 5"); b=get("SMAP + history","mae_pts","Jul 5")
+print("mae lower rain+hist in",(a<b).sum(),"of",len(a),"p",stats.ttest_rel(a,b).pvalue)
+a=get("SMAP + VIIRS + history","r","Jul 5"); b=get("SMAP + history","r","Jul 5")
+print("r viirs worse in",(a<b).sum(),"of",len(a),"p",stats.ttest_rel(a,b).pvalue)
+EOF
+r higher comb in 5 of 7 p 0.24748090645139548
+mae lower comb in 5 of 7 p 0.14317171441958598
+mae lower rain+hist in 3 of 7 p 0.6296189138298371
+r viirs worse in 5 of 7 p 0.357189180001415
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && ls -la main.pdf && (which pdftotext || true) && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+try:
+    from pypdf import PdfReader
+except Exception as e:
+    print("no pypdf", e); raise SystemExit
+r = PdfReader("main.pdf")
+txt = "\n".join((p.extract_text() or "") for p in r.pages)
+i = txt.find("Forecasting from past years")
+print(txt[i:i+3200])
+EOF
+-rw-r--r--  1 whinz  staff  2115118 Dec  9 21:36 main.pdf
+/opt/homebrew/bin/pdftotext
+no pypdf No module named 'pypdf'
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext -layout main.pdf - | awk '/Forecasting from past years/{f=1} f{print} /Other years with Sentinel/{if(f) exit}' | head -60
+3.10    Forecasting from past years
+A real early warning cannot use FSA numbers from the year being estimated. We therefore built
+county forecasts trained only on earlier years. The target is each county’s FSA corn and soybean
+share (Eq. 1) for 2015–2026. Inputs, per county and year: SMAP L4 root-zone moisture, root-
+zone percentile and surface moisture, averaged over the 9 km cells whose centers fall in the county,
+sampled every fourth day and averaged over April, May 1–20, May 21 – June 10, June 11 – July
+5 and July 6–31; IMERG Late Run rainfall totals for the previous fall (September 1 – November
+30), March, April, the same three planting windows and July 6–31, plus the number of days with
+at least 25 mm from April 1 to June 10; and the county’s mean share in other training years
+(“history”). Only windows that end by the forecast date (June 10, July 5 or July 31) are used.
+We also tested VIIRS NDVI anomalies (each cropland pixel’s NDVI minus that pixel’s 2015–2026
+median for the same composite, averaged per county, and the share of pixels at least 0.2 below
+normal) and SNODAS snow water equivalent on March 1, March 15 and April 1.
+    For each test year Y from 2019 to 2026, an XGBoost regressor (400 trees of depth 3, learning
+rate 0.03, subsampling 0.8, minimum child weight 5, L2 regularization 5, squared error) was trained
+on years before Y only, weighting each county-year by the square root of its corn and soybean base,
+and its predictions were clipped to [0, 1]. County ids and the year are not inputs. Counties are
+scored if their previous year’s base was at least 5,000 acres (193–195 per year). Acre totals use
+each county’s previous-year base, because the current base comes from the same FSA report as the
+answer (an early version used the current base; correcting it lowered the correlation of yearly totals
+from 0.91 to 0.88). The combined forecast takes its county pattern from the model with rainfall
+and its regional total from the model with soil moisture and history: the rainfall model’s shares are
+multiplied by the factor that makes their acre-weighted total equal the soil-moisture model’s total.
+Results are averaged over ﬁve random seeds, and models are compared with paired t-tests over the
+seven test years 2019–2025.
+
+3.11    Other years with Sentinel-1
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np
+fcp=pd.read_csv("outputs/tables/forecast_county_preds.csv")
+col=[c for c in fcp.columns if "combined" in c and "snow" not in c][0]
+j=fcp[fcp.cutoff=="Jul 5"]
+for y,d in j.groupby("year"):
+    x=d[col]
+    print(y, "n", len(d), "n==1:", int((x>=1-1e-12).sum()), "max", round(x.max(),4))
+EOF
+2019 n 193 n==1: 0 max 0.3087
+2020 n 193 n==1: 0 max 0.397
+2021 n 193 n==1: 0 max 0.0488
+2022 n 195 n==1: 0 max 0.4798
+2023 n 194 n==1: 0 max 0.1102
+2024 n 195 n==1: 0 max 0.1937
+2025 n 195 n==1: 0 max 0.1024
+2026 n 195 n==1: 0 max 0.126
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast" [90min /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex · 1 match[0m
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+S=pd.read_parquet("data/processed/smap_county/2020.parquet")
+cols=[c for c in S.columns if c.startswith("sm_rootzone_20")]
+print("n days rootzone:", len(cols), "first/last:", sorted(cols)[:3], sorted(cols)[-3:])
+print("counties:", len(S))
+import numpy as np
+d=sorted(c[-8:] for c in cols)
+print(d)
+EOF
+n days rootzone: 31 first/last: ['sm_rootzone_20200401', 'sm_rootzone_20200405', 'sm_rootzone_20200409'] ['sm_rootzone_20200722', 'sm_rootzone_20200726', 'sm_rootzone_20200730']
+counties: 206
+['20200401', '20200405', '20200409', '20200413', '20200417', '20200421', '20200425', '20200429', '20200503', '20200507', '20200511', '20200515', '20200519', '20200523', '20200527', '20200531', '20200604', '20200608', '20200612', '20200616', '20200620', '20200624', '20200628', '20200702', '20200706', '20200710', '20200714', '20200718', '20200722', '20200726', '20200730']
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "forecast" [90min /Users/whinz/SI/scripts/45_extra_analyses.py · 0 matches[0m
+[0m✱ [0mGrep "five seeds|five random seeds|five-seed|seeds" [90min /Users/whinz/SI/paper/journal_v2/sections · 7 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "0\.91|0\.88|base_known|previous.year.base" [90min /Users/whinz/SI/docs · 30 matches[0m
+[0m$ [0mcd /Users/whinz/SI && grep -rn "0.91" docs/ scripts/ src/ 2>/dev/null | grep -v Binary | head -20
+docs/PDF_OUTLINE.md:112:    fields in a new year almost as well (AUC 0.91–0.98) and tracks the county pattern (r 0.81 within region-years vs 0.42
+docs/FACT_SHEET.md:42:   - seeds: 0.904 ± 0.004; label thresholds −0.20 to −0.35: r = 0.76–0.91; at the loosest threshold tested (−0.15),
+docs/FACT_SHEET.md:76:   - Pre-season (data through Apr 30): soil moisture r 0.91 but unstable date to date (the plain county
+docs/FACT_SHEET.md:84:   PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43 (re-run Dec 4 as a table: `l_vs_c_no_label_window.csv`, step 24b,
+docs/FACT_SHEET.md:85:   radar dates Jun 26 - Jul 22 removed: L 0.912 / 0.430, C 0.773 / 0.423; with all dates L 0.904, C 0.854).
+docs/FACT_SHEET.md:122:   no new labels: field AUC 0.91–0.98. With EM prior-shift correction (all features), 171D066: 2020→2019 county r 0.91,
+docs/FACT_SHEET.md:124:   (5 SD counties, 2019 PP 55%): flood-year field AUC 0.98–0.99, county r 0.97; 2019→2020 r 0.91 (3.8% vs FSA 4.6%);
+docs/FACT_SHEET.md:190:- The label threshold was informed by county data; the result holds for thresholds −0.20 to −0.35 (r 0.76–0.91) but
+docs/LAB_NOTEBOOK.md:186:  Sensitivity across 15 threshold pairs: radar r = 0.76–0.91 for thresholds −0.20 to −0.35. Only the
+docs/LAB_NOTEBOOK.md:202:| Jun 29 | 10 | 0.86 | 0.91 |
+docs/LAB_NOTEBOOK.md:261:| L-band backscatter | 0.90 | 0.86 | 0.56 | 0.86 | 0.91 |
+docs/LAB_NOTEBOOK.md:287:| coherence only | **0.96** | 0.97 | 0.91 / 0.45 | 0.79 | 0.85 |
+docs/LAB_NOTEBOOK.md:288:| L + coherence | 0.93 | 0.91 | **0.955 / 0.59** | **0.89** | 0.94 |
+docs/LAB_NOTEBOOK.md:310:| soil moisture | 0.91 | 0.97 | 0.90 | 0.97 | 0.66 |
+docs/LAB_NOTEBOOK.md:341:| L, no label-window dates | **0.91** (was 0.90) | 0.43 (was 0.56) |
+docs/LAB_NOTEBOOK.md:475:**Yearly totals (fig11A), data through Jul 5:** forecast vs FSA, 2019–2026, r **0.91**, mean miss 0.62M ac
+docs/LAB_NOTEBOOK.md:563:| SMAP + history | 0.45 / 0.42 / 0.42 | 4.4 | **0.91** |
+docs/LAB_NOTEBOOK.md:566:| **combined: rain-model pattern × SMAP total** | **0.48 / 0.47 / 0.48** | **3.9** | **0.91** |
+docs/LAB_NOTEBOOK.md:626:| 2020 → 2019 | absolute + EM | 0.919 | 0.92 | 8.1 | 39.9% / 34.4% |
+docs/LAB_NOTEBOOK.md:678:| 2019 → 2020 | all + EM | 0.980 | 0.91 | 2.6% / 4.6% (uncorrected 14.2%) |
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+cat=pd.concat([pd.read_csv(x).assign(seed=i) for i,x in enumerate(files)])
+cat=cat[(cat.counties=="all")&(cat.cutoff=="Jul 5")&(cat.model.isin(["combined (rain pattern, SMAP total)","SMAP + history"]))]
+g=cat.groupby(["model","test_year"]).r.agg(["std","min","max"])
+g["spread"]=g["max"]-g["min"]
+print(g.round(3).to_string())
+print("max sd:", g["std"].max(), "max spread:", g["spread"].max())
+EOF
+std    min    max  spread
+model                               test_year                             
+SMAP + history                      2019       0.044  0.389  0.482   0.093
+                                    2020       0.007  0.690  0.709   0.019
+                                    2021       0.009 -0.051 -0.025   0.025
+                                    2022       0.010  0.619  0.645   0.026
+                                    2023       0.018  0.354  0.402   0.048
+                                    2024       0.020  0.316  0.367   0.051
+                                    2025       0.009  0.462  0.485   0.023
+                                    2026       0.016  0.442  0.481   0.040
+combined (rain pattern, SMAP total) 2019       0.039  0.607  0.710   0.103
+                                    2020       0.013  0.662  0.694   0.032
+                                    2021       0.006 -0.043 -0.028   0.015
+                                    2022       0.005  0.701  0.712   0.011
+                                    2023       0.035  0.539  0.639   0.099
+                                    2024       0.011  0.367  0.394   0.027
+                                    2025       0.040  0.317  0.414   0.097
+                                    2026       0.018  0.432  0.473   0.041
+max sd: 0.04408516457439284 max spread: 0.1029450449491276
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import sys, pandas as pd, numpy as np
+sys.path.insert(0,"src")
+from ppdetect.fsa import load_county_crop
+fcp=pd.read_csv("outputs/tables/forecast_county_preds.csv", dtype={"fips":str})
+j=fcp[fcp.cutoff=="Jul 5"]
+bad=[]
+for y,d in j.groupby("year"):
+    if y==2019: prev=2018
+    else: prev=y-1
+    f=load_county_crop(prev)
+    cs=f[f.Crop.isin(["CORN","SOYBEANS"])].groupby("fips")[["Prevented Acres","Planted Acres"]].sum()
+    cs["base"]=cs.sum(axis=1)
+    m=d.set_index("fips").base_known
+    diff=(m - cs.base.reindex(m.index)).abs()
+    print(y, "n", len(m), "missing prev", int(cs.base.reindex(m.index).isna().sum()), "max abs diff", float(diff.max()), "n diff>1", int((diff>1).sum()))
+EOF
+2019 n 193 missing prev 0 max abs diff 0.0 n diff>1 0
+2020 n 193 missing prev 0 max abs diff 0.0 n diff>1 0
+2021 n 193 missing prev 0 max abs diff 0.0 n diff>1 0
+2022 n 195 missing prev 0 max abs diff 0.0 n diff>1 0
+2023 n 194 missing prev 0 max abs diff 0.0 n diff>1 0
+2024 n 195 missing prev 0 max abs diff 0.0 n diff>1 0
+2025 n 195 missing prev 0 max abs diff 0.0 n diff>1 0
+2026 n 195 missing prev 0 max abs diff 0.0 n diff>1 0
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np
+fcp=pd.read_csv("outputs/tables/forecast_county_preds.csv")
+col=[c for c in fcp.columns if "combined" in c and "snow" not in c][0]
+for (y,cut),d in fcp.groupby(["year","cutoff"]):
+    x=d[col]
+    if (x>=1-1e-12).any() or (x<=0).any():
+        print(y,cut,"n==1:",int((x>=1-1e-12).sum()),"n==0:",int((x<=0).sum()),"max",round(x.max(),3))
+print("done")
+EOF
+2019 Jul 31 n==1: 0 n==0: 9 max 0.322
+2019 Jul 5 n==1: 0 n==0: 6 max 0.309
+2019 Jun 10 n==1: 0 n==0: 6 max 0.119
+2020 Jul 5 n==1: 0 n==0: 2 max 0.397
+2020 Jun 10 n==1: 0 n==0: 4 max 0.323
+2021 Jul 31 n==1: 0 n==0: 33 max 0.05
+2021 Jul 5 n==1: 0 n==0: 45 max 0.049
+2021 Jun 10 n==1: 0 n==0: 48 max 0.055
+2022 Jul 31 n==1: 0 n==0: 5 max 0.411
+2022 Jul 5 n==1: 0 n==0: 11 max 0.48
+2022 Jun 10 n==1: 0 n==0: 11 max 0.472
+2023 Jul 31 n==1: 0 n==0: 30 max 0.115
+2023 Jul 5 n==1: 0 n==0: 36 max 0.11
+2023 Jun 10 n==1: 0 n==0: 27 max 0.121
+2024 Jul 31 n==1: 0 n==0: 4 max 0.201
+2024 Jul 5 n==1: 0 n==0: 4 max 0.194
+2024 Jun 10 n==1: 0 n==0: 2 max 0.207
+2025 Jul 31 n==1: 0 n==0: 24 max 0.106
+2025 Jul 5 n==1: 0 n==0: 28 max 0.102
+2025 Jun 10 n==1: 0 n==0: 30 max 0.108
+2026 Jul 31 n==1: 0 n==0: 64 max 0.133
+2026 Jul 5 n==1: 0 n==0: 78 max 0.126
+2026 Jun 10 n==1: 0 n==0: 77 max 0.144
+done
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np, glob
+from scipy import stats
+TAB="outputs/tables"
+files=[f"{TAB}/forecast_multiyear.csv"]+sorted(glob.glob(f"{TAB}/seeds/forecast_multiyear_seed*.csv"))
+cat=pd.concat([pd.read_csv(x) for x in files]); cat=cat[cat.counties=="all"]
+m=cat.groupby(["model","cutoff","test_year"])[["r","mae_pts"]].mean().reset_index()
+m=m[m.test_year.between(2019,2025)]
+def get(mod,col,cut): 
+    d=m[(m.model==mod)&(m.cutoff==cut)].sort_values("test_year"); return d[col].to_numpy()
+his=m[m.model=="history (mean of past years)"].sort_values("test_year")
+for cut in ["Jun 10","Jul 5","Jul 31"]:
+    c=get("combined (rain pattern, SMAP total)","mae_pts",cut); s=get("SMAP + history","mae_pts",cut); r1=get("combined (rain pattern, SMAP total)","r",cut); r2=get("SMAP + history","r",cut)
+    print(cut, "comb-hist mae p", round(stats.ttest_rel(c,his.mae_pts).pvalue,3), "comb-smh mae p", round(stats.ttest_rel(c,s).pvalue,3), "comb-smh r p", round(stats.ttest_rel(r1,r2).pvalue,3), "comb mae mean", round(c.mean(),2), "smh", round(s.mean(),2), "comb r", round(r1.mean(),3), "smh r", round(r2.mean(),3))
+EOF
+Jun 10 comb-hist mae p 0.027 comb-smh mae p 0.291 comb-smh r p 0.598 comb mae mean 4.31 smh 4.41 comb r 0.476 smh r 0.456
+Jul 5 comb-hist mae p 0.034 comb-smh mae p 0.143 comb-smh r p 0.247 comb mae mean 3.88 smh 4.34 comb r 0.477 smh r 0.417
+Jul 31 comb-hist mae p 0.022 comb-smh mae p 0.08 comb-smh r p 0.245 comb mae mean 3.82 smh 4.19 comb r 0.467 smh r 0.426
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np
+from scipy import stats
+fcp=pd.read_csv("outputs/tables/forecast_county_preds.csv")
+cols=[c for c in fcp.columns if c.startswith(("SMAP","rain","combined","history","last"))]
+for cut,d0 in fcp.groupby("cutoff"):
+    for c in cols:
+        if d0[c].isna().all(): continue
+        g=d0.groupby("year").apply(lambda d_: pd.Series({"fsa":d_["Prevented Acres"].sum(),"known":(d_[c]*d_["base_known"]).sum(),"true":(d_[c]*d_["base"]).sum()}),include_groups=False)
+        rt=stats.pearsonr(g.fsa,g.true)[0]; rk=stats.pearsonr(g.fsa,g.known)[0]
+        if round(rt,2)==0.91 or round(rk,2)==0.88:
+            print(cut,c,"true",round(rt,3),"known",round(rk,3))
+EOF
+Jul 31 SMAP_+_history true 0.896 known 0.881
+Jul 31 combined_(rain_pattern,_SMAP_total) true 0.897 known 0.881
+Jul 31 combined_(rain+snow_pattern,_SMAP_total) true 0.896 known 0.881
+Jul 5 SMAP_+_history true 0.907 known 0.893
+Jul 5 combined_(rain_pattern,_SMAP_total) true 0.907 known 0.893
+Jul 5 combined_(rain+snow_pattern,_SMAP_total) true 0.906 known 0.893
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: FAIL
+
+1. `sections/03_methods.tex:288-289` — "correcting it lowered the correlation of yearly totals from 0.91 to 0.88" — **MISLEADING**. These two numbers are not a like-for-like before/after. From `outputs/tables/forecast_county_preds.csv` (seed 0, cutoff Jul 5, column `combined_(rain_pattern,_SMAP_total)`), correlating FSA's yearly prevented totals with the forecast totals over 2019–2026 gives r = 0.9067 with the true (current-year) base and r = 0.8930 with `base_known`. The quoted 0.88 is the five-seed mean with `base_known`: 0.8840 ± 0.0298, computed from `outputs/tables/forecast_multiyear.csv` plus `outputs/tables/seeds/forecast_multiyear_seed{1..4}.csv` (same rows, Pearson over 2019–2026; the results section quotes it as "0.88 ± 0.03 over five seeds"). So 0.91 is a one-seed true-base value while 0.88 is a five-seed known-base value; at a fixed seed the correction gives 0.91→0.89 (0.907→0.893). Correction: write "from 0.91 (one seed, current base) to 0.88 ± 0.03 (five seeds, previous-year base)", or quote 0.89 for the same-seed comparison.
+
+NOTES
+- `03_methods.tex:289-290` "the model with rainfall": `scripts/34_forecast_multiyear.py:136` uses `preds["SMAP + rain + history"]` as the pattern model, not the `"rain + history"` set that also exists (line 122). Suggest "the model with SMAP, rainfall and history".
+- `03_methods.tex:285` "subsampling 0.8": the code also sets `colsample_bytree=0.8` (`34_forecast_multiyear.py:83`); only row subsampling is implied here.
+- `03_methods.tex:277` "the number of days with at least 25 mm": counted on county-mean daily rainfall (`37_imerg_counties.py:114-120`), not days with a 25 mm pixel/station.
+- `03_methods.tex:280-281` "at least 0.2 below normal": the code uses strictly `a < -0.2` (`36_viirs_counties.py:147`).
+- `03_methods.tex:280` "2015--2026 median": the climatology includes the year being predicted (`36_viirs_counties.py:139-144`), a mild look-ahead for a forecast; VIIRS did not help in the results anyway.
+- `03_methods.tex:278-279` "Only windows that end by the forecast date": windows include the cutoff day itself; IMERG Late Run for that day is available only ~14 h later (`37_imerg_counties.py:7`), so a forecaster on that date would not have it.
+- `03_methods.tex:291-292` "paired t-tests over the seven test years 2019--2025": this is only for the Jul 5 cutoff (`verify_stats.py:35-49`), which is not stated, and 2026 is excluded without explanation. Conclusions vary by cutoff, e.g. combined vs SMAP+history MAE p = 0.14 (Jul 5) vs 0.08 (Jul 31).
+
+Checked: target definition against Eq. 1 and `ppdetect/fsa.py` usage; SMAP 9 km cell-centre averaging, every-4th-day sampling and the five windows; IMERG windows, fall period and 25 mm day count; history leave-one-out construction; VIIRS and SNODAS inputs; XGBoost hyperparameters; `base_known` acre totals; 193–195 counties per test year (verified from `forecast_multiyear.csv`); five-seed means and paired t-tests against the primary tables; figure code in `make_figures_journal.py:218-248`. Could not check: SMAP L4 product latency; the pre-correction five-seed value (not stored); VIIRS composite availability timing.
+===END===

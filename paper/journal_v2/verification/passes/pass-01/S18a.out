@@ -1,0 +1,1464 @@
+[0m
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '300,370p' /Users/whinz/SI/paper/journal_v2/sections/04_results.tex
+shifts it fell short (070D067, 2020$\to$2019: 41\% against 55\%; 105A024: 13.1\% against 16.7\%). The county pattern transferred into the flood year in every region (0.91--0.96), but less well into 2020 in 171D066, where the counties
+ranged only from 9\% to 25\% (0.32, interval $-0.38$ to 0.79).
+
+\textbf{Small grains.} In 105A024 the model trained on 2019 flagged too much in 2020 in three South Dakota counties
+(Grant, Codington, Deuel). Of the acres it flagged there, 45\% grew small grains in 2020 (spring wheat 32\%, oats 11\%,
+rye and winter wheat 2\%) and only 16\% were fallow. Small grains are harvested in July and look unplanted to late-summer
+radar, and the 2019 model had learned only corn and soybeans as ``planted''. Training with every planted crop as planted
+raised the 2020 county correlation from 0.63 to 0.85 and brought the level from 6.4\% to 0.4\% (FSA 1.3\%).
+
+\textbf{A near-zero year.} In 171D066, where FSA's 2026 share was 2.2\%, a Sentinel-1 model trained on 2019 and 2020
+(all crops planted) ranked the counties with a correlation of 0.70 (0.45 with corn and soybean labels), but its level
+was off (6.8\% uncorrected), and EM collapsed it to 0\%. NISAR LLP, trained on other counties' 2026 totals, reached 0.83
+on the same counties (Fisher 95\% interval 0.42--0.96, $n=10$) with 1.4\%. Radar supplied the pattern; the level needed another source. In
+the two other regions FSA's 2026 shares were near zero in every county (070D067 0--0.13\%, 105A024 0--1\%), the four
+satellite and forecast estimates stayed near zero (0.00--0.22\%, whereas county history predicted 6.9\% and 2.0\%, and the uncorrected radar pattern 5.2\% and 0.5\%), and
+there was no pattern to score.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_s1.pdf}
+  \caption{Sentinel-1 in region 171D066 (10 South Dakota counties). (A) 2019, each county estimated by a model that
+  never saw it (relative inputs), against FSA; the CDL fallow share (grey) follows FSA's pattern but counts about 9
+  points fewer acres regionally (3--12 points per county). (B, C) Trained on one year (corn and soybean labels, all inputs) and applied unchanged to the
+  other, with the unplanted rate re-estimated by EM. Dashed: perfect agreement.}
+  \label{fig:s1}
+\end{figure}
+
+\input{sections/tab_s1_cross}
+
+\subsection{No ground data from the estimated year}\label{sec:r_nolabel}
+
+Table~\ref{tab:nolabel} and Figure~\ref{fig:nolabel} compare estimates that use no ground data from the year being
+estimated. Within a region-year, the Sentinel-1 model trained on another year ranked the counties best (mean
+correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+county history. For the level, the two sources failed in opposite situations. EM was close in big years (171D066 2019)
+but collapsed towards zero in small ones. The forecast was right in small years but far too low locally in 2019: its
+three-state total was close, but these South Dakota counties were the extreme tail. In 105A024 2019, where the
+forecast's level was about right, the two-part estimate (radar pattern, forecast level) beat both parts: 14.6\% against
+16.7\% reported, with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached a
+correlation of 0.95 and an error of 3.5 points, and the pattern scaled to the average of the two levels 0.96 and 3.4,
+but pooled numbers mostly reward getting each year's level right: replacing every county by its region-year mean
+already gives a pooled correlation of 0.88 for radar with EM. With nine region-years, this comparison is exploratory.
+
+\input{sections/tab_nolabel}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_no_labels.pdf}
+  \caption{Estimating county prevented planting with no ground data from the estimated year; each dot is a county in
+  one of three regions in 2019, 2020 or 2026. (A) County history. (B) Forecast from soil moisture, rainfall and history.
+  (C) Sentinel-1 model trained on another year's CDL, level re-estimated by EM. (D) The radar pattern scaled to the
+  average of the forecast and EM levels. Each panel gives the pooled correlation and the mean correlation within
+  region-years (Table~\ref{tab:nolabel}).}
+  \label{fig:nolabel}
+\end{figure}
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | head -50; echo ---; ls /Users/whinz/SI/paper/journal_v2/
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+---
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+> build · subq-savant-1.4-free
+[0m$ [0mawk 'NR>=320 && NR<=360 {printf "%d: %s\n", NR, $0}' /Users/whinz/SI/paper/journal_v2/sections/04_results.tex
+320:   \caption{Sentinel-1 in region 171D066 (10 South Dakota counties). (A) 2019, each county estimated by a model that
+321:   never saw it (relative inputs), against FSA; the CDL fallow share (grey) follows FSA's pattern but counts about 9
+322:   points fewer acres regionally (3--12 points per county). (B, C) Trained on one year (corn and soybean labels, all inputs) and applied unchanged to the
+323:   other, with the unplanted rate re-estimated by EM. Dashed: perfect agreement.}
+324:   \label{fig:s1}
+325: \end{figure}
+326: 
+327: \input{sections/tab_s1_cross}
+328: 
+329: \subsection{No ground data from the estimated year}\label{sec:r_nolabel}
+330: 
+331: Table~\ref{tab:nolabel} and Figure~\ref{fig:nolabel} compare estimates that use no ground data from the year being
+332: estimated. Within a region-year, the Sentinel-1 model trained on another year ranked the counties best (mean
+333: correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+334: county history. For the level, the two sources failed in opposite situations. EM was close in big years (171D066 2019)
+335: but collapsed towards zero in small ones. The forecast was right in small years but far too low locally in 2019: its
+336: three-state total was close, but these South Dakota counties were the extreme tail. In 105A024 2019, where the
+337: forecast's level was about right, the two-part estimate (radar pattern, forecast level) beat both parts: 14.6\% against
+338: 16.7\% reported, with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached a
+339: correlation of 0.95 and an error of 3.5 points, and the pattern scaled to the average of the two levels 0.96 and 3.4,
+340: but pooled numbers mostly reward getting each year's level right: replacing every county by its region-year mean
+341: already gives a pooled correlation of 0.88 for radar with EM. With nine region-years, this comparison is exploratory.
+342: 
+343: \input{sections/tab_nolabel}
+344: 
+345: \begin{figure}[!htb]
+346:   \centering
+347:   \includegraphics[width=\linewidth]{journal_no_labels.pdf}
+348:   \caption{Estimating county prevented planting with no ground data from the estimated year; each dot is a county in
+349:   one of three regions in 2019, 2020 or 2026. (A) County history. (B) Forecast from soil moisture, rainfall and history.
+350:   (C) Sentinel-1 model trained on another year's CDL, level re-estimated by EM. (D) The radar pattern scaled to the
+351:   average of the forecast and EM levels. Each panel gives the pooled correlation and the mean correlation within
+352:   region-years (Table~\ref{tab:nolabel}).}
+353:   \label{fig:nolabel}
+354: \end{figure}
+[0m$ [0mcat /Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex 2>/dev/null || ls /Users/whinz/SI/paper/journal_v2/sections/ | grep -i nolabel
+\begin{table}[!htb]
+\centering
+\small
+\caption{Estimates with no ground data from the estimated year: 3 Sentinel-1 regions $\times$ 2019, 2020 and 2026
+(117 county-years). Within a region-year: mean (range) of the county correlation with FSA over the 7 region-years whose county shares vary (standard deviation above 1 point). Pooled: correlation and MAE (percentage
+points) over all 117 county-years, which mostly reward getting each year's level right.}
+\label{tab:nolabel}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Within a region-year & \multicolumn{2}{c}{Pooled} \\
+\cmidrule(l){3-4}
+Estimate & mean $r$ (range) & $r$ & MAE \\
+\midrule
+County history (mean of earlier years) & 0.33 ($-$0.08 to 0.86) & $-$0.15 & 11.6 \\
+Forecast (SMAP + rain + history) & 0.42 (0.07 to 0.95) & 0.80 & 5.7 \\
+Sentinel-1 pattern, EM level & 0.81 (0.56 to 0.96) & 0.95 & 3.5 \\
+Sentinel-1 pattern, forecast level & 0.78 (0.43 to 0.95) & 0.89 & 4.4 \\
+Sentinel-1 pattern, mean of forecast and EM levels & 0.78 (0.43 to 0.95) & 0.96 & 3.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -i "nolabel\|no_label" /Users/whinz/SI/paper/journal_v2/make_tables.py | head -30
+3:Also writes outputs/tables/no_label_within_year.csv (the within-region-year pattern scores of Section 4.10, computed
+134:nl = pd.read_csv(TAB / "l_vs_c_no_label_window.csv")
+263:W.to_csv(TAB / "no_label_within_year.csv", index=False)
+266:pd.Series(lvl, name="pooled_r_of_region_year_means").to_csv(TAB / "no_label_pooled_level_only.csv")
+272:write("tab_nolabel.tex", r"""\begin{table}[!htb]
+279:\label{tab:nolabel}
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/no_label_within_year.csv; echo ---; cat /Users/whinz/SI/outputs/tables/no_label_pooled_level_only.csv
+region,year,n,history,forecast,radar_em,two_stage,two_stage_avg_level
+070D067,2019,5,0.32385662086493605,0.156229863613131,0.9565493071952753,0.912769017401898,0.912769017401898
+070D067,2020,5,0.8580498320039294,0.920173285501928,0.7648051920697477,0.9355098422421454,0.9355098422421453
+105A024,2019,24,0.2762406711625421,0.07066271298392751,0.9442640635715451,0.9497128978596928,0.949712897859693
+105A024,2020,24,0.3461098641097211,0.9453540949778043,0.8461322049300237,0.6229260249064751,0.6229260249064751
+171D066,2019,10,0.4345046988142064,0.30937408117082704,0.9273460239090503,0.9387264980431687,0.9387264980431687
+171D066,2020,10,-0.07591670066373217,0.13538223585827494,0.6858244668185501,0.4342607305869442,0.4342607305869442
+171D066,2026,10,0.1497741961841414,0.37073792199008804,0.5556302568938889,0.7000583472034279,0.7000583472034279
+---
+,pooled_r_of_region_year_means
+history,-0.19710407615771602
+forecast,0.827310652951277
+radar_em,0.876490845338666
+two_stage,0.8259359878989068
+two_stage_avg_level,0.8928798558529291
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '1,40p' /Users/whinz/SI/paper/journal_v2/make_tables.py; echo ....; sed -n '120,290p' /Users/whinz/SI/paper/journal_v2/make_tables.py
+"""Write the journal paper's result tables (sections/tab_*.tex) straight from outputs/tables/, so no number is copied
+by hand. Run from anywhere:  ~/SI/.venv/bin/python ~/SI/paper/journal/make_tables.py
+Also writes outputs/tables/no_label_within_year.csv (the within-region-year pattern scores of Section 4.10, computed
+here from two_stage_counties.csv with the same rule as scripts/44: region-years whose FSA county shares have sd > 1 pt).
+"""
+import json
+import pathlib
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+TAB = ROOT / "outputs" / "tables"
+OUT = pathlib.Path(__file__).resolve().parent / "sections"
+
+
+def f2(x):
+    return f"{x:.2f}".replace("-", "$-$")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}"
+
+
+def write(name, body):
+    (OUT / name).write_text(body)
+    print("wrote", OUT / name)
+
+
+# ---------------------------------------------------------------- Table: the 12 core counties
+c = pd.read_csv(TAB / "county_validation_v3.csv", dtype={"fips": str})
+px = pd.read_csv(TAB / "county_validation_pixel_v3.csv", dtype={"fips": str}).set_index("fips")
+c = c.rename(columns={"Prevented Acres": "pp_acres"}).join(px[["pred_share", "pred_pp_acres"]].rename(columns={"pred_share": "px_share", "pred_pp_acres": "px_acres"}),
+           on="fips").sort_values("fsa_share", ascending=False)
+st = {"38": "ND", "46": "SD"}
+rows = []
+for r in c.itertuples():
+    rows.append(f"{r.county}, {st[r.fips[:2]]} & {r.pp_acres:,.0f} & {pct(r.fsa_share)} & {pct(r.optical_label_share)} & "
+                f"{pct(r.pred_share_prob)} & {pct(r.px_share)} & {r.pred_pp_acres_prob:,.0f} & {r.px_acres:,.0f} \\\\")
+....
+""")
+
+# ---------------------------------------------------------------- Table: products and wavelengths (core area)
+sc = pd.read_csv(TAB / "sensor_comparison.csv")
+names = {"L": "NISAR L-band backscatter (L)", "SM": "NISAR soil moisture (SM)", "COH": "NISAR 12-day coherence (COH)",
+         "W": "OPERA surface water (W)", "L+SM": "L + SM", "L+COH": "L + COH", "SM+COH": "SM + COH",
+         "L+SM+W+COH": "L + SM + W + COH", "C": "Sentinel-1 C-band (C)", "L+C": "L + C"}
+rows = []
+for k, nm in names.items():
+    a = sc[(sc.features == k) & (sc.horizon == "full season")].iloc[0]
+    b = sc[(sc.features == k) & (sc.horizon == "through Jun 30")]
+    b = b.iloc[0] if len(b) else None
+    rows.append(f"{nm} & {a.n_features} & {f2(a.county_r)} & {f2(a.county_spearman)} & {f2(a.field_roc_auc)} & "
+                f"{f2(a.field_pr_auc)} & {f2(b.county_r) if b is not None else ''} \\\\")
+nl = pd.read_csv(TAB / "l_vs_c_no_label_window.csv")
+for r in nl[nl.dates == "label-window dates removed"].itertuples():
+    nm = "L, dates June 26 -- July 22 removed" if r.sensor.startswith("NISAR") else "C, dates June 26 -- July 22 removed"
+    rows.append(f"{nm} & {r.n_features} & {f2(r.county_r)} & {f2(r.county_spearman)} & {f2(r.field_roc_auc)} & {f2(r.field_pr_auc)} & \\\\")
+write("tab_products.tex", r"""\begin{table}[!htb]
+\centering
+\small
+\caption{Input sets compared on the 12 core counties with the same labels and the same leave-one-county-out test.
+County $r$, $\rho$: agreement with FSA shares. Field ROC-AUC and PR-AUC: against the optical labels. Last column:
+county $r$ using data up to June 30 only. With 12 counties, differences of a few hundredths are not statistically
+significant.}
+\label{tab:products}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Full season} & To June 30 \\
+\cmidrule(lr){3-6}\cmidrule(l){7-7}
+Inputs & Number & County $r$ & $\rho$ & ROC-AUC & PR-AUC & County $r$ \\
+\midrule
+""" + "\n".join(rows[:-2]) + "\n\\midrule\n" + "\n".join(rows[-2:]) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+
+# ---------------------------------------------------------------- Table: 97 counties
+ll = pd.read_csv(TAB / "llp_results.csv")
+hb = pd.read_csv(TAB / "llp_history_blend.csv").set_index("estimate")
+lab = {"optical": "Field model on optical labels", "LLP": "LLP (NISAR + OPERA)",
+       "LLP+SMAP": "LLP with SMAP added", "SMAP only": "LLP on SMAP only", "spatial": "Spatial baseline",
+       "frame mean": "Frame-mean baseline"}
+rows = []
+for k, nm in lab.items():
+    a = ll[ll.model == f"{k} | county 10-fold"].iloc[0]
+    b = ll[ll.model == f"{k} | leave-one-frame-out"].iloc[0]
+    rows.append(f"{nm} & {f2(a.r)} ({f2(a.r_lo)}--{f2(a.r_hi)}) & {f2(a.spearman)} & {a.mae_share_pts:.2f} & "
+                f"{a.pred_total / 1e3:,.0f} & {f2(b.r)} \\\\")
+for k, nm in [("last year", "FSA share in 2025"), ("median 2015-25", "Median FSA share 2015--2025"),
+              ("(LLP + last)/2", "Mean of LLP and 2025 share"), ("(LLP + median)/2", "Mean of LLP and median share")]:
+    a = hb.loc[k]
+    rows.append(f"{nm} & {f2(a.county_r)} & & {a.mae_pts:.2f} & {a.pred_acres / 1e3:,.0f} & \\\\")
+fsa_tot = ll.fsa_total.iloc[0]
+write("tab_scale.tex", r"""\begin{table}[!htb]
+\centering
+\small
+\caption{97 counties in 13 NISAR frames, 2026. County-grouped ten-fold cross-validation: each county estimated without
+its own FSA numbers (bootstrap 95\% interval in brackets). MAE: mean absolute error in percentage points of share.
+Acres: estimated shares times FSA's corn and soybean base, summed (FSA: """ + f"{fsa_tot / 1e3:,.0f}" + r""" thousand).
+Acres (k): thousands. Frame out: correlation when a whole frame is held out. The LLP models and the two geographic baselines above the line use other counties'
+2026 FSA numbers; the rows below the line use earlier years' FSA numbers and need no 2026 FSA data, except through LLP.}
+\label{tab:scale}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Estimate & County $r$ & $\rho$ & MAE & Acres (k) & Frame out $r$ \\
+\midrule
+""" + "\n".join(rows[:6]) + "\n\\midrule\n" + "\n".join(rows[6:]) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+
+# ---------------------------------------------------------------- Table: Sentinel-1, flood year and across years
+reg_name = {"171D066": "171D066 (10 SD)", "070D067": "070D067 (5 SD)", "105A024": "105A024 (16 MN, 8 SD)"}
+rows = []
+for reg in ["171D066", "070D067", "105A024"]:
+    mo = pd.read_csv(TAB / f"s1_{reg}_2019_models.csv").set_index("features")
+    rows.append(f"{reg_name[reg]} & {f2(mo.loc['neighbor-relative', 'field_auc'])} & {f2(mo.loc['neighbor-relative', 'county_r_vs_fsa'])} & "
+                f"{f2(mo.loc['all', 'field_auc'])} & {f2(mo.loc['all', 'county_r_vs_fsa'])} & {mo.loc['all', 'county_mae_pts_vs_fsa']:.1f} \\\\")
+write("tab_s1_2019.tex", r"""\begin{table}[!htb]
+\centering
+\small
+\caption{Sentinel-1 in the 2019 flood year, leave one county out. Field ROC-AUC against the CDL (fallow/idle versus corn
+or soybeans); county $r$ and MAE (percentage points) against FSA shares. ``Relative'': the 12 inputs relative to the
+10~km neighbors; ``all'': all 29 inputs.}
+\label{tab:s1_2019}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Relative inputs} & \multicolumn{3}{c}{All inputs} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Region (counties) & ROC-AUC & County $r$ & ROC-AUC & County $r$ & MAE \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+
+rows = []
+for reg in ["171D066", "070D067", "105A024"]:
+    for tr, te in [("2019", "2020"), ("2020", "2019")]:
+        for allc in (False, True):
+            f = TAB / f"s1_cross_{reg}_{tr}_to_{te}{'_allcrops' if allc else ''}.csv"
+            d = pd.read_csv(f).set_index(["features", "training"])
+            raw = d.loc[("all", "cross-year")]
+            em = d.loc[("all", "cross-year + EM prior shift")]
+            same = d.loc[("all", "same-year LOCO")]
+            rows.append(f"{reg} & {tr}$\\to${te} & {'all crops' if allc else 'corn, soy'} & {f2(em.field_auc)} & "
+                        f"{f2(same.field_auc)} & {f2(raw.county_r)} & {f2(em.county_r)} & {pct(raw.pred_share_total)} & "
+                        f"{pct(em.pred_share_total)} & {pct(em.fsa_share_total)} \\\\")
+write("tab_s1_cross.tex", r"""\begin{table}[!htb]
+\centering
+\small
+\caption{Sentinel-1 across years: a model trained on one year's CDL labels (all 29 inputs) applied unchanged to the
+other year. ``Planted'' class in training: corn and soybeans only, or every planted crop. ROC-AUC: field ranking against
+the test year's CDL, for the transferred model and for a model trained inside the test year (leave one county out).
+County $r$ against FSA shares and the regional share of corn and soybean acres estimated unplanted (\%), without and
+with the EM prior-shift correction.}
+\label{tab:s1_cross}
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{ROC-AUC} & \multicolumn{2}{c}{County $r$} & \multicolumn{3}{c}{Regional share (\%)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+Region & Years & Planted class & Transfer & Same year & Raw & EM & Raw & EM & FSA \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+
+# ---------------------------------------------------------------- Table: no labels from the estimated year
+tc = pd.read_csv(TAB / "two_stage_counties.csv", dtype={"fips": str})
+meth = {"history": "County history (mean of earlier years)", "forecast": "Forecast (SMAP + rain + history)",
+        "radar_em": "Sentinel-1 pattern, EM level", "two_stage": "Sentinel-1 pattern, forecast level",
+        "two_stage_avg_level": "Sentinel-1 pattern, mean of forecast and EM levels"}
+within = []
+for (reg, yr), g in tc.groupby(["region", "year"]):
+    if g.fsa.std() * 100 > 1:
+        within.append({"region": reg, "year": yr, "n": len(g), **{m_: stats.pearsonr(g.fsa, g[m_])[0] for m_ in meth}})
+W = pd.DataFrame(within)
+W.to_csv(TAB / "no_label_within_year.csv", index=False)
+# how much of the pooled r is just each region-year's level: replace every county by its region-year mean
+lvl = {m_: stats.pearsonr(tc.fsa, tc.groupby(["region", "year"])[m_].transform("mean"))[0] for m_ in meth}
+pd.Series(lvl, name="pooled_r_of_region_year_means").to_csv(TAB / "no_label_pooled_level_only.csv")
+ts = pd.read_csv(TAB / "two_stage_summary.csv")
+pool = ts[ts.region == "pooled"].set_index("method")
+rows = []
+for k, nm in meth.items():
+    rows.append(f"{nm} & {f2(W[k].mean())} ({f2(W[k].min())} to {f2(W[k].max())}) & {f2(pool.loc[k, 'r'])} & {pool.loc[k, 'mae_pts']:.1f} \\\\")
+write("tab_nolabel.tex", r"""\begin{table}[!htb]
+\centering
+\small
+\caption{Estimates with no ground data from the estimated year: 3 Sentinel-1 regions $\times$ 2019, 2020 and 2026
+(117 county-years). Within a region-year: mean (range) of the county correlation with FSA over the """ + f"{len(W)}" +
+r""" region-years whose county shares vary (standard deviation above 1 point). Pooled: correlation and MAE (percentage
+points) over all 117 county-years, which mostly reward getting each year's level right.}
+\label{tab:nolabel}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Within a region-year & \multicolumn{2}{c}{Pooled} \\
+\cmidrule(l){3-4}
+Estimate & mean $r$ (range) & $r$ & MAE \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+""")
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | grep -i two_stage; echo ---; cat /Users/whinz/SI/outputs/tables/two_stage_summary.csv 2>/dev/null
+two_stage_counties.csv
+two_stage_summary.csv
+---
+region,year,method,n,r,mae_pts,pred_share,fsa_share
+070D067,2019,two_stage,5,0.912769017401898,32.572703275028545,0.20870505233805872,0.5455415747756492
+070D067,2019,two_stage_avg_level,5,0.912769017401898,22.67109948003407,0.3109715574778249,0.5455415747756492
+070D067,2019,forecast,5,0.156229863613131,32.05789851925148,0.2083405385164963,0.5455415747756492
+070D067,2019,radar_pattern,5,0.912769017401898,32.570032397380736,0.20873263790180704,0.5455415747756492
+070D067,2019,radar_em,5,0.9565493071952753,12.563733830232096,0.4130317350225522,0.5455415747756492
+070D067,2019,history,5,0.32385662086493605,49.44026838173418,0.03250382030768741,0.5455415747756492
+070D067,2020,two_stage,5,0.9355098422421454,2.261666637851076,0.02112656666033508,0.04629035230066735
+070D067,2020,two_stage_avg_level,5,0.9355098422421453,2.934279048335763,0.014340204853473437,0.04629035230066735
+070D067,2020,forecast,5,0.920173285501928,2.5232154472139547,0.02110375148089915,0.04629035230066735
+070D067,2020,radar_pattern,5,0.9355098422421453,9.168068594529885,0.13644754116878413,0.04629035230066735
+070D067,2020,radar_em,5,0.7648051920697477,3.5866133338345736,0.0075513727511904915,0.04629035230066735
+070D067,2020,history,5,0.8580498320039294,8.872069075540304,0.13503178206197053,0.04629035230066735
+070D067,2026,two_stage,5,-0.01407402023187422,0.040317306369626923,0.00048735599794546685,0.00032851900196928036
+070D067,2026,two_stage_avg_level,5,-0.014074020231874249,0.035568209448370545,0.0002444483080490837,0.00032851900196928036
+070D067,2026,forecast,5,-0.2077732116858777,0.06103128866913606,0.0004866872089313775,0.00032851900196928036
+070D067,2026,radar_pattern,5,-0.014074020231874249,5.034448887507794,0.052456913923754796,0.00032851900196928036
+070D067,2026,radar_em,5,0.08554564892154821,0.03667680927865035,1.540869140184425e-06,0.00032851900196928036
+070D067,2026,history,5,-0.2444896374608272,6.731267346347714,0.06921501260081916,0.00032851900196928036
+105A024,2019,two_stage,24,0.9497128978596928,2.942613157521513,0.14636552664001629,0.16650411200423038
+105A024,2019,two_stage_avg_level,24,0.949712897859693,3.7659776667114384,0.13129832550563625,0.16650411200423038
+105A024,2019,forecast,24,0.07066271298392751,8.303554091944555,0.14630795125025053,0.16650411200423038
+105A024,2019,radar_pattern,24,0.9497128978596927,12.944859869472333,0.044278883027988686,0.16650411200423038
+105A024,2019,radar_em,24,0.9442640635715451,5.584675486342133,0.11621323490109048,0.16650411200423038
+105A024,2019,history,24,0.2762406711625421,17.376849201449176,0.002574808932316899,0.16650411200423038
+105A024,2020,two_stage,24,0.6229260249064751,1.6379540171672171,0.015797449983077763,0.01273872295475683
+105A024,2020,two_stage_avg_level,24,0.6229260249064751,1.4066194592285706,0.009867994177700432,0.01273872295475683
+105A024,2020,forecast,24,0.9453540949778043,1.1730297287244884,0.015796500877108675,0.01273872295475683
+105A024,2020,radar_pattern,24,0.6229260249064752,3.7862228990931825,0.048584782343895475,0.01273872295475683
+105A024,2020,radar_em,24,0.8461322049300237,1.2488653045122777,0.003919713967727144,0.01273872295475683
+105A024,2020,history,24,0.3461098641097211,2.903103638075669,0.03526910458733929,0.01273872295475683
+105A024,2026,two_stage,24,0.6819986525942667,0.16628952281390566,0.0021677585228439336,0.0012329201199746931
+105A024,2026,two_stage_avg_level,24,0.6819986525942666,0.14287972590190812,0.0010839439010119165,0.0012329201199746931
+105A024,2026,forecast,24,0.7360532118721168,0.156083512900853,0.0021708033396278578,0.0012329201199746931
+105A024,2026,radar_pattern,24,0.6819986525942666,0.4224770236429251,0.004853840666611922,0.0012329201199746931
+105A024,2026,radar_em,24,0.7044273881400416,0.16069694447951682,1.2933693260897776e-07,0.0012329201199746931
+105A024,2026,history,24,0.5276842042298763,2.0446713637204175,0.02026125892954081,0.0012329201199746931
+171D066,2019,two_stage,10,0.9387264980431687,17.043032011900046,0.17405593603707847,0.3437012675328769
+171D066,2019,two_stage_avg_level,10,0.9387264980431687,6.52050992446956,0.26729337361623784,0.3437012675328769
+171D066,2019,forecast,10,0.30937408117082704,19.665527536255873,0.17384418822709066,0.3437012675328769
+171D066,2019,radar_pattern,10,0.9387264980431687,6.154321788747421,0.27135305914056707,0.3437012675328769
+171D066,2019,radar_em,10,0.9273460239090503,5.422459897543163,0.360763565753267,0.3437012675328769
+171D066,2019,history,10,0.4345046988142064,34.90578867867906,0.017098780554138358,0.3437012675328769
+171D066,2020,two_stage,10,0.4342607305869442,4.618561945610174,0.15771668675670059,0.1882154388541595
+171D066,2020,two_stage_avg_level,10,0.4342607305869442,6.300315035109963,0.11799163124379432,0.1882154388541595
+171D066,2020,forecast,10,0.13538223585827494,5.8408319135347995,0.15822915389934494,0.1882154388541595
+171D066,2020,radar_pattern,10,0.4342607305869441,4.45237584097319,0.16164220488025663,0.1882154388541595
+171D066,2020,radar_em,10,0.6858244668185501,9.626258027075508,0.07834765627893144,0.1882154388541595
+171D066,2020,history,10,-0.07591670066373217,8.996148638927655,0.08203152511834705,0.1882154388541595
+171D066,2026,two_stage,10,0.7000583472034279,1.397865794783514,0.006674208418112365,0.02155166464778161
+171D066,2026,two_stage_avg_level,10,0.7000583472034279,1.4718073364288944,0.0033436237601257354,0.02155166464778161
+171D066,2026,forecast,10,0.37073792199008804,1.1890183015036808,0.006676144194418572,0.02155166464778161
+171D066,2026,radar_pattern,10,0.7000583472034277,5.202252824383971,0.0678702923782269,0.02155166464778161
+171D066,2026,radar_em,10,0.5556302568938889,1.5529416328103631,1.3036564804278295e-05,0.02155166464778161
+171D066,2026,history,10,0.1497741961841414,5.50912826187364,0.07184227735567038,0.02155166464778161
+pooled,all,two_stage,117,0.8864693883558505,4.434979438967923,0.07164861849164669,0.10628414880629596
+pooled,all,two_stage_avg_level,117,0.9570921886814313,3.4077136845588134,0.07459561941909512,0.10628414880629596
+pooled,all,forecast,117,0.803334217268263,5.738021536703367,0.07164749349788539,0.10628414880629596
+pooled,all,radar_pattern,117,0.7740029979252143,6.868698196163593,0.07689447149991573,0.10628414880629596
+pooled,all,radar_em,117,0.9460926832332439,3.545413855461805,0.07755298404964174,0.10628414880629596
+pooled,all,history,117,-0.148418821230298,11.582219322143596,0.03527471124520757,0.10628414880629596
+[0m$ [0mhead -5 /Users/whinz/SI/outputs/tables/two_stage_counties.csv 2>/dev/null; wc -l /Users/whinz/SI/outputs/tables/two_stage_counties.csv 2>/dev/null
+fips,region,year,radar_trained_on,fsa,base,two_stage,two_stage_avg_level,forecast,radar_pattern,radar_em,history
+46009,070D067,2026,2019+2020,0.0,208964.29,0.0003834191131449169,0.00019231558424862708,0.00014617952657457252,0.04126959245347355,1.132359996513704e-06,0.07761482764962438
+46027,070D067,2026,2019+2020,0.00016977723257148334,191427.31629999998,0.00031416531430962215,0.0001575792231027164,0.0012523350531344459,0.03381540992630459,9.090406297245909e-07,0.05931896945967616
+46067,070D067,2026,2019+2020,0.0004090061989973789,331902.06,0.00041094026234221327,0.00020611965844737792,0.0009766667667380814,0.04423185117320091,1.0791229173821114e-06,0.08760490409650261
+46125,070D067,2026,2019+2020,0.0,303464.13,0.0007390614452971132,0.0003706988743522248,0.0,0.07954941107476543,2.5592942095625792e-06,0.057305849231037494
+     118 /Users/whinz/SI/outputs/tables/two_stage_counties.csv
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "no_labels\|nolabel" /Users/whinz/SI/paper/journal_v2/make_figures_journal.py | head -20
+298:fig.savefig(OUT / "journal_no_labels.pdf", bbox_inches="tight", pad_inches=0.03)
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv')
+for (reg, yr), g in tc.groupby(['region','year']):
+    print(reg, yr, len(g), round(g.fsa.std()*100, 2))
+print(tc.groupby(['region','year']).size().sum())
+"
+070D067 2019 5 10.43
+070D067 2020 5 2.8
+070D067 2026 5 0.05
+105A024 2019 24 10.18
+105A024 2020 24 2.78
+105A024 2026 24 0.33
+171D066 2019 10 12.48
+171D066 2020 10 5.48
+171D066 2026 10 1.86
+117
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '200,305p' /Users/whinz/SI/paper/journal_v2/make_figures_journal.py
+panel(a, "A", "Relative cross-polarized backscatter")
+hz = [("full season", "Full\nseason"), ("through Jun 30", "To\nJun 30"), ("through May 15", "To\nMay 15"),
+      ("pre-season (through Apr 30)", "To\nApr 30")]
+x = range(len(hz))
+for k, (f_, col, off) in enumerate([("L", BLUE, -0.27), ("C", ORANGE, 0.0), ("L+C", GREEN, 0.27)]):
+    v = [sc[(sc.features == f_) & (sc.horizon == h)].county_r.iloc[0] for h, _ in hz]
+    b.bar([i + off for i in x], v, width=0.26, color=col, label=f_.replace("+", " + "))
+b.set_xticks(list(x))
+b.set_xticklabels([t for _, t in hz], fontsize=7)
+b.set_ylim(0.4, 1.0)
+b.set_ylabel("County r with FSA", fontsize=8)
+b.legend(fontsize=6.8, frameon=False, ncol=3, loc="upper right")
+style(b)
+panel(b, "B", "County agreement by horizon")
+fig.tight_layout()
+fig.savefig(OUT / "journal_l_vs_c.pdf", bbox_inches="tight", pad_inches=0.03)
+plt.close(fig)
+
+# ---- forecast from past years (replaces fig11); seed 0, data through July 5
+fm = pd.read_csv(TAB / "forecast_multiyear.csv")
+fm = fm[fm.counties == "all"]
+comb = fm[(fm.model == "combined (rain pattern, SMAP total)") & (fm.cutoff == "Jul 5")].set_index("test_year")
+smh = fm[(fm.model == "SMAP + history") & (fm.cutoff == "Jul 5")].set_index("test_year")
+his = fm[fm.model == "history (mean of past years)"].set_index("test_year")
+yrs = sorted(comb.index)
+fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.6))
+xx = range(len(yrs))
+a.bar([i - 0.27 for i in xx], [comb.loc[y, "fsa_total"] / 1e6 for y in yrs], 0.26, color="#333333", label="FSA reported")
+a.bar(list(xx), [comb.loc[y, "pred_total"] / 1e6 for y in yrs], 0.26, color=BLUE, label="Forecast (data to Jul 5)")
+a.bar([i + 0.27 for i in xx], [his.loc[y, "pred_total"] / 1e6 for y in yrs], 0.26, color=ORANGE, label="Mean of past years")
+a.set_xticks(list(xx))
+a.set_xticklabels([str(y) for y in yrs], fontsize=7)
+a.set_ylabel("Prevented acres (millions)", fontsize=8)
+a.legend(fontsize=6.8, frameon=False)
+style(a)
+panel(a, "A", "Corn and soybean, ND + SD + MN")
+yr2 = [y for y in yrs if y < 2026]
+for df_, col, lab, mk in [(comb, BLUE, "Combined forecast", "o"), (smh, GREEN, "SMAP + history", "s"), (his, ORANGE, "History", "^")]:
+    b.plot(yr2, [df_.loc[y, "r"] for y in yr2], marker=mk, color=col, lw=1.1, ms=3.5, label=lab)
+b.axhline(0, color=GREY, lw=0.7)
+b.set_ylabel("County r with FSA", fontsize=8)
+b.set_xticks(yr2)
+b.tick_params(axis="x", labelsize=7)
+b.legend(fontsize=6.8, frameon=False)
+style(b)
+panel(b, "B", "Which counties, per test year")
+fig.tight_layout()
+fig.savefig(OUT / "journal_forecast.pdf", bbox_inches="tight", pad_inches=0.03)
+plt.close(fig)
+
+# ---- Sentinel-1 flood year and cross-year, region 171D066 (replaces fig12)
+s19 = pd.read_csv(TAB / "s1_171D066_2019_counties.csv")
+c1 = pd.read_csv(TAB / "s1_cross_171D066_2019_to_2020_counties.csv")
+c2 = pd.read_csv(TAB / "s1_cross_171D066_2020_to_2019_counties.csv")
+fig, axs = plt.subplots(1, 3, figsize=(W, 2.45))
+spec = [(s19, "neighbor-relative", "A", "2019, county held out", 0.6),
+        (c1, "all | cross-year + EM prior shift", "B", "Trained 2019, applied to 2020", 0.3),
+        (c2, "all | cross-year + EM prior shift", "C", "Trained 2020, applied to 2019", 0.7)]
+for ax, (d, col, L_, t, lim) in zip(axs, spec):
+    one_to_one(ax, lim)
+    ax.scatter(d.fsa_share, d[col], s=14, color=BLUE, label="Sentinel-1 model", zorder=3)
+    ax.scatter(d.fsa_share, d.cdl_share, s=12, color=GREY, marker="s", label="CDL fallow share", zorder=2)
+    r = stats.pearsonr(d.fsa_share, d[col])[0]
+    ax.text(0.04, 0.93, f"model r = {r:.2f}", transform=ax.transAxes, fontsize=7)
+    style(ax)
+    panel(ax, L_, t)
+    ax.set_xlabel("FSA prevented share", fontsize=7.5)
+axs[0].set_ylabel("Estimated share", fontsize=8)
+axs[0].legend(fontsize=6.3, frameon=False, loc="lower right")
+fig.tight_layout()
+fig.savefig(OUT / "journal_s1.pdf", bbox_inches="tight", pad_inches=0.03)
+plt.close(fig)
+
+# ---- no labels from the estimated year (replaces fig13)
+tcn = pd.read_csv(TAB / "two_stage_counties.csv")
+wy = pd.read_csv(TAB / "no_label_within_year.csv")
+cols = {"070D067": PURPLE, "105A024": GREEN, "171D066": ORANGE}
+mks = {2019: "o", 2020: "s", 2026: "^"}
+spec = [("history", "A", "County history"), ("forecast", "B", "Forecast (SMAP, rain)"),
+        ("radar_em", "C", "S1 pattern, EM level"), ("two_stage_avg_level", "D", "S1 pattern, mean level")]
+fig, axs = plt.subplots(1, 4, figsize=(W, 2.15), sharey=True)
+for ax, (m_, L_, t) in zip(axs, spec):
+    one_to_one(ax, 0.7)
+    for (reg, yr), g in tcn.groupby(["region", "year"]):
+        ax.scatter(g.fsa, g[m_], s=9, color=cols[reg], marker=mks[yr], lw=0, alpha=0.85)
+    pr = stats.pearsonr(tcn.fsa, tcn[m_])[0]
+    ax.text(0.04, 0.92, f"pooled r {pr:.2f}\nwithin year {wy[m_].mean():.2f}", transform=ax.transAxes, fontsize=6.3,
+            va="top")
+    style(ax)
+    panel(ax, L_, t)
+    ax.set_xlabel("FSA share", fontsize=7.5)
+    ax.title.set_fontsize(7.5)
+axs[0].set_ylabel("Estimated share", fontsize=8)
+from matplotlib.lines import Line2D
+hand = [Line2D([], [], color=c, marker="o", lw=0, ms=4, label=k) for k, c in cols.items()] + \
+       [Line2D([], [], color="#444444", marker=m, lw=0, ms=4, label=str(y)) for y, m in mks.items()]
+fig.legend(handles=hand, loc="lower center", ncol=6, fontsize=6.8, frameon=False, bbox_to_anchor=(0.5, -0.06))
+fig.tight_layout(rect=(0, 0.06, 1, 1))
+fig.savefig(OUT / "journal_no_labels.pdf", bbox_inches="tight", pad_inches=0.03)
+plt.close(fig)
+print("wrote the five redrawn result figures")
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && head -1 outputs/tables/forecast_multiyear.csv && grep -E ",2019," outputs/tables/forecast_multiyear.csv | grep "counties" | head -20
+model,test_year,cutoff,counties,n,r,spearman,mae_pts,pred_total,fsa_total
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+fm = pd.read_csv('outputs/tables/forecast_multiyear.csv')
+print(fm.columns.tolist())
+print(fm[fm.test_year==2019].head(30).to_string())
+"
+['model', 'test_year', 'cutoff', 'counties', 'n', 'r', 'spearman', 'mae_pts', 'pred_total', 'fsa_total']
+                                       model  test_year  cutoff counties    n         r  spearman    mae_pts    pred_total     fsa_total
+0               history (mean of past years)       2019       -      all  193  0.337779  0.395523  13.069720  2.984957e+05  5.719206e+06
+1                                  last year       2019       -      all  193  0.356643  0.484515  13.266270  2.942962e+05  5.719206e+06
+2                              SMAP forecast       2019  Jun 10      all  193  0.386443  0.611036  11.616365  1.077562e+06  5.719206e+06
+3                             SMAP + history       2019  Jun 10      all  193  0.588376  0.699341  11.418117  9.590181e+05  5.719206e+06
+4                             rain + history       2019  Jun 10      all  193  0.487073  0.450047  13.111266  4.026643e+05  5.719206e+06
+5                      SMAP + rain + history       2019  Jun 10      all  193  0.690247  0.756609  10.660145  1.236931e+06  5.719206e+06
+6               SMAP + rain + snow + history       2019  Jun 10      all  193  0.615953  0.753839  10.003053  1.742309e+06  5.719206e+06
+7        combined (rain pattern, SMAP total)       2019  Jun 10      all  193  0.690247  0.756609  11.391556  9.590181e+05  5.719206e+06
+8   combined (rain+snow pattern, SMAP total)       2019  Jun 10      all  193  0.615953  0.753839  11.600707  9.590181e+05  5.719206e+06
+9                              SMAP forecast       2019   Jul 5      all  193  0.319209  0.494228  11.314764  4.865668e+06  5.719206e+06
+10                            SMAP + history       2019   Jul 5      all  193  0.395761  0.534306  10.753452  4.850984e+06  5.719206e+06
+11                            rain + history       2019   Jul 5      all  193  0.541026  0.491791  13.154648  3.662734e+05  5.719206e+06
+12                     SMAP + rain + history       2019   Jul 5      all  193  0.709921  0.760709   9.241488  2.707339e+06  5.719206e+06
+13                    SMAP + VIIRS + history       2019   Jul 5      all  193  0.123727  0.515265  12.513818  1.916543e+06  5.719206e+06
+14              SMAP + rain + snow + history       2019   Jul 5      all  193  0.546841  0.651739   9.351380  3.509799e+06  5.719206e+06
+15             SMAP + rain + VIIRS + history       2019   Jul 5      all  193  0.249316  0.559263  11.637639  1.882300e+06  5.719206e+06
+16       combined (rain pattern, SMAP total)       2019   Jul 5      all  193  0.709921  0.760709   7.908719  4.850984e+06  5.719206e+06
+17  combined (rain+snow pattern, SMAP total)       2019   Jul 5      all  193  0.546841  0.651739   8.949963  4.850984e+06  5.719206e+06
+18                             SMAP forecast       2019  Jul 31      all  193  0.309558  0.476065  11.686667  5.120113e+06  5.719206e+06
+19                            SMAP + history       2019  Jul 31      all  193  0.410095  0.553435  10.499886  3.886494e+06  5.719206e+06
+20                            rain + history       2019  Jul 31      all  193  0.530408  0.364199  13.263902  3.518105e+05  5.719206e+06
+21                     SMAP + rain + history       2019  Jul 31      all  193  0.627363  0.682491  10.120860  2.127277e+06  5.719206e+06
+22                    SMAP + VIIRS + history       2019  Jul 31      all  193  0.256814  0.416093  11.724229  1.036206e+06  5.719206e+06
+23              SMAP + rain + snow + history       2019  Jul 31      all  193  0.553440  0.651911   9.846424  2.689623e+06  5.719206e+06
+24             SMAP + rain + VIIRS + history       2019  Jul 31      all  193  0.261550  0.454344  11.679153  9.648643e+05  5.719206e+06
+25       combined (rain pattern, SMAP total)       2019  Jul 31      all  193  0.627363  0.682491   8.764826  3.886494e+06  5.719206e+06
+26  combined (rain+snow pattern, SMAP total)       2019  Jul 31      all  193  0.553440  0.651911   9.247260  3.886494e+06  5.719206e+06
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "three-state\|forecast" /Users/whinz/SI/paper/journal_v2/sections/04_results.tex | head -60
+255:\subsection{Forecasting from past years}\label{sec:r_forecast}
+257:Trained only on earlier years, the forecast with data through July 5 tracked FSA's yearly corn and soybean totals for
+259:years; Figure~\ref{fig:forecast}A). In 2019 it forecast 4.9 million acres against 5.7 million reported. The history
+261:harder. Averaged over the test years 2019--2025, the combined forecast correlated with FSA's county shares at 0.48
+262:(Figure~\ref{fig:forecast}B), against 0.42 for the model with soil moisture and history and 0.38 for history alone, and
+263:its mean county error was 3.9 points against 4.3 and 5.8. The forecast beat history on error in 6 of 7 years (paired
+272:  \includegraphics[width=\linewidth]{journal_forecast.pdf}
+274:  Minnesota: FSA, the forecast with data through July 5, and the mean of past years. (B) County correlation with FSA in
+275:  each test year for the combined forecast, the soil-moisture-and-history model and history alone. Both panels show
+277:  \label{fig:forecast}
+314:satellite and forecast estimates stayed near zero (0.00--0.22\%, whereas county history predicted 6.9\% and 2.0\%, and the uncorrected radar pattern 5.2\% and 0.5\%), and
+333:correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+335:but collapsed towards zero in small ones. The forecast was right in small years but far too low locally in 2019: its
+336:three-state total was close, but these South Dakota counties were the extreme tail. In 105A024 2019, where the
+337:forecast's level was about right, the two-part estimate (radar pattern, forecast level) beat both parts: 14.6\% against
+351:  average of the forecast and EM levels. Each panel gives the pooled correlation and the mean correlation within
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "two_stage_counties\|two_stage_summary" scripts/ src/ --include=*.py | head -20
+scripts/46_site_assets.py:91:C = pd.read_csv("outputs/tables/two_stage_counties.csv")
+scripts/44_fig_no_labels.py:18:C = pd.read_csv(ROOT / "outputs/tables/two_stage_counties.csv")
+scripts/53_site_figures.py:11:Inputs: outputs/tables/signal_timeline.csv, sensor_comparison.csv, two_stage_counties.csv; fig2's series are computed once
+scripts/53_site_figures.py:217:    C = pd.read_csv(TAB / "two_stage_counties.csv")
+scripts/43_two_stage_no_labels.py:12:Output: outputs/tables/two_stage_counties.csv, two_stage_summary.csv
+scripts/43_two_stage_no_labels.py:50:C.to_csv(TAB / "two_stage_counties.csv")
+scripts/43_two_stage_no_labels.py:59:S.to_csv(TAB / "two_stage_summary.csv", index=False)
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/43_two_stage_no_labels.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+FC = pd.read_csv('outputs/tables/forecast_county_preds.csv', dtype={'fips':str})
+print(FC.columns.tolist())
+print(FC[FC.year==2019].cutoff.unique())
+d = FC[(FC.year==2019)&(FC.cutoff=='Jul 31')]
+print(len(d))
+col='combined_(rain_pattern,_SMAP_total)'
+print('pred total (acres):', (d[col]*d.base_known).sum(), 'fsa total:', d.base.sum())
+"
+['fips', 'year', 'share', 'base', 'base_known', 'Prevented Acres', 'cutoff', 'history', 'SMAP_forecast', 'SMAP_+_history', 'rain_+_history', 'SMAP_+_rain_+_history', 'SMAP_+_rain_+_snow_+_history', 'combined_(rain_pattern,_SMAP_total)', 'combined_(rain+snow_pattern,_SMAP_total)', 'SMAP_+_VIIRS_+_history', 'SMAP_+_rain_+_VIIRS_+_history']
+<ArrowStringArray>
+['Jun 10', 'Jul 5', 'Jul 31']
+Length: 3, dtype: str
+193
+pred total (acres): 3886493.62976751 fsa total: 36424291.4582
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "Jul 31\|July 31\|Jul 5\|July 5" /Users/whinz/SI/paper/journal_v2/sections/*.tex | head -30
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:75:stayed at or below 0.35 from June 15 to July 31 and at or below 0.45 in August (fields lacking a clear August observation
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:218:window: planting (May 15 -- June 10), late planting (June 11 -- July 5), July (July 6--28), August (July 29 -- August
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:221:the HV rise from the minimum through July 5 to the maximum from July 6 to September 15; the minimum and maximum
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:225:windows. The optical labels were made with the same rule, using all clear looks from June 26 to July 5 and from July 8
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:265:sampled every second day), and early versions using only inputs whose windows ended by June 10, July 5 or July 28.
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:277:June 10, June 11 -- July 5 and July 6--31; IMERG Late Run rainfall totals for the previous fall (September 1 --
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:280:end by the forecast date (June 10, July 5 or July 31) are used. We also tested VIIRS NDVI anomalies (each cropland
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:325:past-years forecast (soil moisture, rainfall and history, data through July 31) summed over the same counties. The
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:235:reached 0.79 by July 5 (mean error 1.01 points), and SMAP alone reached 0.73 by June 10.
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:257:Trained only on earlier years, the forecast with data through July 5 tracked FSA's yearly corn and soybean totals for
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:274:  Minnesota: FSA, the forecast with data through July 5, and the mean of past years. (B) County correlation with FSA in
+/Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex:68:Forecast & SMAP, IMERG, past FSA data & June 10 to July 31 & 193--195 counties per year, 2019--2026 \\
+[0m$ [0mgrep -rn "cutoff" /Users/whinz/SI/paper/journal_v2/sections/*.tex | head -30
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '315,335p' /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex
+\begin{equation}
+  p_i' = \frac{\frac{\pi}{\pi_0}\,p_i}{\frac{\pi}{\pi_0}\,p_i + \frac{1-\pi}{1-\pi_0}\,(1-p_i)},
+\end{equation}
+then $\pi$ is replaced by the mean of $p_i'$ over fields, until it changes by less than $10^{-5}$. Prevalences are per
+field, as the classifier was trained. (iv) For comparison, ``classify and count'', the share of acres with $p_i>0.5$.
+
+\subsection{An estimate with no labels from the estimated year}\label{sec:m_nolabel}
+
+Finally we combined the two parts that need no same-year ground data. The \emph{pattern} is the county share from a
+Sentinel-1 model trained on another year's CDL (all crops planted) and applied unchanged. The \emph{level} is the
+past-years forecast (soil moisture, rainfall and history, data through July 31) summed over the same counties. The
+estimate rescales the pattern so that its regional total equals the forecast's. We compared it with the forecast
+alone, the radar pattern with EM, the pattern rescaled to the average of the forecast and EM levels, and each county's
+history, over 9 region-years (3 regions $\times$ 2019, 2020, 2026; 117 county-years). For 2019 the radar model was
+trained on 2020, a later year; 2020 and 2026 use only earlier years. Pooled correlations over region-years mostly
+measure whether each year's level is right, so we also score the \emph{pattern}: the correlation within each
+region-year, averaged over the region-years whose FSA county shares vary (standard deviation above 1 percentage point;
+7 of the 9). Two choices here were made after comparing with FSA: counting all crops as planted in the training labels,
+and this rule for which region-years have a pattern to score.
+
+\subsection{Software}
+[0m$ [0msed -n '250,270p' /Users/whinz/SI/paper/journal_v2/sections/04_results.tex
+had about 1.5 valid looks per field in the planting window. The optical water map did see more spring water there than
+anywhere else in the frame (1.6\% of field area, against 0.1--0.5\%), but ponds covering under 2\% of the field area cannot explain
+16\% prevented acreage by area alone. A pond may block access to much more of a field than its own area. Field-average
+inputs miss this.
+
+\subsection{Forecasting from past years}\label{sec:r_forecast}
+
+Trained only on earlier years, the forecast with data through July 5 tracked FSA's yearly corn and soybean totals for
+the three states with a correlation of $0.88 \pm 0.03$ over five seeds (2019--2026; 95\% interval 0.48--0.98 for eight
+years; Figure~\ref{fig:forecast}A). In 2019 it forecast 4.9 million acres against 5.7 million reported. The history
+baseline, the mean of past years, correlated at $-0.85$: it is always a year behind. Picking which counties are hit is
+harder. Averaged over the test years 2019--2025, the combined forecast correlated with FSA's county shares at 0.48
+(Figure~\ref{fig:forecast}B), against 0.42 for the model with soil moisture and history and 0.38 for history alone, and
+its mean county error was 3.9 points against 4.3 and 5.8. The forecast beat history on error in 6 of 7 years (paired
+$t$-test $p = 0.03$). The gain from rainfall over soil moisture and history (better in 5 of 7 years) is promising but
+not significant with seven years ($p = 0.25$ for correlation, $0.14$ for error). VIIRS greenness did not help (0.38
+against 0.42; worse in 5 of 7 years, $p = 0.36$): low greenness also occurs in droughts (2017, 2021, 2024), when almost
+nothing goes unplanted, so greenness alone cannot separate ``dry crops'' from ``no crops''. Snow water equivalent did
+not help either (0.43 against 0.48), probably because SMAP's spring soil moisture already records the meltwater.
+
+\begin{figure}[!htb]
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+from scipy import stats
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv')
+ts = pd.read_csv('outputs/tables/two_stage_summary.csv')
+meth = ['history','forecast','radar_em','two_stage','two_stage_avg_level']
+within=[]
+for (reg,yr),g in tc.groupby(['region','year']):
+    if g.fsa.std()*100>1:
+        within.append({'region':reg,'year':yr,**{m:stats.pearsonr(g.fsa,g[m])[0] for m in meth}})
+W=pd.DataFrame(within)
+pool=ts[ts.region=='pooled'].set_index('method')
+for m in meth:
+    print(m, 'mean %.4f min %.4f max %.4f | pooled r %.4f mae %.4f'%(W[m].mean(),W[m].min(),W[m].max(),pool.loc[m,'r'],pool.loc[m,'mae_pts']))
+"
+history mean 0.3304 min -0.0759 max 0.8580 | pooled r -0.1484 mae 11.5822
+forecast mean 0.4154 min 0.0707 max 0.9454 | pooled r 0.8033 mae 5.7380
+radar_em mean 0.8115 min 0.5556 max 0.9565 | pooled r 0.9461 mae 3.5454
+two_stage mean 0.7849 min 0.4343 max 0.9497 | pooled r 0.8865 mae 4.4350
+two_stage_avg_level mean 0.7849 min 0.4343 max 0.9497 | pooled r 0.9571 mae 3.4077
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls -la paper/journal_v2/figs/journal_no_labels.pdf outputs/tables/two_stage_counties.csv 2>/dev/null
+-rw-r--r--  1 whinz  staff  21049 Dec  3 11:26 outputs/tables/two_stage_counties.csv
+-r--r--r--  1 whinz  staff  31819 Dec  9 19:30 paper/journal_v2/figs/journal_no_labels.pdf
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && ls -la figs/ | grep -i no_labels; which pdftotext; .venv/bin/python -c "import pypdf" 2>&1 | head -2
+-r--r--r--   1 whinz  staff   31819 Dec  9 19:30 journal_no_labels.pdf
+/opt/homebrew/bin/pdftotext
+zsh:1: no such file or directory: .venv/bin/python
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext figs/journal_no_labels.pdf - | head -60
+Estimated share
+
+0.6
+
+A County history
+
+B Forecast (SMAP, rain) C S1 pattern, EM level
+
+D S1 pattern, mean level
+
+pooled r -0.15
+within year 0.33
+
+pooled r 0.80
+within year 0.42
+
+pooled r 0.96
+within year 0.78
+
+pooled r 0.95
+within year 0.81
+
+0.4
+0.2
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+FSA share
+070D067
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+FSA share
+105A024
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+FSA share
+171D066
+
+2019
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+FC = pd.read_csv('outputs/tables/forecast_country_preds.csv' if False else 'outputs/tables/forecast_county_preds.csv', dtype={'fips':str})
+col='combined_(rain_pattern,_SMAP_total)'
+for cut in ['Jun 10','Jul 5','Jul 31']:
+    d=FC[(FC.year==2019)&(FC.cutoff==cut)]
+    print(cut,'pred acres %.2fM'%((d[col]*d.base_known).sum()/1e6),'FSA prevented %.2fM'%(d['Prevented Acres'].sum()/1e6),'share pred %.1f%% fsa %.1f%%'%(100*(d[col]*d.base_known).sum()/d.base_known.sum(),100*d['Prevented Acres'].sum()/d.base.sum()))
+"
+Jun 10 pred acres 0.96M FSA prevented 5.72M share pred 2.7% fsa 15.7%
+Jul 5 pred acres 4.85M FSA prevented 5.72M share pred 13.5% fsa 15.7%
+Jul 31 pred acres 3.89M FSA prevented 5.72M share pred 10.8% fsa 15.7%
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv')
+for y in [2019,2020,2026]:
+    d=tc[tc.year==y]
+    print(y, 'n',len(d), 'forecast weighted %.3f'%((d.forecast*d.base).sum()/d.base.sum()), 'fsa %.3f'%((d.fsa*d.base).sum()/d.base.sum()), 'two_stage %.3f'%((d.two_stage*d.base).sum()/d.base.sum()), 'radar_em %.3f'%((d.radar_em*d.base).sum()/d.base.sum()))
+"
+2019 n 39 forecast weighted 0.160 fsa 0.252 two_stage 0.160 radar_em 0.210
+2020 n 39 forecast weighted 0.052 fsa 0.060 two_stage 0.052 radar_em 0.023
+2026 n 39 forecast weighted 0.003 fsa 0.006 two_stage 0.003 radar_em 0.000
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "no ground data\|no labels\|no-label\|no label" /Users/whinz/SI/paper/journal_v2/sections/*.tex /Users/whinz/SI/paper/journal_v2/main.tex | head -20
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:85:two-part estimate that needs no ground data from the year being estimated. All inputs are free, public data.
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:321:\subsection{An estimate with no labels from the estimated year}\label{sec:m_nolabel}
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:298:correction moved the level most of the way using no labels from the new year: in 171D066, 2020$\to$2019 gave 37.9\%
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:331:Table~\ref{tab:nolabel} and Figure~\ref{fig:nolabel} compare estimates that use no ground data from the year being
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:348:  \caption{Estimating county prevented planting with no ground data from the estimated year; each dot is a county in
+/Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex:113:  \item \textbf{Choices after seeing results.} Besides the label threshold, two choices in the no-label comparison
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:4:\caption{Estimates with no ground data from the estimated year: 3 Sentinel-1 regions $\times$ 2019, 2020 and 2026
+[0m$ [0mgrep -rn "0.81\|0.42\|0.33\|117 county" /Users/whinz/SI/paper/journal_v2/sections/*.tex | head -30
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:328:history, over 9 region-years (3 regions $\times$ 2019, 2020, 2026; 117 county-years). For 2019 the radar model was
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:45:more coherent than their neighbors (0.81), which fits fields left untouched while the surrounding fields were tilled
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:176:and July 22 removed, C-band fell to a county correlation of 0.77 and a PR-AUC of 0.42, while L-band kept 0.91 and 0.43.
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:231:information: the partial correlation of LLP with FSA given last year's shares was 0.42 ($p = 1.6\times10^{-5}$, $\mathrm{df}=94$), and
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:262:(Figure~\ref{fig:forecast}B), against 0.42 for the model with soil moisture and history and 0.38 for history alone, and
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:266:against 0.42; worse in 5 of 7 years, $p = 0.36$): low greenness also occurs in droughts (2017, 2021, 2024), when almost
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:312:on the same counties (Fisher 95\% interval 0.42--0.96, $n=10$) with 1.4\%. Radar supplied the pattern; the level needed another source. In
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:333:correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:338:16.7\% reported, with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached a
+/Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex:49:was strongest: 0.81 within region-years with a model trained in another year, and 0.90 in the core area with
+/Users/whinz/SI/paper/journal_v2/sections/tab_core.tex:15:Pixel model (92 inputs) & 0.94 & 0.94 & 0.92 & 0.53 & 0.65 & 0.31 & 0.42 \\
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:5:(117 county-years). Within a region-year: mean (range) of the county correlation with FSA over the 7 region-years whose county shares vary (standard deviation above 1 point). Pooled: correlation and MAE (percentage
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:6:points) over all 117 county-years, which mostly reward getting each year's level right.}
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:14:County history (mean of earlier years) & 0.33 ($-$0.08 to 0.86) & $-$0.15 & 11.6 \\
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:15:Forecast (SMAP + rain + history) & 0.42 (0.07 to 0.95) & 0.80 & 5.7 \\
+/Users/whinz/SI/paper/journal_v2/sections/tab_nolabel.tex:16:Sentinel-1 pattern, EM level & 0.81 (0.56 to 0.96) & 0.95 & 3.5 \\
+/Users/whinz/SI/paper/journal_v2/sections/tab_products.tex:27:C, dates June 26 -- July 22 removed & 117 & 0.77 & 0.83 & 0.92 & 0.42 & \\
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '270,300p' /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex
+\subsection{Forecasting from past years}\label{sec:m_forecast}
+
+A real early warning cannot use FSA numbers from the year being estimated. We therefore built county forecasts trained
+only on earlier years. The target is each county's FSA corn and soybean share (Eq.~\ref{eq:fsashare}) for 2015--2026.
+Inputs, per county and year: SMAP L4 root-zone moisture, root-zone percentile and surface moisture, averaged over the
+9~km cells whose centers fall in the county, sampled every fourth day and averaged over April, May 1--20, May 21 --
+June 10, June 11 -- July 5 and July 6--31; IMERG Late Run rainfall totals for the previous fall (September 1 --
+November 30), March, April, the same three planting windows and July 6--31, plus the number of days with at least
+25~mm from April 1 to June 10; and the county's mean share in other training years (``history''). Only windows that
+end by the forecast date (June 10, July 5 or July 31) are used. We also tested VIIRS NDVI anomalies (each cropland
+pixel's NDVI minus that pixel's 2015--2026 median for the same composite, averaged per county, and the share of pixels
+at least 0.2 below normal) and SNODAS snow water equivalent on March 1, March 15 and April 1.
+
+For each test year $Y$ from 2019 to 2026, an XGBoost regressor (400 trees of depth 3, learning rate 0.03, subsampling
+0.8, minimum child weight 5, L2 regularization 5, squared error) was trained on years before $Y$ only, weighting each
+county-year by the square root of its corn and soybean base, and its predictions were clipped to $[0,1]$. County ids
+and the year are not inputs. Counties are scored if their previous year's base was at least 5,000 acres (193--195 per
+year). Acre totals use each county's previous-year base, because the current base comes from the same FSA report as
+the answer (an early version used the current base; correcting it lowered the correlation of yearly totals from 0.91
+to 0.88). The combined forecast takes its county pattern from the model with rainfall and its regional total from the
+model with soil moisture and history: the rainfall model's shares are multiplied by the factor that makes their
+acre-weighted total equal the soil-moisture model's total. Results are averaged over five random seeds, and models are
+compared with paired $t$-tests over the seven test years 2019--2025.
+
+\subsection{Other years with Sentinel-1}\label{sec:m_s1}
+
+\textbf{Fields and truth.} For a year $Y$ we used CSB fields that were corn, soybeans or fallow/idle in the CDL of year
+$Y-1$ (for the 2019 tests: corn or soybeans in 2018). The CDL of year $Y$ is the field-level reference: class 61
+(fallow/idle cropland) counts as not planted ($y=1$) and corn or soybeans as planted ($y=0$); other classes are left
+out of the field scores but kept in county shares. A variant counts every planted crop as planted (``all crops
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "no ground\|no label\|two-part\|two part" /Users/whinz/SI/paper/journal_v2/main.tex /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex 2>/dev/null | head; ls /Users/whinz/SI/paper/journal_v2/sections/
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+[0m$ [0mgrep -rn "0.96\|3.4\|0.95 and\|radar with EM\|pooled" /Users/whinz/SI/paper/journal_v2/sections/04_results.tex | head -20
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:16:acres on average, against FSA's county mean of 5.1\% (pooled over the 12 counties, 5.0\% against 6.2\%).
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:66:(estimated share times FSA's base), the model estimated 185,432 acres against 255,420 reported, a correlation of 0.96
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:78:\textbf{Fields.} Against the labels, the out-of-county ROC-AUC was 0.95 and the PR-AUC 0.56 (chance: 0.058). Of the
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:157:compared with the fields. Coherence alone reached 0.96 at county level. Combining soil moisture and coherence gave the
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:287:unplanted (Table~\ref{tab:s1_2019}, Figure~\ref{fig:s1}A): with the relative inputs, the field ROC-AUC was 0.95 and the
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:300:shifts it fell short (070D067, 2020$\to$2019: 41\% against 55\%; 105A024: 13.1\% against 16.7\%). The county pattern transferred into the flood year in every region (0.91--0.96), but less well into 2020 in 171D066, where the counties
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:312:on the same counties (Fisher 95\% interval 0.42--0.96, $n=10$) with 1.4\%. Radar supplied the pattern; the level needed another source. In
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:333:correlation 0.81, range 0.56--0.96, over the 7 region-years with spread), against 0.42 for the forecast and 0.33 for
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:338:16.7\% reported, with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached a
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:339:correlation of 0.95 and an error of 3.5 points, and the pattern scaled to the average of the two levels 0.96 and 3.4,
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:340:but pooled numbers mostly reward getting each year's level right: replacing every county by its region-year mean
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:341:already gives a pooled correlation of 0.88 for radar with EM. With nine region-years, this comparison is exploratory.
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:351:  average of the forecast and EM levels. Each panel gives the pooled correlation and the mean correlation within
+> build · subq-savant-1.4-free
+[0m$ [0mcat /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex
+\begin{abstract}
+\noindent Prevented planting is cropland that a farmer intends to plant but cannot, usually because the soil is too wet
+before the insurance deadline. In 2019 a record 19.6 million U.S.\ acres were reported as prevented from planting and
+crop insurance paid more than \$4.2 billion in prevented-planting claims. Official county totals come from farmer
+reports to the USDA Farm Service Agency (FSA) and are first released in August. We tested whether L-band radar from
+the NASA--ISRO NISAR mission, free and repeating every 12 days since 2025, can detect prevented planting at field
+and county scale. In 12 counties of North and South Dakota (56,300 corn--soybean rotation fields; 18 NISAR
+acquisitions from March to October 2026) we labeled fields from Sentinel-2 imagery by comparing each field's
+greenness with that of neighboring rotation fields at the end of the planting window. We then trained gradient-boosted
+decision trees on 107 radar-only features per field: HH and HV backscatter on each date, as measured and relative to
+the median of rotation fields in the same 10~km cell. With every county held out in turn, the county estimates matched
+FSA's corn and soybean prevented-planting shares with a Pearson correlation of 0.90 (bootstrap 95\% interval
+0.69--0.98), and 0.86 using radar acquired through June 29 (evaluated retrospectively because the passes through June 16 were produced only on August 10). At field level the ROC-AUC against the labels was 0.95.
+Fields labeled unplanted were about 4~dB brighter than their neighbors in HV on May 23, consistent with saturated
+soil, and darker from July on, when they lacked a crop canopy. NISAR soil moisture and 12-day interferometric
+coherence carried similar county-level information. Sentinel-1 C-band matched FSA less well at all four time horizons
+tested, although with 12 counties these differences are not statistically significant. Across 97 counties and 13 NISAR
+frames the optical label rule failed (correlation 0.21); training directly on other counties' FSA totals (learning
+from label proportions) reached 0.77, equal to last year's FSA shares alone, and 0.82 when the two were averaged.
+Sentinel-1 tests in three regions showed that field rankings learned in one year transfer across 2019 and 2020 (ROC-AUC
+0.91--0.98 against USDA's Cropland Data Layer), and multi-year tests including 2026 showed that estimating the overall
+rate in extreme years without same-year data remains unsolved. The NISAR data used are provisional, and the field-level
+method has been validated in one region and one season.
+
+\medskip
+\noindent\textbf{Keywords:} prevented planting; NISAR; L-band SAR; crop insurance; Sentinel-1; Sentinel-2;
+learning from label proportions; gradient boosting; agricultural monitoring
+\end{abstract}
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv', dtype={'fips':str})
+FC = pd.read_csv('outputs/tables/forecast_county_preds.csv', dtype={'fips':str})
+FC = FC[FC.cutoff=='Jul 31'].set_index(['fips','year'])
+d = tc[tc.region=='070D067'].head(3)
+for r in d.itertuples():
+    f=FC.loc[(r.fips,r.year)]
+    print(r.fips, r.year, 'table f', r.forecast, 'combined', f['combined_(rain_pattern,_SMAP_total)'], 'smap+rain+hist', f['SMAP_+_rain_+_history'])
+"
+46009 2026 table f 0.00014617952657457252 combined 0.00014617952657457252 smap+rain+hist 0.00012772507
+46027 2026 table f 0.0012523350531344459 combined 0.0012523350531344459 smap+rain+hist 0.0010942338
+46067 2026 table f 0.0009766667667380814 combined 0.0009766667667380814 smap+rain+hist 0.0008533673
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn "three-state\|three states" /Users/whinz/SI/docs/ /Users/whinz/SI/paper/journal_v2/sections/ 2>/dev/null | head -20
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:258:the three states with a correlation of $0.88 \pm 0.03$ over five seeds (2019--2026; 95\% interval 0.48--0.98 for eight
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:336:three-state total was close, but these South Dakota counties were the extreme tail. In 105A024 2019, where the
+[0m$ [0mgrep -rn "extreme tail\|tail" /Users/whinz/SI/docs/*.md | head -10
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:708:  counties were the extreme tail, and with 4 training years it can't predict 55%.
+/Users/whinz/SI/docs/LAB_NOTEBOOK.md:854:  not the extreme tail), radar supplied the pattern, and the product beat both parts (14.6% vs 16.7%, MAE 2.9).
+/Users/whinz/SI/docs/SUBMISSION_CHECKLIST.md:51:      JSON, then score it with `.venv/bin/python scripts/15_score_blind_labels.py` (details in `docs/LAB_NOTEBOOK.md`, Dec 2).
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls -la outputs/tables/no_label_within_year.csv outputs/tables/no_label_pooled_level_only.csv outputs/tables/two_stage_summary.csv outputs/tables/two_stage_counties.csv paper/journal_v2/sections/tab_nolabel.tex paper/journal_v2/sections/04_results.tex
+-rw-r--r--  1 whinz  staff    182 Dec  9 19:29 outputs/tables/no_label_pooled_level_only.csv
+-rw-r--r--  1 whinz  staff    847 Dec  9 19:29 outputs/tables/no_label_within_year.csv
+-rw-r--r--  1 whinz  staff  21049 Dec  3 11:26 outputs/tables/two_stage_counties.csv
+-rw-r--r--  1 whinz  staff   6399 Dec  3 11:26 outputs/tables/two_stage_summary.csv
+-r--r--r--  1 whinz  staff  28450 Dec  9 20:01 paper/journal_v2/sections/04_results.tex
+-r--r--r--  1 whinz  staff   1061 Dec  9 19:29 paper/journal_v2/sections/tab_nolabel.tex
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv', dtype={'fips':str})
+FC = pd.read_csv('outputs/tables/forecast_county_preds.csv', dtype={'fips':str})
+FC = FC[FC.cutoff=='Jul 31'].set_index(['fips','year'])
+d = tc[(tc.region=='105A024')&(tc.year==2019)].copy()
+d['bk']= [FC.loc[(f,y),'base_known'] for f,y in zip(d.fips,d.year)]
+for m in ['two_stage','forecast','radar_em','two_stage_avg_level']:
+    print(m, 'base-weighted %.4f'%((d[m]*d.base).sum()/d.base.sum()), 'base_known-weighted %.4f'%((d[m]*d.bk).sum()/d.bk.sum()))
+print('fsa base-weighted %.4f'%((d.fsa*d.base).sum()/d.base.sum()))
+"
+two_stage base-weighted 0.1464 base_known-weighted 0.1462
+forecast base-weighted 0.1463 base_known-weighted 0.1462
+radar_em base-weighted 0.1162 base_known-weighted 0.1161
+two_stage_avg_level base-weighted 0.1313 base_known-weighted 0.1312
+fsa base-weighted 0.1665
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "forecast_county_preds\|history" scripts/34*.py 2>/dev/null | head -20; ls scripts/ | head -60
+scripts/34_forecast_multiyear.py:10:Baselines (no satellite data): the county's average PP share in the training years ("history"), and last year's share.
+scripts/34_forecast_multiyear.py:12:Output: outputs/tables/forecast_multiyear.csv, forecast_2026_counties.csv, forecast_county_preds.csv (all test years)
+scripts/34_forecast_multiyear.py:108:    # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
+scripts/34_forecast_multiyear.py:115:        res.append(score(te, te.fips.map(hist).fillna(hist.mean()).to_numpy(), "history (mean of past years)", Y, "-", subset))
+scripts/34_forecast_multiyear.py:120:            sets = {"SMAP forecast": sm, "SMAP + history": sm + ["hist_share"]}
+scripts/34_forecast_multiyear.py:122:                sets["rain + history"] = rn + ["hist_share"]
+scripts/34_forecast_multiyear.py:123:                sets["SMAP + rain + history"] = sm + rn + ["hist_share"]
+scripts/34_forecast_multiyear.py:125:                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+scripts/34_forecast_multiyear.py:127:                sets["SMAP + rain + snow + history"] = sm + rn + snow_cols + ["hist_share"]
+scripts/34_forecast_multiyear.py:129:                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+scripts/34_forecast_multiyear.py:134:            if "SMAP + rain + history" in preds:
+scripts/34_forecast_multiyear.py:135:                # two-stage: county PATTERN from the rain model, region TOTAL from SMAP + history
+scripts/34_forecast_multiyear.py:136:                pat, tot = preds["SMAP + rain + history"], preds["SMAP + history"]
+scripts/34_forecast_multiyear.py:140:            if "SMAP + rain + snow + history" in preds:
+scripts/34_forecast_multiyear.py:141:                pat = preds["SMAP + rain + snow + history"]
+scripts/34_forecast_multiyear.py:147:                    cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))
+scripts/34_forecast_multiyear.py:153:    K.to_csv(TAB / "forecast_county_preds.csv", index=False)  # every forward test year (2019-2026)
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '100,150p' /Users/whinz/SI/scripts/34_forecast_multiyear.py
+res, keep = [], []
+for Y in sorted(D.year.unique()):
+    if Y < 2019:
+        continue
+    tr, te = D[D.year < Y], D[D.year == Y]
+    hist = tr.groupby("fips").share.mean()
+    last = D[D.year == Y - 1].set_index("fips").share
+    # history for a training row = that county's mean share in the OTHER training years (no own-year leak)
+    g = tr.groupby("fips").share
+    n_ = tr.fips.map(g.count())
+    loo = (tr.fips.map(g.sum()) - tr.share) / (n_ - 1).replace(0, np.nan)
+    trh = tr.assign(hist_share=loo.fillna(tr.share.mean()))
+    teh = te.assign(hist_share=te.fips.map(hist).fillna(hist.mean()))
+    for subset in (["all", "study"] if Y == 2026 else ["all"]):
+        res.append(score(te, te.fips.map(hist).fillna(hist.mean()).to_numpy(), "history (mean of past years)", Y, "-", subset))
+        res.append(score(te, te.fips.map(last).fillna(hist.mean()).to_numpy(), "last year", Y, "-", subset))
+        for cut, ws in CUT.items():
+            sm = [c for c in D.columns if any(c.endswith("_" + w) for w in ws) and c.startswith("sm_")]
+            rn, vi = rain_cols.get(cut, []), vi_cols.get(cut, [])
+            sets = {"SMAP forecast": sm, "SMAP + history": sm + ["hist_share"]}
+            if rn:
+                sets["rain + history"] = rn + ["hist_share"]
+                sets["SMAP + rain + history"] = sm + rn + ["hist_share"]
+            if vi:
+                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+            if rn and snow_cols:
+                sets["SMAP + rain + snow + history"] = sm + rn + snow_cols + ["hist_share"]
+            if rn and vi:
+                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+            preds = {}
+            for name, cols in sets.items():
+                preds[name] = fit_predict(trh, teh, cols)
+                res.append(score(te, preds[name], name, Y, cut, subset))
+            if "SMAP + rain + history" in preds:
+                # two-stage: county PATTERN from the rain model, region TOTAL from SMAP + history
+                pat, tot = preds["SMAP + rain + history"], preds["SMAP + history"]
+                k = (tot * te.base_known).sum() / max((pat * te.base_known).sum(), 1.0)
+                preds["combined (rain pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain pattern, SMAP total)"], "combined (rain pattern, SMAP total)", Y, cut, subset))
+            if "SMAP + rain + snow + history" in preds:
+                pat = preds["SMAP + rain + snow + history"]
+                k = (tot * te.base_known).sum() / max((pat * te.base_known).sum(), 1.0)
+                preds["combined (rain+snow pattern, SMAP total)"] = np.clip(pat * k, 0, 1)
+                res.append(score(te, preds["combined (rain+snow pattern, SMAP total)"], "combined (rain+snow pattern, SMAP total)", Y, cut, subset))
+            if subset == "all":
+                keep.append(te[["fips", "year", "share", "base", "base_known", "Prevented Acres"]].assign(
+                    cutoff=cut, history=te.fips.map(hist).to_numpy(), **{k.replace(" ", "_"): v for k, v in preds.items()}))
+R = pd.DataFrame([r for r in res if r])
+R.to_csv(OUT / ("forecast_multiyear.csv" if SEED == 0 else f"forecast_multiyear_seed{SEED}.csv"), index=False)
+if keep and SEED == 0:
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && ls -la main.pdf main.tex sections/04_results.tex sections/tab_nolabel.tex figs/journal_no_labels.pdf
+-r--r--r--  1 whinz  staff    31819 Dec  9 19:30 figs/journal_no_labels.pdf
+-rw-r--r--  1 whinz  staff  2113958 Dec  9 20:02 main.pdf
+-r--r--r--  1 whinz  staff     2768 Dec  9 19:28 main.tex
+-r--r--r--  1 whinz  staff    28450 Dec  9 20:01 sections/04_results.tex
+-r--r--r--  1 whinz  staff     1061 Dec  9 19:29 sections/tab_nolabel.tex
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | grep -n "No ground data" | head; pdftotext main.pdf - | sed -n '/No ground data/,/^$/p' | head -80
+2058:No ground data from the estimated year
+No ground data from the estimated year
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | sed -n '2050,2120p'
+Figure 11: Sentinel-1 in region 171D066 (10 South Dakota counties). (A) 2019, each county estimated by
+a model that never saw it (relative inputs), against FSA; the CDL fallow share (grey) follows FSA’s pattern
+but counts about 9 points fewer acres regionally (3–12 points per county). (B, C) Trained on one year (corn
+and soybean labels, all inputs) and applied unchanged to the other, with the unplanted rate re-estimated by
+EM. Dashed: perfect agreement.
+
+4.9
+
+No ground data from the estimated year
+
+Table 10 and Figure 12 compare estimates that use no ground data from the year being estimated.
+Within a region-year, the Sentinel-1 model trained on another year ranked the counties best (mean
+correlation 0.81, range 0.56–0.96, over the 7 region-years with spread), against 0.42 for the forecast
+and 0.33 for county history. For the level, the two sources failed in opposite situations. EM was
+close in big years (171D066 2019) but collapsed towards zero in small ones. The forecast was right
+in small years but far too low locally in 2019: its three-state total was close, but these South Dakota
+counties were the extreme tail. In 105A024 2019, where the forecast’s level was about right, the
+two-part estimate (radar pattern, forecast level) beat both parts: 14.6% against 16.7% reported,
+with a mean county error of 2.9 points. Pooled over all 117 county-years, radar with EM reached
+a correlation of 0.95 and an error of 3.5 points, and the pattern scaled to the average of the two
+levels 0.96 and 3.4, but pooled numbers mostly reward getting each year’s level right: replacing
+every county by its region-year mean already gives a pooled correlation of 0.88 for radar with EM.
+With nine region-years, this comparison is exploratory.
+
+25
+
+Table 9: Sentinel-1 across years: a model trained on one year’s CDL labels (all 29 inputs) applied unchanged
+to the other year. “Planted” class in training: corn and soybeans only, or every planted crop. ROC-AUC:
+ﬁeld ranking against the test year’s CDL, for the transferred model and for a model trained inside the test
+year (leave one county out). County r against FSA shares and the regional share of corn and soybean acres
+estimated unplanted (%), without and with the EM prior-shift correction.
+ROC-AUC
+Region
+
+Years
+
+Planted class
+
+171D066
+171D066
+171D066
+171D066
+070D067
+070D067
+070D067
+070D067
+105A024
+105A024
+105A024
+105A024
+
+2019→2020
+2019→2020
+2020→2019
+2020→2019
+2019→2020
+2019→2020
+2020→2019
+2020→2019
+2019→2020
+2019→2020
+2020→2019
+2020→2019
+
+corn, soy
+all crops
+corn, soy
+all crops
+corn, soy
+all crops
+corn, soy
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | sed -n '/Table 10: Estimates with no ground data/,/^4\.10\|^References/p' | head -100
+Table 10: Estimates with no ground data from the estimated year: 3 Sentinel-1 regions × 2019, 2020 and
+2026 (117 county-years). Within a region-year: mean (range) of the county correlation with FSA over the
+7 region-years whose county shares vary (standard deviation above 1 point). Pooled: correlation and MAE
+(percentage points) over all 117 county-years, which mostly reward getting each year’s level right.
+Within a region-year
+Estimate
+County history (mean of earlier years)
+Forecast (SMAP + rain + history)
+Sentinel-1 pattern, EM level
+Sentinel-1 pattern, forecast level
+Sentinel-1 pattern, mean of forecast and EM levels
+
+5
+
+Discussion
+
+5.1
+
+What L-band radar sees
+
+Pooled
+
+mean r (range)
+
+r
+
+MAE
+
+0.33 (−0.08 to 0.86)
+0.42 (0.07 to 0.95)
+0.81 (0.56 to 0.96)
+0.78 (0.43 to 0.95)
+0.78 (0.43 to 0.95)
+
+−0.15
+0.80
+0.95
+0.89
+0.96
+
+11.6
+5.7
+3.5
+4.4
+3.4
+
+NISAR’s L-band backscatter carried two signals of prevented planting at diﬀerent times. In the
+planting window, the ﬁelds labeled unplanted were brighter than their neighbors (May 23), wetter
+according to NISAR’s soil moisture (May 23 and June 4), and more coherent between April 29
+and May 11, when the surrounding ﬁelds were being tilled and planted. These three measurements
+come from diﬀerent processing of the same radar and describe the cause of prevented planting, a
+ﬁeld too wet to work, and the missing ﬁeld operation. From late June on, the same ﬁelds were
+darker in HV because no crop canopy developed. The model leaned on both periods: relative HV
+on July 22 and on May 23 were its two most important inputs. That the cause is visible weeks
+before the outcome is what lets the county pattern appear in the radar by late June (0.86).
+The comparison with C-band supports this interpretation. Sentinel-1 VH tracked green leaf area
+so closely that, in early July, it nearly reproduced the optical labels, and in August and September
+it was higher on unplanted ﬁelds, likely reﬂecting weeds or cover crops, than on the senescing crop.
+26
+
+Estimated share
+
+0.6
+
+A County history
+
+B Forecast (SMAP, rain) C S1 pattern, EM level
+
+D S1 pattern, mean level
+
+pooled r -0.15
+within year 0.33
+
+pooled r 0.80
+within year 0.42
+
+pooled r 0.96
+within year 0.78
+
+pooled r 0.95
+within year 0.81
+
+0.4
+0.2
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+FSA share
+070D067
+
+0.0
+
+0.2
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && pdftotext main.pdf - | grep -n "Figure 12" | head; pdftotext main.pdf - | sed -n '/Figure 12:/,/^$/p' | head -20
+2060:Table 10 and Figure 12 compare estimates that use no ground data from the year being estimated.
+2369:Figure 12: Estimating county prevented planting with no ground data from the estimated year; each dot is
+Figure 12: Estimating county prevented planting with no ground data from the estimated year; each dot is
+a county in one of three regions in 2019, 2020 or 2026. (A) County history. (B) Forecast from soil moisture,
+rainfall and history. (C) Sentinel-1 model trained on another year’s CDL, level re-estimated by EM. (D) The
+radar pattern scaled to the average of the forecast and EM levels. Each panel gives the pooled correlation
+and the mean correlation within region-years (Table 10).
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && grep -rn "extreme tail\|three-state\|three states" scripts/ src/ | head -10
+(no output, exit code 0)
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -i "no label\|no-label\|two-part\|two stage" /Users/whinz/SI/docs/FACT_SHEET.md | head -20
+136:18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 117 county-years in SD/MN, 2019/2020/2026, 3 regions):
+[0m$ [0mgrep -n "0.81\|0.42\|0.33\|0.96\|3.4" /Users/whinz/SI/docs/FACT_SHEET.md | head -30
+11:| 2026 PP acres, US, all crops | 3,480,888 | FSA crop acreage, as of Nov 5, 2026 (`02_fsa_explore.py`) |
+37:   - acres: predicted 185k vs FSA 255k; r = 0.96; mean abs. error 7,300 ac per county. Acres = each county's estimated
+45:   - clear-cut fields only (v2): F1 0.90, PR-AUC 0.96
+71:   - NISAR 12-day InSAR coherence alone: county r 0.96; Apr 29→May 11 pair separates PP fields with AUC 0.81
+84:   PR-AUC 0.42; L county r 0.91 / PR-AUC 0.43 (re-run Dec 4 as a table: `l_vs_c_no_label_window.csv`, step 24b,
+85:   radar dates Jun 26 - Jul 22 removed: L 0.912 / 0.430, C 0.773 / 0.423; with all dates L 0.904, C 0.854).
+91:   - Geography baseline (neighbors' same-year FSA): r 0.76, Spearman 0.89, MAE 1.39, acres r 0.81. Not available in real time.
+100:   SMAP + history county pattern 2019–2025: r 0.42 (Jul 5) to 0.46 (Jun 10), 5-seed means (vs history 0.38). Same-year NISAR LLP + last year's FSA: r 0.82, MAE 0.92 pts
+101:   (partial r of LLP given last year 0.42, p = 1.5e-5). LLP + county median share 2015–2025: **r 0.84**, MAE 0.99 (`llp_history_blend.csv`). Both blends beat LLP alone (bootstrap
+107:13. **VIIRS greenness doesn't help** (negative result): county r 0.38 vs 0.42 without (5 seeds; worse in 5 of 7 years, p = 0.36);
+118:   field AUC **0.95–0.96**, county r **0.88** (neighbor-relative; 10 counties, 95% CI 0.56–0.97). Neighbor comparison still works with 36% unplanted.
+120:   counties, 91,684 fields, 17% PP) AUC 0.98–0.99, r **0.95–0.96** (CDL vs FSA r 0.985; `s1_105A024_2019_*.csv`, figS_s1_105A024).
+138:   + EM rate r **0.95 (3.5)**; radar pattern × average level r 0.96 (3.4). EM is best in big years, the forecast in small ones;
+142:   spread, sd > 1 pt): radar + EM **0.81** on average, forecast 0.42, history 0.33.
+175:in small ones) and, within a year, picks out which counties are hit hardest (r 0.81 inside a region-year vs 0.42 for the forecast and 0.33 for history; on each panel).
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '130,150p' /Users/whinz/SI/docs/FACT_SHEET.md
+17. **Past years → 2026 (near-zero year, FSA 2.2%)** (`s1_cross_171D066_2019+2020_to_2026*.csv`): S1 model trained on 2019+2020
+   with all crops as "planted": county r 0.70 (vs 0.45 with corn/soy-only labels), but the overall rate is off
+   (6.8% uncorrected; EM collapses to 0%). Same counties, NISAR LLP: r 0.83, 1.4%. Radar gives the pattern; the level
+   needs another source. Regions 070D067 and 105A024 have FSA 2026 near 0% (0–0.1% and 0–1%): every method gets the level
+   (0.0–0.6%), and there is no pattern to score (county sd < 1 point).
+
+18. **No labels from the estimated year** (`two_stage_*.csv`, fig 13; 117 county-years in SD/MN, 2019/2020/2026, 3 regions):
+   county history r −0.15 (error 11.6 pts); past-years forecast r 0.80 (5.7); Sentinel-1 trained on another year's USDA map
+   + EM rate r **0.95 (3.5)**; radar pattern × average level r 0.96 (3.4). EM is best in big years, the forecast in small ones;
+   in 105A024 2019, where the forecast's level was about right, radar pattern × forecast level was best (14.6% vs 16.7%, error 2.9).
+   **Caution:** pooled r mostly rewards getting each year's level right, and the pooled error dropped from 5.5 to 3.5 mostly
+   because the third region adds 72 low-share county-years. The fair *pattern* number is r within each region-year (7 with
+   spread, sd > 1 pt): radar + EM **0.81** on average, forecast 0.42, history 0.33.
+
+## Figure captions (draft; rewrite in your own words)
+- **Fig 1:** Study area, 12 counties shaded by FSA 2026 corn+soy PP share; dashed line = NISAR coverage.
+- **Fig 2:** Median radar and optical values relative to 10 km neighbors for on-time vs behind fields.
+  Soaked fields light up on May 23. Behind fields stay 2–3 dB darker in HV all summer and are about
+  0.4 NDVI behind by mid-July (median −0.39 on Jul 11; −0.29 on Jun 30, the label date), then catch up in August
+  (cover crops and weeds). Corrected Dec 4: this line said "0.4 on Jun 30", a misreading of fig2 (outputs/tables/site_signatures.csv).
+- **Fig 3:** County validation: predicted vs FSA PP acres; each county predicted by a model that never saw it.
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd, numpy as np
+from scipy import stats
+tc = pd.read_csv('outputs/tables/two_stage_counties.csv', dtype={'fips':str})
+FC = pd.read_csv('outputs/tables/forecast_county_preds.csv', dtype={'fips':str})
+col='combined_(rain_pattern,_SMAP_total)'
+for cut in ['Jul 5','Jul 31']:
+    d = FC[FC.cutoff==cut].set_index(['fips','year'])
+    rs=[]
+    for (reg,yr),g in tc.groupby(['region','year']):
+        if g.fsa.std()*100>1:
+            f=[d.loc[(f,y),col] for f,y in zip(g.fips,g.year)]
+            rs.append(stats.pearsonr(g.fsa,f)[0])
+    print(cut,'within mean %.3f'%np.mean(rs))
+"
+Jul 5 within mean 0.443
+Jul 31 within mean 0.415
+> build · subq-savant-1.4-free
+I have verified every number in the table against the source CSVs, the figure annotations against the rendered PDF, and the method sentences against the scripts. Let me do one last cross-check of the two qualitative claims before writing the report.
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+ts = pd.read_csv('outputs/tables/two_stage_summary.csv')
+d = ts[(ts.method=='radar_em')&(ts.region!='pooled')][['region','year','pred_share','fsa_share','mae_pts']]
+print(d.to_string(index=False))
+"
+region year   pred_share  fsa_share   mae_pts
+070D067 2019 4.130317e-01   0.545542 12.563734
+070D067 2020 7.551373e-03   0.046290  3.586613
+070D067 2026 1.540869e-06   0.000329  0.036677
+105A024 2019 1.162132e-01   0.166504  5.584675
+105A024 2020 3.919714e-03   0.012739  1.248865
+105A024 2026 1.293369e-07   0.001233  0.160697
+171D066 2019 3.607636e-01   0.343701  5.422460
+171D066 2020 7.834766e-02   0.188215  9.626258
+171D066 2026 1.303656e-05   0.021552  1.552942
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: FAIL
+
+1. sections/04_results.tex:336: "its three-state total was close" — MISLEADING. The forecast scored in Table 10 / Figure 12 is the July 31 forecast (scripts/43_two_stage_no_labels.py:23 `CUT = "Jul 31"`, :29), and its 2019 three-state total is not close: 3.89 million acres against FSA's 5.72 million (68%). The "close" example belongs to the different July 5 forecast quoted at 04_results.tex:259 ("4.9 million acres against 5.7 million"). Evidence: outputs/tables/forecast_county_preds.csv, 2019, cutoff Jul 31, column combined_(rain_pattern,_SMAP_total): sum(share × base_known) = 3,886,494 vs Prevented Acres 5,719,206 (computed with /Users/whinz/SI/.venv/bin/python); forecast_multiyear.csv Jul 31 combined row gives the same 3,886,494 vs 5,719,206. Correction: either state the actual figure ("about two-thirds of FSA's total") or restrict the sentence to the July 5 forecast.
+
+2. sections/04_results.tex:334: "EM was close in big years (171D066 2019)" — MISLEADING. It generalizes from one case. In the largest region-year, 070D067 2019, EM predicts 41.3% against FSA's 54.6%, a mean county error of 12.6 points, the worst of the seven scored region-years; only 171D066 2019 is close (36.1% vs 34.4%). Evidence: outputs/tables/two_stage_summary.csv, radar_em rows: 070D067/2019 pred_share 0.41303, fsa_share 0.54554, mae_pts 12.564; 171D066/2019 0.36076 vs 0.34370. Correction: "EM was close in 171D066 2019 but stayed low elsewhere, e.g. 41% against 55% in 070D067 2019."
+
+NOTES
+- sections/tab_nolabel.tex:15: the row labelled "Forecast (SMAP + rain + history)" is actually the combined forecast `combined_(rain_pattern,_SMAP_total)` (scripts/43_two_stage_no_labels.py:30). Verified for county 46009, 2026: table value 0.00014618 equals the combined column, while SMAP_+_rain_+_history is 0.00012773 (forecast_county_preds.csv). The label names a different model; "Combined forecast" would be exact.
+- sections/04_results.tex:332: "ranked the counties best" is true of the 7-region-year mean (0.81) but not every region-year: 070D067 2020 radar-EM r = 0.76 vs history 0.86 and pattern-with-forecast-level 0.94 (two_stage_summary.csv).
+- sections/tab_nolabel.tex: rows "Sentinel-1 pattern, forecast level" and "mean of forecast and EM levels" have identical within-year values (0.78 (0.43 to 0.95)) by construction (constant rescaling within a region-year); the caption could say so.
+- sections/04_results.tex:351: the figure caption says "mean correlation within region-years", but the mean is over 7 of the 9 region-years (the table caption states the sd > 1 point rule; the figure caption does not).
+- Layout: in main.pdf, Table 10 and especially Figure 12 float past the start of Section 5 (Figure 12 is printed after the Discussion heading), far from the text citing them.
+
+Checked: every cell of Table 10 recomputed from outputs/tables/two_stage_counties.csv and two_stage_summary.csv (all match, including rounding); the 7-of-9 region-year rule (sd > 1 point) recomputed; the Figure 12 annotations extracted from figs/journal_no_labels.pdf match the table; the rendered main.pdf matches the source; the 105A024 2019 sentence (14.6% vs 16.7%, MAE 2.9) and the pooled 0.95/3.5/0.96/3.4/0.88 values verified; captions against figure panels. Could not check: the upstream Sentinel-1 field-probability parquet files behind two_stage_counties.csv (I did not re-run the pipeline), so the county values are verified only from the aggregation script onward.
+===END===

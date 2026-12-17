@@ -1,0 +1,127 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib 
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "Murugesan Mathieu 2025 "Early Season Prevented and Failed Rice Sowing Detection" Sentinel-1 coastal India abstract" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m% [0mWebFetch https://www.mdpi.com/2072-4292/13/13/2430 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.planetwatchers.com/services/claims/prevented-planting/ 
+[0m% [0mWebFetch https://science.nasa.gov/mission/nisar/mission-overview/ 
+[0m% [0mWebFetch https://doi.org/10.1016/j.atech.2025.100868 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.atech.2025.100868?fields=title,abstract,authors,year,venue 
+[0m% [0mWebFetch https://api.openalex.org/works?search=NISAR%20prevented%20planting&per-page=10&select=title,publication_year,doi 
+[0m% [0mWebFetch https://api.openalex.org/works?search=L-band%20C-band%20prevented%20planting&per-page=10&select=title,publication_year,doi 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1016/j.atech.2025.100868 
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/JSTARS.2016.2639043 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://html.duckduckgo.com/html/?q=NISAR+prevented+planting+radar 
+[0m✗ [0mWebFetch https://www.sciencedirect.com/science/article/pii/S2772375525001017 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (400 GET https://www.sciencedirect.com/user/error/ATN-20?errorContext=arp-54f0f458-a2e0-4844-ad38-1ad0a4683033)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works?query.bibliographic=NISAR+prevented+planting&rows=5&select=title,DOI,issued 
+[0m% [0mWebFetch https://api.openalex.org/works/https://doi.org/10.1016/j.atech.2025.100868?select=title,abstract_inverted_index,publication_year 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex 
+[0m✱ [0mGrep "Sentinel-2|10--20|CDL|Cropland Data Layer|12 days|12-day|provisional" [90min /Users/whinz/SI/paper/journal_v2/sections · 65 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[offset=75, limit=75][0m
+[0m✱ [0mGrep "cloud" [90min /Users/whinz/SI/paper/journal_v2/sections · 4 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex [90m[limit=35, offset=60][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=50, offset=40][0m
+[0m✱ [0mGrep "2025|2026|March|October" [90min /Users/whinz/SI/paper/journal_v2/sections/02_data.tex · 39 matches[0m
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.openalex.org/works?filter=title_and_abstract.search:%22prevented%20planting%22&per-page=50&select=title,publication_year,doi 
+> build · subq-savant-1.4-free
+[0m$ [0mls -la /Users/whinz/SI/paper/journal_v2/ | head -30
+total 4288
+drwxr-xr-x  13 whinz  staff      416 Dec  9 18:33 .
+drwxr-xr-x  17 whinz  staff      544 Dec  9 18:21 ..
+-rw-r--r--   1 whinz  staff     1016 Dec  9 18:32 README.md
+-rw-r--r--   1 whinz  staff     2903 Dec  9 18:33 VERIFIER_GUIDE.md
+drwxr-xr-x   9 whinz  staff      288 Dec  9 18:21 figs
+-rw-r--r--   1 whinz  staff  2115118 Dec  9 21:36 main.pdf
+-r--r--r--   1 whinz  staff     2768 Dec  9 19:28 main.tex
+-r--r--r--   1 whinz  staff    15872 Dec  9 19:30 make_figures_journal.py
+-r--r--r--   1 whinz  staff    17837 Dec  9 21:35 make_tables.py
+-r--r--r--   1 whinz  staff    10988 Dec  9 18:21 refs.bib
+drwxr-xr-x  20 whinz  staff      640 Dec  9 20:01 sections
+drwxr-xr-x   9 whinz  staff      288 Dec  9 20:07 verification
+-rw-r--r--   1 whinz  staff    13897 Dec  9 21:35 verify_stats.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/VERIFIER_GUIDE.md 
+> build · subq-savant-1.4-free
+[0m$ [0mcommand -v pdftotext && pdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - | sed -n '/Why radar/,/Related work/p' | head -60
+/opt/homebrew/bin/pdftotext
+Why radar
+
+Satellites observe every ﬁeld in the same way, whatever is reported. Optical vegetation indices such
+as the normalized diﬀerence vegetation index (NDVI) [5], available at 10–20 m from Sentinel-2 [6],
+show whether a crop canopy has developed. But the wet springs that cause prevented planting are
+also cloudy, so optical images of the planting window are often missing. Synthetic aperture radar
+(SAR) transmits its own microwave pulses and records the echo (backscatter), so it observes through
+clouds, day and night. Over bare soil the backscatter rises with soil moisture and surface roughness
+[7]; over crops, the cross-polarized (HV) echo comes mainly from volume scattering in the canopy,
+and the co-polarized (HH) echo also contains contributions from the soil and from interactions
+between stems and the ground [8]. Longer wavelengths penetrate deeper into canopies: L-band
+radar (≈24 cm) interacts with stems and the soil beneath the crop, whereas C-band (≈5.6 cm)
+responds mostly to leaves and the upper canopy [8]. Repeat-pass interferometric coherence, the
+similarity of the radar signal between two acquisitions, falls when the surface changes, for example
+through tillage or vegetation growth [9, 10].
+
+2
+
+NISAR, a joint mission of NASA and the Indian Space Research Organisation (ISRO), was
+launched on July 30, 2025 [11]. It carries an L-band SAR that images the same location about
+every 12 days, and its data are free [11, 12]. Its ﬁrst full growing season over U.S. farmland was
+2026, and the data from that season are available as a provisional product [13].
+
+1.4
+
+Related work
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.openalex.org/works/https://doi.org/10.1109/RADAR.2015.7131255?select=title,abstract_inverted_index,publication_year 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.openalex.org/works/https://doi.org/10.1109/JSTARS.2016.2639043?select=title,abstract_inverted_index 
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - | sed -n '/Related work/,/Questions and contributions/p' | head -40
+Related work
+
+Lawal et al. mapped 2019 prevented planting in South Dakota by combining a ﬂood-likelihood map
+from Sentinel-1 radar and Landsat with fallow pixels in the CDL, and compared their county estimates with FSA [14]. Because the method uses the CDL of the same year, it is a retrospective map
+rather than an in-season estimate. Murugesan and Mathieu used Sentinel-1 time series to detect
+prevented and failed rice sowing after ﬂoods in coastal India, for crop insurance [15]. Commercial
+services sell prevented-planting analysis to insurers based mainly on radar and historical data, but
+their methods and accuracy are not published [16]. We found no published study that uses NISAR
+for prevented planting, or that compares L-band with C-band radar for it.
+
+1.5
+
+Questions and contributions
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+
+1. `01_introduction.tex:33` — "Satellites observe every field in the same way, whatever is reported." Rhetorical absolute: an optical satellite cannot observe a field under cloud, as the next sentence itself says. Evidence: `02_data.tex:84` keeps only Sentinel-2 days with scenes averaging <35% cloud cover, and `05_discussion.tex:17` mentions "cloud-free training labels where optical images are missing". Suggested wording: "Satellites observe fields the same way, whatever is reported."
+
+2. `01_introduction.tex:47` — "It carries an L-band SAR". Not wrong (L-band is what this study uses), but NISAR also carries an S-band SAR; the NASA mission page and the Rosen et al. 2015 abstract (DOI 10.1109/RADAR.2015.7131255, via OpenAlex) both describe the dual-frequency L/S instrument. Consider "its L-band SAR (it also carries S-band, not used here)".
+
+3. `01_introduction.tex:47` — "its data are free [11, 12]". `nisarfacts` supports this (NASA mission page: "Data Policy: Free and open access"), but the Rosen et al. 2015 abstract covers the mission, 12-day repeat and 24-cm L-band, not data policy. Citation is redundant but not false.
+
+4. `01_introduction.tex:57-58` — "their methods and accuracy are not published [16]". The cited PlanetWatchers page (fetched) describes "SAR led analysis and historical data points" but gives no methods or accuracy figures, so the citation supports the specific page; it cannot establish the general negative for commercial services. "not described on their public service pages" would be safer.
+
+5. `01_introduction.tex:58-59` — "We found no published study that uses NISAR for prevented planting, or that compares L-band with C-band radar for it." Appropriately hedged ("We found no"). Crossref queries for NISAR + prevented planting, and an OpenAlex title/abstract search for "prevented planting" (1,002 records, top 50 inspected), showed no counterexample, but an exhaustive literature check was not possible here.
+
+Positive checks: all external facts in my scope verified against the NASA NISAR mission overview page (launched July 30, 2025; 12-day exact repeat; L-band 24-cm wavelength; joint NASA–ISRO; free and open data); L-band ≈24 cm and C-band ≈5.6 cm are correct (NISAR 24 cm; Sentinel-1 5.405 GHz → 5.55 cm); every citation key in lines 31–60 exists in `refs.bib` and the built `main.pdf` renders them (no [?]); Lawal et al. 2021 (Remote Sens. 13:2430, full text fetched) does combine Landsat 8 + Sentinel-1 flood maps with CDL 2019 fallow pixels and compare county totals to FSA, and itself states the CDL is released after the season, supporting the "retrospective" sentence; the Murugesan and Mathieu abstract (OpenAlex, DOI 10.1016/j.atech.2025.100868) confirms Sentinel-1 time series, coastal India (Odisha), early-season flood-driven prevented/failed sowing, and PMFBY crop insurance; related-work statements agree with `05_discussion.tex:75-82`.
+
+What I could not check: the full text of Steele-Dunne et al. 2017 (paywalled; only abstract/backscatter overview seen), an exhaustive search for NISAR/L-band prevented-planting literature (the websearch tool returned HTTP 402; only Crossref/OpenAlex APIs were usable), and whether any commercial vendor has published accuracy figures elsewhere.
+===END===

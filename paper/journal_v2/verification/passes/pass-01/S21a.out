@@ -1,0 +1,567 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/06_backmatter.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/07_appendix.tex 
+[0m$ [0mls -la /Users/whinz/SI/paper/journal_v2/ /Users/whinz/SI/paper/journal_v2/sections/
+/Users/whinz/SI/paper/journal_v2/:
+total 4288
+drwxr-xr-x  13 whinz  staff      416 Dec  9 18:33 .
+drwxr-xr-x  17 whinz  staff      544 Dec  9 18:21 ..
+-rw-r--r--   1 whinz  staff     1016 Dec  9 18:32 README.md
+-rw-r--r--   1 whinz  staff     2903 Dec  9 18:33 VERIFIER_GUIDE.md
+drwxr-xr-x   9 whinz  staff      288 Dec  9 18:21 figs
+-rw-r--r--   1 whinz  staff  2113958 Dec  9 20:02 main.pdf
+-r--r--r--   1 whinz  staff     2768 Dec  9 19:28 main.tex
+-r--r--r--   1 whinz  staff    15872 Dec  9 19:30 make_figures_journal.py
+-r--r--r--   1 whinz  staff    17824 Dec  9 18:29 make_tables.py
+-r--r--r--   1 whinz  staff    10988 Dec  9 18:21 refs.bib
+drwxr-xr-x  20 whinz  staff      640 Dec  9 20:01 sections
+drwxr-xr-x   9 whinz  staff      288 Dec  9 20:07 verification
+-rw-r--r--   1 whinz  staff    13725 Dec  9 19:26 verify_stats.py
+
+/Users/whinz/SI/paper/journal_v2/sections/:
+total 288
+drwxr-xr-x  20 whinz  staff    640 Dec  9 20:01 .
+drwxr-xr-x  13 whinz  staff    416 Dec  9 18:33 ..
+-r--r--r--   1 whinz  staff   2803 Dec  9 20:01 00_abstract.tex
+-r--r--r--   1 whinz  staff   7307 Dec  9 19:28 01_introduction.tex
+-r--r--r--   1 whinz  staff  11521 Dec  9 20:01 02_data.tex
+-r--r--r--   1 whinz  staff  27914 Dec  9 19:28 03_methods.tex
+-r--r--r--   1 whinz  staff  28450 Dec  9 20:01 04_results.tex
+-r--r--r--   1 whinz  staff  12454 Dec  9 20:01 05_discussion.tex
+-r--r--r--   1 whinz  staff   2813 Dec  9 20:01 06_backmatter.tex
+-r--r--r--   1 whinz  staff   2262 Dec  9 19:28 07_appendix.tex
+-r--r--r--   1 whinz  staff    832 Dec  9 19:29 tab_acq.tex
+-r--r--r--   1 whinz  staff   1011 Dec  9 19:29 tab_core.tex
+-r--r--r--   1 whinz  staff   1791 Dec  9 19:29 tab_counties.tex
+-r--r--r--   1 whinz  staff   1017 Dec  9 19:29 tab_frames.tex
+-r--r--r--   1 whinz  staff   1061 Dec  9 19:29 tab_nolabel.tex
+-r--r--r--   1 whinz  staff   1442 Dec  9 19:29 tab_products.tex
+-r--r--r--   1 whinz  staff    772 Dec  9 19:29 tab_s1_2019.tex
+-r--r--r--   1 whinz  staff   1952 Dec  9 19:29 tab_s1_cross.tex
+-r--r--r--   1 whinz  staff   1463 Dec  9 19:29 tab_scale.tex
+-r--r--r--   1 whinz  staff    789 Dec  9 19:29 tab_timing.tex
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_frames.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_acq.tex 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex 
+[0m$ [0mls -la /Users/whinz/SI/outputs/tables/ | head -60; echo ---; ls /Users/whinz/SI/data/ 2>/dev/null; echo ---; ls /Users/whinz/SI/data/regions/ 2>/dev/null | head
+total 2944
+drwxr-xr-x  92 whinz  staff    2944 Dec  9 15:33 .
+drwxr-xr-x   5 whinz  staff     160 Dec  2 20:45 ..
+-rw-r--r--   1 whinz  staff     507 Dec  3 11:37 cdl_vs_fsa_level.csv
+-rw-r--r--   1 whinz  staff    1761 Dec  2 20:54 county_validation_pixel_v3.csv
+-rw-r--r--   1 whinz  staff    2214 Dec  2 20:30 county_validation_v2.csv
+-rw-r--r--   1 whinz  staff    2444 Dec  2 20:35 county_validation_v3.csv
+-rw-r--r--   1 whinz  staff    2343 Dec  2 20:31 feature_importance_v2.csv
+-rw-r--r--   1 whinz  staff    2321 Dec  2 20:34 feature_importance_v3.csv
+-rw-r--r--   1 whinz  staff  104226 Dec  3 10:04 forecast_2026_counties.csv
+-rw-r--r--   1 whinz  staff  925027 Dec  3 10:04 forecast_county_preds.csv
+-rw-r--r--   1 whinz  staff   32914 Dec  3 10:04 forecast_multiyear.csv
+-rw-r--r--   1 whinz  staff    1366 Dec  3 10:17 forecast_seed_check.csv
+-rw-r--r--   1 whinz  staff     731 Dec  3 00:18 hybrid_flags_check.csv
+-rw-r--r--   1 whinz  staff     732 Dec  4 21:52 l_vs_c_no_label_window.csv
+-rw-r--r--   1 whinz  staff    2178 Dec  2 22:37 l_vs_c_timeline.csv
+-rw-r--r--   1 whinz  staff    1702 Dec  2 20:40 label_threshold_sensitivity.csv
+-rw-r--r--   1 whinz  staff   19415 Dec  3 00:15 llp_county_predictions.csv
+-rw-r--r--   1 whinz  staff    1217 Dec  3 00:24 llp_early.csv
+-rw-r--r--   1 whinz  staff    3735 Dec  3 00:18 llp_field_check.csv
+-rw-r--r--   1 whinz  staff     677 Dec  3 11:35 llp_history_blend.csv
+-rw-r--r--   1 whinz  staff    2897 Dec  3 00:18 llp_results.csv
+-rw-r--r--   1 whinz  staff     321 Dec  3 11:36 marshall_history.csv
+-rw-r--r--   1 whinz  staff    1115 Dec  4 16:45 model_design.json
+-rw-r--r--   1 whinz  staff   10175 Dec  2 23:58 multiregion_county_validation.csv
+-rw-r--r--   1 whinz  staff    3095 Dec  2 23:58 multiregion_results.csv
+-rw-r--r--   1 whinz  staff    2153 Dec  4 22:18 nisar_033A025_production_dates.csv
+-rw-r--r--   1 whinz  staff    1087 Dec  2 19:38 nisar_tracks_james_2026.csv
+-rw-r--r--   1 whinz  staff     660 Dec  3 11:37 nisar_vs_s1_2026_171D066.csv
+-rw-r--r--   1 whinz  staff     182 Dec  9 19:29 no_label_pooled_level_only.csv
+-rw-r--r--   1 whinz  staff     847 Dec  9 19:29 no_label_within_year.csv
+-rw-r--r--   1 whinz  staff    5569 Dec  2 19:37 ohio_pp_2026.csv
+-rw-r--r--   1 whinz  staff     668 Dec  2 20:54 results_pixel_v3.json
+-rw-r--r--   1 whinz  staff    2260 Dec  2 20:31 results_v2.json
+-rw-r--r--   1 whinz  staff    2214 Dec  2 20:34 results_v3.json
+-rw-r--r--   1 whinz  staff     671 Dec  2 20:42 robustness_v3.json
+-rw-r--r--   1 whinz  staff     611 Dec  3 10:10 s1_070D067_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2003 Dec  3 10:10 s1_070D067_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     277 Dec  3 10:10 s1_070D067_2019_models.csv
+-rw-r--r--   1 whinz  staff    2780 Dec  3 11:22 s1_105A024_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2000 Dec  3 11:22 s1_105A024_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     278 Dec  3 11:22 s1_105A024_2019_models.csv
+-rw-r--r--   1 whinz  staff    1166 Dec  3 10:10 s1_171D066_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2001 Dec  3 10:09 s1_171D066_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     275 Dec  3 10:10 s1_171D066_2019_models.csv
+-rw-r--r--   1 whinz  staff    1160 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026.csv
+-rw-r--r--   1 whinz  staff    1168 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+-rw-r--r--   1 whinz  staff    1430 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1421 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_counties.csv
+-rw-r--r--   1 whinz  staff    1867 Dec  3 10:12 s1_cross_070D067_2019_to_2020.csv
+-rw-r--r--   1 whinz  staff    1863 Dec  3 10:13 s1_cross_070D067_2019_to_2020_allcrops.csv
+-rw-r--r--   1 whinz  staff    1910 Dec  3 10:13 s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1903 Dec  3 10:12 s1_cross_070D067_2019_to_2020_counties.csv
+-rw-r--r--   1 whinz  staff    1843 Dec  3 10:12 s1_cross_070D067_2020_to_2019.csv
+-rw-r--r--   1 whinz  staff    1846 Dec  3 10:13 s1_cross_070D067_2020_to_2019_allcrops.csv
+-rw-r--r--   1 whinz  staff    1860 Dec  3 10:13 s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1860 Dec  3 10:12 s1_cross_070D067_2020_to_2019_counties.csv
+-rw-r--r--   1 whinz  staff    1152 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026.csv
+-rw-r--r--   1 whinz  staff    1157 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+-rw-r--r--   1 whinz  staff    5726 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+---
+interim
+processed
+raw
+regions
+---
+027D064
+070D066
+070D067
+099D064
+105A024
+105A025
+105A026
+134A024
+134A025
+134A026
+> build · subq-savant-1.4-free
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/nisar_033A025_production_dates.csv; echo ---; cat /Users/whinz/SI/outputs/tables/nisar_tracks_james_2026.csv
+pass_date,production_date,days_after_pass,granule
+2026-03-12,2026-08-10,151,NISAR_L2_PR_GCOV_015_033_A_025_4005_DHDH_A_20260312T113159_20260312T113238_P05023_N_F_J_001
+2026-03-24,2026-08-10,139,NISAR_L2_PR_GCOV_016_033_A_025_4005_DHDH_A_20260324T113159_20260324T113234_P05023_N_F_J_001
+2026-04-05,2026-08-10,127,NISAR_L2_PR_GCOV_017_033_A_025_4005_DHDH_A_20260405T113159_20260405T113238_P05023_N_F_J_001
+2026-04-17,2026-08-10,115,NISAR_L2_PR_GCOV_018_033_A_025_4005_DHDH_A_20260417T113159_20260417T113238_P05023_N_F_J_001
+2026-04-29,2026-08-10,103,NISAR_L2_PR_GCOV_019_033_A_025_4005_DHDH_A_20260429T113159_20260429T113238_P05023_N_F_J_001
+2026-05-11,2026-08-10,91,NISAR_L2_PR_GCOV_020_033_A_025_4005_DHDH_A_20260511T113158_20260511T113237_P05023_N_F_J_001
+2026-05-23,2026-08-10,79,NISAR_L2_PR_GCOV_021_033_A_025_4005_DHDH_A_20260523T113158_20260523T113237_P05023_N_F_J_001
+2026-06-04,2026-08-10,67,NISAR_L2_PR_GCOV_022_033_A_025_4005_DHDH_A_20260604T113157_20260604T113236_P05023_N_F_J_001
+2026-06-16,2026-08-10,55,NISAR_L2_PR_GCOV_023_033_A_025_4005_DHDH_A_20260616T113156_20260616T113231_P05023_N_F_J_001
+2026-06-28,2026-07-10,12,NISAR_L2_PR_GCOV_024_033_A_025_4005_DHDH_A_20260628T113155_20260628T113235_P05023_N_F_J_001
+2026-07-10,2026-07-16,6,NISAR_L2_PR_GCOV_025_033_A_025_4005_DHDH_A_20260710T113155_20260710T113234_P05023_N_F_J_001
+2026-07-22,2026-07-25,3,NISAR_L2_PR_GCOV_026_033_A_025_4005_DHDH_A_20260722T113154_20260722T113233_P05023_N_F_J_001
+2026-08-15,2026-08-21,6,NISAR_L2_PR_GCOV_028_033_A_025_4005_DHDH_A_20260815T113153_20260815T113232_P05023_N_F_J_001
+2026-08-27,2026-08-29,2,NISAR_L2_PR_GCOV_029_033_A_025_4005_DHDH_A_20260827T113153_20260827T113232_P05023_N_F_J_001
+2026-09-08,2026-09-11,3,NISAR_L2_PR_GCOV_030_033_A_025_4005_DHDH_A_20260908T113153_20260908T113232_P05023_N_F_J_001
+2026-09-20,2026-09-22,2,NISAR_L2_PR_GCOV_031_033_A_025_4005_DHDH_A_20260920T113153_20260920T113232_P05023_F_F_J_001
+2026-10-02,2026-10-04,2,NISAR_L2_PR_GCOV_032_033_A_025_4005_DHDH_A_20261002T113153_20261002T113232_P05023_N_F_J_001
+2026-10-14,2026-10-16,2,NISAR_L2_PR_GCOV_033_033_A_025_4005_DHDH_A_20261014T113153_20261014T113232_P05023_N_F_J_001
+---
+track,dir,frame,n,first,last,size_mb
+099,D,065,18,2026-03-17,2026-10-19,6786.770044803619
+033,A,025,18,2026-03-12,2026-10-14,7292.722574710846
+105,A,025,10,2026-06-21,2026-10-19,6666.939496994019
+171,D,065,10,2026-06-26,2026-10-12,6798.388125419617
+134,A,025,10,2026-06-23,2026-10-21,6730.589162826538
+134,A,024,10,2026-06-23,2026-10-21,6706.384915828705
+070,D,065,10,2026-06-19,2026-10-17,6912.937651634216
+070,D,066,10,2026-06-19,2026-10-17,6867.202755451202
+099,D,064,10,2026-06-21,2026-10-19,6762.467187404633
+004,A,026,10,2026-06-26,2026-10-12,7145.056001663208
+105,A,026,10,2026-06-21,2026-10-19,6652.625282287598
+171,D,064,9,2026-06-26,2026-10-12,7075.428810119629
+004,A,025,9,2026-06-26,2026-10-12,6530.742325782776
+033,A,024,9,2026-06-28,2026-10-14,6570.809572219849
+027,D,064,9,2026-06-28,2026-10-14,6583.02575302124
+171,D,066,9,2026-06-26,2026-10-12,6742.087322235107
+033,A,026,7,2026-06-28,2026-10-14,6754.639468193054
+105,A,024,4,2026-06-21,2026-07-27,6653.208127498627
+099,D,066,3,2026-09-01,2026-10-19,6777.973343849182
+070,D,064,3,2026-06-19,2026-08-30,6761.766675949097
+[0m$ [0mls /Users/whinz/SI/data/regions/; echo ---; for d in /Users/whinz/SI/data/regions/*/; do echo "$d"; ls "$d" | head -5; done
+027D064
+070D066
+070D067
+099D064
+105A024
+105A025
+105A026
+134A024
+134A025
+134A026
+171D064
+171D066
+---
+/Users/whinz/SI/data/regions/027D064/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/070D066/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/070D067/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/099D064/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/105A024/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/105A025/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/105A026/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/134A024/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/134A025/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/134A026/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/171D064/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+/Users/whinz/SI/data/regions/171D066/
+coh
+coh_fields.parquet
+counties.gpkg
+field_ids.npy
+fields.gpkg
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/make_tables.py [90m[limit=100][0m
+[0m$ [0mgrep -n "tab_frames\|tab_acq\|frames\|acq" /Users/whinz/SI/paper/journal_v2/make_tables.py | head -50
+178:\caption{97 counties in 13 NISAR frames, 2026. County-grouped ten-fold cross-validation: each county estimated without
+293:# ---------------------------------------------------------------- Appendix: the 13 NISAR frames of the 97-county run
+306:write("tab_frames.tex", r"""\begin{table}[!htb]
+309:\caption{The 13 NISAR frames of the 97-county run (tag: track, A/D for ascending or descending, frame), the counties
+310:assigned to each, and the 2026 NISAR acquisitions used.}
+311:\label{tab:frames}
+324:# ---------------------------------------------------------------- Appendix: core-frame acquisitions and production dates
+328:write("tab_acq.tex", r"""\begin{table}[!htb]
+331:\caption{NISAR acquisitions of the core frame (033A025) in 2026 and the production date of each provisional GCOV file
+333:\label{tab:acq}
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/make_tables.py [90m[offset=285, limit=80][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, pathlib
+TAB = pathlib.Path("outputs/tables")
+l = pd.read_csv(TAB/"llp_county_predictions.csv", dtype=str)
+l = l.rename(columns={l.columns[0]: "fips"})
+stn = {"38":"ND","46":"SD","27":"MN"}
+print(l.columns.tolist())
+for fr, g in sorted(l.groupby("frame"), key=lambda kv:(-len(kv[1]), kv[0])):
+    sts = g.fips.str[:2].map(stn).value_counts()
+    print(fr, len(g), dict(sts))
+print("total", len(l))
+print(l.fips.str[:2].map(stn).value_counts())
+# dates from preview files
+root = pathlib.Path(".")
+for fr in sorted(l.frame.unique()):
+    if fr=="033A025":
+        ps = sorted(p.name[:8] for p in (root/"data/interim/preview").glob("*_033A025.npz"))
+    else:
+        ps = sorted(p.name[:8] for p in (root/"data/regions"/fr/"preview").glob("*.npz"))
+    print(fr, len(ps), ps[0] if ps else None, ps[-1] if ps else None)
+EOF
+['fips', 'optical', 'LLP', 'LLP rel+opt 0.05', 'LLP+SMAP', 'SMAP only', 'spatial', 'frame mean', 'Prevented Acres', 'Planted Acres', 'f', 'frame']
+105A024 24 {'MN': np.int64(16), 'SD': np.int64(8)}
+033A025 12 {'ND': np.int64(10), 'SD': np.int64(2)}
+171D066 10 {'SD': np.int64(10)}
+105A025 9 {'MN': np.int64(5), 'ND': np.int64(3), 'SD': np.int64(1)}
+105A026 9 {'ND': np.int64(9)}
+171D064 7 {'MN': np.int64(6), 'ND': np.int64(1)}
+134A024 6 {'SD': np.int64(6)}
+070D067 5 {'SD': np.int64(5)}
+134A025 5 {'ND': np.int64(4), 'SD': np.int64(1)}
+027D064 3 {'ND': np.int64(3)}
+070D066 3 {'SD': np.int64(3)}
+099D064 2 {'ND': np.int64(2)}
+134A026 2 {'ND': np.int64(2)}
+total 97
+fips
+SD    36
+ND    34
+MN    27
+Name: count, dtype: int64
+027D064 9 20260628 20261014
+033A025 18 20260312 20261014
+070D066 9 20260619 20261005
+070D067 9 20260619 20261005
+099D064 9 20260621 20261007
+105A024 9 20260621 20261007
+105A025 9 20260621 20261007
+105A026 9 20260621 20261007
+134A024 9 20260623 20261009
+134A025 9 20260623 20261009
+134A026 9 20260623 20261009
+171D064 9 20260626 20261012
+171D066 9 20260626 20261012
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "neighbor|Neighbor|10\\times10|10 km|10~km|median" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 23 matches[0m
+[0m✱ [0mGrep "fold|leave one county|Leave one county|leave-one-county|county-grouped" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 7 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=40, limit=180][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=40][0m
+[0m✱ [0mGrep "rotation field|rotation|R\(g\)" [90min /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex · 13 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=120, offset=213][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /tmp && pdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf /tmp/main_v2.txt 2>&1; grep -n "Data and code availability" -A 40 /tmp/main_v2.txt | head -80
+1486:Data and code availability
+1487-All satellite data used are free and public: NISAR, OPERA and SMAP data from NASA Earthdata,
+1488-Sentinel-2 from the Earth Search catalog on Amazon Web Services, IMERG from NASA’s GES
+1489-DISC, VIIRS from NASA’s LP DAAC, SNODAS from NSIDC, and the CSB, CDL and FSA crop
+1490-acreage data from USDA. The code, the result tables from which every number in this paper is
+1491-taken, and the scripts that draw the ﬁgures are available at [repository address, and an archived
+1492-version with a DOI, for example on Zenodo]. Large intermediate ﬁles are not included but can be
+1493-recreated by the scripts.
+1494-
+1495-
+1496-Use of AI tools
+1497-This work was carried out with Claude (Anthropic), an AI assistant, used through Claude Code
+1498-with the Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 [31].
+1499-Claude wrote and ran most of the code for the data pipeline and the models, helped design and
+1500-check the analyses, made the ﬁgures, and drafted the original manuscript from the project’s code,
+1501-notes and result tables. In this paper, “we” refers to the author working with AI tools. Every
+1502-result number in this paper comes from tables or data products written by scripts (or reproducible
+1503-veriﬁcation scripts), and external facts come from cited sources. The manuscript was then checked
+1504-in multi-agent passes with OpenCode (model subq-savant-1.4-free) and revised with Gemini 4
+1505-Hydrogen (an earlier single-agent Gemini audit hit its usage limit without changing the manuscript).
+1506-
+1507-                                                30
+1508-Claude then checked those revisions against the data and code and corrected the errors it found.
+1509-[In your own words: what you decided and did yourself, for example choosing the question and the
+1510-study area, the decisions when methods failed, the blind check of ﬁeld labels, and that you have
+1511-read the whole manuscript and can explain every part of it.] The author takes full responsibility
+1512-for the content.
+1513-
+1514-
+1515-Author contributions
+1516-[Your name]: [conceptualization, investigation, analysis, writing—review and editing; describe your
+1517-role in your own words].
+1518-
+1519-
+1520-Acknowledgements
+1521-NISAR data courtesy of NASA/JPL-Caltech and ISRO through the Alaska Satellite Facility.
+1522-Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. Landsat data from the U.S.
+1523-Geological Survey. Field outlines, crop maps and acreage data from USDA NASS and FSA. Soil
+1524-moisture, rainfall and vegetation-index data from NASA; snow data from NOAA through NSIDC.
+1525-[Teacher, mentor or anyone else who helped, and how.]
+1526-
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "Additional tables\|Glossary\|Table 10\|Table 11\|The 13 NISAR frames\|NISAR acquisitions of the core" /tmp/main_v2.txt | head -20
+1239:Table 10 and Figure 12 compare estimates that use no ground data from the year being estimated.
+1277:Table 10: Estimates with no ground data from the estimated year: 3 Sentinel-1 regions × 2019, 2020 and
+1333:and the mean correlation within region-years (Table 10).
+1367:Table 11 sorts the estimates by what they need and when they could be made. Together they suggest
+1379:   Table 11: What each estimate needs, when it could be made in a season, and where it was tested.
+1634:A     Additional tables
+1636:Table 12: The 13 NISAR frames of the 97-county run (tag: track, A/D for ascending or descending, frame),
+1657:B     Glossary
+1664:Table 13: NISAR acquisitions of the core frame (033A025) in 2026 and the production date of each
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '1630,1730p' /tmp/main_v2.txt
+used through Claude Code. https://www.anthropic.com/claude, 2026. Used in December 2026.
+
+
+
+A     Additional tables
+
+Table 12: The 13 NISAR frames of the 97-county run (tag: track, A/D for ascending or descending, frame),
+the counties assigned to each, and the 2026 NISAR acquisitions used.
+                  Frame      Counties   States               Dates   First – last
+                  105A024          24   MN 16, SD 8              9   Jun 21 – Oct 7
+                  033A025          12   ND 10, SD 2             18   Mar 12 – Oct 14
+                  171D066          10   SD 10                    9   Jun 26 – Oct 12
+                  105A025           9   MN 5, ND 3, SD 1         9   Jun 21 – Oct 7
+                  105A026           9   ND 9                     9   Jun 21 – Oct 7
+                  171D064           7   MN 6, ND 1               9   Jun 26 – Oct 12
+                  134A024           6   SD 6                     9   Jun 23 – Oct 9
+                  070D067           5   SD 5                     9   Jun 19 – Oct 5
+                  134A025           5   ND 4, SD 1               9   Jun 23 – Oct 9
+                  027D064           3   ND 3                     9   Jun 28 – Oct 14
+                  070D066           3   SD 3                     9   Jun 19 – Oct 5
+                  099D064           2   ND 2                     9   Jun 21 – Oct 7
+                  134A026           2   ND 2                     9   Jun 23 – Oct 9
+                  Total            97
+
+
+
+
+B     Glossary
+Backscatter. The strength of the radar echo returned to the satellite, expressed in decibels (dB);
+  a diﬀerence of 3 dB is a factor of two in power.
+HH, HV (and VV, VH). Polarizations: the ﬁrst letter is the polarization transmitted, the sec-
+  ond the one received (H horizontal, V vertical). Cross-polarized returns (HV, VH) come mostly
+
+                                                  33
+Table 13: NISAR acquisitions of the core frame (033A025) in 2026 and the production date of each
+provisional GCOV ﬁle in NASA’s catalog.
+                             Acquired        Produced       Days later
+                             March 12        August 10            151
+                             March 24        August 10            139
+                             April 5         August 10            127
+                             April 17        August 10            115
+                             April 29        August 10            103
+                             May 11          August 10             91
+                             May 23          August 10             79
+                             June 4          August 10             67
+                             June 16         August 10             55
+                             June 28         July 10               12
+                             July 10         July 16                6
+                             July 22         July 25                3
+                             August 15       August 21              6
+                             August 27       August 29              2
+                             September 8     September 11           3
+                             September 20    September 22           2
+                             October 2       October 4              2
+                             October 14      October 16             2
+
+
+  from volume scattering in vegetation; co-polarized returns (HH, VV) also depend strongly on
+  the soil.
+L-band, C-band. Radar wavelengths of about 24 cm (NISAR) and 5.6 cm (Sentinel-1).
+Coherence. How similar the radar signal of a pixel stays between two acquisitions (0 to 1); tillage,
+  planting and fast growth lower it.
+NDVI. Normalized diﬀerence vegetation index, a measure of green vegetation from red and near-
+  infrared reﬂectance.
+Neighbor-relative. A ﬁeld’s value minus the median value of corn and soybean rotation ﬁelds in
+  the same 10 × 10 km cell on the same date.
+Leave one county out. Each county is estimated by a model trained on all the other counties
+  (or in 10 county-grouped folds for the 97-county expansion; frames are also held out whole in
+  leave-one-frame-out tests).
+Pearson r, Spearman ρ. Correlations between estimated and reported shares; 1 is a perfect
+  match, 0 no relation. Spearman’s uses ranks only.
+ROC-AUC. The probability that a randomly chosen positive ﬁeld scores above a randomly chosen
+  negative one; 0.5 is chance.
+PR-AUC. Area under the precision–recall curve (average precision); its chance level equals the
+  share of positives.
+Learning from label proportions (LLP). Training a ﬁeld-level model from the known share of
+  positives in each group (here, each county) instead of ﬁeld labels.
+EM prior-shift correction. Re-estimating the share of positives in a new data set from a classi-
+  ﬁer’s own outputs, and adjusting its probabilities accordingly [30].
+
+
+
+
+                                                34
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode ""Gemini 4" Hydrogen Google model" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode ""Claude Opus 5.5" Anthropic model" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "tab:frames\|tab:acq\|app:glossary\|app:tables" sections/ main.tex
+sections/07_appendix.tex:1:\section{Additional tables}\label{app:tables}
+sections/07_appendix.tex:6:\section{Glossary}\label{app:glossary}
+sections/tab_acq.tex:6:\label{tab:acq}
+sections/tab_frames.tex:6:\label{tab:frames}
+sections/02_data.tex:53:and 20; October 2 and 14. The 12-day cycle in early August is missing. For each of the 12 expansion frames we used the nine acquisitions from the second half of June to the first half of October 2026 (Table~\ref{tab:frames} in the Appendix).
+sections/02_data.tex:59:(Section~\ref{sec:timing}, Table~\ref{tab:acq}).
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd
+l = pd.read_csv("outputs/tables/llp_county_predictions.csv", dtype=str)
+print("rows", len(l), "unique fips", l.iloc[:,0].nunique())
+print(l.iloc[:,0].head())
+EOF
+rows 97 unique fips 97
+0    27015
+1    27023
+2    27027
+3    27033
+4    27051
+Name: fips, dtype: str
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "??" /tmp/main_v2.txt | head; echo "---"; grep -n "Table 12\|Table 13" /tmp/main_v2.txt
+---
+183:used the nine acquisitions from the second half of June to the ﬁrst half of October 2026 (Table 12
+225:pass was produced 2 to 12 days after acquisition (Section 4.4, Table 13).
+1636:Table 12: The 13 NISAR frames of the 97-county run (tag: track, A/D for ascending or descending, frame),
+1664:Table 13: NISAR acquisitions of the core frame (033A025) in 2026 and the production date of each
+[0m$ [0mgrep -c "" /tmp/main_v2.txt; grep -n "SubQ\|subq" /tmp/main_v2.txt
+1714
+1504:in multi-agent passes with OpenCode (model subq-savant-1.4-free) and revised with Gemini 4
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "wavelength|24~cm|5\.6|23\.6|23~cm|5\.5~cm|L-band|C-band" [90min /Users/whinz/SI/paper/journal_v2/sections · 55 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "13 frames|13 NISAR|12 expansion|nine acquisitions|18 acquisitions|97 counties" [90min /Users/whinz/SI/paper/journal_v2/sections · 18 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "GroupKFold|KFold|fold|county.*fold" [90min /Users/whinz/SI/src/ppdetect · 1 match[0m
+[0m✱ [0mGrep "GroupKFold|KFold|n_splits|fold" [90min /Users/whinz/SI/scripts · 18 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "Appendix|appendix" [90min /Users/whinz/SI/paper/journal_v2/sections · 1 match[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/README.md 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/VERIFIER_GUIDE.md 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.anthropic.com/claude 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "Saerens\|Quadrianto\|Claude" /tmp/main_v2.txt | head
+660:maximization (EM) prior-shift correction of Saerens et al. [30]. With π0 the training prevalence
+1497:This work was carried out with Claude (Anthropic), an AI assistant, used through Claude Code
+1498:with the Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 [31].
+1499:Claude wrote and ran most of the code for the data pipeline and the models, helped design and
+1508:Claude then checked those revisions against the data and code and corrected the errors it found.
+1625:[29] Novi Quadrianto, Alex J. Smola, Tibério S. Caetano, and Quoc V. Le. Estimating labels from label
+1627:[30] Marco Saerens, Patrice Latinne, and Christine Decaestecker. Adjusting the outputs of a classiﬁer to
+1629:[31] Anthropic. Claude (AI assistant; models Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5),
+1630:     used through Claude Code. https://www.anthropic.com/claude, 2026. Used in December 2026.
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://deepmind.google/models/gemini/ 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "Opus\|Sonnet\|Haiku\|Gemini\|Claude" sections/ main.tex | head -30
+sections/06_backmatter.tex:11:This work was carried out with Claude (Anthropic), an AI assistant, used through Claude Code with the Claude Opus 5.5,
+sections/06_backmatter.tex:12:Claude Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 \cite{claude}. Claude wrote and ran most of the code for
+sections/06_backmatter.tex:16:and external facts come from cited sources. The manuscript was then checked in multi-agent passes with OpenCode (model \texttt{subq-savant-\allowbreak 1.4-free}) and revised with Gemini 4 Hydrogen (an earlier single-agent Gemini audit hit its usage limit without changing the manuscript). Claude then checked those revisions against the data and code and corrected the errors it found. \todo{In your own words: what you decided and
+main.tex:2:% Written by Claude (Anthropic) at Will's request (Dec 9, 2026: "rewrite the paper in much more detail ... this is going to
+main.tex:9:% Authorship: most journals do not allow an AI as an author, so Claude is credited in "Use of AI tools" and the
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/06_backmatter.tex [90m[offset=34][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "preview" [90min /Users/whinz/SI/scripts · 8 matches[0m
+[0m✱ [0mGrep "preview" [90min /Users/whinz/SI/src/ppdetect · 10 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "median|cell_id|10_?000|10000|cell" [90min /Users/whinz/SI/src/ppdetect · 50 matches[0m
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES (non-errors)
+
+1. Layout: `sections/07_appendix.tex:3-4`. In the built PDF Table 13 (`tab_acq`) floats past the start of the Glossary (main.pdf p. 33), splitting the glossary list; both tables use `[!htb]`. Consider `[H]` or moving the `\input{sections/tab_acq}` before the Glossary for a cleaner appendix.
+
+2. `sections/06_backmatter.tex:3`. "All satellite data used are free and public: NISAR, OPERA and SMAP data ... and the CSB, CDL and FSA crop acreage data from USDA." The USDA field/crop/acreage data are not satellite data, so the lead-in is a slight category slip; a reader still understands the list. Also, NISAR provisional data need a free Earthdata login, so "freely available" would be more precise than "public".
+
+3. `sections/06_backmatter.tex:11-12`. AI model names: I fetched https://deepmind.google/models/gemini/ and it confirms "Gemini 4 Hydrogen" (Nov 2026) and lists "Claude Opus 5.5" and "Claude Sonnet 5.5" in its comparison tables; https://www.anthropic.com/claude confirms the Opus/Sonnet/Haiku families but shows no version numbers, so "Claude Haiku 5.5" could not be independently confirmed. Not an error, just unverified.
+
+What I checked: `tab_frames` recomputed from `outputs/tables/llp_county_predictions.csv` (97 unique counties; per-frame county and state counts; totals ND 34, SD 36, MN 27) and from the `data/interim/preview` and `data/regions/*/preview` file dates (18 dates for 033A025, 9 for each expansion frame, all first/last dates match); `tab_acq` compared row by row with `outputs/tables/nisar_033A025_production_dates.csv` (all 18 dates and day gaps identical, and the arithmetic is correct); every glossary entry checked against `sections/03_methods.tex` and the code (`src/ppdetect/labels_v2.py`, `features.py`, `harmonized.py`, `scripts/29_llp.py` for county-grouped 10-fold and leave-one-frame-out), plus the physics values (3 dB = factor 2, 24 cm L-band, 5.6 cm C-band) and the `saerens2002` citation; the data-availability and acknowledgement lists checked against `sections/02_data.tex`, `tab_data` and `refs.bib` (NISAR/OPERA/SMAP, Sentinel-2 AWS, IMERG, VIIRS, SNODAS, CSB/CDL/FSA all consistent); the AI disclosure checked against `refs.bib` and the vendor pages above. What I could not check: whether Claude actually wrote the code, made the figures or drafted the manuscript (author testimony), the existence/version of Claude Haiku 5.5, and the repository/DOI availability (still a `\todo` placeholder).
+===END===

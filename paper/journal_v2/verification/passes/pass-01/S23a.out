@@ -1,0 +1,554 @@
+[0m
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2/ /Users/whinz/SI/paper/journal_v2/sections/ 2>/dev/null
+/Users/whinz/SI/paper/journal_v2/:
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+
+/Users/whinz/SI/paper/journal_v2/sections/:
+00_abstract.tex
+01_introduction.tex
+02_data.tex
+03_methods.tex
+04_results.tex
+05_discussion.tex
+06_backmatter.tex
+07_appendix.tex
+tab_acq.tex
+tab_core.tex
+tab_counties.tex
+tab_frames.tex
+tab_nolabel.tex
+tab_products.tex
+tab_s1_2019.tex
+tab_s1_cross.tex
+tab_scale.tex
+tab_timing.tex
+[0m$ [0mwc -l /Users/whinz/SI/paper/journal_v2/refs.bib && grep -c '^@' /Users/whinz/SI/paper/journal_v2/refs.bib
+293 /Users/whinz/SI/paper/journal_v2/refs.bib
+31
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m✱ [0mGrep "\\(cite|citep|citet|nocite)\{" [90min /Users/whinz/SI/paper/journal_v2 · 59 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/06_backmatter.tex 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=40, offset=160][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=60, offset=45][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/VERIFIER_GUIDE.md 
+[0m✱ [0mGrep "5\.8|0\.058|prevalence" [90min /Users/whinz/SI/outputs/tables · 100 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "prevalence|positive_rate|pos_rate|label_rate|frac_pos|n_pos|npos" [90min /Users/whinz/SI/outputs/tables · 0 matches[0m
+[0m$ [0mls /Users/whinz/SI/outputs/tables | head -100
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+sensor_comparison.csv
+signal_timeline.csv
+site_signatures.csv
+time_to_detect_county_v3.csv
+time_to_detect_v2.csv
+time_to_detect_v3.csv
+top_pp_counties_2019.csv
+top_pp_counties_2026.csv
+two_stage_counties.csv
+two_stage_summary.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "5\.8|0\.058|PR-AUC|precision--recall" [90min /Users/whinz/SI/paper/journal_v2/sections · 17 matches[0m
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/results_v3.json | head -c 4000
+{
+  "rule_hvR_jul_lt_-3": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.30557256582976117,
+    "recall": 0.32276843467011646,
+    "f1": 0.31393519974834855,
+    "balanced_acc": 0.6388139090334043,
+    "roc_auc": 0.8304131313794262,
+    "pr_auc": 0.13789045183621923
+  },
+  "history_only_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "balanced_acc": 0.5,
+    "roc_auc": 0.5941966447978736,
+    "pr_auc": 0.09553999954923476
+  },
+  "radar_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6696986924388857,
+    "recall": 0.3809831824062096,
+    "f1": 0.4856730571016285,
+    "balanced_acc": 0.6847096912369404,
+    "roc_auc": 0.9482219646669837,
+    "pr_auc": 0.5607334484217309
+  },
+  "radar_history_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6703786191536748,
+    "recall": 0.38939197930142305,
+    "f1": 0.49263502454991814,
+    "balanced_acc": 0.6888046216989571,
+    "roc_auc": 0.9490009472463181,
+    "pr_auc": 0.5701988923635987
+  },
+  "county_pred_share": {
+    "pearson_r": 0.91715028247162,
+    "p": 2.671610777683568e-05,
+    "spearman": 0.8461538461538463,
+    "p_spearman": 0.0005211337004810047,
+    "mean_share": 0.02402912877511471,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_share_prob": {
+    "pearson_r": 0.9022382688611152,
+    "p": 5.956430489891325e-05,
+    "spearman": 0.8811188811188813,
+    "p_spearman": 0.00015267406467669862,
+    "mean_share": 0.041354014262302154,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_rule_share": {
+    "pearson_r": 0.7590024863073915,
+    "p": 0.004201667185439683,
+    "spearman": 0.6083916083916086,
+    "p_spearman": 0.035805997052029234,
+    "mean_share": 0.047502840303568106,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_optical_label_share": {
+    "pearson_r": 0.8979885151259899,
+    "p": 7.314588846608878e-05,
+    "spearman": 0.8321678321678322,
+    "p_spearman": 0.0007854416778536134,
+    "mean_share": 0.0427196266128524,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_vs_fsa_acres": {
+    "pred_total": 111987.4167555152,
+    "fsa_total": 255419.6024,
+    "mae": 11952.682137040401
+  }
+}
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "NISAR launch date July 2024 NASA ISRO" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode "7 CFR 457.8 prevented planting 20 acres 20 percent late planting period 25 days" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/pdf/CFR-2025-title7-vol6-sec457-8.pdf failed
+[91m[1mError: [0mUnsupported fetched file content type: application/pdf
+[0m% [0mWebFetch https://science.nasa.gov/mission/nisar/mission-overview/ 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1016/j.rse.2011.05.028 
+[0m✗ [0mWebFetch https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-C/part-457/subpart-B/section-457.8 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-C/part-457/subpart-B/section-457.8)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/RADAR.2015.7131255 
+[0m% [0mWebFetch https://www.law.cornell.edu/cfr/text/7/457.8 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -o -E '.{200}20 acres.{400}' /Users/whinz/.local/share/opencode/tool-output/tool_25e39ad77001BXrSf2wVzV2j56 | head -20
+grep: maximum repetition exceeds 255
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/TGE.1978.294586 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "20 acres" /Users/whinz/.local/share/opencode/tool-output/tool_25e39ad77001BXrSf2wVzV2j56 | cut -c1-600
+1661:(a) If allowed by the Crop Provisions, a replanting payment may be made on an insured crop replanted after we have given consent and the acreage replanted is at least the lesser of 20 acres or 20 percent of the insured planted acreage for the unit (as determined on the final planting date or within the late planting period if a late planting period is applicable). If the crops to be replanted are in a whole-farm unit, the 20 acres or 20 percent requirement is to be applied separately to each crop to be replanted in the whole-farm unit.
+2059:(1) That does not constitute at least 20 acres or 20 percent of the insurable crop acreage in the unit, whichever is less (if the crop is in a whole-farm unit, the 20 acre or 20 percent requirement will be applied separately to each crop in the whole-farm unit). Any prevented planting acreage within a field that contains planted acreage will be considered acreage of the same crop, type, and practice that is planted in the field unless:
+2061:(i) The acreage that was prevented from being planted constitutes at least 20 acres or 20 percent of the total insurable acreage in the field and you produced both crops, crop types, or followed both practices in the same field in the same crop year within any 1 of the 4 most recent crop years;
+2067:(iv) The acreage that was prevented from being planted constitutes at least 20 acres or 20 percent of the total insurable acreage in the field and you provide proof that you intended to plant another crop, crop type, or follow both practices on the acreage (including, but not limited to inputs purchased, applied or available to apply, or that acreage was part of a crop rotation).
+2753:(ii) At least two of the sections, section equivalents, FSA farm numbers, units established by written agreement, or non-contiguous parcels of land in section 34(a)(2)(i)(A), (B), (C), (D), (F), or (G) must each have planted acreage that constitutes at least the lesser of 20 acres or 20 percent of the insured crop acreage in the  enterprise unit. If there is  planted acreage in more than two sections, section equivalents, FSA farm numbers, units established by written agreement, or non-contiguous parcels of land in section 34(a)(2)(i)(A), (B), (C), (D), (F), or (G), these can be aggregate
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/JSTARS.2016.2639043 
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://api.crossref.org/works/10.1016/0034-4257(79)90013-0?select=title,author,container-title,volume,issue,page,issued,DOI failed
+[91m[1mError: [0mStatusCode: non 2xx status code (400 GET https://api.crossref.org/works/10.1016/0034-4257(79)90013-0?select=title,author,container-title,volume,issue,page,issued,DOI)
+[0m✗ [0mWebFetch https://api.crossref.org/works/10.1109/36.175330?select=title,author,container-title,volume,issue,page,issued,DOI failed
+[91m[1mError: [0mStatusCode: non 2xx status code (400 GET https://api.crossref.org/works/10.1109/36.175330?select=title,author,container-title,volume,issue,page,issued,DOI)
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1016%2F0034-4257%2879%2990013-0 
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/36.175330 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1148/radiology.143.1.7063747 
+[0m% [0mWebFetch https://api.crossref.org/works/10.1109/36.551930 
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://api.crossref.org/works/10.1111/ecog.02881 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (429 GET https://api.crossref.org/works/10.1111/ecog.02881)
+[0m% [0mWebFetch https://api.crossref.org/works/10.1371/journal.pone.0118432 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=20, offset=28][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex [90m[limit=18, offset=10][0m
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://doi.org/10.7265/N5TB14TC 
+[0m% [0mWebFetch https://doi.org/10.5067/VIIRS/VNP13A1.002 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works/10.1111/ecog.02881 
+[0m% [0mWebFetch https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/html/CFR-2025-title7-vol6-sec457-8.htm 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -o -i -E '.{120}(Vermote|citation).{200}' /Users/whinz/.local/share/opencode/tool-output/tool_25e3b40da0014Xs446XnxZWmpN | head -10
+(no output, exit code 0)
+[0m% [0mWebFetch https://science.nasa.gov/mission/nisar/ 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -o -i -E '.{80}(VNP13A1|10\.5067|author|Vermote|Didan).{160}' /Users/whinz/.local/share/opencode/tool-output/tool_25e3b40da0014Xs446XnxZWmpN | head -20
+uomi NPP) Visible Infrared Imaging Radiometer Suite (VIIRS) Vegetation Indices (VNP13A1) Version 2 data product provides vegetation indices by a process of selecting the best available pixel over a 16-day acquisition period at 500 meter (m) resolu
+09.h01v11.002.2025228055746.h5The file name begins with the Product Short Name (VNP13A1) followed by the Julian Date of Acquisition formatted as AYYYYDDD (A2025209), the Tile Identifier which is horizontal tile and vertical tile provided as hXXvYY
+[0m% [0mWebFetch https://www.anthropic.com/claude 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://lpdaac.usgs.gov/products/vnp13a1v002/ 
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.datacite.org/dois/10.5067/VIIRS/VNP13A1.002 
+> build · subq-savant-1.4-free
+[0m$ [0mcommand -v pdftotext && pdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - | grep -n -E 'Vermote|SNODAS|Zebker|Wegm|Hanley|Saito|Roberts|Tucker|Torres|Steele|Ulaby|Rosen|Claude|NISAR Mission|457\.8' | head -40
+/opt/homebrew/bin/pdftotext
+335:(VNP13A1, version 002) [22]. Snow. The SNODAS snow water equivalent analysis at 1 km [23].
+398:SNODAS [23]
+862:normal) and SNODAS snow water equivalent on March 1, March 15 and April 1.
+2579:DISC, VIIRS from NASA’s LP DAAC, SNODAS from NSIDC, and the CSB, CDL and FSA crop
+2586:This work was carried out with Claude (Anthropic), an AI assistant, used through Claude Code
+2587:with the Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 [31].
+2588:Claude wrote and ran most of the code for the data pipeline and the models, helped design and
+2597:Claude then checked those revisions against the data and code and corrected the errors it found.
+2621:[1] U.S. Government Publishing Oﬃce. 7 CFR 457.8, the application and policy (Common Crop
+2634:[5] Compton J. Tucker. Red and photographic infrared linear combinations for monitoring vegetation.
+2641:[7] Fawwaz T. Ulaby, Percy P. Batlivala, and Myron C. Dobson. Microwave backscatter dependence on
+2644:[8] Susan C. Steele-Dunne, Heather McNairn, Alejandro Monsivais-Huertero, Jasmeet Judge, Pang-Wei
+2648:[9] Howard A. Zebker and John Villasenor. Decorrelation in interferometric radar echoes. IEEE
+2650:[10] Urs Wegmüller and Charles Werner. Retrieval of vegetation parameters with SAR interferometry.
+2652:[11] NASA. NISAR Mission Overview: Quick Facts.
+2655:[12] Paul A. Rosen, Scott Hensley, Scott Shaﬀer, et al. The NASA-ISRO SAR mission—an international
+2677:[19] Ramon Torres, Paul Snoeij, Dirk Geudtner, et al. GMES Sentinel-1 mission. Remote Sensing of
+2686:[22] Eric Vermote. VIIRS/NPP vegetation indices 16-day L3 global 500m SIN grid, version 002
+2689:[23] National Operational Hydrologic Remote Sensing Center. Snow data assimilation system (SNODAS)
+2701:[26] David R. Roberts, Volker Bahn, Simone Ciuti, et al. Cross-validation strategies for data with
+2704:[27] James A. Hanley and Barbara J. McNeil. The meaning and use of the area under a receiver operating
+2706:[28] Takaya Saito and Marc Rehmsmeier. The precision-recall plot is more informative than the ROC plot
+2713:[31] Anthropic. Claude (AI assistant; models Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5),
+2714:used through Claude Code. https://www.anthropic.com/claude, 2026. Used in December 2026.
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext /Users/whinz/SI/paper/journal_v2/main.pdf - | sed -n '2615,2720p'
+[For example: “This research received no external funding.”]
+
+Competing interests
+[For example: “The author declares no competing interests.”]
+
+References
+[1] U.S. Government Publishing Oﬃce. 7 CFR 457.8, the application and policy (Common Crop
+Insurance Policy, Basic Provisions). Code of Federal Regulations, Title 7, Chapter IV, January 1, 2025
+edition, https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/pdf/
+CFR-2025-title7-vol6-sec457-8.pdf, 2025.
+[2] Randy Schnepf. Federal Crop Insurance: Record Prevent Plant (PPL) Acres and Payments in 2019.
+CRS Report R46180, Congressional Research Service, 2020. January 15, 2020.
+[3] USDA Farm Service Agency. Crop Acreage Data, 2026 crop year.
+https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/
+electronic-reading-room/frequently-requested/crop-acreage-data, 2026. File released
+November 10, 2026; ﬁrst 2026 release August 12, 2026.
+[4] Claire Boryan, Zhengwei Yang, Rick Mueller, and Mike Craig. Monitoring US agriculture: the US
+Department of Agriculture, National Agricultural Statistics Service, Cropland Data Layer program.
+Geocarto International, 26(5):341–358, 2011.
+[5] Compton J. Tucker. Red and photographic infrared linear combinations for monitoring vegetation.
+Remote Sensing of Environment, 8(2):127–150, 1979. doi: 10.1016/0034-4257(79)90013-0.
+[6] M. Drusch, U. Del Bello, S. Carlier, et al. Sentinel-2: ESA’s optical high-resolution mission for GMES
+operational services. Remote Sensing of Environment, 120:25–36, 2012.
+
+31
+
+[7] Fawwaz T. Ulaby, Percy P. Batlivala, and Myron C. Dobson. Microwave backscatter dependence on
+surface roughness, soil moisture, and soil texture: Part I—bare soil. IEEE Transactions on Geoscience
+Electronics, 16(4):286–295, 1978. doi: 10.1109/TGE.1978.294586.
+[8] Susan C. Steele-Dunne, Heather McNairn, Alejandro Monsivais-Huertero, Jasmeet Judge, Pang-Wei
+Liu, and Kostas Papathanassiou. Radar remote sensing of agricultural canopies: A review. IEEE
+Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 10(5):2249–2273, 2017.
+doi: 10.1109/JSTARS.2016.2639043.
+[9] Howard A. Zebker and John Villasenor. Decorrelation in interferometric radar echoes. IEEE
+Transactions on Geoscience and Remote Sensing, 30(5):950–959, 1992. doi: 10.1109/36.175330.
+[10] Urs Wegmüller and Charles Werner. Retrieval of vegetation parameters with SAR interferometry.
+IEEE Transactions on Geoscience and Remote Sensing, 35(1):18–24, 1997. doi: 10.1109/36.551930.
+[11] NASA. NISAR Mission Overview: Quick Facts.
+https://science.nasa.gov/mission/nisar/mission-overview/; validated-data notice on
+https://science.nasa.gov/mission/nisar/, 2026. Accessed December 4, 2026.
+[12] Paul A. Rosen, Scott Hensley, Scott Shaﬀer, et al. The NASA-ISRO SAR mission—an international
+space partnership for science and societal beneﬁt. In 2015 IEEE Radar Conference (RadarCon), pages
+1610–1613, 2015. doi: 10.1109/RADAR.2015.7131255.
+[13] NASA and ISRO. NISAR Level-2 Geocoded Polarimetric Covariance (GCOV), provisional. Alaska
+Satellite Facility DAAC, NASA Earthdata, collection NISAR_L2_GCOV_PROVISIONAL_V1, 2026.
+DOI 10.5067/NIL2GCOV-P1.
+[14] Afolarin Lawal, Hannah Kerner, Inbal Becker-Reshef, and Seth Meyer. Mapping the location and
+extent of 2019 prevent planting acres in South Dakota using remote sensing techniques. Remote
+Sensing, 13(13):2430, 2021.
+[15] Deiveegan Murugesan and Renaud Mathieu. Early season prevented and failed rice sowing detection
+using temporal synthetic aperture radar data in coastal India for crop insurance applications. Smart
+Agricultural Technology, 10:100868, 2025. doi: 10.1016/j.atech.2025.100868.
+[16] PlanetWatchers. Prevented planting analysis (company service page).
+https://www.planetwatchers.com/services/claims/prevented-planting/, 2026. Accessed
+December 4, 2026.
+[17] NASA and ISRO. NISAR provisional soil moisture (SME2) and geocoded unwrapped interferogram
+(GUNW), version 1. Alaska Satellite Facility DAAC, NASA Earthdata, 2026. DOIs
+10.5067/NIL3SME2-P1 and 10.5067/NIL2GUNW-P1.
+[18] NASA JPL OPERA Project. OPERA radiometric terrain-corrected SAR backscatter from Sentinel-1
+(RTC-S1) and Dynamic Surface Water Extent (DSWx) products. Alaska Satellite Facility DAAC and
+NASA PO.DAAC, 2026. DOIs 10.5067/SNWG/OPERA_L2_RTC-S1_V1, 10.5067/OPDSW-PL3V1
+and 10.5067/OPDSWS1-L3V1.
+[19] Ramon Torres, Paul Snoeij, Dirk Geudtner, et al. GMES Sentinel-1 mission. Remote Sensing of
+Environment, 120:9–24, 2012. doi: 10.1016/j.rse.2011.05.028.
+[20] Rolf H. Reichle, Qing Liu, Randal D. Koster, et al. Version 4 of the SMAP level-4 soil moisture
+algorithm and data product. Journal of Advances in Modeling Earth Systems, 11(10):3106–3130, 2019.
+doi: 10.1029/2019MS001729. Data used: SMAP L4 (SPL4SMGP) version 8, DOI
+10.5067/T5RUATAQREF8.
+[21] NASA Goddard Earth Sciences Data and Information Services Center. GPM IMERG Late Run
+precipitation, daily, 0.1 degree, version 07 (GPM_3IMERGDL). NASA GES DISC, 2026. DOI
+10.5067/GPM/IMERGDL/DAY/07.
+[22] Eric Vermote. VIIRS/NPP vegetation indices 16-day L3 global 500m SIN grid, version 002
+(VNP13A1). NASA Land Processes Distributed Active Archive Center, 2023. DOI
+10.5067/VIIRS/VNP13A1.002.
+[23] National Operational Hydrologic Remote Sensing Center. Snow data assimilation system (SNODAS)
+data products at NSIDC, version 1. National Snow and Ice Data Center, 2004. DOI
+10.7265/N5TB14TC.
+[24] USDA National Agricultural Statistics Service. Crop Sequence Boundaries 2018–2025.
+
+32
+
+https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php,
+2026. Released March 27, 2026.
+[25] Tianqi Chen and Carlos Guestrin. XGBoost: A scalable tree boosting system. In Proceedings of the
+22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pages
+785–794, 2016.
+[26] David R. Roberts, Volker Bahn, Simone Ciuti, et al. Cross-validation strategies for data with
+temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8):913–929, 2017. doi:
+10.1111/ecog.02881.
+[27] James A. Hanley and Barbara J. McNeil. The meaning and use of the area under a receiver operating
+characteristic (ROC) curve. Radiology, 143(1):29–36, 1982. doi: 10.1148/radiology.143.1.7063747.
+[28] Takaya Saito and Marc Rehmsmeier. The precision-recall plot is more informative than the ROC plot
+when evaluating binary classiﬁers on imbalanced datasets. PLOS ONE, 10(3):e0118432, 2015. doi:
+10.1371/journal.pone.0118432.
+[29] Novi Quadrianto, Alex J. Smola, Tibério S. Caetano, and Quoc V. Le. Estimating labels from label
+proportions. Journal of Machine Learning Research, 10:2349–2374, 2009.
+[30] Marco Saerens, Patrice Latinne, and Christine Decaestecker. Adjusting the outputs of a classiﬁer to
+new a priori probabilities: A simple procedure. Neural Computation, 14(1):21–41, 2002.
+[31] Anthropic. Claude (AI assistant; models Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5),
+used through Claude Code. https://www.anthropic.com/claude, 2026. Used in December 2026.
+
+A
+
+Additional tables
+
+Table 12: The 13 NISAR frames of the 97-county run (tag: track, A/D for ascending or descending, frame),
+> build · subq-savant-1.4-free
+[0m$ [0mcurl -sS -L -o /tmp/cfr457_8_2025.pdf "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/pdf/CFR-2025-title7-vol6-sec457-8.pdf" && ls -l /tmp/cfr457_8_2025.pdf
+-rw-r--r--@ 1 whinz  wheel  320774 Dec  9 20:37 /tmp/cfr457_8_2025.pdf
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext /tmp/cfr457_8_2025.pdf - | grep -n -E "Prevented planting\.|Late planting period\.|20 acres|25 days" | head -20
+606:Late planting period. The period that begins
+608:insured crop and ends 25 days after the final
+741:Prevented planting. Failure to plant the insured crop by the final planting date designated in the Special Provisions for the insured crop in the county, or within any applicable late planting period, due to an insured cause of loss that is general to the surrounding area and that prevents other producers from planting acreage with similar
+2787:lesser of 20 acres or 20 percent of the insured
+2792:in a whole-farm unit, the 20 acres or 20 percent requirement is to be applied separately
+3683:being planted constitutes at least 20 acres or
+3699:being planted constitutes at least 20 acres or
+5126:lesser of 20 acres or 20 percent of the insured
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext /tmp/cfr457_8_2025.pdf - | sed -n '600,615p;738,750p;3670,3710p'
+year(s) in the APH base period, authorized
+by FCIC approved procedures when production records are generally not available for
+the crop by the production reporting date.
+Late planted. Acreage initially planted to
+the insured crop after the final planting
+date.
+Late planting period. The period that begins
+the day after the final planting date for the
+insured crop and ends 25 days after the final
+planting date, unless otherwise specified in
+the Crop Provisions or Special Provisions.
+Liability. Your total amount of insurance,
+value of your production guarantee, or revenue protection guarantee for the unit determined in accordance with the Settlement of
+Claim provisions of the applicable Crop Provisions.
+Limited resource farmer. Has the same meaning as the term defined by USDA at http://
+lrftool.sc.egov.usda.gov/LRP_Definition.aspx or
+Premium billing date. The earliest date upon
+which you will be billed for insurance coverage based on your acreage report. The premium billing date is contained in the Special
+Provisions.
+Prevented planting. Failure to plant the insured crop by the final planting date designated in the Special Provisions for the insured crop in the county, or within any applicable late planting period, due to an insured cause of loss that is general to the surrounding area and that prevents other producers from planting acreage with similar
+characteristics. Failure to plant because of
+uninsured causes such as lack of proper
+equipment or labor to plant the acreage, or
+use of a particular production method, is not
+considered prevented planting.
+Price election. The amount contained in the
+actuarial documents that is the value per
+pound, bushel, ton, carton, or other applicable unit of measure for the purposes of determining premium and indemnity under the
+policy. A price election is not applicable for
+acres determined in section 17(e), prevented
+planting coverage will not be provided for
+any acreage:
+(1) That does not constitute at least 20
+acres or 20 percent of the insurable crop
+acreage in the unit, whichever is less (if the
+crop is in a whole-farm unit, the 20 acre or 20
+percent requirement will be applied separately to each crop in the whole-farm unit).
+Any prevented planting acreage within a
+field that contains planted acreage will be
+considered acreage of the same crop, type,
+and practice that is planted in the field unless:
+(i) The acreage that was prevented from
+being planted constitutes at least 20 acres or
+20 percent of the total insurable acreage in
+the field and you produced both crops, crop
+types, or followed both practices in the same
+field in the same crop year within any one of
+the four most recent crop years;
+(ii) You were prevented from planting a
+first insured crop and you planted a second
+crop in the field (there can only be one first
+insured crop in a field unless the requirements in section 17(f)(1)(i) or (iii) are met);
+(iii) The insured crop planted in the field
+would not have been planted on the remaining prevented planting acreage (e.g., where
+due to Crop Provisions, Special Provisions,
+or processor contract specifications rotation
+requirements would not be met, or you already planted the total number of acres specified in the processor contract); or
+(iv) The acreage that was prevented from
+being planted constitutes at least 20 acres or
+20 percent of the total insurable acreage in
+the field and you provide proof that you intended to plant another crop, crop type, or
+follow both practices on the acreage (including, but not limited to inputs purchased, applied or available to apply, or that acreage
+was part of a crop rotation).
+(2) For which the actuarial documents do
+not provide the information needed to determine the premium rate, unless a written
+agreement designates such premium rate;
+(3) Used for conservation purposes, intended to be left unplanted under any program administered by the USDA or other
+government agency, or required to be left
+unharvested under the terms of the lease or
+any other agreement (the number of acres eligible for prevented planting will be limited
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -rn -E '(claude|nisarfacts|cfr457|tucker1979|torres2012|steeledunne2017|ulaby1978|zebker1992|wegmuller1997|rosen2015|hanley1982|saito2015|roberts2017|viirs|snodas)' /Users/whinz/SI/paper/journal_v2/sections /Users/whinz/SI/paper/journal_v2/main.tex
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:35:expected from wetter soil \cite{ulaby1978}, so we interpret this as waterlogged or ponded soil. From July on, the same
+/Users/whinz/SI/paper/journal_v2/sections/04_results.tex:37:scattering raises the cross-polarized return of planted fields \cite{steeledunne2017}.
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:170:accuracy \cite{roberts2017}. The one exception is the label threshold, which was chosen once with all counties' FSA
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:180:without that label \cite{hanley1982}; 0.5 is chance. Because only 5.8\% of fields carry the label, we also report the
+/Users/whinz/SI/paper/journal_v2/sections/03_methods.tex:181:area under the precision--recall curve (PR-AUC, average precision), whose chance level is 0.058 \cite{saito2015}, and
+/Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex:18:the longer wavelength for seeing soil wetness and crop structure \cite{steeledunne2017}. A side result is that C-band VH
+/Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex:91:        validated NISAR data begin with acquisitions from October 21, 2026 \cite{nisarfacts}. Transfer across years has
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:8:prevents other producers from planting acreage with similar characteristics'' \cite{cfr457}. The late planting
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:10:after it \cite{cfr457}. Coverage is not provided for prevented acreage smaller than 20 acres or 20 percent of the
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:13:20 acres or 20 percent of the field \cite{cfr457}. Prevented planting can therefore cover whole fields or large parts of fields.
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:34:normalized difference vegetation index (NDVI) \cite{tucker1979}, available at 10--20~m from Sentinel-2 \cite{drusch2012},
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:38:backscatter rises with soil moisture and surface roughness \cite{ulaby1978}; over crops, the cross-polarized (HV)
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:40:from the soil and from interactions between stems and the ground \cite{steeledunne2017}. Longer wavelengths penetrate
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:42:($\approx$5.6~cm) responds mostly to leaves and the upper canopy \cite{steeledunne2017}. Repeat-pass
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:44:for example through tillage or vegetation growth \cite{zebker1992, wegmuller1997}.
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:47:\cite{nisarfacts}. It carries an L-band SAR that images the same location about every 12 days, and its data are free
+/Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex:48:\cite{nisarfacts, rosen2015}. Its first full growing season over U.S.\ farmland was 2026, and the data from that season
+/Users/whinz/SI/paper/journal_v2/sections/06_backmatter.tex:12:Claude Sonnet 5.5 and Claude Haiku 5.5 models in December 2026 \cite{claude}. Claude wrote and ran most of the code for
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:55:NASA released validated NISAR data in November 2026, for acquisitions from October 21, 2026 onward \cite{nisarfacts};
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:72:product from Sentinel-1 (RTC-S1; VV and VH, 30~m) \cite{opera, torres2012}, which includes historical processing back to 2016.
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:83:$(\rho_\mathrm{NIR}-\rho_\mathrm{red})/(\rho_\mathrm{NIR}+\rho_\mathrm{red})$ \cite{tucker1979}. For the core area we
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:100:version 002) \cite{viirs}. \textbf{Snow.} The SNODAS snow water equivalent analysis at 1~km \cite{snodas}.
+/Users/whinz/SI/paper/journal_v2/sections/02_data.tex:140:VIIRS VNP13A1 \cite{viirs}, SNODAS \cite{snodas} & Input (tested) & 500~m NDVI composites; 1~km snow water equivalent; 2015--2026 \\
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.openalex.org/works/doi:10.1109/TGE.1978.294586 
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- Scope covered the last 15 entries of `refs.bib`: claude, nisarfacts, cfr457, tucker1979, torres2012, steeledunne2017, ulaby1978, zebker1992, wegmuller1997, rosen2015, hanley1982, saito2015, roberts2017, viirs, snodas. Every entry renders in the built `main.pdf` bibliography.
+- Bibliographic fields checked against primary records: Crossref for tucker1979 (`10.1016/0034-4257(79)90013-0`), torres2012 (`10.1016/j.rse.2011.05.028`), steeledunne2017 (`10.1109/JSTARS.2016.2639043`), ulaby1978 (`10.1109/TGE.1978.294586`), zebker1992 (`10.1109/36.175330`), wegmuller1997 (`10.1109/36.551930`), rosen2015 (`10.1109/RADAR.2015.7131255`), hanley1982 (`10.1148/radiology.143.1.7063747`), saito2015 (`10.1371/journal.pone.0118432`), roberts2017 (`10.1111/ecog.02881`); DataCite for viirs (`10.5067/VIIRS/VNP13A1.002`: Vermote, 2023, V002); NSIDC for snodas (`10.7265/N5TB14TC`: NOHRSC, 2004, Version 1). Authors, author order, titles, venues, volumes, issues, pages and years all match; no discrepancies found.
+- cfr457: downloaded the cited govinfo PDF (`CFR-2025-title7-vol6-sec457-8.pdf`) to /tmp and extracted text with pdftotext. The quoted prevented-planting definition, the late-planting period (begins the day after the final planting date, ends 25 days after it), the 20-acre/20-percent unit rule and the within-field rule all appear verbatim in the 2025 edition at the cited URL. Introduction lines 5–13 are supported.
+- nisarfacts: `science.nasa.gov/mission/nisar/mission-overview/` confirms launch July 30, 2025, the 12-day repeat, the 24-cm L-band, and free/open access; `science.nasa.gov/mission/nisar/` confirms validated data released November 6, 2026 covering acquisitions from October 21, 2026. The sentences at 01_introduction:46–48, 02_data:55 and 05_discussion:91 are supported.
+- Citation support for the remaining entries is sound: steeledunne2017 for L- vs C-band canopy penetration and HV volume scattering (01_introduction:38–42, 04_results:37, 05_discussion:18); ulaby1978 for moisture/roughness effects on bare-soil backscatter; zebker1992 and wegmuller1997 for coherence decorrelation; roberts2017 for spatial cross-validation; hanley1982 for the ROC-AUC interpretation; saito2015 for PR-AUC on imbalanced data; torres2012 for Sentinel-1; tucker1979 for red/NIR vegetation indices.
+- The 5.8% label share and 0.058 PR-AUC chance level are consistent: 3,092/53,335 = 0.0580 (`outputs/tables/results_v3.json`, n=53335, pos=3092).
+- I could not verify the specific Claude model version numbers (Opus/Sonnet/Haiku 5.5). `anthropic.com/claude` lists those model families but no version numbers, and nothing I accessed contradicts the entry.
+- No LaTeX or grammar problems found in the in-scope entries or their citing sentences; only cosmetic dash typography differs from publisher forms (e.g., ulaby1978 "Part I---Bare Soil" vs Crossref "Part I-Bare Soil"), which is not an error.
+Checked: all fields of the last 15 refs.bib entries, all sentences citing them, and their rendering in main.pdf. Could not check: the Claude 5.5 version names, for which no accessible source exists.
+===END===

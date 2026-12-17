@@ -1,0 +1,934 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=100, limit=80][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "n_estimators|max_depth|learning_rate|subsample|colsample|min_child_weight|reg_lambda|tree_method|hist" [90min /Users/whinz/SI/src · 10 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect /Users/whinz/SI/scripts | head -100
+/Users/whinz/SI/scripts:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/models.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py 
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | head -80
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+[0m$ [0m/Users/whinz/SI/.venv/bin/python -c "import xgboost; print(xgboost.__version__)"; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import json
+m = json.load(open('/Users/whinz/SI/data/processed/xgb_radar_v3.json'))
+print(m.get('learner',{}).get('learner_model_param',{}))
+EOF
+3.4.1
+{'base_score': '[5.7973187E-2]', 'boost_from_average': '1', 'num_class': '0', 'num_feature': '107', 'num_target': '1'}
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+L = pd.read_parquet('/Users/whinz/SI/data/processed/labeled_oof_v3.parquet')
+print(L.groupby('NAME').y.agg(['count','sum','mean']).round(4))
+print('overall prevalence', L.y.mean())
+dk = L[L.NAME.str.contains('Dickey')]
+print('Dickey n', len(dk), 'pos', dk.y.sum())
+tr = L[~L.NAME.str.contains('Dickey')]
+print('training prevalence excluding Dickey', tr.y.mean())
+EOF
+count  sum    mean
+NAME                         
+Barnes      7166  531  0.0741
+Campbell    2110   19  0.0090
+Dickey      6984  789  0.1130
+Emmons      3124   84  0.0269
+Griggs      2276  172  0.0756
+Kidder      1724   34  0.0197
+LaMoure     7411  441  0.0595
+Logan       2120   38  0.0179
+McIntosh    2675   50  0.0187
+McPherson   2942  103  0.0350
+Sargent     4676  448  0.0958
+Stutsman   10127  383  0.0378
+overall prevalence 0.05797318833786444
+Dickey n 6984 pos 789
+training prevalence excluding Dickey 0.04968609091497487
+> build · subq-savant-1.4-free
+[0m$ [0msed -n 1,120p /Users/whinz/SI/scripts/09b_train_validate_v2.py
+"""Step 9b: v2 labels ("behind neighbors at end of planting window") + radar-only model.
+
+Scope: corn/soybean rotation fields. Validation:
+  - field level: leave-one-county-out (LOCO) against v2 optical labels
+  - county level: predicted unplanted share of rotation-field acres vs FSA corn+soy PP share,
+    every county predicted by a model trained only on the other 11 counties
+  - baselines: (a) radar rule "HV 3 dB below neighbors in July", (b) field history (fallow years)
+  - time-to-detect: radar dates only up to each cutoff
+"""
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from scipy import stats
+from sklearn.metrics import roc_auc_score
+
+from ppdetect.features import load_radar_long, load_s2_long, radar_features
+from ppdetect.fsa import load_county_crop
+from ppdetect.labels_v2 import cell_of, labels_v2
+from ppdetect.models import leave_one_county_out, metrics, xgb_model
+
+PROC = ROOT / "data" / "processed"
+TAB = ROOT / "outputs" / "tables"
+
+fg = gpd.read_file(PROC / "fields.gpkg").to_crs(32614).set_index("field_id")
+cen = pd.DataFrame({"x": fg.geometry.centroid.x, "y": fg.geometry.centroid.y})
+fields = pd.DataFrame(fg.drop(columns="geometry"))
+rot_ids = fields.index[fields.crop2025.isin([1, 5]) & fields.crop2024.isin([1, 5])]
+cell = cell_of(cen)
+print("rotation fields:", len(rot_ids), f"({fields.loc[rot_ids].acres.sum():,.0f} ac)")
+
+# ---- labels
+s2 = load_s2_long()
+lab = labels_v2(s2[s2.clear], cell, rot_ids)
+print(lab.label.value_counts(dropna=False))
+
+# ---- radar features, relative to rotation fields in the same cell
+radar = load_radar_long()
+radar = radar[radar.field_id.isin(rot_ids)].join(cell, on="field_id")
+for col in ("hv_db", "hh_db"):
+    radar[col + "_rel"] = radar[col] - radar.groupby(["date", "cell"])[col].transform("median")
+
+
+def rel_feats(long, cutoff=None):
+    if cutoff:
+        long = long[long.date <= cutoff]
+    F = radar_features(long.drop(columns=["hv_db_rel", "hh_db_rel", "cell"]), cutoff=None)
+    W = {"spring": ("2026-04-01", "2026-05-31"), "june": ("2026-06-01", "2026-06-30"), "jul": ("2026-07-01", "2026-07-31"),
+         "aug": ("2026-08-01", "2026-08-31"), "sep": ("2026-09-01", "2026-09-30")}
+    for name, (a, b) in W.items():
+        m = (long.date >= a) & (long.date <= b)
+        if m.any():
+            g = long[m].groupby("field_id")
+            F[f"hvR_{name}"] = g.hv_db_rel.mean()
+            F[f"hhR_{name}"] = g.hh_db_rel.mean()
+    for v in ("hv_db_rel", "hh_db_rel"):
+        wide = long.pivot_table(index="field_id", columns="date", values=v)
+        wide.columns = [f"{v[:2]}R_{c:%m%d}" for c in wide.columns]
+        F = F.join(wide)
+    return F
+
+
+F = rel_feats(radar)
+F = F[F.n_px >= 20]
+feat_cols = [c for c in F.columns if c != "n_px"]
+HIST = ["n_fallow_years", "fallow_2019", "fallow_2020"]
+D = F.join(fields[["fips", "NAME", "acres"] + HIST]).join(lab)
+L = D[D.label.notna()].copy()
+L["y"] = (L.label == "unplanted").astype(int)
+print(f"labeled: {len(L):,} ({L.y.sum():,} unplanted, {L.y.mean():.1%}); features: {len(feat_cols)}")
+
+res = {}
+# baseline (a): radar rule
+res["rule_hvR_jul_lt_-3"] = metrics(L.y, (L.hvR_jul < -3).astype(float)) | {"roc_auc": roc_auc_score(L.y, -L.hvR_jul.fillna(0))}
+# baseline (b): history only
+oof_hist = leave_one_county_out(L[HIST], L.y, L.fips)
+res["history_only_loco"] = metrics(L.y, oof_hist)
+# main: radar-only XGBoost
+oof = leave_one_county_out(L[feat_cols], L.y, L.fips)
+res["radar_xgb_loco"] = metrics(L.y, oof)
+# ablation: radar + history
+oof_rh = leave_one_county_out(L[feat_cols + HIST], L.y, L.fips)
+res["radar_history_xgb_loco"] = metrics(L.y, oof_rh)
+
+# ---- county level vs FSA (corn+soy PP), out-of-county predictions on ALL rotation fields
+fsa = load_county_crop(2026)
+cs = fsa[fsa.fips.isin(D.fips.unique()) & fsa.Crop.isin(["CORN", "SOYBEANS"])].groupby("fips")[["Prevented Acres", "Planted Acres"]].sum()
+cs["fsa_share"] = cs["Prevented Acres"] / (cs["Prevented Acres"] + cs["Planted Acres"])
+rows = []
+pred_all = pd.Series(np.nan, index=D.index)
+for g in sorted(D.fips.unique()):
+    tr = L[L.fips != g]
+    m = xgb_model(scale_pos_weight=(len(tr) - tr.y.sum()) / max(tr.y.sum(), 1))
+    m.fit(tr[feat_cols], tr.y)
+    te = D[D.fips == g]
+    p = m.predict_proba(te[feat_cols])[:, 1]
+    pred_all[te.index] = p
+    lab_share = (te.acres * (te.label == "unplanted")).sum() / te.acres.sum()
+    rows.append({"fips": g, "county": te.NAME.iloc[0], "rot_acres": te.acres.sum(),
+                 "pred_share": (te.acres * (p >= 0.5)).sum() / te.acres.sum(),
+                 "pred_share_prob": (te.acres * p).sum() / te.acres.sum(),
+                 "rule_share": (te.acres * (te.hvR_jul < -3)).sum() / te.acres.sum(),
+                 "optical_label_share": lab_share})
+ce = pd.DataFrame(rows).merge(cs, left_on="fips", right_index=True)
+ce["pred_pp_acres"] = ce.pred_share * (ce["Planted Acres"] + ce["Prevented Acres"])  # scale share to the county's corn+soy base
+ce.to_csv(TAB / "county_validation_v2.csv", index=False)
+for col in ("pred_share", "pred_share_prob", "rule_share", "optical_label_share"):
+    r, p = stats.pearsonr(ce.fsa_share, ce[col])
+    rho, prho = stats.spearmanr(ce.fsa_share, ce[col])
+    res[f"county_{col}"] = {"pearson_r": r, "p": p, "spearman": rho, "p_spearman": prho, "mean_share": ce[col].mean(),
+                            "fsa_mean_share": ce.fsa_share.mean()}
+res["county_pred_vs_fsa_acres"] = {"pred_total": ce.pred_pp_acres.sum(), "fsa_total": ce["Prevented Acres"].sum(),
+                                   "mae": float((ce.pred_pp_acres - ce["Prevented Acres"]).abs().mean())}
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/results_v2.json; echo; cat /Users/whinz/SI/outputs/tables/county_validation_v2.csv
+{
+  "rule_hvR_jul_lt_-3": {
+    "n": 33676,
+    "pos": 3092,
+    "precision": 0.7526395173453997,
+    "recall": 0.32276843467011646,
+    "f1": 0.45178813942960616,
+    "balanced_acc": 0.6560219364038524,
+    "roc_auc": 0.9218864576392833,
+    "pr_auc": 0.30510906044995323
+  },
+  "history_only_loco": {
+    "n": 33676,
+    "pos": 3092,
+    "precision": 0.14536741214057508,
+    "recall": 0.6180465717981889,
+    "f1": 0.235373814509176,
+    "balanced_acc": 0.6253488155878206,
+    "roc_auc": 0.6482395186552151,
+    "pr_auc": 0.17596617964243533
+  },
+  "radar_xgb_loco": {
+    "n": 33676,
+    "pos": 3092,
+    "precision": 0.878328173374613,
+    "recall": 0.9175291073738681,
+    "f1": 0.8975007908889592,
+    "balanced_acc": 0.952339625619971,
+    "roc_auc": 0.9946635952509136,
+    "pr_auc": 0.9628875448574344
+  },
+  "radar_history_xgb_loco": {
+    "n": 33676,
+    "pos": 3092,
+    "precision": 0.8818265967294046,
+    "recall": 0.9243208279430789,
+    "f1": 0.9025738196747197,
+    "balanced_acc": 0.9558989700793082,
+    "roc_auc": 0.9948687911544444,
+    "pr_auc": 0.9645101237295006
+  },
+  "county_pred_share": {
+    "pearson_r": 0.6407228583099586,
+    "p": 0.02477686923097604,
+    "spearman": 0.7832167832167832,
+    "p_spearman": 0.00258621483336259,
+    "mean_share": 0.1913612768921137,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_share_prob": {
+    "pearson_r": 0.63082506630402,
+    "p": 0.027846521011146222,
+    "spearman": 0.7972027972027973,
+    "p_spearman": 0.0019003677255282697,
+    "mean_share": 0.19489870231623976,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_rule_share": {
+    "pearson_r": 0.7590024863073915,
+    "p": 0.004201667185439683,
+    "spearman": 0.6083916083916086,
+    "p_spearman": 0.035805997052029234,
+    "mean_share": 0.047502840303568106,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_optical_label_share": {
+    "pearson_r": 0.8979885151259899,
+    "p": 7.314588846608878e-05,
+    "spearman": 0.8321678321678322,
+    "p_spearman": 0.0007854416778536134,
+    "mean_share": 0.0427196266128524,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_vs_fsa_acres": {
+    "pred_total": 808413.3303603098,
+    "fsa_total": 255419.6024,
+    "mae": 46082.81066335916
+  }
+}
+fips,county,rot_acres,pred_share,pred_share_prob,rule_share,optical_label_share,Prevented Acres,Planted Acres,fsa_share,pred_pp_acres
+38003,Barnes,369208.9846255276,0.21113175415030236,0.21518186058614275,0.04866672231780528,0.0630644025132128,40322.74,516308.14999999997,0.0724407156059916,117522.456219944
+38021,Dickey,317719.24004255433,0.2663109217734189,0.26099964960702027,0.13510276988336434,0.10251907023256118,51754.83,354095.1114,0.1275220832149663,108082.27199592206
+38029,Emmons,198025.58571879362,0.07994436637266283,0.08813925085341713,0.029366124737279804,0.031311235161306544,3527.6800000000003,319196.85,0.010930932334148881,25800.008063765417
+38039,Griggs,107138.12536981003,0.22746835674614335,0.2318724961550437,0.01567921972848573,0.0701954957378111,10551.572400000001,217288.8113,0.046311247499887354,51826.47768064978
+38043,Kidder,96166.08832245172,0.12982815238600826,0.13227000540616612,0.03483353298342818,0.012659606708921335,2514.9,183091.72,0.013549624469213437,24096.964545211926
+38045,LaMoure,397973.06790964265,0.17441242037240823,0.17821699790551934,0.028011329503780488,0.05629638621463544,50339.78,496566.7321,0.09204457962423299,95387.28849279278
+38047,Logan,125973.23263311712,0.16905803044822973,0.17460380527029362,0.03493909873652086,0.01231640033561509,2690.51,190984.56,0.013891875707079905,32742.325881123026
+38051,McIntosh,146937.03316002272,0.2082329570026317,0.21021539608409665,0.038414925841402506,0.008766896321083555,5370.73,218656.91,0.02397351505376747,46649.93792752105
+38081,Sargent,237502.26039557526,0.22215079377857044,0.22666370981140577,0.08859975057606534,0.07604764636689662,44029.60999999999,329227.37,0.11796058040227404,82919.33439039199
+38093,Stutsman,535804.9103889975,0.21439212712006292,0.22031886183513252,0.0478564168293931,0.03529072080606647,35975.89,683187.88,0.05002461400412315,154183.0503979837
+46021,Campbell,131783.36183027824,0.17194783235282893,0.17403405934653468,0.010596780889238627,0.009279295863555689,1829.48,163686.71,0.011053178544044544,28460.15008979898
+46089,McPherson,153688.96431906676,0.2214576102020968,0.2262683349341046,0.05796741161605305,0.03488836309256297,6511.88,177464.93,0.035395113112353674,40743.06467520523
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/labels_v2.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "eq:fsashare|label\{eq:fsashare\}" [90min /Users/whinz/SI/paper/journal_v2/sections · 5 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=40, offset=95][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "19\\%|0\.90|F1|calibrat" [90min /Users/whinz/SI/paper/journal_v2/sections · 24 matches[0m
+[0m$ [0mcat /Users/whinz/SI/outputs/tables/results_v3.json | head -120; echo; cat /Users/whinz/SI/outputs/tables/model_design.json
+{
+  "rule_hvR_jul_lt_-3": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.30557256582976117,
+    "recall": 0.32276843467011646,
+    "f1": 0.31393519974834855,
+    "balanced_acc": 0.6388139090334043,
+    "roc_auc": 0.8304131313794262,
+    "pr_auc": 0.13789045183621923
+  },
+  "history_only_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "balanced_acc": 0.5,
+    "roc_auc": 0.5941966447978736,
+    "pr_auc": 0.09553999954923476
+  },
+  "radar_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6696986924388857,
+    "recall": 0.3809831824062096,
+    "f1": 0.4856730571016285,
+    "balanced_acc": 0.6847096912369404,
+    "roc_auc": 0.9482219646669837,
+    "pr_auc": 0.5607334484217309
+  },
+  "radar_history_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6703786191536748,
+    "recall": 0.38939197930142305,
+    "f1": 0.49263502454991814,
+    "balanced_acc": 0.6888046216989571,
+    "roc_auc": 0.9490009472463181,
+    "pr_auc": 0.5701988923635987
+  },
+  "county_pred_share": {
+    "pearson_r": 0.91715028247162,
+    "p": 2.671610777683568e-05,
+    "spearman": 0.8461538461538463,
+    "p_spearman": 0.0005211337004810047,
+    "mean_share": 0.02402912877511471,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_share_prob": {
+    "pearson_r": 0.9022382688611152,
+    "p": 5.956430489891325e-05,
+    "spearman": 0.8811188811188813,
+    "p_spearman": 0.00015267406467669862,
+    "mean_share": 0.041354014262302154,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_rule_share": {
+    "pearson_r": 0.7590024863073915,
+    "p": 0.004201667185439683,
+    "spearman": 0.6083916083916086,
+    "p_spearman": 0.035805997052029234,
+    "mean_share": 0.047502840303568106,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_optical_label_share": {
+    "pearson_r": 0.8979885151259899,
+    "p": 7.314588846608878e-05,
+    "spearman": 0.8321678321678322,
+    "p_spearman": 0.0007854416778536134,
+    "mean_share": 0.0427196266128524,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_vs_fsa_acres": {
+    "pred_total": 111987.4167555152,
+    "fsa_total": 255419.6024,
+    "mae": 11952.682137040401
+  }
+}
+{
+  "trees": 400,
+  "depth": 5,
+  "inputs": 107,
+  "rate": 0.05,
+  "train_fields": 46351,
+  "train_unplanted": 2303,
+  "counties_trained": 11,
+  "held": "Dickey County, ND",
+  "held_fields": 6988,
+  "held_share": 0.0842,
+  "base": 0.0497,
+  "fam_share": {
+    "leafR": 0.4339,
+    "soilR": 0.1773,
+    "leaf": 0.1169,
+    "soil": 0.0725,
+    "summaryR": 0.0902,
+    "summary": 0.1092
+  },
+  "neighbors_share": 0.7014,
+  "top": [
+    {
+      "name": "Leaf echo vs neighbors, Jul 22",
+      "share": 0.1952
+    },
+    {
+      "name": "Leaf echo vs neighbors, May 23",
+      "share": 0.1437
+    },
+    {
+      "name": "Leaf echo vs neighbors, July average",
+      "share": 0.0551
+    },
+    {
+      "name": "Soil echo vs neighbors, Jul 10",
+      "share": 0.0511
+    },
+    {
+      "name": "Soil echo vs neighbors, May 23",
+      "share": 0.0284
+    },
+    {
+      "name": "Leaf echo vs neighbors, Jul 10",
+      "share": 0.0235
+    },
+    {
+      "name": "Soil echo vs neighbors, Jun 28",
+      "share": 0.0233
+    },
+    {
+      "name": "Leaf echo, Jul 22",
+      "share": 0.0181
+    }
+  ],
+  "check_max_diff": 0.0
+}
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/tab_counties.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=40, offset=55][0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd, numpy as np
+from scipy import stats
+ce = pd.read_csv('/Users/whinz/SI/outputs/tables/county_validation_v3.csv')
+ce['base'] = ce['Planted Acres'] + ce['Prevented Acres']
+ce['pp_prob'] = ce['pred_share_prob'] * ce['base']
+ce['pp_thr'] = ce['pred_share'] * ce['base']
+print(ce[['county','fsa_share','pred_share','pred_share_prob','base','Prevented Acres','pred_pp_acres','pp_prob']].round(4).to_string(index=False))
+print('sum prob acres', ce.pp_prob.sum(), 'sum thr acres', ce.pp_thr.sum(), 'fsa', ce['Prevented Acres'].sum())
+print('r prob acres vs fsa acres', stats.pearsonr(ce['Prevented Acres'], ce.pp_prob))
+print('MAE prob', (ce.pp_prob - ce['Prevented Acres']).abs().mean())
+print('r share prob', stats.pearsonr(ce.fsa_share, ce.pred_share_prob))
+print('r share thr', stats.pearsonr(ce.fsa_share, ce.pred_share))
+print('spearman prob', stats.spearmanr(ce.fsa_share, ce.pred_share_prob))
+EOF
+county  fsa_share  pred_share  pred_share_prob        base  Prevented Acres  pred_pp_acres    pp_prob
+   Barnes     0.0724      0.0283           0.0502 556630.8900       40322.7400     15745.0524 27926.4764
+   Dickey     0.1275      0.0668           0.0842 405849.9414       51754.8300     27112.9183 34185.3391
+   Emmons     0.0109      0.0000           0.0080 322724.5300        3527.6800         0.0000  2566.3392
+   Griggs     0.0463      0.0362           0.0561 227840.3837       10551.5724      8257.8156 12780.3862
+   Kidder     0.0135      0.0044           0.0248 185606.6200        2514.9000       815.0291  4602.5841
+  LaMoure     0.0920      0.0277           0.0435 546906.5121       50339.7800     15127.3105 23776.3021
+    Logan     0.0139      0.0013           0.0242 193675.0700        2690.5100       247.3005  4692.2645
+ McIntosh     0.0240      0.0037           0.0225 224027.6400        5370.7300       833.2026  5038.5584
+  Sargent     0.1180      0.0724           0.0841 373256.9800       44029.6100     27008.8532 31378.0846
+ Stutsman     0.0500      0.0152           0.0383 719163.7700       35975.8900     10923.9271 27567.3107
+ Campbell     0.0111      0.0026           0.0106 165516.1900        1829.4800       430.6442  1754.5586
+McPherson     0.0354      0.0298           0.0498 183976.8100        6511.8800      5485.3633  9164.2266
+sum prob acres 185432.43045712257 sum thr acres 111987.4167555152 fsa 255419.6024
+r prob acres vs fsa acres PearsonRResult(statistic=np.float64(0.9621006703265953), pvalue=np.float64(5.777980304405975e-07))
+MAE prob 7327.364172530169
+r share prob PearsonRResult(statistic=np.float64(0.9022382688611152), pvalue=np.float64(5.956430489891325e-05))
+r share thr PearsonRResult(statistic=np.float64(0.91715028247162), pvalue=np.float64(2.671610777683568e-05))
+spearman prob SignificanceResult(statistic=np.float64(0.8811188811188813), pvalue=np.float64(0.00015267406467669862))
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "gain|importance|feature_importance" [90min /Users/whinz/SI/paper/journal_v2/sections · 57 matches[0m
+[0m$ [0mhead -20 /Users/whinz/SI/outputs/tables/feature_importance_v3.csv; /Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+s = pd.read_csv('/Users/whinz/SI/outputs/tables/feature_importance_v3.csv', index_col=0).iloc[:,0]
+print(len(s), s.sum())
+EOF
+,0
+hvR_0722,0.10172761
+hvR_0523,0.07626983
+hvR_jul,0.050434276
+hhR_0710,0.032123294
+hhR_0523,0.024055107
+hv_0722,0.01830497
+hhR_sep,0.017027263
+hvR_0710,0.01511033
+hvR_0604,0.014961823
+hv_0523,0.014246561
+hv_0405,0.013357292
+hhR_0920,0.012755453
+hhR_0908,0.012535942
+hv_db_spring,0.012513417
+hh_0616,0.012299851
+hvR_sep,0.012151553
+hhR_0604,0.012026988
+hhR_0628,0.010923946
+hv_0710,0.010662226
+107 1.0000000589
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=30, offset=108][0m
+[0m✱ [0mGrep "model_design|feature_importance|importance" [90min /Users/whinz/SI/paper/journal_v2/make_figures_journal.py · 0 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "paper_model|model_design|fam_share|neighbors_share|top" [90min /Users/whinz/SI/paper/journal_v2/make_figures_journal.py · 7 matches[0m
+[0m✱ [0mGrep "model_design\.json|paper_model" [90min /Users/whinz/SI/scripts · 3 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/54_model_assets.py [90m[limit=120, offset=1][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/54_model_assets.py [90m[limit=100, offset=120][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=100, offset=1][0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import json
+m = json.load(open('/Users/whinz/SI/data/processed/xgb_radar_v3.json'))
+g = m['learner']['gradient_booster']
+print(json.dumps({k: v for k, v in m['learner']['learner_model_param'].items()}))
+print(json.dumps(g.get('model_param', {}), indent=1)[:1000])
+print('num trees', len(g['model']['trees']))
+tp = g['model']['trees'][0]['tree_param']
+print(tp)
+EOF
+{"base_score": "[5.7973187E-2]", "boost_from_average": "1", "num_class": "0", "num_feature": "107", "num_target": "1"}
+{}
+num trees 400
+{'num_deleted': '0', 'num_feature': '107', 'num_nodes': '55', 'size_leaf_vector': '1'}
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "chen2016" [90min /Users/whinz/SI/paper/journal_v2/refs.bib · 1 match[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib [90m[limit=12, offset=55][0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import json
+m = json.load(open('/Users/whinz/SI/data/processed/xgb_radar_v3.json'))
+print(m['learner']['objective'])
+print(m['learner'].get('generic_param'))
+EOF
+{'name': 'binary:logistic', 'reg_loss_param': {'scale_pos_weight': '1'}}
+None
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=35, offset=1][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "re-weight|reweight|class weight|scale_pos|weighted" [90min /Users/whinz/SI/paper/journal_v2/sections · 7 matches[0m
+[0m✱ [0mGrep "400 trees|depth|learning rate|subsampl|histogram|min_child|L2" [90min /Users/whinz/SI/paper/journal_v2/sections · 8 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "5\.0\\%|4\.97|prevalence" [90min /Users/whinz/SI/paper/journal_v2/sections · 6 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import json, xgboost as xgb
+b = xgb.Booster(); b.load_model('/Users/whinz/SI/data/processed/xgb_radar_v3.json')
+cfg = json.loads(b.save_config())
+print(json.dumps(cfg['learner']['gradient_booster'].get('name')))
+print({k:v for k,v in cfg['learner'].items() if k!='gradient_booster'})
+gb = cfg['learner']['gradient_booster']
+print(gb.keys())
+print({k:v for k,v in gb.items() if k!='model'})
+EOF
+"gbtree"
+{'generic_param': {'device': 'cpu', 'fail_on_invalid_gpu_id': '0', 'n_jobs': '0', 'nthread': '0', 'random_state': '0', 'rng_state': '0 1 1812433255 1900727105 1208447044 2481403966 4042607538 337614300 3232553940 1018809052 3202401494 1775180719 3192392114 594215549 184016991 829906058 610491522 3879932251 3139825610 297902587 4075895579 2943625357 3530655617 1423771745 2135928312 2891506774 1066338622 135451537 933040465 2759011858 2273819758 3545703099 2516396728 1272276355 3172048492 3267256201 2332199830 1975469449 392443598 1132453229 2900699076 1998300999 3847713992 512669506 1227792182 1629110240 112303347 2142631694 3647635483 1715036585 2508091258 1355887243 1884998310 3906360088 952450269 3647883368 3962623343 3077504981 2023096077 3791588343 3937487744 3455116780 1218485897 1374508007 2815569918 1367263917 472908318 2263147545 1461547499 4126813079 2383504810 64750479 2963140275 1709368606 4143643781 835933993 1881494649 674663333 2076403047 858036109 1667579889 1706666497 607785554 1995775149 1941986352 3448871082 2109910019 1474883361 1623095288 1831376534 2612738285 81681830 2204289242 1365038485 251164610 4268495337 1805601714 1262528768 1442526919 1675006593 965627108 646339161 499795587 840887574 380522518 3023789847 1457635507 1947093157 2600365344 2729853143 1550618999 1390905853 3021294812 882647559 838872117 1663880796 4222103589 2754172275 3844026123 3199260319 4176064873 3591027019 2690294242 2978135515 3172796441 3263669796 1451257057 1427035359 4174826006 2171992010 1537002090 3122405306 4162452508 3271954368 3794310005 3240514581 1270412086 3030475836 2281945856 2644171349 3109139423 4253563838 1289926431 1396919653 733220100 2753316645 1196225013 3699575255 3569440056 2675979228 2624079148 3463113149 863430286 623703199 2113837653 2656425919 175981357 4271478366 4238022735 1665483419 86880610 2963435083 1830392943 847801865 3237296945 332143967 3973606945 2671879697 2236330279 2360127810 3283955434 203240344 4048139172 13189264 2263058814 247241371 1566765783 3084408095 3719371299 1958375251 1985924622 1712739232 1861691451 2644502937 2337807839 784993770 2962208780 2190810177 1523122731 714888527 578678761 3698481324 1801168075 534650483 3390213921 3923356461 3586009066 2059432114 52511333 1969897376 3630122061 524661135 3513619765 563070233 501359785 477489274 658768624 938973567 1548584683 1345287459 2488691004 3441144905 3849305094 2430000078 855172178 614463281 2092744749 176381493 1655802051 2273888101 2474494847 3471978030 2138918303 575352373 1658230985 1675972553 2946663114 915579339 284981499 53939948 3022598146 1861218535 3403620774 4203516930 2360471119 3134536268 1383448498 1307602316 3847663247 3027225131 3597251613 3186237127 725127595 1928526954 1843386923 3560410503 54688266 1791983849 2519860352 4256389699 2328812602 486464275 3578698363 301279829 1303654791 4181868765 971794070 1933885487 3996807464 2144053754 4079903755 3775774765 3481760044 1212862354 1067356423 3764189132 1609862325 2209601551 2565747501 161962392 4045451782 2605574664 2520953090 3490240017 1082791980 44474324 101811128 4268650669 4171338684 772375154 3920460306 2319139534 599033750 2950874441 3373922995 1496848525 4095253594 1271943484 1498723121 3097453329 3698082465 281869581 3148270661 3591477288 747441437 2809508504 3896107498 303747862 2368081624 1844217645 886825352 287949781 1444561207 2512101757 2062331723 741720931 1383797313 3876746355 2041045348 2627599118 1124169970 200524822 3484820454 55883666 1135054804 669498692 2677215504 3097911127 1509628615 617580381 2229022193 85601568 3243896546 3715672328 912168347 2359163500 1180347564 4243175048 2092067103 880183327 4000664709 2045044777 3500474644 1515175520 1862207123 186628841 3337252925 708933575 4015964629 3136815297 3314919747 2891909013 3316567785 3944275369 3608506218 2884839110 3054055598 2707439927 1381111877 3275487281 4292456216 2639563270 3327301876 3576924628 721056309 2002808140 748967365 52380958 2200261692 763456477 1708381337 2038446433 2682979402 1526413779 2211263302 3879771969 75966584 3645059271 2985763524 4085690255 82390958 1883631385 1647521260 1598026998 3038041577 2501913134 3279302868 1738888524 805035483 756399074 3863810982 1097797270 1505792529 898904527 583561003 717152376 3333867738 1099456544 1663473545 1242141229 3828627682 1966201676 1713552361 3852160017 1584965284 21695908 1013262144 145341901 3995441263 3462066219 2239637848 1214086163 2428868268 1650037305 1545513388 1621198806 4232947817 1823092073 256414624 1745018809 1357102386 2055139770 3280958307 2482431613 1664870585 859130423 4097751123 3079768369 2470211009 2984880786 2808568948 2877071923 1984903163 302768457 1866396789 869566317 3746415787 4169433075 3025005404 3980733379 3539207278 3953071536 876960847 2548872156 800507464 1865466907 1273317878 3754712872 1757188269 3229950355 3731640200 2283390608 2204990292 411873449 447423849 1852437802 472825525 3044219944 2913114194 1859709265 4053786194 574820536 2104496732 865469814 2438352724 4208743605 4215067542 1364015250 4139974345 3838747005 1818502786 2914274940 1402365828 1751123528 2302578077 2463168652 1968705496 1730700144 3023943273 1139096844 2658667767 2063547264 705791165 1444775274 2415454225 1575664730 921044163 648101324 1212387162 4191962054 1787702169 1888718041 1518218010 3398792842 4079359729 149721439 750400353 2661036076 3802767886 520152586 951852508 2939585975 1375969109 385733137 3523607459 1902438415 4250996086 2712727066 484493674 3932107461 1428488210 1764242548 3424801055 4004904451 2226862072 2393366939 3609584727 3614444319 317349896 3826527525 204023804 981902443 3356042039 3051207045 1869902661 561831895 3706675415 1527687593 1227610446 2596341042 3191717368 3269246891 557877074 4062070629 3052520266 3772487029 400039836 3195205275 4085394797 1655557239 1345770144 2864727192 449281238 73189507 528365765 2727400656 247880434 2408277395 777039183 2210179398 1088433648 2124356402 1555630141 604790219 195012151 3312518356 923728373 3999251660 3313059535 3478133921 3395026960 383464614 3425869222 2446885186 4032184426 157195416 3158909476 1663750443 2046427584 1658453076 1784483001 3146546889 1238739785 2297306523 3472330897 2953326031 2421672215 1221694592 1588568605 2546987845 3375168573 2137961649 3056565164 330165219 235900365 1000384800 2697255904 579122283 3050664825 73426122 1232986102 2940571064 3076486824 1708182873 2796363264 292154131 4280019913 1102652157 1185393592 1494991690 4270076389 2384840717 425785147 2385321880 317514772 3926962743 392176856 3465421709 1878853468 122662664 2958252160 1858961315 2244939588 2361884409 2860936803 683833250 3291277128 1686857206 1112632275 1200680507 3342928196 2677058150 939442136 3407104669 2906783932 3668048733 2030009470 1910839172 1234925283 3575831445 123595418 2362440495 3048484911 1796872496', 'seed': '0', 'seed_per_iteration': '0', 'validate_parameters': '1'}, 'learner_model_param': {'base_score': '[5.7973187E-2]', 'boost_from_average': '1', 'num_class': '0', 'num_feature': '107', 'num_target': '1'}, 'learner_train_param': {'booster': 'gbtree', 'disable_default_eval_metric': '0', 'multi_strategy': 'one_output_per_tree', 'objective': 'binary:logistic'}, 'metrics': [], 'objective': {'name': 'binary:logistic', 'reg_loss_param': {'scale_pos_weight': '1'}}}
+dict_keys(['dart_train_param', 'gbtree_model_param', 'gbtree_train_param', 'name', 'specified_updater', 'tree_train_param', 'updater'])
+{'dart_train_param': {'normalize_type': 'tree', 'one_drop': '0', 'rate_drop': '0', 'sample_type': 'uniform', 'skip_drop': '0'}, 'gbtree_model_param': {'num_parallel_tree': '1', 'num_trees': '400'}, 'gbtree_train_param': {'process_type': 'default', 'tree_method': 'auto', 'updater': 'grow_quantile_histmaker', 'updater_seq': 'grow_quantile_histmaker'}, 'name': 'gbtree', 'specified_updater': False, 'tree_train_param': {'alpha': '0', 'colsample_bylevel': '1', 'colsample_bynode': '1', 'colsample_bytree': '1', 'eta': '0.300000012', 'gamma': '0', 'grow_policy': 'depthwise', 'interaction_constraints': '', 'lambda': '1', 'learning_rate': '0.300000012', 'max_bin': '256', 'max_cat_threshold': '64', 'max_cat_to_onehot': '4', 'max_delta_step': '0', 'max_depth': '6', 'max_leaves': '0', 'min_child_weight': '1', 'min_split_loss': '0', 'monotone_constraints': '()', 'refresh_leaf': '1', 'reg_alpha': '0', 'reg_lambda': '1', 'sampling_method': 'uniform', 'sparse_threshold': '0.20000000000000001', 'subsample': '1'}, 'updater': [{'hist_train_param': {'debug_synchronize': '0', 'max_cached_hist_node': '18446744073709551615'}, 'name': 'grow_quantile_histmaker'}]}
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import xgboost as xgb
+b = xgb.Booster(); b.load_model('/Users/whinz/SI/data/processed/xgb_radar_v3.json')
+T = b.trees_to_dataframe()
+# depth per tree: max number of edges from root
+import collections
+depths = []
+for t, g in T.groupby('Tree'):
+    node_depth = {'0-0': 0}
+    maxd = 0
+    # iterate rows in order; node ids are parent-based
+    for _, r in g.iterrows():
+        d = node_depth.get(r.ID, 0)
+        maxd = max(maxd, d)
+        for c in (r.Yes, r.No, r.Missing):
+            if isinstance(c, str):
+                node_depth[c] = d + 1
+    depths.append(maxd)
+print('max depth over trees:', max(depths), 'min', min(depths))
+print('leaf weights first tree:', T[(T.Tree==0)&(T.Feature=='Leaf')].Gain.head())
+EOF
+max depth over trees: 5 min 5
+leaf weights first tree: 17    0.520924
+23    0.338715
+24    0.614287
+30    0.150323
+31    0.317622
+Name: Gain, dtype: Float64
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "paper_model" [90min /Users/whinz/SI · 2 matches[0m
+[0m$ [0mls /Users/whinz/SI/paper/journal_v2; ls /Users/whinz/SI/paper/journal_v2/figs 2>/dev/null | head -40
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+journal_forecast.pdf
+journal_l_vs_c.pdf
+journal_no_labels.pdf
+journal_s1.pdf
+journal_signal_timeline.pdf
+journal_study_area.pdf
+journal_workflow.pdf
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/make_figures.py [90m[limit=70, offset=60][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "acres" [90min /Users/whinz/SI/scripts/05_fields.py · 0 matches[0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "\["acres"\]\s*=|acres.*area|area.*acres" [90min /Users/whinz/SI · 4 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import xgboost as xgb, pandas as pd
+b = xgb.Booster(); b.load_model('/Users/whinz/SI/data/processed/xgb_radar_v3.json')
+g = pd.Series(b.get_score(importance_type='total_gain'))
+g = g/g.sum()
+print(g.sort_values(ascending=False).head(6).round(4))
+print('relative family sum', g[[k for k in g.index if k.startswith(('hvR_','hhR_'))]].sum())
+EOF
+hvR_0722    0.1952
+hvR_0523    0.1437
+hvR_jul     0.0551
+hhR_0710    0.0511
+hhR_0523    0.0284
+hvR_0710    0.0235
+dtype: float64
+relative family sum 0.7014583886325668
+> build · subq-savant-1.4-free
+[0m$ [0mwhich pdftotext || /Users/whinz/SI/.venv/bin/python -c "import pypdf; print('pypdf', pypdf.__version__)"
+/opt/homebrew/bin/pdftotext
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf - | grep -n -A 6 -B 2 "Field model" | head -80
+431-that are otherwise green.
+432-
+433:3.5   Field model
+434-Inputs. Each ﬁeld is described by 107 numbers computed from its HH and HV backscatter alone
+435-(Table 2): the value on each of the 18 dates, as measured and relative to the neighbors (72), and
+436-35 seasonal summaries. Months are April–May (“spring”), June, July, August and September.
+437-    Model. We used gradient-boosted decision trees (XGBoost [25]) for binary classiﬁcation with
+438-the logistic loss: 400 trees of depth at most 5, learning rate 0.05, row and column subsampling of
+439-0.8, minimum child weight 5, L2 regularization 1, and the histogram tree method. A ﬁeld’s score
+--
+782-
+783-
+784:4.3                              Field model in the 12 core counties
+785-Table 4 summarizes the leave-one-county-out results and Table 3 gives them county by county.
+786-    Counties. The estimated county shares matched FSA’s with a correlation of 0.90 (bootstrap
+787-95% interval 0.69–0.98; Spearman 0.88; Figure 5). Five random seeds gave 0.904±0.004. Expressed
+788-in acres (estimated share times FSA’s base), the model estimated 185,432 acres against 255,420
+789-reported, a correlation of 0.96 across counties and a mean absolute error of 7,300 acres per county.
+790-Part of this undercount is inherited from the labels, which mark fewer acres than FSA reports, and
+--
+865-chance level of PR-AUC is the share of labeled positives (0.058 for ﬁelds).
+866- Method                              County r            ρ      ROC-AUC        PR-AUC        Precision        Recall    F1
+867: Field model (107 inputs)                  0.90     0.88               0.95          0.56            0.67       0.38   0.49
+868: Field model + history                                                 0.95          0.57            0.67       0.39   0.49
+869- Pixel model (92 inputs)                   0.94     0.94               0.92          0.53            0.65       0.31   0.42
+870- Rule: July relative HV < −3 dB            0.76     0.61               0.83          0.14            0.31       0.32   0.31
+871- Field history only                                                    0.59          0.10
+872- Optical labels themselves                 0.90     0.83
+873-
+874-
+--
+1057-line use earlier years’ FSA numbers and need no 2026 FSA data, except through LLP.
+1058-       Estimate                                   County r       ρ   MAE      Acres (k)   Frame out r
+1059:       Field model on optical labels       0.21 (0.07–0.36)   0.44     5.18       1,658          −0.00
+1060-       LLP (NISAR + OPERA)                 0.77 (0.61–0.90)   0.86     1.07         530           0.48
+1061-       LLP with SMAP added                 0.75 (0.56–0.91)   0.87     1.06         478           0.38
+1062-       LLP on SMAP only                    0.70 (0.53–0.86)   0.85     1.14         491           0.36
+1063-       Spatial baseline                    0.76 (0.69–0.84)   0.89     1.39         544           0.49
+1064-       Frame-mean baseline                 0.49 (0.30–0.67)   0.65     1.59         499          −0.55
+1065-       FSA share in 2025                               0.77            1.04         322
+--
+1388-Estimate              Needs                                   Earliest (if data     Tested on
+1389-                                                              arrive within days)
+1390:Field model,          NISAR (to mid-Jul or Oct),              late July (full       12 counties, 2026
+1391-same-season labels    Sentinel-2 to Jul 19                    season in Oct)
+1392-LLP (county totals)   NISAR, OPERA surface water; other       FSA’s ﬁrst release    97 counties, 2026
+1393-                      counties’ FSA totals of the same year   (August 12 in 2026)
+1394-Forecast              SMAP, IMERG, past FSA data              June 10 to July 31    193–195 counties per
+1395-                                                                                    year, 2019–2026
+1396-Radar trained in      Radar of the season; another year’s     in season             3 Sentinel-1 regions,
+> build · subq-savant-1.4-free
+[0m$ [0mls /Users/whinz/SI/data/processed | grep -i -E "pred|oof|v2|v3"
+field_predictions_v2.parquet
+field_predictions_v3.parquet
+labeled_oof_v2.parquet
+labeled_oof_v3.parquet
+llp_field_predictions.parquet
+multiregion_predictions.parquet
+s1_field_pred_070D067_2019+2020_to_2026.parquet
+s1_field_pred_070D067_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_070D067_2019_to_2020.parquet
+s1_field_pred_070D067_2019_to_2020_allcrops.parquet
+s1_field_pred_070D067_2020_to_2019.parquet
+s1_field_pred_070D067_2020_to_2019_allcrops.parquet
+s1_field_pred_105A024_2019+2020_to_2026.parquet
+s1_field_pred_105A024_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_105A024_2019_to_2020.parquet
+s1_field_pred_105A024_2019_to_2020_allcrops.parquet
+s1_field_pred_105A024_2020_to_2019.parquet
+s1_field_pred_105A024_2020_to_2019_allcrops.parquet
+s1_field_pred_171D066_2019+2020_to_2026.parquet
+s1_field_pred_171D066_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_171D066_2019_to_2020.parquet
+s1_field_pred_171D066_2019_to_2020_allcrops.parquet
+s1_field_pred_171D066_2020_to_2019.parquet
+s1_field_pred_171D066_2020_to_2019_allcrops.parquet
+xgb_radar_v2.json
+xgb_radar_v3.json
+> build · subq-savant-1.4-free
+[0m$ [0m/Users/whinz/SI/.venv/bin/python - <<'EOF'
+import pandas as pd
+d = pd.read_parquet('/Users/whinz/SI/data/processed/field_predictions_v2.parquet')
+print(d.columns.tolist(), len(d))
+print(d.label.value_counts(dropna=False))
+for col in [c for c in d.columns if 'p_' in c]:
+    print(col, d.groupby(d.label.fillna('in-between'))[col].mean().round(3).to_dict())
+EOF
+['fips', 'NAME', 'acres', 'label', 'rel_jun30', 'rel_jul', 'p_unplanted_loco', 'p_unplanted_final'] 54414
+label
+planted      30584
+NaN          20738
+unplanted     3092
+Name: count, dtype: int64
+p_unplanted_loco {'in-between': 0.401, 'planted': 0.017, 'unplanted': 0.901}
+p_unplanted_final {'in-between': 0.41200000047683716, 'planted': 0.00800000037997961, 'unplanted': 0.9909999966621399}
+> build · subq-savant-1.4-free
+[0m$ [0mpdftotext -layout /Users/whinz/SI/paper/journal_v2/main.pdf - | sed -n '437,480p'
+Model. We used gradient-boosted decision trees (XGBoost [25]) for binary classiﬁcation with
+the logistic loss: 400 trees of depth at most 5, learning rate 0.05, row and column subsampling of
+0.8, minimum child weight 5, L2 regularization 1, and the histogram tree method. A ﬁeld’s score
+starts at the logit of the training prevalence (for example 5.0% in the model that leaves out Dickey
+
+
+                                                  9
+Table 2: The 107 radar inputs of the ﬁeld model. σ is the ﬁeld-mean backscatter in dB on one date; ∆σ
+the same value minus the median of rotation ﬁelds in the same 10 km cell (Eq. 3).
+Inputs                                                                       Count                Family
+σtHV and σtHH on each of the 18 dates                                           36    per date, measured
+∆σtHV and ∆σtHH on each of the 18 dates                                         36      per date, relative
+                    HV
+Monthly means of σ , σ    HH
+                             and σ − σ
+                                   HH   HV
+                                             (5 periods)                        15   summary, measured
+Monthly minima of σ HH (5 periods)                                               5   summary, measured
+Monthly means of ∆σ HV and ∆σ HH (5 periods)                                    10     summary, relative
+Peak σ HV from July 1 to September 15, and its rise above the minimum from       2   summary, measured
+April 1 to June 15
+Standard deviation over dates of σ HV and of σ HH ; mean within-ﬁeld SD of       3   summary, measured
+HV
+Total                                                                          107
+
+
+County), each tree adds a small correction according to which leaf the ﬁeld falls into after up to
+ﬁve threshold questions about its inputs, and the sum is converted to a probability pi with the
+logistic function. Missing values, for example a date on which a ﬁeld was not imaged, are handled
+by XGBoost’s learned default branch. The classes were not re-weighted. An earlier version trained
+only on clear-cut cases with class weights reached a ﬁeld-level F1 of 0.90 but estimated 19% of acres
+unplanted where FSA reported 5%, because it pushed the in-between ﬁelds towards “unplanted”.
+Training on all labeled ﬁelds at their natural prevalence keeps the probabilities usable as expected
+shares.
+    County estimate. A county’s estimated share is the acre-weighted mean probability over all
+its scored rotation ﬁelds, labeled or not:
+                                                  ∑
+                                                        ai pi
+                                             ŝc = ∑i∈c       ,                                       (5)
+                                                      i∈c ai
+
+where ai is the ﬁeld’s area. To express it in acres we multiply by the county’s corn and soybean
+base from FSA, P̂c = ŝc Bc (Eq. 1). The base comes from the same FSA report as the answer, so
+acre totals test the shares, not an independent count of acres.
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=10, offset=129][0m
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: PASS
+
+NOTES
+- 03_methods.tex:146 "$\hat{P}_c = \hat{s}_c B_c$ (Eq.~\ref{eq:fsashare})": Eq. 1 defines the FSA share $f_c=P_c/(P_c+A_c)$; it does not define $B_c$. The base is defined in prose right after it (02_data.tex:116). The reference is defensible but imprecise; pointing to the $B_c$ definition would be cleaner.
+- 03_methods.tex:137 "Training on all labeled fields at their natural prevalence": in v3 the in-between fields are not labeled *planted*; they are given $y=0$ (scripts/09c_train_validate_v3.py:76, "everything not clearly behind counts as 0"). The manuscript states this at 03_methods.tex:91-93, so the sentence is consistent with its own terminology, but "natural prevalence" is the strict-label prevalence (5.8% of fields), not the prevented-planting rate.
+
+All numeric and method claims in the scope check out against code and tables:
+- Hyperparameters (400 trees, depth 5, rate 0.05, subsample/colsample 0.8, min child weight 5, L2 = 1, hist) match src/ppdetect/models.py:30-41; the saved model data/processed/xgb_radar_v3.json has 400 trees, max depth 5, 107 features, binary:logistic, scale_pos_weight 1.
+- "5.0% ... leaves out Dickey County": from labeled_oof_v3.parquet, excluding Dickey gives 2,303/46,351 = 4.97%; model_design.json records base 0.0497 and train_fields 46,351. The full model's base_score 0.057973 equals the overall label prevalence.
+- "F1 of 0.90 ... 19% ... 5%": results_v2.json gives radar_xgb_loco F1 0.8975, county mean predicted share 0.1914, FSA mean 0.0513. The "pushed in-between fields" explanation is supported: in field_predictions_v2.parquet the mean LOCO probability is 0.40 for unlabeled (in-between) fields versus 0.017 for labeled planted.
+- County estimate Eq. 5 matches scripts/09c_train_validate_v3.py:108 (pred_share_prob). Recomputing from county_validation_v3.csv with pred_share_prob × (Planted+Prevented) gives 185,432 acres (results say 185,432), acre correlation 0.962 (0.96) and MAE 7,327 (7,300).
+- "share of the total gain": scripts/54_model_assets.py:121-123 uses the all-12 model and importance_type="total_gain". From xgb_radar_v3.json I reproduce 19.52%, 14.37%, 5.51%, 5.11% and 70.1% for the four top inputs and the neighbor-relative share, matching 04_results.tex:114-117 exactly.
+
+What I checked: every number and method sentence in 03_methods.tex:129-151 against outputs/tables (county_validation_v3.csv, results_v2.json, model_design.json), data/processed (xgb_radar_v3.json, labeled_oof_v3.parquet, field_predictions_v2.parquet) and scripts/src (models.py, 09b, 09c, 54_model_assets.py), plus consistency with 02_data, 04_results and the built main.pdf. What I could not check: the per-model learning rate and subsampling inside the serialized model (XGBoost does not store them reliably; I relied on models.py as the training code), and the v2/v3 narrative rationale beyond what the data show.
+===END===

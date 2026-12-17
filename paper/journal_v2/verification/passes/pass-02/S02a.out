@@ -1,0 +1,433 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/01_introduction.tex 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/refs.bib 
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | head -100
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+sensor_comparison.csv
+signal_timeline.csv
+site_signatures.csv
+time_to_detect_county_v3.csv
+time_to_detect_v2.csv
+time_to_detect_v3.csv
+top_pp_counties_2019.csv
+top_pp_counties_2026.csv
+two_stage_counties.csv
+two_stage_summary.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "19\.6|4\.2 billion|86%|86 \%" [90min /Users/whinz/SI/docs · 6 matches[0m
+[0m✱ [0mGrep "3,480,888|3480888|618,767|618767" [90min /Users/whinz/SI · 40 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/fsa.py 
+[0m$ [0mls -la /Users/whinz/SI/data/raw/fsa/ 2>/dev/null; ls /Users/whinz/SI/data/raw/fsa/fsa_2026_nov10/ 2>/dev/null
+total 514400
+drwxr-xr-x  26 whinz  staff       832 Dec  3 00:25 .
+drwxr-xr-x   6 whinz  staff       192 Dec  3 07:58 ..
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2015_final
+-rw-r--r--   1 whinz  staff  21856280 Dec  3 00:25 fsa_2015_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2016_final
+-rw-r--r--   1 whinz  staff  21805445 Dec  3 00:25 fsa_2016_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2017_final
+-rw-r--r--   1 whinz  staff  22854983 Dec  3 00:25 fsa_2017_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2018_final
+-rw-r--r--   1 whinz  staff  20131426 Dec  3 00:25 fsa_2018_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  2 19:37 fsa_2019_jan2020
+-rw-r--r--   1 whinz  staff  22238099 Dec  2 19:37 fsa_2019_jan2020.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2020_final
+-rw-r--r--   1 whinz  staff  22352517 Dec  3 00:25 fsa_2020_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2021_final
+-rw-r--r--   1 whinz  staff  21933310 Dec  3 00:25 fsa_2021_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2022_final
+-rw-r--r--   1 whinz  staff  21577231 Dec  3 00:25 fsa_2022_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2023_final
+-rw-r--r--   1 whinz  staff  21412604 Dec  3 00:25 fsa_2023_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2024_final
+-rw-r--r--   1 whinz  staff  21335918 Dec  3 00:25 fsa_2024_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  3 00:25 fsa_2025_final
+-rw-r--r--   1 whinz  staff  22094328 Dec  3 00:25 fsa_2025_final.zip
+drwxr-xr-x   3 whinz  staff        96 Dec  2 19:37 fsa_2026_nov10
+-rw-r--r--   1 whinz  staff  23760260 Dec  2 19:37 fsa_2026_nov10.zip
+2026_fsa_acres_web_110526.xlsx
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import sys; sys.path.insert(0,'src')
+from ppdetect.fsa import load_county_crop
+df = load_county_crop(2026)
+print('total rows', len(df))
+tot = df['Prevented Acres'].sum()
+print('national prevented', tot)
+st = df.groupby('State')['Prevented Acres'].sum().sort_values(ascending=False)
+print(st.head(6))
+print('ND', st.get('NORTH DAKOTA'))
+"
+total rows 202463
+national prevented 3480888.1728
+State
+North Dakota    618766.988
+Colorado        433164.299
+Kansas          266882.750
+South Dakota    224553.800
+California      218165.540
+Nebraska        195292.310
+Name: Prevented Acres, dtype: float64
+ND None
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-D/part-457/subpart-A/section-457.8 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.ecfr.gov/current/title-7/subtitle-B/chapter-IV/subchapter-D/part-457/subpart-A/section-457.8)
+[0m✗ [0mWebFetch https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data failed
+[91m[1mError: [0mRequest timed out
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "7 CFR 457.8 prevented planting "late planting period" definition 25 days" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode "FSA crop acreage data 2026 release August 12 2026 prevented acres" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m✗ [0mWebFetch https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol6/pdf/CFR-2025-title7-vol6-sec457-8.pdf failed
+[91m[1mError: [0mUnsupported fetched file content type: application/pdf
+[0m✗ [0mWebFetch https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data failed
+[91m[1mError: [0mRequest timed out
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.everycrsreport.com/reports/R46180.html 
+[0m% [0mWebFetch https://www.law.cornell.edu/cfr/text/7/457.8 
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n -i "20 acres\|20 percent\|prevented planting" /Users/whinz/.local/share/opencode/tool-output/tool_25e78fb12001edCTZAiqvqCiYj | head -60
+482:Coverage begins, date. The calendar date insurance begins on the insured crop, as contained in the Crop Provisions, or the date planting begins on the unit (see section 11 of these Basic Provisions for specific provisions relating to prevented planting).
+553:Intended acreage report. A report of the acreage you intend to plant, by crop, for the current crop year and used solely for the purpose of establishing eligible prevented planting acreage, as required in section 17.
+611:Prevented planting. Failure to plant the insured crop by the final planting date designated in the Special Provisions for the insured crop in the county, or within any applicable late planting period, due to an insured cause of loss that is general to the surrounding area and that prevents other producers from planting acreage with similar characteristics. Failure to plant because of uninsured causes such as lack of proper equipment or labor to plant the acreage, or use of a particular production method, is not considered prevented planting.
+765:(i) You must repay any indemnity, prevented planting payment or replanting payment that may have been paid for all applicable crops and crop years;
+767:(ii) Even though the policies are void, you will still be required to pay an amount equal to 20 percent of the premium that you would otherwise be required to pay; and
+771:(8) Notwithstanding any of the provisions in this section, if you certify to an incorrect SSN or EIN, or receive an indemnity, prevented planting payment or replanting payment and the SSN or EIN was not correct, you may be subject to civil, criminal or administrative sanctions;
+787:(e) Any amount owed to us for any policy authorized under the Act will be offset from any indemnity or prevented planting payment due you for this or any other crop insured with us under the authority of the Act.
+791:(2) If we offset any amount due us from an indemnity or prevented planting payment owed to you, the date of payment for the purpose of determining whether you have a delinquent debt will be the date that you submit the claim for indemnity in accordance with section 14(e) (Your Duties).
+793:(3) For this agricultural commodity policy, your premium and administrative fees will be offset from any indemnity or prevented planting payment due to you even if it is prior to the premium billing date.
+797:(i) Prior to the premium billing date, and you agree, your premium and administrative fees will be offset from any indemnity or prevented planting payment due to you; or
+799:(ii) On or after the premium billing date, your premium and administrative fees will be offset from any indemnity or prevented planting payment due to you.
+809:(B) The payment due date contained in any notification of indebtedness for any overpaid indemnity, prevented planting payment or replanting payment, if you fail to pay the amount owed, including any related interest owed, as applicable, by such due date; or
+813:(ii) If you are ineligible and a policy has been terminated in accordance with section 2(f)(2), you will not receive any indemnity, prevented planting payment or replanting payment, if applicable, and such ineligibility and termination of the policy may affect your eligibility for benefits under other USDA programs. Any indemnity, prevented planting payment or replanting payment that may be owed for the policy before it has been terminated will remain owed to you, but may be offset in accordance with section 2(e), unless your policy was terminated in accordance with sections 2(f)(2)(i)(A), (B), or (D).
+819:(A) For a policy with unpaid administrative fees or premiums, the termination date immediately subsequent to the billing date for the crop year. (For policies for which the sales closing date is prior to the termination date, such policies will terminate for the current crop year even if insurance attached prior to the termination date. Such termination will be considered effective as of the sales closing date and no insurance will be considered to have attached for the crop year and no indemnity, prevented planting or replanting payment will be owed.);
+821:(B) For a policy with other amounts due, the termination date immediately following the date you have a delinquent debt. (For policies for which the sales closing date is prior to the termination date, such policies will terminate for the current crop year even if insurance attached prior to the termination date. Such termination will be considered effective as of the sales closing date and no insurance will be considered to have attached for the crop year and no indemnity, prevented planting or replanting payment will be owed.);
+829:(ii) For all policies terminated under sections 2(f)(2)(i)(A), (B), or (D), any indemnities, prevented planting payments or replanting payments paid subsequent to the termination date must be repaid.
+887:(5) For example, for the 2025 crop year, if crop A, with a termination date of October 31, 2024, and crop B, with a termination date of March 15, 2025, are insured and you do not pay the premium for crop A by the termination date, you are ineligible for crop insurance as of October 31, 2024, and crop A's policy is terminated as of that date. Crop B's policy does not terminate until March 15, 2025, and an indemnity for the 2024 crop year may still be owed. If you enter into a written payment agreement on September 25, 2025, the earliest date by which you can obtain crop insurance for crop A is to apply for crop insurance by the October 31, 2025, sales closing date and for crop B is to apply for crop insurance by the March 15, 2026, sales closing date. If you fail to make a payment that was scheduled to be made on April 1, 2026, your policy will terminate as of October 31, 2025, for crop A, and March 15, 2026, for crop B, and no indemnity, prevented planting payment, or replanting payment will be due for that crop year for either crop. You will not be eligible to apply for crop insurance for any crop until after the amounts owed are paid in full or you have your debts discharged in bankruptcy.
+915:(B) Any indemnity, replanting payment or prevented planting payment will be paid to the person or persons determined to be beneficially entitled to the payment and such person or persons must comply with all policy provisions and pay the premium.
+925:(B) Any indemnity, replanting payment or prevented planting payment will be paid to the person or persons determined to be beneficially entitled to the payment and such person or persons must comply with all policy provisions and pay the premium.
+979:(4) Your projected price is used to calculate your premium, any replanting payment, and any prevented planting payment; and
+1161:(ii) The current year's insurable acreage (including applicable prevented planting acreage) is greater than 400 percent of the average number of acres in the APH database or the acres contained in 2 or more individual years in the APH database are each less than 10 percent of the current year's insurable acreage in the unit (including applicable prevented planting acreage); and
+1177:(i) Unless you meet the double cropping requirements contained in section 17(f)(4), if you elect to plant a second crop on acreage where the first insured crop was prevented from being planted, you will receive a yield equal to 60 percent of the approved yield for the first insured crop to calculate your average yield for subsequent crop years (not applicable to crops if the APH is not the basis for the insurance guarantee). If the unit contains both prevented planting and planted acreage of the same crop, the yield for such acreage will be determined by:
+1179:(1) Multiplying the number of insured prevented planting acres by 60 percent of the approved yield for the first insured crop;
+1347:(2) For prevented planting acreage:
+1351:(ii) After the acreage reporting date, you cannot revise any information on the acreage report (for example, if you have failed to report prevented planting acreage on or before the acreage reporting date, you cannot revise it after the acreage reporting date to include prevented planting acreage) but we will revise information that is clearly transposed or if you provide adequate evidence that we or someone from USDA have committed an error regarding the information on your acreage report; and
+1385:(f) If you do not submit an acreage report by the acreage reporting date, or if you fail to report all units, we may elect to determine by unit the insurable crop acreage, share, type and practice, or to deny liability on such units. If we deny liability for the unreported units, your share of any production from the unreported units will be allocated, for loss purposes only, as production to count to the reported units in proportion to the liability on each reported unit. However, such production will not be allocated to prevented planting acreage or otherwise affect any prevented planting payment.
+1401:(h) If we discover you have incorrectly reported any information on the acreage report for any crop year, you may be required to provide documentation in subsequent crop years substantiating your report of acreage for those crop years, including, but not limited to, an acreage measurement service at your own expense. If the correction of any misreported information would affect an indemnity, prevented planting payment, or replanting payment that was paid in a prior crop year, such claim will be adjusted and you will be required to repay any overpaid amounts. 
+1409:(b) Premium or administrative fees owed by you will be offset from an indemnity or prevented planting payment due you in accordance with section 2(e).
+1481:(1) That is not grown on planted acreage (except for the purposes of prevented planting coverage), or that is a type, class or variety or where the conditions under which the crop is planted are not generally recognized for the area (for example, where agricultural experts determine that planting a non-irrigated corn crop after a failed small grain crop on the same acreage in the same crop year is not appropriate for the area);
+1513:(iii) Insured includes insured prevented planting acreage; and
+1615:(a) Except for prevented planting coverage (see section 17), coverage begins on each unit or part of a unit at the later of:
+1661:(a) If allowed by the Crop Provisions, a replanting payment may be made on an insured crop replanted after we have given consent and the acreage replanted is at least the lesser of 20 acres or 20 percent of the insured planted acreage for the unit (as determined on the final planting date or within the late planting period if a late planting period is applicable). If the crops to be replanted are in a whole-farm unit, the 20 acres or 20 percent requirement is to be applied separately to each crop to be replanted in the whole-farm unit.
+1691:(3) In the event you are prevented from planting an insured crop that has prevented planting coverage, you must notify us within 72 hours after:
+1699:(5) If you fail to submit a notice of loss in accordance with these notice provisions, any loss or prevented planting claim will be considered solely due to an uninsured cause of loss for the acreage for which such failure occurred, unless we determine that we have the ability to accurately adjust the loss. If we determine that we do not have the ability to accurately adjust the loss:
+1701:(i) For any prevented planting claim, no prevented planting coverage will be provided and no premium will be owed or prevented planting payment will be paid; or
+1751:(2) Failure to timely submit a claim or provide the required information necessary to determine the amount of the claim will result in no indemnity, prevented planting payment or replanting payment:
+1755:(ii) Failure to timely submit a prevented planting claim will result in no prevented planting coverage and no premium will be due.
+1767:(4) To receive any indemnity (or receive the rest of an indemnity in the case of acreage that is planted to a second crop), prevented planting payment or replanting payment, you must, if applicable:
+1801:(5) Failure to comply with any requirement contained in section 14(e)(4) will result in denial of the claim and any premium will still be owed, unless the claim denied is for prevented planting.
+1811:(3) Completion of any investigation by USDA, if applicable, of your current or any past claim for indemnity if no evidence of wrongdoing has been found (if any evidence of wrongdoing has been discovered, the amount of any indemnity, prevented planting or replant overpayment as a result of such wrongdoing may be offset from any indemnity or prevented planting payment owed to you); or 
+1869:(1) If a second crop is not planted on the same acreage for harvest in the same crop year, you may collect a prevented planting payment that is equal to 100 percent of the prevented planting payment for the acreage for the first insured crop; or 
+1873:(i) Provided the second crop is not planted on or before the final planting date or during the late planting period (as applicable) for the first insured crop, you may collect a prevented planting payment that is 35 percent of the prevented planting payment for the first insured crop; and 
+1877:(g) The reduction in the amount of indemnity or prevented planting payment and premium specified in sections 15(e) and 15(f), as applicable, will apply: 
+1879:(1) Notwithstanding the priority contained in the Agreement to Insure section, which states that the Crop Provisions have priority over the Basic Provisions when a conflict exists, to any premium owed or indemnity or prevented planting payment made in accordance with the Crop Provisions, and any applicable endorsement. 
+1883:(3) To a prevented planting payment if a cover crop that is planted after the late planting period (or after the final planting date if a late planting period is not applicable) is harvested for grain or seed by you or another person, at any time.
+1885:(h) You may receive a full indemnity, or a full prevented planting payment for a first insured crop when a second crop is planted on the same acreage in the same crop year, if each of the following conditions are met, regardless of whether or not the second crop is insured or sustains an insurable loss:
+1893:(4) In the case of prevented planting, the second crop is not planted on or prior to the final planting date or, if applicable, prior to the end of the late planting period for the first insured crop;
+1909:(ii) Prevented Planting—For the crop insured under this policy, you may receive a full prevented planting payment if you:
+1943:(1) The production guarantee or amount of insurance for each acre planted as specified in this subsection will be determined by multiplying the production guarantee or amount of insurance that is provided for acreage of the insured crop that is timely planted by the prevented planting coverage level percentage you elected, or that is contained in the Crop Provisions if you did not elect a prevented planting coverage level percentage;
+1945:(2) Planting on such acreage must have been prevented by the final planting date (or during the late planting period, if applicable) by an insurable cause occurring within the insurance period for prevented planting coverage; and
+1953:17. Prevented Planting
+1955:(a) Unless limited by the policy provisions, a prevented planting payment may be made to you for eligible acreage if:
+1967:(b) The actuarial documents may contain additional levels of prevented planting coverage that you may purchase for the insured crop:
+1971:(2) If you do not purchase one of those additional levels by the sales closing date, you will receive the prevented planting coverage specified in the Crop Provisions.
+1973:(3) If you have a Catastrophic Risk Protection Endorsement for any crop, the additional levels of prevented planting coverage will not be available for that crop.
+1975:(4) You cannot increase your elected or assigned prevented planting coverage level for any crop year if a cause of loss that could prevent planting (even though it is not known whether such cause will actually prevent planting) has occurred during the prevented planting insurance period specified in section 17(a)(1)(i) or (ii) and prior to your request to change your prevented planting coverage level.
+1979:(d) Prevented planting coverage will be provided against:
+1995:(2) Causes other than drought; failure of the irrigation water supply; failure, breakdown, or destruction of the irrigation equipment or facilities; or your inability to prepare the land for irrigation using your established irrigation method, provided the cause of loss is specified in the Crop Provisions. However, if it is possible for you to plant on or prior to the final planting date when other producers in the area are planting and you fail to plant, no prevented planting payment will be made.
+1997:(e) The maximum number of acres that may be eligible for a prevented planting payment for any crop will be determined as follows:
+1999:(1) The total number of acres eligible for prevented planting coverage for all crops cannot exceed the number of acres of cropland in your farming operation for the crop year, unless you are eligible for prevented planting coverage on double cropped acreage in accordance with section 17(f)(4). The eligible acres for each insured crop will be determined as follows:
+> build · subq-savant-1.4-free
+[0m$ [0msed -n '1997,2080p' /Users/whinz/.local/share/opencode/tool-output/tool_25e78fb12001edCTZAiqvqCiYj
+(e) The maximum number of acres that may be eligible for a prevented planting payment for any crop will be determined as follows:
+
+(1) The total number of acres eligible for prevented planting coverage for all crops cannot exceed the number of acres of cropland in your farming operation for the crop year, unless you are eligible for prevented planting coverage on double cropped acreage in accordance with section 17(f)(4). The eligible acres for each insured crop will be determined as follows:
+
+(i) If you have planted any crop in the county for which prevented planting insurance was available (you will be considered to have planted if your APH database contains actual planted acres) or have received a prevented planting insurance guarantee in any 1 or more of the 4 most recent crop years, and the insured crop is not required to be contracted with a processor to be insured, unless you qualify for the exception in section 17(e)(1)(ii)(E):
+
+(A) The number of eligible acres will be the maximum number of acres certified for APH purposes, or insured acres reported, for the crop in any 1 of the 4 most recent crop years (not including reported prevented planting acreage that was planted to a second crop unless you meet the double cropping requirements in section 17(f)(4)).
+
+(B) If you acquire additional land for the current crop year, the number of eligible acres determined in section 17(e)(1)(i)(A) for a crop may be increased by multiplying it by the ratio of the total cropland acres available for planting that you are farming this year (if greater) to the total cropland acres available for planting that you farmed in the previous year, provided that:
+
+(1) You submit proof to us that you acquired additional acreage for the current crop year by any of the methods specified in section 17(f)(12);
+
+(2) The additional acreage was acquired in time to plant it for the current crop year using good farming practices; and
+
+(3) No cause of loss has occurred at the time you acquire the acreage that may prevent planting (except acreage you leased the previous year and continue to lease in the current crop year).
+
+(C) If you add adequate irrigation facilities to your existing non-irrigated acreage or if you acquire additional land for the current crop year that has adequate irrigation facilities, the number of eligible acres determined in section 17(e)(1)(i)(A) for irrigated acreage of a crop may be increased by multiplying it by the ratio of the total irrigated acres that you are farming this year (if greater) to the total irrigated acres that you farmed in the previous year, provided the conditions in sections 17(e)(1)(i)(B)(1), (2), and (3) are met. If there were no irrigated acres in the previous year, the eligible irrigated acres for a crop will be limited to the lesser of the number of eligible non-irrigated acres of the crop or the number of acres on which adequate irrigation facilities were added.
+
+(ii) If you have not planted any crop in the county for which prevented planting insurance was available (you will be considered to have planted if your APH database contains actual planted acres) or have not received a prevented planting insurance guarantee in all of the 4 most recent crop years, and the insured crop is not required to be contracted with a processor to be insured:
+
+(A) The number of eligible acres will be:
+
+(1) The number of acres specified on your intended acreage report, which must be submitted to us by the sales closing date for all crops you insure for the crop year and that is accepted by us; or
+
+(2) The number of acres specified on your intended acreage report, which must be submitted to us within 10 days of the time you acquire the acreage and that is accepted by us, if, on the sales closing date, you do not have any acreage in a county and you subsequently acquire acreage through a method described in section 17(f)(12) in time to plant it using good farming practices.
+
+(B) The total number of acres listed on the intended acreage report may not exceed the number of acres of cropland in your farming operation at the time you submit the intended acreage report.
+
+(C) If you acquire additional acreage after we accept your intended acreage report, the number of acres determined in section 17(e)(1)(ii)(A) may be increased in accordance with section 17(e)(1)(i)(B) and (C).
+
+(D) Prevented planting coverage will not be provided for any acreage included on the intended acreage report or any increased amount of acreage determined in accordance with section 17(e)(1)(ii)(C) if a cause of loss that may prevent planting occurred before the acreage was acquired, as determined by us.
+
+(E) If you were eligible to file an intended acreage report the first crop year, you may file an intended acreage report for the second crop year. If you choose to file an intended acreage report for the second crop year, the number of eligible acres will be the number of acres specified on your intended acreage report and not the number of eligible acres determined in accordance with section 17(e)(1)(i).
+
+(F) You cannot file an intended acreage report more than 2 consecutive crop years.
+
+(iii) For any crop that must be contracted with a processor to be insured:
+
+(A) The number of eligible acres will be:
+
+(1) The number of acres of the crop specified in the processor contract, if the contract specifies a number of acres contracted for the crop year;
+
+(2) The result of dividing the quantity of production stated in the processor contract by your approved yield, if the  processor contract specifies a quantity of production that will be accepted (for the purposes of establishing the number of prevented planting acres, any reductions applied to the transitional yield for failure to certify acreage and production for 4 prior years will not be used); or
+
+(3) Notwithstanding sections 17(e)(1)(iii)(A)(1) and (2), if a minimum number of acres or amount of production is specified in the processor contract, this amount will be used to determine the eligible acres.
+
+(B) If a processor cancels or does not provide contracts, or reduces the contracted acreage or production from what would have otherwise been allowed, solely because the acreage was prevented from being planted due to an insured cause of loss, we will determine the number of eligible acres based on the number of acres or amount of production you had contracted in the county in the previous crop year. If the applicable Crop Provisions require that the price election be based on a contract price, and a contract is not in force for the current year, the price election will be based on the contract price in place for the previous crop year. If you did not have a processor contract in place for the previous crop year, you will not have any eligible prevented planting acreage for the applicable processor crop. The total eligible prevented planting acres in all counties cannot exceed the total number of acres or amount of production contracted in all counties in the previous crop year.
+
+(C) In the event that your contracted acreage or production for the current crop year is reduced, for a reason not solely due to the acreage being prevented from being planted, or you have no contracted acreage for the current crop year, and the reduction or lack of contract results in no remaining eligible acres to use on your total cropland acres in the county:
+
+(1) You must first exhaust all other eligible acres;
+
+(2) The number of eligible acres for the contracted crop will be determined based on the number of acres or amount of production you contracted in the county in the previous crop year, less the current year's contracted acreage or production, if applicable;
+
+(3) The prevented planting payment and premium will be calculated in accordance with section 17(h)(2);
+
+(4) If you did not have a processor contract in place for the previous crop year, no eligible contracted acreage exists for this purpose.
+
+(2) Any eligible acreage determined in accordance with section 17(e)(1) will be reduced by subtracting the number of acres of the crop (insured and uninsured) that are timely and late planted, including acreage specified in section 16(b), unless your first insured crop failed and you plant an uninsured second crop on the same acres within the same crop year, the acres for the uninsured second crop will not be subtracted from the eligible prevented planting acreage.
+
+(f) Regardless of the number of eligible acres determined in section 17(e), prevented planting coverage will not be provided for any acreage:
+
+(1) That does not constitute at least 20 acres or 20 percent of the insurable crop acreage in the unit, whichever is less (if the crop is in a whole-farm unit, the 20 acre or 20 percent requirement will be applied separately to each crop in the whole-farm unit). Any prevented planting acreage within a field that contains planted acreage will be considered acreage of the same crop, type, and practice that is planted in the field unless:
+
+(i) The acreage that was prevented from being planted constitutes at least 20 acres or 20 percent of the total insurable acreage in the field and you produced both crops, crop types, or followed both practices in the same field in the same crop year within any 1 of the 4 most recent crop years;
+
+(ii) You were prevented from planting a first insured crop and you planted a second crop in the field (there can only be one first insured crop in a field unless the requirements in section 17(f)(1)(i) or (iii) are met); 
+
+(iii) The insured crop planted in the field would not have been planted on the remaining prevented planting acreage (for example, where due to Crop Provisions, Special Provisions, or processor contract specifications rotation requirements would not be met, or you already planted the total number of acres specified in the processor contract); or
+
+(iv) The acreage that was prevented from being planted constitutes at least 20 acres or 20 percent of the total insurable acreage in the field and you provide proof that you intended to plant another crop, crop type, or follow both practices on the acreage (including, but not limited to inputs purchased, applied or available to apply, or that acreage was part of a crop rotation).
+
+(2) For which the actuarial documents do not provide the information needed to determine the premium rate, unless a written agreement designates such premium rate;
+
+(3) Used for conservation purposes, intended to be left unplanted under any program administered by the USDA or other government agency, or required to be left unharvested under the terms of the lease or any other agreement (the number of acres eligible for prevented planting will be limited to the number of acres specified in the lease for which you are required to pay either cash or share rent);
+
+(4) On which the insured crop is prevented from being planted, if you or any other person receives a prevented planting payment for any crop for the same acreage in the same crop year, excluding share arrangements, unless:
+
+(i) It is a practice that is generally recognized by agricultural experts or organic agricultural experts in the area to plant the insured crop for harvest following harvest of the first insured crop, and additional coverage insurance offered under the authority of the Act is available in the county for both crops in the same crop year;
+
+(ii) For the insured crop that is prevented from being planted, you provide records acceptable to us of acreage and production that show (your double cropping history is limited to the highest number of acres double cropped within the applicable 4-year period unless your double cropping history is determined in accordance with section 15(i)(3)):
+
+(A) You have double cropped acreage in at least 2 of the last 4 crop years in which the insured crop that is prevented from being planted in the current crop year was grown (you may apply your history of double cropping to any acreage of the insured crop in the county (for example, you have 100 cropland acres in the county and have double cropped wheat and soybeans on all 100 acres and you acquire an additional 100 acres in the county, you can apply your history of 100 double cropped acres to any of the 200 acres in the county)); or
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "August 12|Aug 12|08/12|monthly|final file|January" [90min /Users/whinz/SI/scripts · 4 matches[0m
+[0m✱ [0mGrep "FSA|fsa" [90min /Users/whinz/SI/scripts · 20 matches[0m
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://www.nass.usda.gov/Research_and_Science/Cropland/sarsfaqs2.php 
+[0m% [0mWebFetch https://web.archive.org/web/2026/https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/00_abstract.tex 
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+f='data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+xl=pd.ExcelFile(f)
+print('sheets:', xl.sheet_names)
+s=pd.read_excel(f, sheet_name='county_summary', header=None, dtype=str)
+print(s.shape)
+for i in range(min(6,len(s))):
+    print(i, list(s.iloc[i,:8]))
+print('--- tail ---')
+print(s.tail(3).iloc[:, :8].to_string())
+"
+sheets: ['plant_and_fail', 'prevent', 'county_summary', 'crop_summary', 'county_data', 'all_farm_count']
+(3133, 6)
+0 ['SUMMARY OF 2026 ACRES AND FARM COUNT BY  COUNTY REPORTED TO FARM SERVICE AGENCY', nan, nan, nan, nan, nan]
+1 ['2026-11-05 00:00:00', nan, nan, nan, nan, nan]
+2 [nan, 'Values', nan, nan, nan, nan]
+3 ['State/County Name', 'Sum of Planted Acres', 'Sum of Volunteer Acres', 'Sum of Failed Acres', 'Sum of Prevented Acres', 'Sum of Not Planted Acres']
+4 ['Alabama', '2990628.5325999986', '14052.590000000002', '3474.0700000000006', '13132.710000000001', '510753.279']
+5 ['Autauga', '30375.86', '0', '0', '326.17', '13668.84']
+--- tail ---
+                0                  1                   2                   3                   4                  5
+3130      (blank)                NaN                 NaN                 NaN                 NaN                NaN
+3131      (blank)                NaN                 NaN                 NaN                 NaN                NaN
+3132  Grand Total  355467057.1739997  1592236.6619000034  2306227.6623000028  3480888.1728000017  306223201.0321996
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "as of|November 10|Nov 10|Nov\. 5|November 5" [90min /Users/whinz/SI/paper/journal_v2/sections · 4 matches[0m
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+f='data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx'
+s=pd.read_excel(f, sheet_name='county_summary', header=None, dtype=str)
+print(s.iloc[1,0])
+nd=s[s.iloc[:,0].astype(str).str.startswith('North Dakota')]
+print(nd.iloc[:, :6].to_string())
+"
+2026-11-05 00:00:00
+                  0                  1                  2                   3           4                   5
+1985  North Dakota2  25298016.44889999  48141.82600000002  3909.5299999999997  618766.988  11728294.220500004
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[offset=95, limit=45][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/05_discussion.tex [90m[offset=90, limit=18][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls paper/journal_v2/ && grep -n "fallow\|boryan\|CDL" paper/journal_v2/sections/02_data.tex | head -20
+README.md
+VERIFIER_GUIDE.md
+figs
+main.pdf
+main.tex
+make_figures_journal.py
+make_tables.py
+refs.bib
+sections
+verification
+verify_stats.py
+104:fields, each with its CDL crop class for every year from 2018 to 2025. They contain no names or ownership. The CDL
+105:itself \cite{boryan2011} provides the crop history used to select fields and, for 2019 and 2020, the field-level
+106:reference for the Sentinel-1 tests (class 61, ``fallow/idle cropland'').
+141:USDA CDL \cite{boryan2011} & Fields; reference & Crop history; fallow/idle class for 2019 and 2020 field tests \\
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import sys; sys.path.insert(0,'src')
+from ppdetect.fsa import load_county_crop
+df = load_county_crop(2019)
+print('2019 national prevented', df['Prevented Acres'].sum())
+"
+2019 national prevented 19845877.1296
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && (command -v pdftotext >/dev/null && pdftotext -f 1 -l 4 main.pdf - | grep -n -A2 -B2 "3,480,888\|19.6 million\|618,767\|20 acres" | head -40 || echo "no pdftotext")
+10-Abstract
+11-Prevented planting is cropland that a farmer intends to plant but cannot, usually because the soil
+12:is too wet before the insurance deadline. In 2019 a record 19.6 million U.S. acres were reported
+13-as prevented from planting and crop insurance paid more than $4.2 billion in prevented-planting
+14-claims. Oﬃcial county totals come from farmer reports to the USDA Farm Service Agency (FSA)
+--
+55-similar characteristics” [1]. The late planting period begins the day after the ﬁnal planting date and,
+56-unless the Crop Provisions or Special Provisions say otherwise, ends 25 days after it [1]. Coverage is
+57:not provided for prevented acreage smaller than 20 acres or 20 percent of the insurable crop acreage
+58-in the unit, whichever is less, and prevented acreage inside a ﬁeld that also contains planted acreage
+59-is considered acreage of the crop planted in the ﬁeld unless, among other conditions, it amounts to
+60:at least 20 acres or 20 percent of the ﬁeld [1]. Prevented planting can therefore cover whole ﬁelds
+61-or large parts of ﬁelds.
+62:The losses can be large. In 2019, farmers reported a record 19.6 million acres prevented from
+63-planting, and crop insurance paid more than $4.2 billion in prevented-planting claims, 86% of it for
+64:corn and soybeans [2]. In 2026, the season studied here, 3,480,888 acres of all crops were reported
+65:prevented nationwide, North Dakota being the most aﬀected state with 618,767 acres [3].
+66-
+67-1.2
+> build · subq-savant-1.4-free
+[0m% [0mWebFetch https://api.crossref.org/works?query.bibliographic=Monitoring+US+agriculture+the+USDA+NASS+Cropland+Data+Layer+program+Boryan&rows=1&select=DOI,title,container-title,volume,issue,page,published,abstract 
+> build · subq-savant-1.4-free
+I verified the in-scope introduction text against the primary sources. Report follows.
+
+===REPORT===
+VERDICT: PASS
+
+NOTES
+
+1. `sections/01_introduction.tex:17-18` — "3,480,888 acres ... North Dakota ... 618,767 acres". The values are correct and correctly rounded, but they are the November 5, 2026 snapshot, not the season's final count. From `data/raw/fsa/fsa_2026_nov10/2026_fsa_acres_web_110526.xlsx` (`county_summary` cell A2 = "2026-11-05 00:00:00"): Grand Total prevented = 3,480,888.1728, North Dakota = 618,766.988 (next state Colorado 433,164.299), so the rounding and "most affected state" are right. FSA's Crop Acreage Data page (Wayback capture of Nov 30, 2026) lists a further release on December 10, 2026, and January releases in earlier years; the paper itself (§2.3, line 117; §5, line 99) says FSA finalizes in January. Consider adding "as of November 5, 2026" here, as §2.3 does.
+
+2. `sections/01_introduction.tex:28-29` — "there is no public, physical estimate of how much land went unplanted or where." This is an absolute claim with no citation. FSA (farmer reports) and CDL (retrospective) are indeed not in-season physical estimates, but I could not rule out other public products, so I could not verify the "no" claim.
+
+3. `sections/01_introduction.tex:26-28` — CDL description. NASS's CDL metadata/FAQ confirms class 61 "Fallow/Idle Cropland" and that agricultural training/validation data come from FSA's CLU/578 grower-reported records, so the substance is supported. The release-timing phrase "published early in the following year" could not be verified against `boryan2011` (paywalled); NASS's current metadata dates the 2025 CDL citation 2026-02-27, which is late February rather than clearly "early".
+
+Checked: every sentence in lines 1-30. The prevented-planting definition, the 25-day late planting period and the 20-acre/20-percent rules match 7 CFR 457.8 §1 and §17(f)(1) (full text read from law.cornell.edu/cfr/text/7/457.8). The 2019 figures (record 19.6 million acres, >$4.2 billion indemnities, 86% corn+soybeans) match CRS R46180 (EveryCRSReport): 60.6% corn + 25.0% soybeans = 85.6%, correctly rounded to 86%. The 2026 national and North Dakota totals, the August 12, 2026 first release, monthly updates and the January final files match the FSA workbook and the FSA page. The PDF text matches the .tex. No LaTeX or grammar errors found in scope.
+
+Could not check: Boryan et al. 2011 full text (paywalled); whether any other public in-season physical unplanted-area estimate exists; the CDL's exact annual release date.
+===END===

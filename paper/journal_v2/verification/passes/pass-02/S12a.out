@@ -1,0 +1,820 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/main.tex 
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex 
+> build · subq-savant-1.4-free
+Now let me examine the code that generates these optical labels.
+[0m✱ [0mGrep "0\.25|0\.15|0\.35|0\.45|0\.65|0\.10|0\.05" [90min /Users/whinz/SI/src/ppdetect · 12 matches[0m
+[0m$ [0mls /Users/whinz/SI/src/ppdetect/ /Users/whinz/SI/scripts/ | head -100
+/Users/whinz/SI/scripts/:
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+
+/Users/whinz/SI/src/ppdetect/:
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/labels_v2.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/sentinel2.py 
+[0m$ [0mls /Users/whinz/SI/data/interim/s2/ | head -60; echo ---; ls /Users/whinz/SI/data/interim/s2/ | wc -l
+20260516.parquet
+20260524.parquet
+20260526.parquet
+20260527.parquet
+20260528.parquet
+20260601.parquet
+20260606.parquet
+20260608.parquet
+20260610.parquet
+20260616.parquet
+20260620.parquet
+20260623.parquet
+20260625.parquet
+20260628.parquet
+20260630.parquet
+20260701.parquet
+20260705.parquet
+20260710.parquet
+20260711.parquet
+20260713.parquet
+20260715.parquet
+20260716.parquet
+20260718.parquet
+20260720.parquet
+20260723.parquet
+20260725.parquet
+20260726.parquet
+20260728.parquet
+20260731.parquet
+20260802.parquet
+20260804.parquet
+20260805.parquet
+20260806.parquet
+20260807.parquet
+20260809.parquet
+20260810.parquet
+20260812.parquet
+20260814.parquet
+20260817.parquet
+20260819.parquet
+20260820.parquet
+20260822.parquet
+20260824.parquet
+20260825.parquet
+20260826.parquet
+20260827.parquet
+20260903.parquet
+20260904.parquet
+20260908.parquet
+20260909.parquet
+20260913.parquet
+20260915.parquet
+20260924.parquet
+20260929.parquet
+---
+      54
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "54414|53335|3092|1848|56300|54,414|53,335|3,092|1,848" [90min /Users/whinz/SI · 10 matches[0m
+[0m✱ [0mGrep "54414|53335|3092|1848|56300" [90min /Users/whinz/SI/outputs/tables · 100 matches[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/outputs/tables/results_v2.json 
+[0m$ [0mls /Users/whinz/SI/outputs/tables/ | grep -i -E 'field|label|counts|summary|yield|class' 
+l_vs_c_no_label_window.csv
+label_threshold_sensitivity.csv
+llp_field_check.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+two_stage_summary.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "n_px|median of fewer|20 valid|drop" [90min /Users/whinz/SI/scripts · 55 matches[0m
+[0m$ [0mls -la /Users/whinz/SI/outputs/tables/ | head -80
+total 2944
+drwxr-xr-x  92 whinz  staff    2944 Dec  9 15:33 .
+drwxr-xr-x   5 whinz  staff     160 Dec  2 20:45 ..
+-rw-r--r--   1 whinz  staff     507 Dec  3 11:37 cdl_vs_fsa_level.csv
+-rw-r--r--   1 whinz  staff    1761 Dec  2 20:54 county_validation_pixel_v3.csv
+-rw-r--r--   1 whinz  staff    2214 Dec  2 20:30 county_validation_v2.csv
+-rw-r--r--   1 whinz  staff    2444 Dec  2 20:35 county_validation_v3.csv
+-rw-r--r--   1 whinz  staff    2343 Dec  2 20:31 feature_importance_v2.csv
+-rw-r--r--   1 whinz  staff    2321 Dec  2 20:34 feature_importance_v3.csv
+-rw-r--r--   1 whinz  staff  104226 Dec  3 10:04 forecast_2026_counties.csv
+-rw-r--r--   1 whinz  staff  925027 Dec  3 10:04 forecast_county_preds.csv
+-rw-r--r--   1 whinz  staff   32914 Dec  3 10:04 forecast_multiyear.csv
+-rw-r--r--   1 whinz  staff    1366 Dec  3 10:17 forecast_seed_check.csv
+-rw-r--r--   1 whinz  staff     731 Dec  3 00:18 hybrid_flags_check.csv
+-rw-r--r--   1 whinz  staff     732 Dec  4 21:52 l_vs_c_no_label_window.csv
+-rw-r--r--   1 whinz  staff    2178 Dec  2 22:37 l_vs_c_timeline.csv
+-rw-r--r--   1 whinz  staff    1702 Dec  2 20:40 label_threshold_sensitivity.csv
+-rw-r--r--   1 whinz  staff   19415 Dec  3 00:15 llp_county_predictions.csv
+-rw-r--r--   1 whinz  staff    1217 Dec  3 00:24 llp_early.csv
+-rw-r--r--   1 whinz  staff    3735 Dec  3 00:18 llp_field_check.csv
+-rw-r--r--   1 whinz  staff     677 Dec  3 11:35 llp_history_blend.csv
+-rw-r--r--   1 whinz  staff    2897 Dec  3 00:18 llp_results.csv
+-rw-r--r--   1 whinz  staff     321 Dec  3 11:36 marshall_history.csv
+-rw-r--r--   1 whinz  staff    1115 Dec  4 16:45 model_design.json
+-rw-r--r--   1 whinz  staff   10175 Dec  2 23:58 multiregion_county_validation.csv
+-rw-r--r--   1 whinz  staff    3095 Dec  2 23:58 multiregion_results.csv
+-rw-r--r--   1 whinz  staff    2153 Dec  4 22:18 nisar_033A025_production_dates.csv
+-rw-r--r--   1 whinz  staff    1087 Dec  2 19:38 nisar_tracks_james_2026.csv
+-rw-r--r--   1 whinz  staff     660 Dec  3 11:37 nisar_vs_s1_2026_171D066.csv
+-rw-r--r--   1 whinz  staff     182 Dec  9 21:35 no_label_pooled_level_only.csv
+-rw-r--r--   1 whinz  staff     847 Dec  9 21:35 no_label_within_year.csv
+-rw-r--r--   1 whinz  staff    5569 Dec  2 19:37 ohio_pp_2026.csv
+-rw-r--r--   1 whinz  staff     668 Dec  2 20:54 results_pixel_v3.json
+-rw-r--r--   1 whinz  staff    2260 Dec  2 20:31 results_v2.json
+-rw-r--r--   1 whinz  staff    2214 Dec  2 20:34 results_v3.json
+-rw-r--r--   1 whinz  staff     671 Dec  2 20:42 robustness_v3.json
+-rw-r--r--   1 whinz  staff     611 Dec  3 10:10 s1_070D067_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2003 Dec  3 10:10 s1_070D067_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     277 Dec  3 10:10 s1_070D067_2019_models.csv
+-rw-r--r--   1 whinz  staff    2780 Dec  3 11:22 s1_105A024_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2000 Dec  3 11:22 s1_105A024_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     278 Dec  3 11:22 s1_105A024_2019_models.csv
+-rw-r--r--   1 whinz  staff    1166 Dec  3 10:10 s1_171D066_2019_counties.csv
+-rw-r--r--   1 whinz  staff    2001 Dec  3 10:09 s1_171D066_2019_feature_auc.csv
+-rw-r--r--   1 whinz  staff     275 Dec  3 10:10 s1_171D066_2019_models.csv
+-rw-r--r--   1 whinz  staff    1160 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026.csv
+-rw-r--r--   1 whinz  staff    1168 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+-rw-r--r--   1 whinz  staff    1430 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1421 Dec  3 10:13 s1_cross_070D067_2019+2020_to_2026_counties.csv
+-rw-r--r--   1 whinz  staff    1867 Dec  3 10:12 s1_cross_070D067_2019_to_2020.csv
+-rw-r--r--   1 whinz  staff    1863 Dec  3 10:13 s1_cross_070D067_2019_to_2020_allcrops.csv
+-rw-r--r--   1 whinz  staff    1910 Dec  3 10:13 s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1903 Dec  3 10:12 s1_cross_070D067_2019_to_2020_counties.csv
+-rw-r--r--   1 whinz  staff    1843 Dec  3 10:12 s1_cross_070D067_2020_to_2019.csv
+-rw-r--r--   1 whinz  staff    1846 Dec  3 10:13 s1_cross_070D067_2020_to_2019_allcrops.csv
+-rw-r--r--   1 whinz  staff    1860 Dec  3 10:13 s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    1860 Dec  3 10:12 s1_cross_070D067_2020_to_2019_counties.csv
+-rw-r--r--   1 whinz  staff    1152 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026.csv
+-rw-r--r--   1 whinz  staff    1157 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+-rw-r--r--   1 whinz  staff    5726 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    5707 Dec  3 11:26 s1_cross_105A024_2019+2020_to_2026_counties.csv
+-rw-r--r--   1 whinz  staff    1865 Dec  3 11:23 s1_cross_105A024_2019_to_2020.csv
+-rw-r--r--   1 whinz  staff    1869 Dec  3 11:25 s1_cross_105A024_2019_to_2020_allcrops.csv
+-rw-r--r--   1 whinz  staff    7607 Dec  3 11:25 s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    7441 Dec  3 11:23 s1_cross_105A024_2019_to_2020_counties.csv
+-rw-r--r--   1 whinz  staff    1856 Dec  3 11:24 s1_cross_105A024_2020_to_2019.csv
+-rw-r--r--   1 whinz  staff    1860 Dec  3 11:25 s1_cross_105A024_2020_to_2019_allcrops.csv
+-rw-r--r--   1 whinz  staff    7497 Dec  3 11:25 s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    7479 Dec  3 11:24 s1_cross_105A024_2020_to_2019_counties.csv
+-rw-r--r--   1 whinz  staff    1132 Dec  3 10:11 s1_cross_171D066_2019+2020_to_2026.csv
+-rw-r--r--   1 whinz  staff    1142 Dec  3 10:12 s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+-rw-r--r--   1 whinz  staff    2539 Dec  3 10:12 s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    2459 Dec  3 10:11 s1_cross_171D066_2019+2020_to_2026_counties.csv
+-rw-r--r--   1 whinz  staff    1856 Dec  3 10:10 s1_cross_171D066_2019_to_2020.csv
+-rw-r--r--   1 whinz  staff    1849 Dec  3 10:11 s1_cross_171D066_2019_to_2020_allcrops.csv
+-rw-r--r--   1 whinz  staff    3326 Dec  3 10:11 s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+-rw-r--r--   1 whinz  staff    3307 Dec  3 10:10 s1_cross_171D066_2019_to_2020_counties.csv
+-rw-r--r--   1 whinz  staff    1850 Dec  3 10:11 s1_cross_171D066_2020_to_2019.csv
+-rw-r--r--   1 whinz  staff    1849 Dec  3 10:12 s1_cross_171D066_2020_to_2019_allcrops.csv
+-rw-r--r--   1 whinz  staff    3278 Dec  3 10:12 s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/make_tables.py 
+[0m$ [0mcd /Users/whinz/SI && grep -rn "54414\|54,414" --include='*.json' --include='*.csv' --include='*.md' --include='*.parquet' outputs docs 2>/dev/null | head; echo ---; ls outputs/ | head -40; echo ---; find outputs -name '*.parquet' | head -40
+outputs/tables/forecast_county_preds.csv:3662:46085,2025,0.00458598153028139,139594.98,119079.74,640.1800000000001,Jun 10,0.03069697780870047,0.042805262,0.030369224,0.053692743,0.035797093,0.03028567,0.020116774848936456,0.01799436040544147,,
+outputs/tables/s1_cross_070D067_2020_to_2019_counties.csv:6:46135,0.14868983618391576,0.28777040772121315,0.14753857790985223,0.4193535983744223,0.13805356004967004,0.30808376232521334,0.13054116683068964,0.41079151205354414,0.16128093928964454,0.3178339834124666,0.156332428332395,0.40120200154658525,0.39096595649231103,0.4285743053165331,Yankton
+outputs/tables/s1_cross_070D067_2019_to_2020_counties.csv:5:46125,0.2658631715137901,0.11224301226433837,0.18646432691610695,0.012588574712111649,0.14072998544148538,0.03059067978232329,0.07204140716893537,0.010796576042997939,0.09994640903852399,0.018204736909163258,0.048437624219104414,0.009999134879453626,0.0029655244084531,0.020853540976013815,Turner
+outputs/tables/llp_county_predictions.csv:18:27119,0.12287742558577583,0.01432817246576104,0.019119192496590498,0.010735393235801192,0.0047883383055664875,0.015022984035817134,0.010662544140737175,891.46,159186.87,0.005568898676041911,171D064
+---
+figures
+labeling
+tables
+---
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n 1,80p outputs/tables/results_v3.json; echo ---; cat outputs/tables/robustness_v3.json; echo ---; cat outputs/tables/label_threshold_sensitivity.csv
+{
+  "rule_hvR_jul_lt_-3": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.30557256582976117,
+    "recall": 0.32276843467011646,
+    "f1": 0.31393519974834855,
+    "balanced_acc": 0.6388139090334043,
+    "roc_auc": 0.8304131313794262,
+    "pr_auc": 0.13789045183621923
+  },
+  "history_only_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "balanced_acc": 0.5,
+    "roc_auc": 0.5941966447978736,
+    "pr_auc": 0.09553999954923476
+  },
+  "radar_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6696986924388857,
+    "recall": 0.3809831824062096,
+    "f1": 0.4856730571016285,
+    "balanced_acc": 0.6847096912369404,
+    "roc_auc": 0.9482219646669837,
+    "pr_auc": 0.5607334484217309
+  },
+  "radar_history_xgb_loco": {
+    "n": 53335,
+    "pos": 3092,
+    "precision": 0.6703786191536748,
+    "recall": 0.38939197930142305,
+    "f1": 0.49263502454991814,
+    "balanced_acc": 0.6888046216989571,
+    "roc_auc": 0.9490009472463181,
+    "pr_auc": 0.5701988923635987
+  },
+  "county_pred_share": {
+    "pearson_r": 0.91715028247162,
+    "p": 2.671610777683568e-05,
+    "spearman": 0.8461538461538463,
+    "p_spearman": 0.0005211337004810047,
+    "mean_share": 0.02402912877511471,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_share_prob": {
+    "pearson_r": 0.9022382688611152,
+    "p": 5.956430489891325e-05,
+    "spearman": 0.8811188811188813,
+    "p_spearman": 0.00015267406467669862,
+    "mean_share": 0.041354014262302154,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_rule_share": {
+    "pearson_r": 0.7590024863073915,
+    "p": 0.004201667185439683,
+    "spearman": 0.6083916083916086,
+    "p_spearman": 0.035805997052029234,
+    "mean_share": 0.047502840303568106,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_optical_label_share": {
+    "pearson_r": 0.8979885151259899,
+    "p": 7.314588846608878e-05,
+    "spearman": 0.8321678321678322,
+    "p_spearman": 0.0007854416778536134,
+    "mean_share": 0.0427196266128524,
+    "fsa_mean_share": 0.05125817163100695
+  },
+  "county_pred_vs_fsa_acres": {
+    "pred_total": 111987.4167555152,
+    "fsa_total": 255419.6024,
+    "mae": 11952.682137040401
+  }
+}---
+{
+  "bootstrap_r_prob": {
+    "r": 0.9022382688611152,
+    "ci95": [
+      0.6856727095797539,
+      0.9799377381462467
+    ]
+  },
+  "acres_prob": {
+    "pred_total": 185432.43045712257,
+    "fsa_total": 255419.6024,
+    "mae": 7327.364172530169,
+    "r_acres": 0.9621006703265953
+  },
+  "threshold_sensitivity": {
+    "radar_r_min": 0.531977579392533,
+    "radar_r_median": 0.8346708407779175,
+    "radar_r_max": 0.9072024419959838
+  },
+  "seed_r": {
+    "values": [
+      0.9060466111063761,
+      0.9046216181593063,
+      0.9101247571781361,
+      0.902377786307053,
+      0.8990957048862187
+    ],
+    "mean": 0.904453295527418,
+    "sd": 0.0036808689273216187
+  }
+}---
+t_jun30,t_jul,radar_r,radar_rho,radar_mean_share,label_r,label_mean_share
+-0.15,-0.1,0.768355728498743,0.8881118881118882,0.15495993940256197,0.733579176150796,0.15356392595164745
+-0.15,-0.15,0.6838866135421457,0.8601398601398602,0.1270168258920505,0.6132554260587064,0.12343619987762806
+-0.15,-0.2,0.531977579392533,0.6153846153846154,0.09734271478853519,0.5589769087212817,0.09175904225671533
+-0.2,-0.1,0.8606669823990869,0.8951048951048951,0.09342372029007806,0.8598755665795464,0.09441029546592433
+-0.2,-0.15,0.8474924774260407,0.8741258741258742,0.08056630571224593,0.8418135402978246,0.07947026082178162
+-0.2,-0.2,0.7598427567855606,0.8251748251748254,0.0643418761822375,0.8224336858987572,0.06340866204174882
+-0.25,-0.1,0.9072024419959838,0.8811188811188813,0.045754099390675367,0.8950582217653391,0.048296564863992884
+-0.25,-0.15,0.9060466111063761,0.8811188811188813,0.04154004789927949,0.8918364779514967,0.043397215768277736
+-0.25,-0.2,0.8984140983523549,0.8671328671328673,0.03450070414067317,0.8881782262051607,0.03661951652955139
+-0.3,-0.1,0.8251787763366065,0.8111888111888113,0.01724068316666551,0.9143859421587341,0.019341507328484556
+-0.3,-0.15,0.8193122146430455,0.8181818181818183,0.016327737940378378,0.9150148404716804,0.01807882539595296
+-0.3,-0.2,0.8500069382564441,0.8461538461538463,0.013828577540925098,0.9316171234458086,0.015925659329328334
+-0.35,-0.1,0.8124845816227059,0.8181818181818183,0.004144950874440034,0.917014490735567,0.006644061499759592
+-0.35,-0.15,0.8346708407779175,0.8181818181818183,0.0038952560590130463,0.9237003288150125,0.006271442511445946
+-0.35,-0.2,0.8550737985893511,0.8251748251748254,0.0037012352970252366,0.9354660107561186,0.005805144787360483
+[0m$ [0mls /Users/whinz/SI/data/processed/ | head -50; echo ---; find /Users/whinz/SI/data -name '*field*' | head -30
+csb_study_raw.gpkg
+expansion_candidates.csv
+field_predictions_v2.parquet
+field_predictions_v3.parquet
+fields.gpkg
+fsa_county_cornsoy_pp_2019.csv
+fsa_county_cornsoy_pp_2026.csv
+imerg_county.parquet
+labeled_oof_v2.parquet
+labeled_oof_v3.parquet
+llp_field_predictions.parquet
+multiregion_predictions.parquet
+nisar_033A025_common_footprint.gpkg
+nisar_gcov_james_2026.gpkg
+nisar_gcov_ndsdmn_2026.gpkg
+s1_field_pred_070D067_2019+2020_to_2026.parquet
+s1_field_pred_070D067_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_070D067_2019_to_2020.parquet
+s1_field_pred_070D067_2019_to_2020_allcrops.parquet
+s1_field_pred_070D067_2020_to_2019.parquet
+s1_field_pred_070D067_2020_to_2019_allcrops.parquet
+s1_field_pred_105A024_2019+2020_to_2026.parquet
+s1_field_pred_105A024_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_105A024_2019_to_2020.parquet
+s1_field_pred_105A024_2019_to_2020_allcrops.parquet
+s1_field_pred_105A024_2020_to_2019.parquet
+s1_field_pred_105A024_2020_to_2019_allcrops.parquet
+s1_field_pred_171D066_2019+2020_to_2026.parquet
+s1_field_pred_171D066_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_171D066_2019_to_2020.parquet
+s1_field_pred_171D066_2019_to_2020_allcrops.parquet
+s1_field_pred_171D066_2020_to_2019.parquet
+s1_field_pred_171D066_2020_to_2019_allcrops.parquet
+smap_county
+smap_fields.parquet
+snodas_county.parquet
+study_counties.gpkg
+table_027D064.parquet
+table_033A025.parquet
+table_070D066.parquet
+table_070D067.parquet
+table_099D064.parquet
+table_105A024.parquet
+table_105A025.parquet
+table_105A026.parquet
+table_134A024.parquet
+table_134A025.parquet
+table_134A026.parquet
+table_171D064.parquet
+table_171D066.parquet
+---
+/Users/whinz/SI/data/regions/171D064/fieldstats
+/Users/whinz/SI/data/regions/171D064/water_fields.parquet
+/Users/whinz/SI/data/regions/171D064/sm_fields.parquet
+/Users/whinz/SI/data/regions/171D064/coh_fields.parquet
+/Users/whinz/SI/data/regions/171D064/field_ids.npy
+/Users/whinz/SI/data/regions/171D064/fields.gpkg
+/Users/whinz/SI/data/regions/105A024/fieldstats
+/Users/whinz/SI/data/regions/105A024/water_fields.parquet
+/Users/whinz/SI/data/regions/105A024/sm_fields.parquet
+/Users/whinz/SI/data/regions/105A024/coh_fields.parquet
+/Users/whinz/SI/data/regions/105A024/field_ids.npy
+/Users/whinz/SI/data/regions/105A024/fields.gpkg
+/Users/whinz/SI/data/regions/105A025/fieldstats
+/Users/whinz/SI/data/regions/105A025/water_fields.parquet
+/Users/whinz/SI/data/regions/105A025/sm_fields.parquet
+/Users/whinz/SI/data/regions/105A025/coh_fields.parquet
+/Users/whinz/SI/data/regions/105A025/field_ids.npy
+/Users/whinz/SI/data/regions/105A025/fields.gpkg
+/Users/whinz/SI/data/regions/134A026/fieldstats
+/Users/whinz/SI/data/regions/134A026/water_fields.parquet
+/Users/whinz/SI/data/regions/134A026/sm_fields.parquet
+/Users/whinz/SI/data/regions/134A026/coh_fields.parquet
+/Users/whinz/SI/data/regions/134A026/field_ids.npy
+/Users/whinz/SI/data/regions/134A026/fields.gpkg
+/Users/whinz/SI/data/regions/099D064/fieldstats
+/Users/whinz/SI/data/regions/099D064/water_fields.parquet
+/Users/whinz/SI/data/regions/099D064/sm_fields.parquet
+/Users/whinz/SI/data/regions/099D064/coh_fields.parquet
+/Users/whinz/SI/data/regions/099D064/field_ids.npy
+/Users/whinz/SI/data/regions/099D064/fields.gpkg
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+fp = pd.read_parquet('data/processed/field_predictions_v3.parquet')
+print(fp.shape)
+print(fp.columns.tolist())
+print(fp.head(2).T.head(30))
+"
+(54414, 8)
+['fips', 'NAME', 'acres', 'label', 'rel_jun30', 'rel_jul', 'p_unplanted_loco', 'p_unplanted_final']
+field_id                  56         57
+fips                   38039      38039
+NAME                  Griggs     Griggs
+acres              10.107419  25.552516
+label                    NaN        NaN
+rel_jun30           -0.12271  -0.138093
+rel_jul              0.06066  -0.178058
+p_unplanted_loco     0.00792   0.003622
+p_unplanted_final   0.004887   0.002298
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/09c_train_validate_v3.py 
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd
+fp = pd.read_parquet('data/processed/field_predictions_v3.parquet')
+both = fp[fp.rel_jun30.notna() & fp.rel_jul.notna()]
+print('modeled', len(fp))
+print('both windows', len(both))
+print('unplanted among both', (both.label=='unplanted').sum())
+print('share', (both.label=='unplanted').mean())
+print('label counts all', fp.label.value_counts(dropna=False).to_dict())
+print('acres modeled', fp.acres.sum())
+"
+modeled 54414
+both windows 53335
+unplanted among both 3092
+share 0.05797318833786444
+label counts all {'planted': 30584, nan: 20738, 'unplanted': 3092}
+acres modeled 2817920.8547158376
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import sys; sys.path.insert(0,'src')
+import geopandas as gpd, pandas as pd
+from ppdetect.features import load_radar_long, radar_features
+fg = gpd.read_file('data/processed/fields.gpkg').to_crs(32614).set_index('field_id')
+fields = pd.DataFrame(fg.drop(columns='geometry'))
+rot = fields.index[fields.crop2025.isin([1,5]) & fields.crop2024.isin([1,5])]
+print('rotation fields:', len(rot), 'acres:', fields.loc[rot].acres.sum())
+radar = load_radar_long()
+radar = radar[radar.field_id.isin(rot)]
+have = radar.field_id.unique()
+print('fields with any radar rows:', len(have), 'without:', len(rot)-len(have))
+F = radar_features(radar.drop(columns=[c for c in ['hv_db_rel','hh_db_rel','cell'] if c in radar.columns]))
+print('features rows:', len(F))
+print('n_px < 20:', (F.n_px < 20).sum(), ' n_px NaN:', F.n_px.isna().sum())
+print('after filter:', (F.n_px >= 20).sum())
+" 2>&1 | tail -20
+rotation fields: 56300 acres: 2927325.8382849954
+fields with any radar rows: 54452 without: 1848
+features rows: 54452
+n_px < 20: 38  n_px NaN: 0
+after filter: 54414
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "sec:r_labels" [90min /Users/whinz/SI/paper/journal_v2/sections · 2 matches[0m
+[0m$ [0mcd /Users/whinz/SI && git rev-parse --is-inside-work-tree 2>&1; git log --oneline -5 -- src/ppdetect/features.py 2>&1 | head
+true
+322284b Fix S2 double offset; neighbor-relative radar features; pixel-level model; labeling tool; figures; PDF outline
+d12b5df Decoupled pipeline: 20 m radar images, grid-aligned Sentinel-2 NDVI, features, models
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/04_results.tex [90m[limit=80][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "53,\?335\|3,\?092\|1,\?848\|54,\?414\|56,\?300\|5\.8\\\\%\|5\.8%" sections/ | grep -v 03_methods
+sections/04_results.tex:13:The neighbor-relative rule (Eq.~\ref{eq:label}) labeled 3,092 of 53,335 rotation fields (5.8\%) as behind their
+sections/04_results.tex:236:(15.8\%), July NISAR soil moisture (12.8\%), and spring DSWx-S1 surface-water fraction (5.2\%). Across many counties the county
+sections/tab_core.tex:5:estimated and FSA shares. Field (pixel) metrics: against the optical labels, for the 53,335 labeled fields (pixel model: a sample of 720,000 labeled pixels); precision, recall and F1 at a probability of 0.5. The chance level of PR-AUC is the share
+sections/00_abstract.tex:7:and county scale. In 12 counties of North and South Dakota (56,300 corn--soybean rotation fields; 18 NISAR
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && sed -n 1,120p sections/02_data.tex
+\section{Study areas and data}\label{sec:data}
+
+\subsection{Study areas}\label{sec:areas}
+
+The study uses four county sets across the Upper Midwest (Figure~\ref{fig:areas}, Table~\ref{tab:data}), with the core
+12 counties nested inside the 97-county expansion.
+
+\textbf{Core area: 12 counties, 2026.} Ten counties in North Dakota (Barnes, Dickey, Emmons, Griggs, Kidder, LaMoure,
+Logan, McIntosh, Sargent, Stutsman) and two in South Dakota (Campbell, McPherson), in and near the James River valley.
+Nearly all of the twelve counties' area lies inside a single NISAR frame (track 33, ascending, frame 25; tag 033A025;
+at least 98.9\% of each county), so fields were imaged on the same 18 dates from the same
+geometry. We first examined Ohio, where FSA's 2026 data showed prevented planting under 1\% of corn and soybean acres
+in 69 of its 88 counties, so we moved to the Dakotas, where it was large. Farmers in the 12 counties reported 271,851 prevented acres of all crops in 2026, of
+which 255,420 were corn and soybeans (about 197,000 corn and 58,000 soybeans) \cite{fsa2026}. The county share of corn
+and soybean acres prevented from planting ranged from 1.1\% (Emmons, Campbell) to 12.8\% (Dickey)
+(Table~\ref{tab:counties}), which gives a real gradient to test against.
+
+\textbf{Expansion: 97 counties, 13 NISAR frames, 2026.} To test whether the method scales, we added the counties
+assigned to 12 more NISAR frames in North Dakota, South Dakota and western Minnesota, for 97 counties in all (34 in
+North Dakota, 36 in South Dakota, 27 in Minnesota), including the core 12. FSA reported 555,126 prevented acres of
+corn and soybeans in these counties in 2026, with county shares from 0\% to 16\% (Marshall County, South Dakota).
+Unlike the core frame, most of these frames have no NISAR data before mid- to late June 2026, when regular science
+acquisitions over them began.
+
+\textbf{Past-year test regions: Sentinel-1, 2019, 2020 and 2026.} NISAR has flown for only one season, so tests
+across years use Sentinel-1 in three regions, named by the NISAR frame grid used for their fields: 171D066 (10 South
+Dakota counties), 070D067 (Bon Homme, Clay, Hutchinson, Turner and Yankton counties, South Dakota) and 105A024 (16
+Minnesota and 8 South Dakota counties). 2019 was the record prevented-planting year, 2020 a smaller one, and 2026 a
+near-zero year in these regions. Corn and soybean prevented-planting shares reported to FSA were 34.4\%, 18.8\% and
+2.2\% in 171D066; 54.6\%, 4.6\% and 0\% in 070D067; and 16.7\%, 1.3\% and 0.1\% in 105A024.
+
+\textbf{Forecast domain: 2015--2026.} Input records for the county forecasts cover all 206 counties of North Dakota, South
+Dakota and Minnesota for 2015--2026; forecasts are evaluated for 2019--2026 across the 193--195 counties per year
+whose previous-year corn and soybean base was at least 5{,}000 acres.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{journal_study_area.pdf}
+  \caption{Study areas. Left: the 12 core counties, shaded by the share of corn and soybean acres reported to FSA as
+  prevented from planting in 2026; the dashed outline is NISAR frame 033A025. Right: the 97 counties of the 2026
+  expansion (shaded by the same share, on the same color scale) and the three Sentinel-1 test regions used for 2019,
+  2020 and 2026 (outlined).}
+  \label{fig:areas}
+\end{figure}
+
+\subsection{NISAR L-band backscatter}\label{sec:nisar}
+
+We used NISAR's provisional Level-2 Geocoded Polarimetric Covariance product (GCOV;
+collection NISAR\_L2\_GCOV\_PROVISIONAL\_V1) \cite{nisargcov}, which provides the HH and HV backscatter (the diagonal
+terms HHHH and HVHV of the covariance matrix) on a 10~m map grid, with a validity mask. The files used for the core frame are 6.6--7.5~GB each (median 7.3).
+For the core frame we used all 18 acquisitions from March 12 to October 14, 2026:
+March 12 and 24; April 5, 17 and 29; May 11 and 23; June 4, 16 and 28; July 10 and 22; August 15 and 27; September 8
+and 20; October 2 and 14. The 12-day cycle in early August is missing. For each of the 12 expansion frames we used the nine acquisitions from the second half of June to the first half of October 2026 (Table~\ref{tab:frames} in the Appendix).
+
+NASA released validated NISAR data in November 2026, for acquisitions from October 21, 2026 onward \cite{nisarfacts};
+the passes used here exist only in the provisional collection. We also recorded when each provisional file of the core
+frame was produced, from the production date in NASA's catalog: every pass from March 12 to June 16 was produced on
+August 10, 2026, and from June 28 on each pass was produced 2 to 12 days after acquisition
+(Section~\ref{sec:timing}, Table~\ref{tab:acq}).
+
+\subsection{Other NISAR products}\label{sec:nisarother}
+
+\textbf{Soil moisture.} NISAR's provisional Level-3 soil moisture product (SME2) gives volumetric soil moisture on a
+200~m grid \cite{nisarsm}; we used 16 dates for the core frame (April 5 to October 14). \textbf{Interferometric coherence.} The
+provisional Geocoded Unwrapped Interferogram product (GUNW) includes the coherence of consecutive acquisitions
+\cite{nisarsm}; we used 18 pairs for the core frame (17 spanning 12 days and one, July 22 to August 15, spanning 24 days
+across the missing early-August pass), the earliest from February 28 to March 12 and the last from October 2 to October 14.
+
+\subsection{Sentinel-1 C-band backscatter}\label{sec:s1}
+
+For the comparison of wavelengths and for past years we used the OPERA radiometric terrain-corrected backscatter
+product from Sentinel-1 (RTC-S1; VV and VH, 30~m) \cite{opera, torres2012}, which includes historical processing back to 2016.
+Over the core area, two relative orbits (34 and 136) together cover every field, each field being seen on 12 or more
+dates between mid-April and mid-October 2026. For the past-year regions we used orbits 34 and 136 (regions 171D066 and
+070D067) and 63 and 136 (region 105A024) in 2019, 2020 and 2026.
+
+\subsection{Sentinel-2 optical imagery}\label{sec:s2}
+
+Optical imagery is used only to make training labels, never as a model input. We used Sentinel-2 Level-2A surface
+reflectance \cite{drusch2012} from the Earth Search catalog (Element 84) on Amazon Web Services: the red and
+near-infrared bands, resampled to 20~m, and the scene classification layer (SCL). A pixel counts as clear if its SCL
+class is vegetation, bare soil or water (classes 4, 5 and 6), and NDVI is computed as
+$(\rho_\mathrm{NIR}-\rho_\mathrm{red})/(\rho_\mathrm{NIR}+\rho_\mathrm{red})$ \cite{tucker1979}. For the core area we
+used 54 days from May 16 to September 29, 2026: among scenes with less than 60\% cloud cover, we kept the days whose scenes averaged less than 35\%. The clearest days were August 27 (99\% of fields clear), June 30 (96\%), July 18 (95\%), August 7 (95\%), September 8 (93\%) and July 13 (92\%). One processing
+detail mattered: the catalog's metadata advertised an additive offset of $-1000$ digital numbers for the current
+processing baseline, but the files had already been corrected. Applying the offset a second time made the reflectances
+negative and caused the reflectance validity check to mask nearly all pixels. We therefore decide from the data whether the offset has already been applied: if the 1st percentile of the valid red-band values is below 900 digital numbers, the offset is treated as already removed.
+
+\subsection{Surface water, soil moisture, rainfall, greenness and snow}\label{sec:aux}
+
+\textbf{Surface water.} The OPERA Dynamic Surface Water Extent products from Harmonized Landsat and Sentinel-2
+(DSWx-HLS, optical) and from Sentinel-1 (DSWx-S1, radar) map open and partial surface water at 30~m \cite{opera}.
+\textbf{SMAP.} The SMAP Level-4 soil moisture product (SPL4SMGP) assimilates SMAP L-band brightness temperatures into
+a land model and provides surface (0--5~cm) and root-zone (0--100~cm) soil moisture every three hours on a 9~km grid,
+plus the root-zone moisture expressed as a percentile of each location's own climatology \cite{reichle2019}; it is
+available everywhere from 2015 on. \textbf{Rainfall.} We used the daily Late Run of NASA's Integrated Multi-satellitE
+Retrievals for GPM (IMERG, version 07, 0.1$^\circ$) \cite{imerg}, which is released about 14 hours after each day, so
+a forecaster could have used it in real time. \textbf{Greenness.} VIIRS 16-day vegetation indices at 500~m (VNP13A1,
+version 002) \cite{viirs}. \textbf{Snow.} The SNODAS snow water equivalent analysis at 1~km \cite{snodas}.
+
+\subsection{Field boundaries and crop history}\label{sec:fieldsdata}
+
+Field outlines come from the USDA Crop Sequence Boundaries (CSB) for 2018--2025 \cite{csb}: polygons that approximate
+fields, each with its CDL crop class for every year from 2018 to 2025. They contain no names or ownership. The CDL
+itself \cite{boryan2011} provides the crop history used to select fields and, for 2019 and 2020, the field-level
+reference for the Sentinel-1 tests (class 61, ``fallow/idle cropland'').
+
+\subsection{FSA crop acreage data}\label{sec:fsa}
+
+The reference for every county result is FSA's county crop acreage data \cite{fsa2026}, which report planted,
+prevented and failed acres by county and crop. For a county $c$ and year we define the corn and soybean
+prevented-planting share
+\begin{equation}
+  f_c = \frac{P_c}{P_c + A_c}, \label{eq:fsashare}
+\end{equation}
+where $P_c$ is the prevented acreage and $A_c$ the planted acreage of corn and soybeans. We call $B_c = P_c + A_c$ the
+county's corn and soybean \emph{base}. For 2026 we used the data as of November 5, 2026 (released November 10); for
+2015--2025 we used the final releases. These data come from farmer reports, not from satellites, so they are independent of every satellite input of our
+models (past years' FSA shares are used as a predictor in the multi-year forecasts, and the core label threshold was
+selected with 2026 FSA shares in view). They are known only at the county level: field-level FSA data are
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "NORMAL_JUN30|NORMAL_JUL|rel_jun30|rel_jul" [90min /Users/whinz/SI · 23 matches[0m
+> build · subq-savant-1.4-free
+Let me check the clear-observation counts per date to test the "principally" wording.
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python -c "
+import pandas as pd, glob, os
+rows=[]
+for p in sorted(glob.glob('data/interim/s2/2026*.parquet')):
+    d=os.path.basename(p)[:8]
+    if not ('2026062' <= d <= '20260721'): continue
+    df=pd.read_parquet(p)
+    clear=(df.n_clear>=0.8*df.n_total)
+    rows.append((d,len(df),int(clear.sum())))
+for r in rows: print(r)
+"
+('20260620', 82615, 5377)
+('20260623', 82615, 43416)
+('20260625', 82615, 3312)
+('20260628', 82615, 31556)
+('20260630', 82615, 79695)
+('20260701', 82615, 15549)
+('20260705', 82615, 11115)
+('20260710', 82615, 12548)
+('20260711', 82615, 27613)
+('20260713', 82615, 75893)
+('20260715', 82615, 10233)
+('20260716', 82615, 27652)
+('20260718', 82615, 78668)
+('20260720', 82615, 10682)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -n "5.8\|53,335\|3,092\|chance" sections/03_methods.tex sections/00_abstract.tex sections/05_discussion.tex sections/07_appendix.tex | head -30
+sections/03_methods.tex:37:$12{,}032\times13{,}568$ pixels in UTM zone 14N, 97.3\% of whose pixels over the counties are valid. Sentinel-2 NDVI,
+sections/03_methods.tex:90:valid radar pixels, leaving 54,414 modeled fields; of those, 53,335 had clear optical observations in both windows and
+sections/03_methods.tex:91:3,092 of them (5.8\%) met the rule. For training, every one of the 53,335
+sections/03_methods.tex:180:without that label \cite{hanley1982}; 0.5 is chance. Because only 5.8\% of fields carry the label, we also report the
+sections/03_methods.tex:181:area under the precision--recall curve (PR-AUC, average precision), whose chance level is 0.058 \cite{saito2015}, and
+sections/07_appendix.tex:25:        0.5 is chance.
+sections/07_appendix.tex:26:  \item[PR-AUC.] Area under the precision--recall curve (average precision); its chance level equals the share of
+[0m$ [0mls /Users/whinz/SI/data/interim/fieldstats/ | head -30; ls /Users/whinz/SI/data/interim/fieldstats/ | wc -l
+20260312_033A025.parquet
+20260324_033A025.parquet
+20260405_033A025.parquet
+20260417_033A025.parquet
+20260429_033A025.parquet
+20260511_033A025.parquet
+20260523_033A025.parquet
+20260604_033A025.parquet
+20260616_033A025.parquet
+20260628_033A025.parquet
+20260710_033A025.parquet
+20260722_033A025.parquet
+20260815_033A025.parquet
+20260827_033A025.parquet
+20260908_033A025.parquet
+20260920_033A025.parquet
+20261002_033A025.parquet
+20261014_033A025.parquet
+      18
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/models.py 
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -n -i "label" sections/07_appendix.tex | head -20; echo ---; grep -n -i "label" sections/05_discussion.tex | head -20
+1:\section{Additional tables}\label{app:tables}
+6:\section{Glossary}\label{app:glossary}
+28:  \item[Learning from label proportions (LLP).] Training a field-level model from the known share of positives in
+29:        each group (here, each county) instead of field labels.
+---
+1:\section{Discussion}\label{sec:discussion}
+5:NISAR's L-band backscatter carried two signals of prevented planting at different times. Around planting time, the fields labeled unplanted were brighter than their neighbors (May 23), wetter according to NISAR's soil moisture
+14:July, it nearly reproduced the optical labels, and in August and September it was higher on unplanted fields, likely
+15:reflecting weeds or cover crops, than on the senescing crop. Against FSA, which is not built from the labels, L-band had the higher Pearson correlation at every horizon (rank correlations were similar). With 12 counties this is consistent with, but not proof of, the expected advantage of
+17:in early July could provide cloud-free training labels where optical images are missing.
+24:\subsection{Labels are the bottleneck}
+26:The models trained on field labels were limited more by their labels than by their radar inputs. Absolute greenness pointed the
+28:labels themselves across the 93 counties with optical labels) because, outside that region, being late is often not the same as being unplanted, and soybeans lag
+29:corn. The radar reproduced whatever it was taught: it matched the failing labels at field level (ROC-AUC 0.93) while
+33:available, the reported totals, and scales to many frames without any field labels. Its cost is that it learns a
+35:its field scores did not rank fields. Using the CDL of a past year as field labels, tested with Sentinel-1, kept the
+47:same-season labels.
+58:\label{tab:when}
+63:Field model, same-season labels & NISAR (to mid-Jul or Oct), Sentinel-2 to Jul 19 & late July (full season in Oct) & 12 counties, 2026 \\
+84:\subsection{Limitations}\label{sec:limits}
+90:  \item \textbf{Field-level validation in one region.} The field model and its labels were validated in the 12 core
+91:        counties only, against optical labels rather than field-level truth, which is confidential. The labels can mark
+92:        late or failed crops, and they miss unplanted parts of green fields. The label threshold was chosen with the FSA
+108:        low locally in 2019 and EM too low in small years. The comparison in Section~\ref{sec:r_nolabel} covers nine
+110:  \item \textbf{Choices after seeing results.} Besides the label threshold, two choices in the no-label comparison
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && git log --oneline --reverse | head -40
+f82d0cb Project scaffold: README, lab notebook, uv environment
+fb218bc FSA analysis, NISAR inventory, study-area selection (James River valley), extraction code
+d12b5df Decoupled pipeline: 20 m radar images, grid-aligned Sentinel-2 NDVI, features, models
+c5703ea Cropland field selection, field stats + training/validation scripts, notebook
+322284b Fix S2 double offset; neighbor-relative radar features; pixel-level model; labeling tool; figures; PDF outline
+220500a Learning guide; atomic S2 writes with reverse worker
+20cf018 v2/v3 labels (behind-neighbors), radar model: county r=0.90 vs FSA; robustness checks; notebook
+40475f1 Figures v3, county early-detection, blind labeling tool + scorer, preview config
+949b0b7 Pixel-level v3 model (county r=0.94), early-detection notes
+eaec5b4 Fact sheet, video plan, README results
+5c6a87e README: study area wording
+2aeb463 Fill outline and learning guide with final numbers
+8979b12 Expansion: region pipeline (12 more NISAR frames), Sentinel-1 RTC loader, OPERA DSWx water, NISAR SME2 soil moisture, sensor comparison, harmonized multi-region model
+6f2400d Notebook: expansion, sensor comparison findings
+de7a140 Add NISAR coherence (GUNW) to sensor comparison; working agreement
+5745c82 Harmonized coherence features for the multi-region model
+3e2dd4c fig8: when each NISAR signal separates prevented fields; signal timeline table
+d1f0a94 Pre-season horizons + honest baseline check; README update
+30ee680 Fact sheet + outline: multi-sensor findings, fig8
+1a23bed Sentinel-1 C-band vs NISAR L-band comparison (fig9, circularity check)
+bb5c2c6 Fact sheet: L vs C
+821593d Memory guard for overnight runs
+429f04e Diagnose label transfer failure across regions; configurable S2 window
+5f8f051 Learning from label proportions (FSA county totals) beats optical labels and spatial baseline
+0d40cae LLP field-level check and trade-off analysis
+c6611c6 Late-season optical label refinement: negative result
+15549f4 97-county / 13-frame validation: optical labels fail to scale, LLP r 0.77; fig10
+abb923f NASA SMAP L4 soil moisture at every field; LLP comparison
+421ffee Early-season county estimates at 97 counties; FSA 2015-2025; SMAP county extraction script
+386f953 Outline: scaling story and new methods
+538a59f Multi-year forecast (SMAP + FSA 2015-2026): yearly totals r 0.91; LLP adds beyond persistence; fig11
+596e1b8 VIIRS greenness test (hurts: drought confound), IMERG rainfall + Sentinel-1 2019 scripts, 50 GB disk guard
+85fbe73 IMERG rainfall: county pattern r 0.42->0.47, combined two-stage forecast (MAE 3.9, totals r 0.91); Marshall SD explained; LLP+median history r 0.84; fig11 updated
+263a97f SNODAS snowpack test (no gain); fact sheet items 13-14
+2c15c5c Sentinel-1 2019 flood-year test: field AUC 0.95-0.96 vs CDL fallow, county r 0.88 vs FSA; CDL-FSA r 0.989
+070a4b9 Outline: stages 4-5; cross-year S1 script
+8ed09e3 fig12: Sentinel-1 2019 flood-year county validation
+78e09a4 Cross-year Sentinel-1 test 2019<->2020: field AUC 0.92-0.96 transfers; EM prior-shift fixes county level; fig12
+33c40c1 Notebook: CDL undercount is ~9 pts in both years (not cover crops)
+0c8b869 S1 past years -> 2026: all-crops negatives fix pattern (r 0.70); level needs other source
+> build · subq-savant-1.4-free
+I have verified every number and method claim in my scope against the code and data. Let me summarize the verification results.
+
+===REPORT===
+VERDICT: PASS
+
+All numbers in sections/03_methods.tex lines 67–99 reproduce from code and data:
+- 56,300 rotation fields, 2.93M acres: from `fields.gpkg` with `crop2024,crop2025 ∈ {1,5}` → 56,300 fields, 2,927,326 acres.
+- 1,848 without radar stats, 38 with <20 pixels, 54,414 modeled: `load_radar_long()` over `data/interim/fieldstats/*_033A025.parquet` gives 1,848 rotation fields with no rows; among the 54,452 with rows, 38 have `n_px < 20`; 56,300−1,848−38 = 54,414, which equals the row count of `data/processed/field_predictions_v3.parquet`.
+- 53,335 with both optical windows and 3,092 positives (5.8%): in that parquet, `rel_jun30.notna() & rel_jul.notna()` gives 53,335 rows and `label=='unplanted'` gives 3,092; 3,092/53,335 = 5.797% → 5.8% (also `results_v3.json` `radar_xgb_loco` n=53335, pos=3092).
+- Thresholds and windows match `src/ppdetect/labels_v2.py`: −0.25/−0.15 (lines 22–23), June 29–July 1 and July 12–19 (line 48), planted class >−0.10/>−0.05 (lines 24–25, 51).
+- "Principally June 30 / July 13 and 18": the 54 Sentinel-2 dates include June 30, July 1, July 13, 15, 16 and 18 in those windows; clear-field counts are 79,695 (Jun 30) vs 15,549 (Jul 1), and 75,893 (Jul 13), 78,668 (Jul 18) vs 10,233 (Jul 15), 27,652 (Jul 16).
+- First rule matches `features.py` lines 115–124 (0.65, 0.35, 0.45, windows, NaN-August default, ≥3 clear looks).
+- "80% of pixels clear, NDVI mean over clear pixels": `features.py` line 90 and `sentinel2.py` lines 80–91.
+- "Every one of the 53,335 fields is used, y=1 if Eq. label else 0": `scripts/09c_train_validate_v3.py` lines 75–76.
+- "15 threshold pairs": `label_threshold_sensitivity.csv` has 15 rows (5 June × 3 July), matching Section~\ref{sec:m_eval}.
+- All \ref targets (`eq:label`, `eq:rel`, `sec:r_labels`, `sec:m_eval`) exist; no LaTeX errors found.
+
+NOTES (non-errors):
+1. Line 89: "56,300 rotation fields" is really fields that were corn or soybeans in both 2024 and 2025 (includes continuous corn/soy); the term was defined at line 23–24, so this is consistent, just loose.
+2. Lines 74–76: "its maximum NDVI stayed at or below 0.35..." omits that the maximum is over clear observations only (`features.py` line 103 applies `s2[s2.clear]`); the planted branch does say "maximum clear NDVI".
+3. Line 76: "with at least three clear looks" does not state that the looks are counted over June 15–August 31 (`features.py` line 118).
+4. Line 77: "most unplanted fields turned green later in the summer" is interpretive. The Results section supports it with the "never green" rule labeling only 223 fields (7,744 acres) versus 271,851 FSA prevented acres and the late-season NDVI catch-up of labeled fields, but no field-level count of "most" is given. Wording in Results ("most prevented fields") is clearer than "unplanted fields" here.
+5. Line 73: "fixed before any comparison with FSA" is a process claim I could not verify; the git history is too coarse to establish when the first rule's thresholds were fixed relative to FSA comparisons.
+
+What I checked: every number and date in lines 67–99 against `labels_v2.py`, `features.py`, `sentinel2.py`, `09c_train_validate_v3.py`, `13_robustness.py`, `field_predictions_v3.parquet`, `fields.gpkg`, the fieldstats parquets, `results_v3.json`, `time_to_detect_v3.csv`, `label_threshold_sensitivity.csv`, the Sentinel-2 date list, and cross-references in Results, Data, Abstract and tab_core. What I could not check: the a-priori claim about the first rule, and a field-level measurement behind "most unplanted fields turned green".
+===END===

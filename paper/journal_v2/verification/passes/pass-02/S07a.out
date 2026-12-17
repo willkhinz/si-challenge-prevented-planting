@@ -1,0 +1,759 @@
+[0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=120][0m
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "sentinel-2|Sentinel-2|s2|SCL|scl" [90min /Users/whinz/SI/src/ppdetect · 42 matches[0m
+[0m$ [0mls /Users/whinz/SI && ls /Users/whinz/SI/src/ppdetect 2>/dev/null && ls /Users/whinz/SI/scripts | head -80
+README.md
+c3d_1440.png
+c3d_360.png
+c3d_390.png
+data
+dist
+docs
+logs
+models
+notebooks
+outputs
+paper
+pyproject.toml
+scripts
+shots
+site
+src
+tools
+uv.lock
+__init__.py
+__pycache__
+diskguard.py
+extract.py
+features.py
+fsa.py
+harmonized.py
+labels_v2.py
+llp.py
+models.py
+multiregion.py
+nisar_read.py
+nisar_search.py
+pixels.py
+py.typed
+region.py
+sentinel1.py
+sentinel2.py
+water.py
+01_fsa_download.py
+02_fsa_explore.py
+03_nisar_inventory.py
+04_study_area.py
+05_fields.py
+05b_cropland_fields.py
+06_s2_ndvi.py
+07_nisar_extract.py
+08_field_stats.py
+09_train_validate.py
+09b_train_validate_v2.py
+09c_train_validate_v3.py
+10_make_labeling_tool.py
+11_figures.py
+11b_fig7_pipeline.py
+12_pixel_model.py
+12b_pixel_model_v3.py
+13_robustness.py
+14_early_county.py
+15_score_blind_labels.py
+16_expansion_plan.py
+20_region_pipeline.py
+21_sentinel1.py
+22_surface_water.py
+23_soil_moisture.py
+24_sensor_comparison.py
+24b_label_window_check.py
+25_multiregion_model.py
+26_coherence.py
+27_signal_timeline.py
+28_l_vs_c.py
+29_llp.py
+30_fig_multiregion.py
+31_smap.py
+32_llp_early.py
+33_smap_counties.py
+34_forecast_multiyear.py
+35_fig_forecast.py
+36_viirs_counties.py
+37_imerg_counties.py
+38_s1_past_year.py
+39_s1_2019_test.py
+40_snodas_counties.py
+41_s1_cross_year.py
+42_fig_s1_2019.py
+43_two_stage_no_labels.py
+44_fig_no_labels.py
+45_extra_analyses.py
+46_site_assets.py
+47_build_site.py
+48_terrain_assets.py
+49_map_assets.py
+50_nisar_model.py
+51_share_card.py
+52_publish_site.py
+53_site_figures.py
+54_model_assets.py
+55_nisar_latency.py
+__pycache__
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/06_s2_ndvi.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/sentinel2.py 
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "99%|99\\%|August 27|Aug 27" [90min /Users/whinz/SI · 5 matches[0m
+[0m$ [0mls /Users/whinz/SI/data/interim/s2img 2>/dev/null | head -100; ls /Users/whinz/SI/data/interim/s2img 2>/dev/null | wc -l
+20260516.npz
+20260524.npz
+20260526.npz
+20260527.npz
+20260528.npz
+20260601.npz
+20260606.npz
+20260608.npz
+20260610.npz
+20260616.npz
+20260620.npz
+20260623.npz
+20260625.npz
+20260628.npz
+20260630.npz
+20260701.npz
+20260705.npz
+20260710.npz
+20260711.npz
+20260713.npz
+20260715.npz
+20260716.npz
+20260718.npz
+20260720.npz
+20260723.npz
+20260725.npz
+20260726.npz
+20260728.npz
+20260731.npz
+20260802.npz
+20260804.npz
+20260805.npz
+20260806.npz
+20260807.npz
+20260809.npz
+20260810.npz
+20260812.npz
+20260814.npz
+20260817.npz
+20260819.npz
+20260820.npz
+20260822.npz
+20260824.npz
+20260825.npz
+20260826.npz
+20260827.npz
+20260903.npz
+20260904.npz
+20260908.npz
+20260909.npz
+20260913.npz
+20260915.npz
+20260924.npz
+20260929.npz
+      54
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "aug27|2026-08-27|20260827|clearest|clear.*field|pct.*clear" [90min /Users/whinz/SI/outputs · 8 matches[0m
+[0m$ [0mls /Users/whinz/SI/outputs/tables | head -100
+cdl_vs_fsa_level.csv
+county_validation_pixel_v3.csv
+county_validation_v2.csv
+county_validation_v3.csv
+feature_importance_v2.csv
+feature_importance_v3.csv
+forecast_2026_counties.csv
+forecast_county_preds.csv
+forecast_multiyear.csv
+forecast_seed_check.csv
+hybrid_flags_check.csv
+l_vs_c_no_label_window.csv
+l_vs_c_timeline.csv
+label_threshold_sensitivity.csv
+llp_county_predictions.csv
+llp_early.csv
+llp_field_check.csv
+llp_history_blend.csv
+llp_results.csv
+marshall_history.csv
+model_design.json
+multiregion_county_validation.csv
+multiregion_results.csv
+nisar_033A025_production_dates.csv
+nisar_tracks_james_2026.csv
+nisar_vs_s1_2026_171D066.csv
+no_label_pooled_level_only.csv
+no_label_within_year.csv
+ohio_pp_2026.csv
+results_pixel_v3.json
+results_v2.json
+results_v3.json
+robustness_v3.json
+s1_070D067_2019_counties.csv
+s1_070D067_2019_feature_auc.csv
+s1_070D067_2019_models.csv
+s1_105A024_2019_counties.csv
+s1_105A024_2019_feature_auc.csv
+s1_105A024_2019_models.csv
+s1_171D066_2019_counties.csv
+s1_171D066_2019_feature_auc.csv
+s1_171D066_2019_models.csv
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+s1_false_alarm_crops_105A024.csv
+seeds
+sensor_comparison.csv
+signal_timeline.csv
+site_signatures.csv
+time_to_detect_county_v3.csv
+time_to_detect_v2.csv
+time_to_detect_v3.csv
+top_pp_counties_2019.csv
+top_pp_counties_2026.csv
+two_stage_counties.csv
+two_stage_summary.csv
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "n_clear.*0.8|clear.*fraction|pct_clear|frac_clear" [90min /Users/whinz/SI · 3 matches[0m
+[0m$ [0mls /Users/whinz/SI/data/regions/ 2>/dev/null; ls /Users/whinz/SI/data/regions/033A025 2>/dev/null; ls /Users/whinz/SI/data/regions/033A025/s2 2>/dev/null | head -5
+027D064
+070D066
+070D067
+099D064
+105A024
+105A025
+105A026
+134A024
+134A025
+134A026
+171D064
+171D066
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/08_field_stats.py 
+[0m$ [0mls /Users/whinz/SI/data/interim/ 2>/dev/null; ls /Users/whinz/SI/data/interim/s2 2>/dev/null | head; ls /Users/whinz/SI/data/processed 2>/dev/null | head -50
+coh
+coh_fields.parquet
+field_ids_20m.npy
+fieldstats
+imerg
+pixels
+preview
+s1
+s1stats
+s2
+s2img
+sm_fields.parquet
+viirs
+water_fields.parquet
+water_hls_planting.npz
+water_hls_spring.npz
+water_hls_summer.npz
+water_s1_planting.npz
+water_s1_spring.npz
+water_s1_summer.npz
+20260516.parquet
+20260524.parquet
+20260526.parquet
+20260527.parquet
+20260528.parquet
+20260601.parquet
+20260606.parquet
+20260608.parquet
+20260610.parquet
+20260616.parquet
+csb_study_raw.gpkg
+expansion_candidates.csv
+field_predictions_v2.parquet
+field_predictions_v3.parquet
+fields.gpkg
+fsa_county_cornsoy_pp_2019.csv
+fsa_county_cornsoy_pp_2026.csv
+imerg_county.parquet
+labeled_oof_v2.parquet
+labeled_oof_v3.parquet
+llp_field_predictions.parquet
+multiregion_predictions.parquet
+nisar_033A025_common_footprint.gpkg
+nisar_gcov_james_2026.gpkg
+nisar_gcov_ndsdmn_2026.gpkg
+s1_field_pred_070D067_2019+2020_to_2026.parquet
+s1_field_pred_070D067_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_070D067_2019_to_2020.parquet
+s1_field_pred_070D067_2019_to_2020_allcrops.parquet
+s1_field_pred_070D067_2020_to_2019.parquet
+s1_field_pred_070D067_2020_to_2019_allcrops.parquet
+s1_field_pred_105A024_2019+2020_to_2026.parquet
+s1_field_pred_105A024_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_105A024_2019_to_2020.parquet
+s1_field_pred_105A024_2019_to_2020_allcrops.parquet
+s1_field_pred_105A024_2020_to_2019.parquet
+s1_field_pred_105A024_2020_to_2019_allcrops.parquet
+s1_field_pred_171D066_2019+2020_to_2026.parquet
+s1_field_pred_171D066_2019+2020_to_2026_allcrops.parquet
+s1_field_pred_171D066_2019_to_2020.parquet
+s1_field_pred_171D066_2019_to_2020_allcrops.parquet
+s1_field_pred_171D066_2020_to_2019.parquet
+s1_field_pred_171D066_2020_to_2019_allcrops.parquet
+smap_county
+smap_fields.parquet
+snodas_county.parquet
+study_counties.gpkg
+table_027D064.parquet
+table_033A025.parquet
+table_070D066.parquet
+table_070D067.parquet
+table_099D064.parquet
+table_105A024.parquet
+table_105A025.parquet
+table_105A026.parquet
+table_134A024.parquet
+table_134A025.parquet
+table_134A026.parquet
+table_171D064.parquet
+table_171D066.parquet
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/31_smap.py 
+[0m→ [0mRead /Users/whinz/SI/scripts/37_imerg_counties.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/36_viirs_counties.py [90m[limit=60][0m
+[0m→ [0mRead /Users/whinz/SI/scripts/40_snodas_counties.py [90m[limit=60][0m
+[0m→ [0mRead /Users/whinz/SI/scripts/22_surface_water.py [90m[limit=80][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/features.py 
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/harmonized.py [90m[limit=160][0m
+> build · subq-savant-1.4-free
+[0m$ [0mgrep -n "vi_\|viirs\|VI\|feature" /Users/whinz/SI/scripts/34_forecast_multiyear.py | head -60
+52:VI = ROOT / "data/processed/viirs_county.parquet"
+53:vi_cols = {}
+54:if VI.exists():  # VIIRS greenness anomalies on cropland (step 36); composite start day -> available ~16 days later
+55:    V = pd.read_parquet(VI)
+58:    vi_cols = {"Jun 10": [], "Jul 5": [c for c in V.columns if c.endswith(("_161", "_169"))],
+59:               "Jul 31": [c for c in V.columns if c.startswith("vi_")]}
+72:# so acres-weighting at forecast time uses the county's PREVIOUS-year base ("base_known"); the true base is only used
+119:            rn, vi = rain_cols.get(cut, []), vi_cols.get(cut, [])
+125:                sets["SMAP + VIIRS + history"] = sm + vi + ["hist_share"]
+129:                sets["SMAP + rain + VIIRS + history"] = sm + rn + vi + ["hist_share"]
+[0m$ [0mgrep -rn "ndvi" /Users/whinz/SI/src/ppdetect /Users/whinz/SI/scripts --include=*.py | grep -v "labels\|reference\|s2_ndvi\|06_s2" | head -50
+/Users/whinz/SI/src/ppdetect/pixels.py:86:        nd = np.load(p)["ndvi"].ravel()[flat].astype(np.float32)
+/Users/whinz/SI/src/ppdetect/pixels.py:95:        np.save(PX_DIR / f"ndvi_max_{k}.npy", mx[k])
+/Users/whinz/SI/src/ppdetect/features.py:107:        return c[m].groupby("field_id").ndvi.max()
+/Users/whinz/SI/src/ppdetect/features.py:115:            "ndvi_max_julaug": wmax("2026-07-01", "2026-08-31"),
+/Users/whinz/SI/src/ppdetect/features.py:116:            "ndvi_max_jun15_jul": wmax("2026-06-15", "2026-07-31"),
+/Users/whinz/SI/src/ppdetect/features.py:117:            "ndvi_max_aug": wmax("2026-08-01", "2026-08-31"),
+/Users/whinz/SI/src/ppdetect/features.py:123:    planted = df.ndvi_max_julaug >= 0.65
+/Users/whinz/SI/src/ppdetect/features.py:124:    unplanted = (df.ndvi_max_jun15_jul <= 0.35) & (df.ndvi_max_aug.fillna(0) <= 0.45) & (df.n_clear_summer >= 3)
+/Users/whinz/SI/src/ppdetect/harmonized.py:126:    d["ndvi_rel"] = d.ndvi - d.groupby(["date", "cell"]).ndvi.transform("median")
+/Users/whinz/SI/src/ppdetect/harmonized.py:130:        return d[m].groupby("field_id").ndvi_rel.mean()
+/Users/whinz/SI/src/ppdetect/sentinel2.py:39:def field_ndvi_for_date(items, fields_utm, bounds_utm, epsg=32614, res=20):
+/Users/whinz/SI/src/ppdetect/sentinel2.py:42:    Returns DataFrame field_id, n_clear, n_total, ndvi (mean over clear pixels).
+/Users/whinz/SI/src/ppdetect/sentinel2.py:76:        ndvi = (nir - red) / (nir + red)
+/Users/whinz/SI/src/ppdetect/sentinel2.py:77:    clear = np.isin(scl, list(SCL_CLEAR)) & np.isfinite(ndvi) & (red > 0) & (nir > 0)
+/Users/whinz/SI/src/ppdetect/sentinel2.py:83:    s = np.bincount(ids[sel], ndvi[sel].astype(np.float64), minlength=nf)
+/Users/whinz/SI/src/ppdetect/sentinel2.py:91:                "ndvi": (s / n_clear)[keep],
+/Users/whinz/SI/src/ppdetect/sentinel2.py:118:def ndvi_image(items, shape, transform, epsg=32614):
+/Users/whinz/SI/src/ppdetect/sentinel2.py:138:        ndvi = (nir - red) / (nir + red)
+/Users/whinz/SI/src/ppdetect/sentinel2.py:140:    ndvi[~clear] = np.nan
+/Users/whinz/SI/src/ppdetect/sentinel2.py:141:    return ndvi
+/Users/whinz/SI/scripts/13_robustness.py:57:d = relative_ndvi(s2[s2.clear & s2.field_id.isin(rot_ids)], cell, rot_ids)
+/Users/whinz/SI/scripts/13_robustness.py:62:    return d[m].groupby("field_id").ndvi_rel.mean()
+/Users/whinz/SI/scripts/12b_pixel_model_v3.py:41:def rel_ndvi(dates):
+/Users/whinz/SI/scripts/12b_pixel_model_v3.py:44:        nd = np.load(INT / "s2img" / f"2026{d}.npz")["ndvi"].ravel()[flat].astype(np.float32)
+/Users/whinz/SI/scripts/12b_pixel_model_v3.py:52:r_jun = rel_ndvi(["0630"])
+/Users/whinz/SI/scripts/12b_pixel_model_v3.py:53:r_jul = rel_ndvi(["0713", "0718"])
+/Users/whinz/SI/scripts/20_region_pipeline.py:142:    from ppdetect.sentinel2 import ndvi_image, search_items
+/Users/whinz/SI/scripts/20_region_pipeline.py:161:                nd = ndvi_image(its, shape, transform, epsg)
+/Users/whinz/SI/scripts/20_region_pipeline.py:163:                np.savez_compressed(tmp, ndvi=nd.astype(np.float16), x0=transform.c, y0=transform.f, res=transform.a, epsg=epsg)
+/Users/whinz/SI/scripts/20_region_pipeline.py:187:        nd = np.load(p)["ndvi"].astype(np.float32)
+/Users/whinz/SI/scripts/20_region_pipeline.py:193:                          "ndvi": (s / n_clear)[keep]}).to_parquet(out, index=False)
+/Users/whinz/SI/scripts/11_figures.py:72:d = relative_ndvi(s2[s2.clear & s2.field_id.isin(rot_ids) & s2.date.isin(good_days)], cell, rot_ids)
+/Users/whinz/SI/scripts/11_figures.py:81:    g = d[d.field_id.isin(ids)].groupby("date").ndvi_rel
+/Users/whinz/SI/scripts/53_site_figures.py:69:    nd = relative_ndvi(s2[s2.clear & s2.field_id.isin(ids) & s2.date.isin(good)], cell, ids).rename(columns={"ndvi_rel": "v"})
+/Users/whinz/SI/scripts/53_site_figures.py:73:        for sig, d in (("radar", radar), ("ndvi", nd)):
+/Users/whinz/SI/scripts/53_site_figures.py:83:                                 (axs[1], "ndvi", "Greenness, compared with neighbors", "Difference from neighbors")):
+/Users/whinz/SI/scripts/53_site_figures.py:104:    N = S[(S.signal == "ndvi") & (S.group == "unplanted")].set_index("date")["median"]
+/Users/whinz/SI/scripts/08_field_stats.py:5:  data/interim/s2/<date>.parquet                   optical: n_total, n_clear, ndvi
+/Users/whinz/SI/scripts/08_field_stats.py:53:    ndvi = z["ndvi"].astype(np.float32)
+/Users/whinz/SI/scripts/08_field_stats.py:54:    ok = inside & np.isfinite(ndvi)
+/Users/whinz/SI/scripts/08_field_stats.py:56:    s = np.bincount(ids[ok], ndvi[ok].astype(np.float64), minlength=nf)
+/Users/whinz/SI/scripts/08_field_stats.py:60:                           "ndvi": (s / n_clear)[keep]})
+/Users/whinz/SI/scripts/09_train_validate.py:51:df = F_all.join(lab[["label", "ndvi_max_julaug"]])
+/Users/whinz/SI/scripts/09_train_validate.py:136:L.assign(p_oof=oof)[["fips", "NAME", "acres", "label", "y", "p_oof", "ndvi_max_julaug"]].to_parquet(PROC / "labeled_oof.parquet")
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, pathlib
+rows=[]
+for p in sorted(pathlib.Path('data/interim/s2').glob('*.parquet')):
+    df=pd.read_parquet(p)
+    frac=(df.n_clear>=0.8*df.n_total).mean()
+    anyclear=(df.n_clear>0).mean()
+    rows.append((p.stem, len(df), round(frac*100,1), round(anyclear*100,1)))
+r=pd.DataFrame(rows,columns=['date','nfields','pct_clear80','pct_anyclear'])
+print(r.sort_values('pct_clear80',ascending=False).head(12).to_string(index=False))
+print(r[r.date.isin(['20260630','20260713','20260718','20260807','20260827','20260908','20260802'])].to_string(index=False))
+print(len(r), r.date.min(), r.date.max())
+EOF
+date  nfields  pct_clear80  pct_anyclear
+20260827    82615         99.3         100.0
+20260630    82615         96.5          99.3
+20260718    82615         95.2          97.0
+20260807    82615         94.6          98.4
+20260908    82615         92.6          95.2
+20260713    82615         91.9          94.0
+20260524    82615         91.6          96.0
+20260802    82615         87.6          91.6
+20260819    82615         78.4          85.2
+20260817    82615         76.7          82.9
+20260822    82615         74.5          92.8
+20260728    82615         69.3          83.8
+    date  nfields  pct_clear80  pct_anyclear
+20260630    82615         96.5          99.3
+20260713    82615         91.9          94.0
+20260718    82615         95.2          97.0
+20260802    82615         87.6          91.6
+20260807    82615         94.6          98.4
+20260827    82615         99.3         100.0
+20260908    82615         92.6          95.2
+54 20260516 20260929
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/05_fields.py 
+[0m$ [0mls /Users/whinz/SI/data/raw/csb/ && cd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pyogrio, glob
+p = glob.glob('/Users/whinz/SI/data/raw/csb/*.zip')[0]
+print(p)
+info = pyogrio.read_info(f"zip://{p}/CSB1825.gdb", layer=pyogrio.list_layers(f"zip://{p}/CSB1825.gdb")[0][0])
+print(list(info['fields']))
+print(info['features'])
+EOF
+NationalCSB_2018-2025_rev23.zip
+/Users/whinz/SI/data/raw/csb/NationalCSB_2018-2025_rev23.zip
+['CSBID', 'CSBYEARS', 'CSBACRES', 'CDL2018', 'CDL2019', 'CDL2020', 'CDL2021', 'CDL2022', 'CDL2023', 'CDL2024', 'CDL2025', 'STATEFIPS', 'STATEASD', 'ASD', 'CNTY', 'CNTYFIPS', 'INSIDE_X', 'INSIDE_Y', 'ORIG_FID', 'Shape_Length', 'Shape_Area']
+15973095
+> build · subq-savant-1.4-free
+[0m✱ [0mGrep "fallow|61" [90min /Users/whinz/SI/src/ppdetect · 8 matches[0m
+[0m✱ [0mGrep "fallow|== 61|CDL.*61|isin\(\[61" [90min /Users/whinz/SI/scripts · 46 matches[0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -n -A6 "@.*{\(drusch2012\|tucker1979\|opera\|reichle2019\|imerg\|viirs\|snodas\|csb\|boryan2011\)" refs.bib
+38:@misc{csb,
+39-  author       = {{USDA National Agricultural Statistics Service}},
+40-  title        = {{Crop Sequence Boundaries} 2018--2025},
+41-    howpublished = {\url{https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php}},
+42-  note         = {Released March 27, 2026},
+43-  year         = {2026}
+44-}
+--
+46:@article{drusch2012,
+47-  author  = {Drusch, M. and Del Bello, U. and Carlier, S. and others},
+48-  title   = {Sentinel-2: {ESA's} Optical High-Resolution Mission for {GMES} Operational Services},
+49-  journal = {Remote Sensing of Environment},
+50-  volume  = {120},
+51-  pages   = {25--36},
+52-  year    = {2012}
+--
+82:@article{boryan2011,
+83-  author  = {Boryan, Claire and Yang, Zhengwei and Mueller, Rick and Craig, Mike},
+84-  title   = {Monitoring {US} agriculture: the {US Department of Agriculture, National Agricultural Statistics Service, Cropland Data Layer} program},
+85-  journal = {Geocarto International},
+86-  volume  = {26},
+87-  number  = {5},
+88-  pages   = {341--358},
+--
+92:@article{reichle2019,
+93-  author  = {Reichle, Rolf H. and Liu, Qing and Koster, Randal D. and others},
+94-  title   = {Version 4 of the {SMAP} Level-4 soil moisture algorithm and data product},
+95-  journal = {Journal of Advances in Modeling Earth Systems},
+96-  volume  = {11},
+97-  number  = {10},
+98-  pages   = {3106--3130},
+--
+104:@misc{imerg,
+105-  author       = {{NASA Goddard Earth Sciences Data and Information Services Center}},
+106-    title        = {{GPM IMERG Late Run} precipitation, daily, 0.1 degree, version 07 ({GPM\_3IMERGDL})},
+107-  howpublished = {NASA GES DISC},
+108-    note         = {DOI 10.5067/GPM/IMERGDL/DAY/07},
+109-  year         = {2026}
+110-}
+--
+112:@misc{opera,
+113-  author       = {{NASA JPL OPERA Project}},
+114-  title        = {{OPERA} radiometric terrain-corrected {SAR} backscatter from {Sentinel-1} ({RTC-S1}) and {Dynamic Surface Water Extent} ({DSWx}) products},
+115-    howpublished = {Alaska Satellite Facility DAAC and NASA PO.DAAC},
+116-  note         = {DOIs 10.5067/SNWG/OPERA\_L2\_RTC-S1\_V1, 10.5067/OPDSW-PL3V1 and 10.5067/OPDSWS1-L3V1},
+117-  year         = {2026}
+118-}
+--
+171:@article{tucker1979,
+172-  author  = {Tucker, Compton J.},
+173-  title   = {Red and photographic infrared linear combinations for monitoring vegetation},
+174-  journal = {Remote Sensing of Environment},
+175-  volume  = {8},
+176-  number  = {2},
+177-  pages   = {127--150},
+--
+279:@misc{viirs,
+280-  author       = {Vermote, Eric},
+281-  title        = {{VIIRS/NPP} Vegetation Indices 16-Day {L3} Global 500m {SIN} Grid, version 002 ({VNP13A1})},
+282-  howpublished = {NASA Land Processes Distributed Active Archive Center},
+283-  note         = {DOI 10.5067/VIIRS/VNP13A1.002},
+284-  year         = {2023}
+285-}
+--
+287:@misc{snodas,
+288-  author       = {{National Operational Hydrologic Remote Sensing Center}},
+289-  title        = {Snow Data Assimilation System ({SNODAS}) Data Products at {NSIDC}, version 1},
+290-  howpublished = {National Snow and Ice Data Center},
+291-  note         = {DOI 10.7265/N5TB14TC},
+292-  year         = {2004}
+293-}
+[0m$ [0mcd /Users/whinz/SI && grep -n "002\|VNP13" scripts/36_viirs_counties.py | head -20; grep -n "30\|resolution\|m " src/ppdetect/water.py | head -20
+1:"""Step 36: VIIRS vegetation index (VNP13A1, 500 m, 8-day composites of 16-day windows) on cropland, per county,
+87:                     params={"short_name": "VNP13A1", "temporal": f"{year}-06-08T00:00:00Z,{year}-07-14T23:59:59Z",
+1:"""OPERA DSWx surface-water maps (30 m) -> per-pixel water counts on a region's 20 m grid.
+3:DSWx-HLS (from Landsat/Sentinel-2 optical; blocked by clouds) and DSWx-S1 (from Sentinel-1 radar;
+10:planting window, so standing water seen from space in May-June is direct evidence.
+12:from __future__ import annotations
+18:from concurrent.futures import ThreadPoolExecutor
+24:from rasterio.enums import Resampling
+25:from rasterio.warp import reproject
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "VIIRS\|optical\|optical imagery" sections/*.tex | head -60
+sections/00_abstract.tex:17:frames the optical label rule failed (correlation 0.21); training directly on other counties' FSA totals (learning
+sections/01_introduction.tex:36:optical images of the planting window are often missing. Synthetic aperture radar (SAR) transmits its own microwave
+sections/01_introduction.tex:65:  \item Can a model that sees only NISAR L-band backscatter, trained with labels derived from optical imagery of the
+sections/01_introduction.tex:78:optical-label thresholds and earlier multi-region feature screening were chosen with 2026 data in view); (ii) a
+sections/02_data.tex:77:\subsection{Sentinel-2 optical imagery}\label{sec:s2}
+sections/02_data.tex:92:(DSWx-HLS, optical) and from Sentinel-1 (DSWx-S1, radar) map open and partial surface water at 30~m \cite{opera}.
+sections/02_data.tex:98:a forecaster could have used it in real time. \textbf{Greenness.} VIIRS 16-day vegetation indices at 500~m (VNP13A1,
+sections/02_data.tex:138:VIIRS VNP13A1 \cite{viirs}, SNODAS \cite{snodas} & Input (tested) & 500~m NDVI composites; 1~km snow water equivalent; 2015--2026 \\
+sections/03_methods.tex:4:with those of nearby fields; optical imagery of the same season provides training labels; a gradient-boosted tree
+sections/03_methods.tex:67:\subsection{Reference labels from optical imagery}\label{sec:labels}
+sections/03_methods.tex:90:valid radar pixels, leaving 54,414 modeled fields; of those, 53,335 had clear optical observations in both windows and
+sections/03_methods.tex:97:The labels are an optical proxy for prevented planting, not field-level truth. They can mark a field that was planted
+sections/03_methods.tex:203:fractions from the optical and radar products in a spring (April 15 -- May 20), planting (May 21 -- June 25) and summer
+sections/03_methods.tex:224:windows. The optical labels were made with the same rule, using all clear looks from June 26 to July 5 and from July 8
+sections/03_methods.tex:227:\textbf{Learning from label proportions.} When the optical labels failed at this scale (Section~\ref{sec:r_scale}), we
+sections/03_methods.tex:251:training counties weighted by their number of fields. A variant adds the optical labels as a second, field-level
+sections/03_methods.tex:268:relative inputs (LLP with the optical labels, $\lambda=0.05$), until the flagged acres reach the expected acreage.
+sections/03_methods.tex:279:end by the forecast date (June 10, July 5 or July 31) are used. We also tested VIIRS NDVI anomalies (each cropland
+sections/04_results.tex:142:Three conditions limit how early an estimate could actually be made. First, the labels use optical images up to July
+sections/04_results.tex:157:rather than visibly flooded at the time of the optical and radar water maps. With 12 counties, none of these
+sections/04_results.tex:170:0.02, that is 0.98 for ``darker''), because C-band, like the optical index that defines the labels, responds mostly to
+sections/04_results.tex:185:  backscatter (L: HV; C: VH) against the labels, by date; shaded: June 26 -- July 22, the radar dates removed in the test described in the text, which contain the optical label dates (June 29 -- July 19).
+sections/04_results.tex:192:\textbf{The labels did not transfer.} In the 97 counties the optical label rule failed: a model trained on it reached a
+sections/04_results.tex:200:``behind'' is not the same as ``not planted'': late planting, replanting, hail and drought also delay a canopy. In the wet James River valley most late fields were prevented; elsewhere many were not. In Clark County, South Dakota, for example, the labels marked 13.5\% of rotation acres where FSA reported 2.5\%, and in Beadle County 12.2\% against 1.2\%. Adding later optical images (still behind in August, or never green by September) did not
+sections/04_results.tex:201:rescue the labels, because optical greenness cannot separate a weedy or cover-cropped prevented field from a late crop.
+sections/04_results.tex:214:  \caption{97 counties, each estimated without its own FSA numbers. Left: the field model trained on optical labels
+sections/04_results.tex:233:\textbf{LLP is a county estimator.} LLP's field probabilities did not identify the fields carrying the optical label
+sections/04_results.tex:239:in the core frame carried the optical label and 43\% of the labeled fields were flagged; elsewhere the labels are too
+sections/04_results.tex:243:2.8\%, the spatial baseline 4.4\% and SMAP-based models about 2\%; only the optical-label model came close (11.1\%).
+sections/04_results.tex:246:had about 1.5 valid looks per field in the planting window. The optical water map did see more spring water there than
+sections/04_results.tex:260:$t$-test $p = 0.03$). The gain from rainfall over soil moisture and history is promising but not significant with seven years: the correlation was higher in 5 of 7 years ($p = 0.25$), and the error was lower in 5 of 7 years only after the rainfall pattern was rescaled to the soil-moisture total ($p = 0.14$; without rescaling, 3 of 7, $p = 0.63$). VIIRS greenness did not help (0.38
+sections/05_discussion.tex:14:July, it nearly reproduced the optical labels, and in August and September it was higher on unplanted fields, likely
+sections/05_discussion.tex:17:in early July could provide cloud-free training labels where optical images are missing.
+sections/05_discussion.tex:28:labels themselves across the 93 counties with optical labels) because, outside that region, being late is often not the same as being unplanted, and soybeans lag
+sections/05_discussion.tex:91:        counties only, against optical labels rather than field-level truth, which is confidential. The labels can mark
+sections/05_discussion.tex:130:is released early in 2027, which gives the first field-level check of the NISAR model that does not come from optical
+sections/05_discussion.tex:138:missing crop canopy from late June on. A model that sees only the radar, trained with labels from optical imagery of
+sections/06_backmatter.tex:4:Earth Search catalog on Amazon Web Services, IMERG from NASA's GES DISC, VIIRS from NASA's LP DAAC, SNODAS from NSIDC,
+sections/tab_core.tex:5:estimated and FSA shares. Field (pixel) metrics: against the optical labels, for the 53,335 labeled fields (pixel model: a sample of 720,000 labeled pixels); precision, recall and F1 at a probability of 0.5. The chance level of PR-AUC is the share
+sections/tab_products.tex:5:County $r$, $\rho$: agreement with FSA shares. Field ROC-AUC and PR-AUC: against the optical labels. Last column:
+sections/tab_scale.tex:14:Field model on optical labels & 0.21 (0.07--0.36) & 0.44 & 5.18 & 1,658 & $-$0.00 \\
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/12b_pixel_model_v3.py [90m[offset=25, limit=60][0m
+[0m→ [0mRead /Users/whinz/SI/src/ppdetect/water.py 
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[offset=60, limit=50][0m
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import geopandas as gpd
+f = gpd.read_file('data/processed/csb_study_raw.gpkg')
+print(len(f), list(f.columns))
+for y in range(2018,2026):
+    c=f[f'CDL{y}']
+    print(y, 'zero:', int((c==0).sum()), 'na:', int(c.isna().sum()), 'unique:', c.nunique())
+EOF
+205399 ['CSBID', 'CSBYEARS', 'CSBACRES', 'CDL2018', 'CDL2019', 'CDL2020', 'CDL2021', 'CDL2022', 'CDL2023', 'CDL2024', 'CDL2025', 'STATEFIPS', 'STATEASD', 'ASD', 'CNTY', 'CNTYFIPS', 'INSIDE_X', 'INSIDE_Y', 'ORIG_FID', 'Shape_Length', 'Shape_Area', 'geometry']
+2018 zero: 0 na: 0 unique: 38
+2019 zero: 0 na: 0 unique: 40
+2020 zero: 0 na: 0 unique: 38
+2021 zero: 0 na: 0 unique: 40
+2022 zero: 0 na: 0 unique: 41
+2023 zero: 0 na: 0 unique: 39
+2024 zero: 0 na: 0 unique: 44
+2025 zero: 0 na: 0 unique: 49
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/39_s1_2019_test.py [90m[limit=50][0m
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, pathlib
+rows=[]
+for p in sorted(pathlib.Path('data/interim/s2').glob('*.parquet')):
+    df=pd.read_parquet(p)
+    rows.append((p.stem,(df.n_clear>=0.8*df.n_total).mean()*100))
+r=pd.DataFrame(rows,columns=['date','pct'])
+for d in ['20260827','20260630','20260718','20260807','20260908','20260713','20260524']:
+    print(d, r.loc[r.date==d,'pct'].item())
+print('n s2 parquet', len(r))
+EOF
+20260827 99.32941959692549
+20260630 96.46553289354233
+20260718 95.22241723657932
+20260807 94.60025419112752
+20260908 92.59940688736911
+20260713 91.86346305150397
+20260524 91.6334806027961
+n s2 parquet 54
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=40, offset=190][0m
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/03_methods.tex [90m[limit=30, offset=270][0m
+> build · subq-savant-1.4-free
+[0m✗ [0mWeb Search via OpenCode "OPERA DSWx-S1 water classification layer classes partial surface water" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+[0m✗ [0mWeb Search via OpenCode "IMERG Late Run latency 14 hours GPM_3IMERGDL daily" failed
+[91m[1mError: [0mWeb search request failed (HTTP 402)
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/scripts/36_viirs_counties.py [90m[offset=61, limit=80][0m
+> build · subq-savant-1.4-free
+[0m→ [0mRead /Users/whinz/SI/paper/journal_v2/sections/02_data.tex [90m[limit=40, offset=120][0m
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd
+s = pd.read_parquet('data/processed/smap_fields.parquet')
+print('smap', s.shape, sorted({c.rsplit('_',1)[0] for c in s.columns})[:5])
+for f in ['data/processed/imerg_county.parquet','data/processed/viirs_county.parquet','data/processed/snodas_county.parquet']:
+    d = pd.read_parquet(f)
+    print(f, d.shape, list(d.columns)[:12])
+EOF
+smap (296744, 183) ['sm_rootzone', 'sm_rootzone_pctl', 'sm_surface']
+data/processed/imerg_county.parquet (2472, 10) ['fips', 'year', 'rain_fall', 'rain_mar', 'rain_apr', 'rain_may1', 'rain_may2', 'rain_jun', 'rain_jul', 'rain_heavy_spring']
+data/processed/viirs_county.parquet (2436, 12) ['fips', 'year', 'vi_anom_161', 'vi_anom_169', 'vi_anom_177', 'vi_anom_185', 'vi_anom_193', 'vi_low_161', 'vi_low_169', 'vi_low_177', 'vi_low_185', 'vi_low_193']
+data/processed/snodas_county.parquet (2472, 5) ['fips', 'year', 'swe_mar01', 'swe_mar15', 'swe_apr01']
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI/paper/journal_v2 && grep -rn "54 days\|54 Sentinel\|Sentinel-2 days\|clearest" sections/*.tex | head -20
+sections/02_data.tex:84:used 54 days from May 16 to September 29, 2026: among scenes with less than 60\% cloud cover, we kept the days whose scenes averaged less than 35\%. The clearest days were August 27 (99\% of fields clear), June 30 (96\%), July 18 (95\%), August 7 (95\%), September 8 (93\%) and July 13 (92\%). One processing
+[0m$ [0mcd /Users/whinz/SI && .venv/bin/python - <<'EOF'
+import pandas as pd, pathlib
+# rotation fields subset check using fields.gpkg
+import geopandas as gpd
+f = gpd.read_file('data/processed/fields.gpkg', ignore_geometry=True)
+rot = set(f[(f.crop2025.isin([1,5])) & (f.crop2024.isin([1,5]))].field_id)
+for d in ['20260827','20260630','20260718','20260807','20260908','20260713']:
+    df = pd.read_parquet(f'data/interim/s2/{d}.parquet')
+    sub = df[df.field_id.isin(rot)]
+    print(d, round((sub.n_clear>=0.8*sub.n_total).mean()*100,1), 'n', len(sub))
+EOF
+20260827 99.4 n 56300
+20260630 97.4 n 56300
+20260718 95.0 n 56300
+20260807 95.7 n 56300
+20260908 91.0 n 56300
+20260713 93.5 n 56300
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && ls outputs/tables | grep -i "2020" ; grep -rn "2020" paper/journal_v2/sections/04_results.tex | grep -i "sentinel\|fallow\|CDL\|cross" | head -10; grep -n "YEAR\|2020" scripts/41_s1_cross_year.py | head -20
+s1_cross_070D067_2019+2020_to_2026.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops.csv
+s1_cross_070D067_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_070D067_2019+2020_to_2026_counties.csv
+s1_cross_070D067_2019_to_2020.csv
+s1_cross_070D067_2019_to_2020_allcrops.csv
+s1_cross_070D067_2019_to_2020_allcrops_counties.csv
+s1_cross_070D067_2019_to_2020_counties.csv
+s1_cross_070D067_2020_to_2019.csv
+s1_cross_070D067_2020_to_2019_allcrops.csv
+s1_cross_070D067_2020_to_2019_allcrops_counties.csv
+s1_cross_070D067_2020_to_2019_counties.csv
+s1_cross_105A024_2019+2020_to_2026.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops.csv
+s1_cross_105A024_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_105A024_2019+2020_to_2026_counties.csv
+s1_cross_105A024_2019_to_2020.csv
+s1_cross_105A024_2019_to_2020_allcrops.csv
+s1_cross_105A024_2019_to_2020_allcrops_counties.csv
+s1_cross_105A024_2019_to_2020_counties.csv
+s1_cross_105A024_2020_to_2019.csv
+s1_cross_105A024_2020_to_2019_allcrops.csv
+s1_cross_105A024_2020_to_2019_allcrops_counties.csv
+s1_cross_105A024_2020_to_2019_counties.csv
+s1_cross_171D066_2019+2020_to_2026.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops.csv
+s1_cross_171D066_2019+2020_to_2026_allcrops_counties.csv
+s1_cross_171D066_2019+2020_to_2026_counties.csv
+s1_cross_171D066_2019_to_2020.csv
+s1_cross_171D066_2019_to_2020_allcrops.csv
+s1_cross_171D066_2019_to_2020_allcrops_counties.csv
+s1_cross_171D066_2019_to_2020_counties.csv
+s1_cross_171D066_2020_to_2019.csv
+s1_cross_171D066_2020_to_2019_allcrops.csv
+s1_cross_171D066_2020_to_2019_allcrops_counties.csv
+s1_cross_171D066_2020_to_2019_counties.csv
+paper/journal_v2/sections/04_results.tex:304:\textbf{A near-zero year.} In 171D066, where FSA's 2026 share was 2.2\%, a Sentinel-1 model trained on 2019 and 2020
+4:usage: uv run python scripts/41_s1_cross_year.py 171D066 --train 2019 --test 2020
+33:ap.add_argument("--test", type=int, default=2020)
+> build · subq-savant-1.4-free
+[0m$ [0mcd /Users/whinz/SI && sed -n '76,80p' paper/journal_v2/sections/02_data.tex && sed -n '133,136p' paper/journal_v2/sections/02_data.tex
+\subsection{Sentinel-2 optical imagery}\label{sec:s2}
+
+Optical imagery is used only to make training labels, never as a model input. We used Sentinel-2 Level-2A surface
+reflectance \cite{drusch2012} from the Earth Search catalog (Element 84) on Amazon Web Services: the red and
+NISAR SME2 and GUNW \cite{nisarsm} & Input & Soil moisture, 200~m (16 dates); consecutive-pass coherence (18 pairs on the core frame, 17 at 12~days; also used on the expansion frames) \\
+Sentinel-1 OPERA RTC-S1 \cite{opera} & Input & C-band VV and VH, 30~m; 2026 (core), 2019, 2020, 2026 (past-year regions) \\
+OPERA DSWx-HLS and DSWx-S1 \cite{opera} & Input & Surface water, 30~m, spring to summer 2026 \\
+SMAP L4 \cite{reichle2019} & Input & Root-zone, root-zone percentile and surface soil moisture, 9~km, 2015--2026 \\
+> build · subq-savant-1.4-free
+===REPORT===
+VERDICT: FAIL
+
+1. sections/02_data.tex:79: "Optical imagery is used only to make training labels, never as a model input."
+   Severity: MISLEADING.
+   What is wrong: the sentence is an absolute claim about optical imagery, but the paper itself feeds optical data to models. The paper's Table 1 (sections/02_data.tex:135) lists "OPERA DSWx-HLS and DSWx-S1" as "Input", and Section 3 (sections/03_methods.tex:202-204) counts "DSWx surface-water fractions from the optical and radar products ... (12 inputs)" among model inputs; DSWx-HLS is derived from Landsat/Sentinel-2 optical imagery (src/ppdetect/water.py:3). VIIRS NDVI, also optical, is listed as "Input (tested)" (sections/02_data.tex:138) and is fed to the forecast models in scripts/34_forecast_multiyear.py:52-59 and 119-129 ("SMAP + VIIRS + history"). Only the narrower claim for Sentinel-2 L2A reflectance is true: src/ppdetect/ features.py and scripts/12b_pixel_model_v3.py use S2 NDVI solely to define labels.
+   Correction: "Sentinel-2 L2A reflectance is used only to make training labels for the field models, never as a model input" (or explicitly acknowledge that other optical products, DSWx-HLS water fractions and VIIRS NDVI, are used as inputs in the comparisons and forecasts).
+
+NOTES
+- 02_data.tex:82 "bare soil ... (classes 4, 5 and 6)": SCL class 5 is officially "not vegetated"; src/ppdetect/sentinel2.py:25 calls it "not-vegetated (bare)". Harmless simplification.
+- 02_data.tex:92 "map open and partial surface water": src/ppdetect/water.py:5 says partial surface water is "HLS only", though class 2 is counted for both products. I could not check the DSWx-S1 product specification (web search returned HTTP 402).
+- 02_data.tex:98 "vegetation indices" (plural): scripts/36_viirs_counties.py:113 reads only the "500 m 16 days NDVI" layer; Table 1 says "NDVI composites".
+- 02_data.tex:85 "advertised an additive offset of $-1000$ digital numbers": the STAC metadata offset is -0.1 reflectance with scale 0.0001; -1000 DN is the rescaled value computed in sentinel2.py:_boa_offset (offset/scale). Accurate in effect, not literally what the metadata advertises.
+- 02_data.tex:84 clearest-day percentages: recomputed from data/interim/s2/*.parquet as mean(n_clear >= 0.8*n_total) over all 82,615 core fields = 99.3, 96.5, 95.2, 94.6, 92.6, 91.9 %, matching the listed 99/96/95/95/93/92 %. Over the 56,300 rotation fields used for labels the order differs (Jul 13 93.5 % > Sep 8 91.0 %); the all-fields subset is not stated.
+- 02_data.tex:95 "available everywhere from 2015 on": SMAP L4 starts 2015-03-31, so January-March 2015 are not available.
+
+Checked: the 54-day Sentinel-2 set and May 16-September 29 range against data/interim/s2img and data/interim/s2 (54 files each); the 60 %/35 % day filters, SCL clear classes, NDVI formula and 900-DN offset rule against src/ppdetect/sentinel2.py and scripts/06_s2_ndvi.py; the SMAP, IMERG, VIIRS, SNODAS and DSWx descriptions against scripts 31, 37, 36, 40, 22 and src/ppdetect/water.py; CSB years, yearly CDL columns and absence of names against data/raw/csb/NationalCSB_2018-2025_rev23.zip and data/processed/csb_study_raw.gpkg; CDL class 61 use against scripts/39 and 41; all citations against refs.bib. Could not check: external product facts (IMERG latency, DSWx-S1 classes, VIIRS version) because web search failed with HTTP 402.
+===END===

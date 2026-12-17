@@ -1,0 +1,83 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Prevented planting}
+
+Under the federal Common Crop Insurance Policy, \emph{prevented planting} is the ``failure to plant the insured crop
+by the final planting date designated in the Special Provisions for the insured crop in the county, or within any
+applicable late planting period, due to an insured cause of loss that is general to the surrounding area and that
+prevents other producers from planting acreage with similar characteristics'' \cite{cfr457}. The late planting
+period begins the day after the final planting date and, unless the Crop Provisions or Special Provisions say otherwise, ends 25 days
+after it \cite{cfr457}. Coverage is not provided for prevented acreage smaller than 20 acres or 20 percent of the
+insurable crop acreage in the unit, whichever is less, and prevented acreage inside a field that also contains planted
+acreage is considered acreage of the crop planted in the field unless, among other conditions, it amounts to at least
+20 acres or 20 percent of the field \cite{cfr457}. Prevented planting can therefore cover whole fields or large parts of fields.
+
+The losses can be large. In 2019, farmers reported a record 19.6 million acres prevented from planting, and crop
+insurance paid more than \$4.2 billion in prevented-planting claims, 86\% of it for corn and soybeans
+\cite{crs2020}. In 2026, the season studied here, 3,480,888 acres of all crops were reported prevented nationwide,
+North Dakota being the most affected state with 618,767 acres \cite{fsa2026}.
+
+\subsection{How prevented planting is counted today}
+
+Prevented acreage is counted from what farmers report. When producers certify their acreage with the USDA Farm Service
+Agency (FSA), they report planted, prevented and failed acres for each crop, and FSA publishes the county totals as
+crop acreage data. For the 2026 crop year the first county data were released on August 12, 2026, with monthly
+updates afterwards \cite{fsa2026}; in earlier years a final file followed in January. Individual insurance claims are
+checked by loss adjusters. The main remote-sensing map of U.S.\ cropland, the Cropland Data Layer (CDL) of
+the USDA National Agricultural Statistics Service, includes a ``fallow/idle cropland'' class; it is trained using
+FSA grower-reported data and published early in the following year \cite{boryan2011}. During the season, then, no public estimate based on physical measurements shows how much land went unplanted or where.
+
+\subsection{Why radar}
+
+Satellites observe every field in the same way, whatever is reported. Optical vegetation indices such as the
+normalized difference vegetation index (NDVI) \cite{tucker1979}, available at 10--20~m from Sentinel-2 \cite{drusch2012},
+show whether a crop canopy has developed. But the wet springs that cause prevented planting are also cloudy, so
+optical images of the planting window are often missing. Synthetic aperture radar (SAR) transmits its own microwave
+pulses and records the echo (backscatter), so it observes through clouds, day and night. Over bare soil the
+backscatter rises with soil moisture and surface roughness \cite{ulaby1978}; over crops, the cross-polarized (HV)
+echo comes mainly from volume scattering in the canopy, and the co-polarized (HH) echo also contains contributions
+from the soil and from interactions between stems and the ground \cite{steeledunne2017}. Longer wavelengths penetrate
+deeper into canopies: L-band radar ($\approx$24~cm) interacts with stems and the soil beneath the crop, whereas C-band
+($\approx$5.6~cm) responds mostly to leaves and the upper canopy \cite{steeledunne2017}. Repeat-pass
+interferometric coherence, the similarity of the radar signal between two acquisitions, falls when the surface changes,
+for example through tillage or vegetation growth \cite{zebker1992, wegmuller1997}.
+
+NISAR, a joint mission of NASA and the Indian Space Research Organisation (ISRO), was launched on July 30, 2025
+\cite{nisarfacts}. It carries an L-band SAR that images the same location about every 12 days, and its data are free
+\cite{nisarfacts, rosen2015}. Its first full growing season over U.S.\ farmland was 2026, and the data from that season
+are available as a provisional product \cite{nisargcov}.
+
+\subsection{Related work}
+
+Lawal et al.\ mapped 2019 prevented planting in South Dakota by combining a flood-likelihood map from Sentinel-1 radar
+and Landsat with fallow pixels in the CDL, and compared their county estimates with FSA \cite{lawal2021}. Because the
+method uses the CDL of the same year, it is a retrospective map rather than an in-season estimate. Murugesan and
+Mathieu used Sentinel-1 time series to detect prevented and failed rice sowing after floods in coastal India, for crop
+insurance \cite{murugesan2025}. Commercial services sell prevented-planting analysis to insurers based mainly on radar
+and historical data, but their methods and accuracy are not published \cite{planetwatchers}. We found no published
+study that uses NISAR for prevented planting, or that compares L-band with C-band radar for it.
+
+\subsection{Questions and contributions}
+
+This study asks five questions.
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2em]
+  \item Can a model that sees only NISAR L-band backscatter, trained with labels derived from optical imagery of the
+        same season, reproduce the county pattern of FSA-reported prevented planting in counties it has not seen?
+  \item How early in the season does the radar signal appear, and which measurements carry it?
+  \item How do NISAR's other products (soil moisture, interferometric coherence), surface-water maps and Sentinel-1
+        C-band compare with NISAR backscatter on the same fields?
+  \item Does the approach scale from 12 to 97 counties and from one to 13 NISAR frames, and what can replace field
+        labels where they fail?
+  \item Can models learned in other years estimate a year without that year's own ground data?
+\end{enumerate}
+Questions 1--4 are answered with NISAR in 2026. NISAR has observed only one growing season, so question 5 is tested with Sentinel-1 in 2019, 2020 and 2026 (for 2019, with a model trained on 2020) and with county forecasts for 2019--2026 built from soil moisture, rainfall and past FSA shares (and tested with greenness and snow) over 2015--2026.
+
+The contributions are: (i) the first test, to our knowledge, of NISAR L-band radar for prevented planting, at field
+and county scale, with every predictive model evaluated on counties, frames, regions or years it did not see (the two
+optical-label thresholds and earlier multi-region feature screening were chosen with 2026 data in view); (ii) a
+neighbor-relative formulation, comparing each field with nearby fields of the same rotation on the same date, used
+both to create labels and to build radar features; (iii) a documented failure of that label rule at larger scale and a
+replacement that learns field-level scores from county totals (learning from label proportions) through a custom
+gradient-boosting objective; (iv) side-by-side comparisons of NISAR backscatter, soil moisture, coherence,
+surface-water maps and Sentinel-1 C-band on identical fields; and (v) tests of transfer across years and of a
+two-part estimate that needs no ground data from the year being estimated. All inputs are free, public data.
