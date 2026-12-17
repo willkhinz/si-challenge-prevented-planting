@@ -24,6 +24,28 @@
         "site"
       ],
       "port": 8770
+    },
+    {
+      "name": "presentation",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8771",
+        "--directory",
+        "presentation"
+      ],
+      "port": 8771
+    },
+    {
+      "name": "site-v2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve_static.py",
+        "8772",
+        "site_v2"
+      ],
+      "port": 8772
     }
   ]
 }

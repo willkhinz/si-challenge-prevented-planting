@@ -1,20 +1,44 @@
 <!DOCTYPE html>
+<!-- built by scripts/47_build_site.py from site/src/; edit the source, not this file -->
 <html lang="en">
 <head>
-{{HEAD:How it works · NISAR Prevented Planting|How NISAR radar passes become one tested prevented-planting estimate per county: streaming, field averages, neighbor comparison, labels and blind tests.}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · NISAR Prevented Planting</title>
+<meta name="description" content="How NISAR radar passes become one tested prevented-planting estimate per county: streaming, field averages, neighbor comparison, labels and blind tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=645d721f">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=645d721f"}}</script>
+<script src="js/site.js?v=645d721f" defer></script>
+
 </head>
 <body>
-{{NAV}}
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav"><div class="in">
+<a class="ttl" href="index.html">NISAR Prevented Planting</a>
+<nav id="pages" aria-label="Pages"><a data-p="index" href="index.html">Overview</a><a data-p="how" aria-current="page" href="how.html">How it works</a><a data-p="results" href="results.html">Results</a><a data-p="compare" href="compare.html">Compare</a><a data-p="specs" href="specs.html">Tech Specs</a></nav>
+<button class="menu" aria-expanded="false" aria-controls="pages" aria-label="Pages menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<a class="pill" href="results.html">See results</a>
+</div></header>
+
 <main id="main">
 
-<section class="sec dark hero" aria-labelledby="h1" style="padding-bottom:clamp(40px,6vw,80px)">
-<div class="sat3d" id="sat3d"><canvas role="img" aria-label="3D model of the NISAR satellite above the Earth; drag to turn it"></canvas><span class="sat-cap">NISAR, stylised. Drag to turn it.</span></div>
+<section class="studio" aria-labelledby="h1" data-ground="sage" data-ch="Overview">
+<div class="studio-stage">
+<span class="chip tl"><i></i>NISAR, stylised, not to scale · drag to turn</span>
+<h1 class="t-hero studio-t" id="h1">From orbit to one<br>number per county.</h1>
+<div class="sat3d" id="sat3d"><canvas role="img" aria-label="3D model of the NISAR satellite; drag to turn it"></canvas></div>
+</div>
+<div class="studio-copy center">
 <p class="eyebrow b">How it works</p>
-<h1 class="t-hero" id="h1">From orbit to one<br>number per county.</h1>
 <p class="copy">Eighteen radar passes, 60 GB of data and 56,300 fields go in. One estimate per county comes out, <b>tested on counties the model never saw</b>.</p>
+</div>
 </section>
 
-<section class="steps" id="pipeline" aria-label="Five steps from radar to county estimate">
+<section class="steps" id="pipeline" aria-label="Five steps from radar to county estimate" data-ground="paper" data-ch="Five steps">
 <div class="steps-in">
 <div class="steps-text">
 <div class="step" data-i="0"><p class="eyebrow b">Step 1</p><h2 class="t-sub">Stream only what's needed.</h2>
@@ -43,20 +67,20 @@
 </div>
 </section>
 
-<section class="sec off" aria-labelledby="radar-h">
+<section class="sec" aria-labelledby="radar-h" data-ground="thaw" data-ch="Why radar">
 <div class="wrap center">
 <p class="eyebrow b">Why radar</p>
 <h2 class="t-head" id="radar-h" data-reveal>Wet springs are cloudy springs.</h2>
 <p class="copy" data-reveal>The weeks which decide prevented planting are the wettest and cloudiest of the year. Radar makes its own signal, so it sees the ground through cloud, day or night.</p>
 </div>
-<div class="wrap bento" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="wrap bento">
 <div class="tile" data-reveal><span class="k" style="color:var(--grey)">Optical</span><h3 class="t-tile">Sentinel-2</h3><p>Measures greenness. Clouds block it in exactly the wet weeks which matter, and by August weeds make unplanted fields look green.</p></div>
 <div class="tile" data-reveal><span class="k" style="color:var(--grey)">C-band radar · 5.6 cm</span><h3 class="t-tile">Sentinel-1</h3><p>Sees through cloud, but its short waves mostly bounce off the leaves at the top of the crop.</p></div>
 <div class="tile blk" data-reveal><span class="k" style="color:var(--pink)">L-band radar · 24 cm</span><h3 class="t-tile">NISAR</h3><p>Launched in 2025 by NASA and ISRO. Longer waves reach stems and soil. The same fields every 12 days.</p></div>
 </div>
 </section>
 
-<section class="sec" id="surprise" aria-labelledby="sur-h">
+<section class="sec" id="surprise" aria-labelledby="sur-h" data-ground="wet" data-ch="The surprise">
 <div class="wrap">
 <p class="eyebrow">The surprise</p>
 <h2 class="t-head" id="sur-h" data-reveal>Unplanted fields<br>don't stay bare.</h2>
@@ -70,7 +94,7 @@
 </div>
 </section>
 
-<section class="sec off" id="labels" aria-labelledby="lab-h">
+<section class="sec" id="labels" aria-labelledby="lab-h" data-ground="sand" data-ch="Labels">
 <div class="wrap split">
 <div data-reveal>
 <p class="eyebrow p">Labels</p>
@@ -82,7 +106,7 @@
 </div>
 </section>
 
-<section class="sec" id="signals" aria-labelledby="sig-h">
+<section class="sec" id="signals" aria-labelledby="sig-h" data-ground="paper" data-ch="Signals">
 <div class="wrap">
 <p class="eyebrow b">Signals</p>
 <h2 class="t-head" id="sig-h" data-reveal>Which passes matter most.</h2>
@@ -97,7 +121,7 @@
 </div>
 </section>
 
-<section class="sec dark" id="scale" aria-labelledby="sc-h">
+<section class="sec dark" id="scale" aria-labelledby="sc-h" data-ground="paper" data-ch="Scaling up">
 <div class="wrap">
 <p class="eyebrow">Scaling up</p>
 <h2 class="t-head" id="sc-h" data-reveal>When the labels broke,<br>the county totals took over.</h2>
@@ -114,7 +138,7 @@
 </div>
 </section>
 
-<section class="sec" id="years" aria-labelledby="yr-h">
+<section class="sec" id="years" aria-labelledby="yr-h" data-ground="sage" data-ch="Across years">
 <div class="wrap">
 <p class="eyebrow p">Across years</p>
 <h2 class="t-head" id="yr-h" data-reveal>Moving a model<br>from one year to the next.</h2>
@@ -127,7 +151,7 @@
 </div>
 </section>
 
-<section class="sec off" aria-labelledby="dw-h">
+<section class="sec" aria-labelledby="dw-h" data-ground="thaw" data-ch="Dead ends">
 <div class="wrap center">
 <p class="eyebrow g">Dead ends</p>
 <h2 class="t-head" id="dw-h" data-reveal>What didn't work.</h2>
@@ -145,14 +169,31 @@
 </section>
 </main>
 
-{{FOOT:How it works}}
-<li id="fn1">The label rule was informed by county data. The result holds for label thresholds −0.20 to −0.35 (county r 0.76–0.91) and weakens at −0.15 (r 0.53–0.77). Labels are an optical proxy, not field-level truth.</li>
+<footer class="foot"><div class="in">
+<div class="fn" id="footnotes"><ol>
+<li id="fn1">The label rule was informed by county data. The result holds for label thresholds −0.20 to −0.35 (county r 0.76⁠–⁠0.91) and weakens at −0.15 (r 0.53⁠–⁠0.77). Labels are an optical proxy, not field-level truth.</li>
 <li id="fn2">Correlations over 12 counties are fragile. The 97-county test is where differences between methods can show.</li>
-<li id="fn3">Part of the 97-county model's skill comes from neighboring counties imaged on the same dates. Last year's FSA shares alone also reach r 0.77; combining them with the radar estimate gives 0.82–0.84.</li>
-{{/FOOT}}
+<li id="fn3">Part of the 97-county model's skill comes from neighboring counties imaged on the same dates. Last year's FSA shares alone also reach r 0.77; combining them with the radar estimate gives 0.82⁠–⁠0.84.</li>
+</ol></div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">NISAR Prevented Planting</a><span aria-hidden="true">›</span><span>How it works</span></nav>
+<div class="dir">
+<div><h3>Explore</h3><ul><li><a href="index.html">Overview</a></li><li><a href="how.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="compare.html">Compare</a></li><li><a href="specs.html">Tech Specs</a></li></ul></div>
+<div><h3>Data sources</h3><ul><li><a href="https://nisar.jpl.nasa.gov/">NISAR mission (NASA JPL)</a></li><li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li><li><a href="https://smap.jpl.nasa.gov/">NASA SMAP</a></li><li><a href="https://gpm.nasa.gov/data/imerg">NASA GPM IMERG</a></li><li><a href="https://dataspace.copernicus.eu/">Copernicus Data Space (Sentinel-1, -2)</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php">USDA NASS Cropland Data Layer</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php">USDA NASS Crop Sequence Boundaries</a></li><li><a href="https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data">USDA FSA crop acreage data</a></li></ul></div>
+<div><h3>About this project</h3><ul><li>Presidential SI Challenge 2027</li><li>High School Trailblazer Track, solo entry</li><li><a href="specs.html#ai">How I used AI</a></li><li><a href="specs.html#reproduce">Reproduce the results</a></li><li><a href="specs.html#limits">Limits</a></li></ul></div>
+</div>
+<div class="legal"><p>Copyright © 2026 [Your name]. Presidential SI Challenge 2027 entry.</p>
+<p>I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site; every number was checked against the project's result tables. NISAR data courtesy of NASA/JPL-Caltech and ISRO; Sentinel data from the EU Copernicus programme. This site is not affiliated with NASA, ISRO, ESA or USDA.</p></div>
+</div></footer>
+<div class="curtain">
+<div class="sunball" aria-hidden="true"></div>
+<p class="line">The fields dried out. The estimate was ready by July 5.</p>
+<div class="chips"><span class="chip"><i class="live"></i><span data-today>Today</span></span><span class="chip"><i></i>Dickey County, ND · 46.1° N, 98.5° W</span><span class="chip"><i></i><span data-nextpass>NISAR passes every 12 days</span></span></div>
+<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" opacity=".26"><rect x="1" y="1" width="6" height="6" rx="1.7"/><rect x="9" y="1" width="6" height="6" rx="1.7"/><rect x="17" y="1" width="6" height="6" rx="1.7"/><rect x="1" y="9" width="6" height="6" rx="1.7"/><rect x="17" y="9" width="6" height="6" rx="1.7"/><rect x="1" y="17" width="6" height="6" rx="1.7"/><rect x="9" y="17" width="6" height="6" rx="1.7"/><rect x="17" y="17" width="6" height="6" rx="1.7"/></g><rect x="9" y="9" width="6" height="6" rx="1.7" fill="currentColor"/></svg>
+</div>
 
-<script src="assets/atlas.js"></script>
-<script type="module" src="js/3d/sat.js"></script>
+
+<script src="assets/atlas.js?v=645d721f"></script>
+<script type="module" src="js/3d/sat.js?v=645d721f"></script>
 <script>
 (() => {
   const A = window.PP_ATLAS, NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -173,7 +214,7 @@
   document.querySelectorAll('.v-fields').forEach(s => s.innerHTML = px + fields.map((d, k) => `<path d="${d}" fill="${k === 3 ? 'rgba(10,132,255,.82)' : 'rgba(255,255,255,.08)'}" stroke="#fff" stroke-width="4"/>`).join(''));
   // step 4: neighbor grid
   let g = ''; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const c = i === 2 && j === 2; g += `<rect x="${36 + j * 48}" y="${4 + i * 40}" width="44" height="36" rx="5" fill="${c ? '#0a84ff' : (i + j) % 3 ? '#d2d2d7' : '#c7c7cc'}"/>`; }
-  document.querySelectorAll('.v-grid').forEach(s => s.innerHTML = g + '<rect x="34" y="2" width="244" height="202" rx="8" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/><text x="156" y="236" text-anchor="middle" font-size="15" fill="#1d1d1f" font-weight="600">field − median of its 10 km cell</text>');
+  document.querySelectorAll('.v-grid').forEach(s => s.innerHTML = g + '<rect x="34" y="2" width="244" height="202" rx="8" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/><text x="156" y="236" text-anchor="middle" font-size="15" fill="#1d1d1f" font-weight="500">field − median of its 10 km cell</text>');
   // step 5: hold out one county at a time
   const b5 = bbox(twelve.map(c => c.d));
   const loco = [...document.querySelectorAll('.v-loco')];
@@ -191,7 +232,7 @@
   cs.forEach(([f, t], i) => {
     const x = 30 + i * 220, held = f === null;
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) h += `<rect x="${x + c * 26}" y="${20 + r * 26}" width="22" height="22" rx="4" fill="${held ? '#3a3a3c' : ((r * 6 + c) % (i + 4) === 0 ? '#ff375f' : '#48484a')}"/>`;
-    h += `<text x="${x + 76}" y="150" text-anchor="middle" fill="${held ? '#ff375f' : '#f5f5f7'}" font-weight="600" font-size="16">${held ? 'County it hasn\'t seen' : 'Training county ' + (i + 1)}</text>`;
+    h += `<text x="${x + 76}" y="150" text-anchor="middle" fill="${held ? '#ff375f' : '#f5f5f7'}" font-weight="500" font-size="16">${held ? 'County it hasn\'t seen' : 'Training county ' + (i + 1)}</text>`;
     h += `<text x="${x + 76}" y="174" text-anchor="middle">${held ? 'estimate = sum of its fields' : 'FSA total: ' + Math.round(f * 100) + '%'}</text>`;
     h += `<rect x="${x + 16}" y="196" width="120" height="14" rx="7" fill="#2c2c2e"/><rect x="${x + 16}" y="196" width="${held ? 60 : 120 * f / .12}" height="14" rx="7" fill="${held ? '#ff375f' : '#0a84ff'}"${held ? ' opacity=".6"' : ''}/>`;
   });

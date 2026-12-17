@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-page="simulate">
+<head>
+{{HEAD:Unsown · Simulation|Change the settings of the simple radar rule and watch it work on the real fields of 12 counties, then simulate cells from a normal year to a flood year and see exactly where it stops working.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<!-- Will, Dec 15: "Build it as an interactive simulation linked on the actual site that allows you to mess with the variables".
+     This is the school report's simulation (school_report/sim_school.py) running in the browser: js/simcore.js is the engine,
+     js/simulate.js the page, assets/sim/data.js (scripts/60_sim_assets.py) the real 2026 fields it samples. -->
+
+<section class="sec hero opener" id="simulate" aria-labelledby="sx-h" data-ground="grey" data-ch="Simulation">
+<p class="eyebrow">Simulation</p>
+<h1 class="t-hero" id="sx-h">Change the rule.<br>Watch where it breaks.</h1>
+<p class="copy">The simplest version of the idea has no model at all: <b>flag a field as unplanted when its July radar echo is well below its neighbors’.</b> Below it runs on the real fields of 12 counties, then on simulated 10&nbsp;km areas from a normal year to a flood year. Every setting is yours to change.</p>
+</section>
+
+<section class="sec cx sx" id="play" aria-labelledby="sx2-h" data-ground="grey">
+<h2 class="vh" id="sx2-h">Simulation controls and results</h2>
+<div class="cx-grid">
+<form class="cx-pick sx-ctl" id="sxform" onsubmit="return false" aria-label="Simulation settings">
+<div class="sx-live" id="sx-live" role="group" aria-label="Your setting at a glance" aria-live="off">
+<p class="sx-live-h">Your setting at a glance</p>
+<div data-k="nb"><b>–</b><span>neighbor rule’s estimate</span></div>
+<div data-k="rg"><b>–</b><span>single areas range (5–95%)</span></div>
+<div data-k="ab"><b>–</b><span>fixed-level rule’s estimate</span></div>
+<div data-k="bk"><b>–</b><span>unplanted share where it breaks</span></div>
+</div>
+<div class="sx-pre" role="group" aria-label="Starting points">
+<button type="button" data-pre="normal">A normal year<span>5% unplanted</span></button>
+<button type="button" data-pre="bad">A bad year<span>15% unplanted</span></button>
+<button type="button" data-pre="flood">A flood year<span>50% unplanted</span></button>
+<button type="button" data-pre="dickey">Dickey County<span>its own fields</span></button>
+</div>
+<fieldset class="sx-grp"><legend>The rule</legend>
+<label class="sx-f"><span class="sx-l">Threshold <output id="o-T">3 dB</output></span><input id="i-T" type="range" min="0.5" max="6" step="0.25" value="3"><span class="sx-h">How far below its neighbors a field’s leaf echo must be to count as unplanted.</span></label>
+</fieldset>
+<fieldset class="sx-grp"><legend>The world</legend>
+<label class="sx-f"><span class="sx-l">Truly unplanted <output id="o-u">10%</output></span><input id="i-u" type="range" min="0" max="90" step="1" value="10"><span class="sx-h">Share of the area’s fields that were never planted. Card 1 uses the real counties, so only cards 2 and 3 and the numbers above move.</span></label>
+<label class="sx-f"><span class="sx-l">Fields in the area <output id="o-n">110</output></span><input id="i-n" type="range" min="20" max="400" step="10" value="110"><span class="sx-h">A real 10&nbsp;km area holds 110 at the median. Fewer fields make single areas noisier: the range above and the shaded band in card 2 widen; the average barely moves.</span></label>
+<label class="sx-f"><span class="sx-l">Whose fields <output id="o-c"></output></span><select id="i-c"></select><span class="sx-h">Draw the fields from all 12 counties, or from one county only.</span></label>
+<label class="sx-f"><span class="sx-l">Area-to-area echo differences <output id="o-o">1×</output></span><input id="i-o" type="range" min="0" max="2" step="0.25" value="1"><span class="sx-h">How much one area’s echo differs from the next one’s. Only the fixed-level rule feels it: watch its number above and the purple line in card 2.</span></label>
+</fieldset>
+<fieldset class="sx-grp"><legend>The run</legend>
+<label class="sx-f"><span class="sx-l">Areas simulated per point <output id="o-r">300</output></span><input id="i-r" type="range" min="50" max="1000" step="50" value="300"><span class="sx-h">Does not change the answer, only how smooth the lines are (more areas) and how long a run takes.</span></label>
+<div class="sx-row"><label class="sx-seed"><span class="sx-l">Seed</span><input id="i-s" type="number" min="1" max="999999" value="2026" inputmode="numeric"></label><button type="button" class="sx-btn" id="b-new">New random draw</button><button type="button" class="sx-btn ghost" id="b-reset">Reset</button></div>
+</fieldset>
+</form>
+
+<div class="cx-main" id="sxmain" aria-live="polite">
+<article class="cx-card" id="sx-real" aria-labelledby="sxr-h">
+<p class="cx-k">1 · On the real fields</p>
+<h3 id="sxr-h">Does the rule follow what farmers reported?</h3>
+<p class="cx-sub" id="sx-real-t">Loading the real fields…</p>
+<div class="sx-chart" id="sx-real-c"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="sx-read" id="sx-real-r"></div>
+<p class="sx-try">Try <button type="button" class="sx-chip" data-T="5">5 dB</button> or <button type="button" class="sx-chip" data-T="2">2 dB</button>: the pattern and the number of acres move in different ways.</p>
+</article>
+
+<article class="cx-card" id="sx-sweep" aria-labelledby="sxs-h">
+<p class="cx-k">2 · From a normal year to a flood year</p>
+<h3 id="sxs-h">Where does the rule stop working?</h3>
+<p class="cx-sub" id="sx-sweep-t"></p>
+<div class="seg" role="group" aria-label="Range shown"><button type="button" id="z-full" aria-pressed="true">0–90% unplanted</button><button type="button" id="z-zoom" aria-pressed="false">Zoom in on 0–25%</button></div>
+<div class="sx-chart" id="sx-sweep-c"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="sx-key" id="sx-sweep-k"></div>
+<div class="sx-read" id="sx-sweep-r"></div>
+</article>
+
+<article class="cx-card" id="sx-cell" aria-labelledby="sxc-h">
+<p class="cx-k">3 · One simulated area</p>
+<h3 id="sxc-h">What the rule sees inside one 10&nbsp;km area</h3>
+<p class="cx-sub" id="sx-cell-t"></p>
+<div class="sx-chart" id="sx-cell-c"><svg role="img" aria-label=""></svg></div>
+<div class="sx-read" id="sx-cell-r"></div>
+<p class="sx-try"><button type="button" class="sx-btn" id="b-cell">Draw another area</button></p>
+</article>
+
+<article class="cx-card sx3d" id="sx-3d" aria-labelledby="sx3-h">
+<p class="cx-k">4 · How the model is built</p>
+<h3 id="sx3-h">The model’s parts, and the one tree the sliders change</h3>
+<p class="cx-sub" id="sx3-t">A diagram of the real model next to the one-question rule this page runs.</p>
+<div class="sx3d-note" role="note"><p><b>Read this first.</b> None of the sliders changes the real model. The trained XGBoost model (400 trees, each up to five questions deep, over 107 radar inputs) was trained once on all 12 counties and is frozen: this page does not retrain it and does not run it. The left and middle of the diagram are drawn from its saved file: how much each input is used, and the first three levels of tree 1 with their real thresholds and leaf values.</p>
+<p>The right of the diagram is the simple rule this page does run. It is also a decision tree, with a single question: <i>is this field’s July echo more than T dB below the median of its area?</i> It is the only part that moves with the sliders. Positions are schematic; the numbers are real.</p></div>
+<div class="sx3d-scroll"><div class="sx3d-stage"><canvas class="sx3d-c" role="img" aria-label="Diagram of the model. Left: the eight most used radar inputs, as bars. Middle: the first three levels of tree 1 of 400, each box an input and a threshold with yes and no branches, then the real leaf values of its subtrees; thin lines join each input to the questions that use it. Right: the one-question rule this page runs, with its two answers and their field counts."></canvas><div class="sx3d-tip" role="status"></div></div></div>
+<p class="sx3d-nogl">Your browser could not start the diagram. The numbers it shows are in the paragraph above and on the model page.</p>
+<p class="sx3d-hint">Hover a part for details; hover an input to light up the questions that use it. Drag to tilt. On a phone, swipe the diagram sideways.</p>
+<dl class="sx3d-leg">
+<div><dt>Input and its bar</dt><dd>One radar measurement per field, such as the leaf echo compared with the neighbors on a date. The bar is its share of the model’s total gain: how much its questions improved the model.</dd></div>
+<div><dt>Question, threshold, branches</dt><dd>A box asks “is this input below the threshold?”. Yes goes left, no goes right. A thin line joins each input to every question that uses it.</dd></div>
+<div><dt>Leaf value</dt><dd>Each tree ends in leaves holding a small number. A field lands in one leaf per tree; the 400 numbers are added to the starting score and turned into a chance.</dd></div>
+<div><dt>What the sliders change</dt><dd>Only the right-hand rule: Threshold sets its question, Truly unplanted and Fields in the area change what lands in its two boxes, Area differences shift the fixed-level rule’s question, Whose fields picks the fields.</dd></div>
+</dl>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sx-read" aria-labelledby="sxn-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow">How to read it</p>
+<h2 class="t-head" id="sxn-h" data-reveal>What the simulation is, and is not.</h2>
+<div class="cx-notes" data-reveal>
+<div><h3>The rule</h3><p>Each corn or soybean field’s radar echo in July (HV, in decibels) is compared with the median of the fields within its own 10&nbsp;km area. A field far below that median looks bare or sparse. The share of an area’s acres flagged is the estimate.</p></div>
+<div><h3>Real fields, simulated areas</h3><p>Every field in a simulated area is a real 2026 field from the 12 counties, with its real echo and acres. “Unplanted” fields are the ones the Sentinel-2 photos showed behind their neighbors; they are a stand-in for the truth, because FSA reports only county totals.</p></div>
+<div><h3>Four regimes</h3><p>In a normal year the rule works; its flags are mostly false alarms that cancel out. Past roughly a tenth of fields unplanted, the neighbors themselves are unplanted and the rule stops rising. Near half, the median flips. Past most of the area, nothing is left to compare with.</p></div>
+<div><h3>What it does not test</h3><p>This is the simple rule, not the full field model, which learns from photo examples. In the 2019 flood tests that model still worked when it had that year’s examples, and it under-corrected without them. The simulation is the simple rule’s own stress test. The 3&nbsp;dB threshold is the project’s published choice, not a law: the first chart shows how the score moves with it.</p></div>
+</div>
+<p class="cap">The engine is <code>site/js/simcore.js</code>; the real fields it samples are written by <code>scripts/60_sim_assets.py</code> and the same tests, with the full write-up, are in <code>school_report/</code>. The model itself is on <a href="model.html">Inside the model</a>; every county’s result is on <a href="counties.html">Counties</a>.</p>
+</div>
+</section>
+
+</main>
+{{FOOT}}
+<script>window.PPV = '{{V}}';</script>
+<script src="assets/sim/data.js"></script>
+<script src="js/simcore.js"></script>
+<script src="js/simulate.js"></script>
+<script type="module" src="js/3d/simtree.js" onerror="document.getElementById('sx-3d')&&document.getElementById('sx-3d').classList.add('no3d')"></script>
+</body>

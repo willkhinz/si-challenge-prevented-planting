@@ -3,61 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seeing the fields that never got planted · slides</title>
+<title>Unsown · slides</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:opsz,wght@14..32,600;14..32,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  a talk: one claim per slide, said as a full sentence, with the evidence right under it
    IDEA   assertion–evidence slides, the format scientists use so a slide can't hide a weak point behind a topic title
    PICTURE white 16:9 slides on a dark stage; a section strip along the bottom shows where the argument is
-   COLOUR stage #1f2329, slide #ffffff, ink #121417, grey #5c6470, rules #e3e6ea, one teal #0f766e for "where we are"
-          and for the number that answers each claim
-   TYPE   Familjen Grotesk for claims; Atkinson Hyperlegible (built for low-vision legibility) for everything a viewer
+   COLOUR the website's Apple colours: stage #1d1d1f, slide #ffffff, ink #1d1d1f, grey #6e6e73, rules #d2d2d7, one blue
+          #0071e3 for "where we are" and for the number that answers each claim
+   TYPE   Inter (the website's face) for claims; Atkinson Hyperlegible (built for low-vision legibility) for everything a viewer
           reads off a screen or a video frame
    LAYOUT 1600×900 logical slides scaled to fit; claim top-left, evidence below; overview grid (O), cue notes (N), prints
           one slide per page
    SIGNATURE the bottom section strip: Question / Method / Results / Tests / Limits */
-:root{--stage:#1f2329;--paper:#fff;--ink:#121417;--grey:#5c6470;--rule:#e3e6ea;--teal:#0f766e;--wash:#f3f5f7;
---claim:"Familjen Grotesk",system-ui,sans-serif;--read:"Atkinson Hyperlegible",system-ui,sans-serif}
+:root{--stage:#1d1d1f;--paper:#fff;--ink:#1d1d1f;--grey:#6e6e73;--rule:#d2d2d7;--blue:#0071e3;--wash:#f5f5f7;
+--claim:Inter,system-ui,sans-serif;--read:"Atkinson Hyperlegible",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--stage);overflow:hidden}
 body{font-family:var(--read);color:var(--ink)}
-:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+:focus-visible{outline:3px solid #2997ff;outline-offset:2px}
 #viewport{position:fixed;inset:0 0 56px 0}
 #deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%)}
 .slide{position:absolute;inset:0;background:var(--paper);display:none;padding:64px 80px 96px;flex-direction:column;overflow:hidden}
 .slide.on{display:flex}
-.slide .sec{font:700 18px/1 var(--read);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 18px}
+.slide .sec{font:700 18px/1 var(--read);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 18px}
 .slide .no{position:absolute;top:64px;right:80px;font:400 18px/1 var(--read);color:var(--grey);font-variant-numeric:tabular-nums}
-.slide h2{font:700 54px/1.08 var(--claim);letter-spacing:-.02em;margin:0 0 34px;max-width:1300px;text-wrap:balance}
+.slide h2{font:600 52px/1.1 var(--claim);letter-spacing:-.028em;margin:0 0 34px;max-width:1300px;text-wrap:balance}
 .ev{flex:1;display:flex;gap:56px;align-items:center;min-height:0}
 .ev img{max-height:100%;max-width:100%;object-fit:contain;display:block}
 .ev.fig{justify-content:center}
 .ev.fig img{max-height:470px}
 .src{position:absolute;left:80px;bottom:62px;font-size:16px;color:var(--grey)}
-.big{font:700 150px/.9 var(--claim);letter-spacing:-.04em;color:var(--teal);font-variant-numeric:tabular-nums}
-.mid{font:700 72px/1 var(--claim);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big{font:600 150px/.9 var(--claim);letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
+.mid{font:600 72px/1 var(--claim);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .lab{font-size:26px;line-height:1.3;color:var(--grey);margin-top:12px}
 .stack{display:grid;gap:40px;align-content:center}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;width:100%;align-self:stretch}
 .card{background:var(--wash);border-radius:18px;padding:34px 34px;display:flex;flex-direction:column;gap:14px}
-.card h3{font:700 34px/1.1 var(--claim);margin:0}
-.card p{font-size:25px;line-height:1.35;margin:0;color:#2b3036}
-.card.hi{background:#e6f4f2;outline:3px solid var(--teal)}
+.card h3{font:600 34px/1.1 var(--claim);margin:0}
+.card p{font-size:25px;line-height:1.35;margin:0;color:#424245}
+.card.hi{background:rgba(0,113,227,.08);outline:3px solid var(--blue)}
 ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:22px;font-size:30px;line-height:1.3}
 ul.pts li{padding-left:34px;position:relative}
-ul.pts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:3px;background:var(--teal)}
-.callout{font-size:26px;line-height:1.35;border-left:6px solid var(--teal);padding:4px 0 4px 22px;max-width:520px}
-.callout b{display:block;font:700 46px/1.05 var(--claim);margin-bottom:6px}
+ul.pts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:3px;background:var(--blue)}
+.callout{font-size:26px;line-height:1.35;border-left:6px solid var(--blue);padding:4px 0 4px 22px;max-width:520px}
+.callout b{display:block;font:600 46px/1.05 var(--claim);margin-bottom:6px}
 .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:100%;align-self:center}
 .pipe div{position:relative;padding:28px 26px 28px 30px;background:var(--wash);border-right:4px solid var(--paper)}
-.pipe div:first-child{border-radius:16px 0 0 16px}.pipe div:last-child{border-radius:0 16px 16px 0;background:#e6f4f2}
-.pipe b{display:block;font:700 44px/1 var(--claim);color:var(--teal);margin-bottom:10px}
+.pipe div:first-child{border-radius:16px 0 0 16px}.pipe div:last-child{border-radius:0 16px 16px 0;background:rgba(0,113,227,.08)}
+.pipe b{display:block;font:600 44px/1 var(--claim);color:var(--blue);margin-bottom:10px}
 .pipe span{font-size:23px;line-height:1.3;display:block}
 .bars{display:grid;grid-template-columns:240px minmax(0,1fr) 90px;gap:16px 22px;align-items:center;width:100%;font-size:26px}
 .bars .t{height:26px;border-radius:4px}
-.bars .l{background:var(--teal)}.bars .c{background:#a8b0ba}
+.bars .l{background:var(--blue)}.bars .c{background:#a1a1a6}
 .bars .v{font-variant-numeric:tabular-nums;font-weight:700}
 .bars .h{color:var(--grey);font-size:22px}
 .time{position:relative;width:100%;height:300px}
@@ -65,13 +67,14 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;heigh
 .time .m{position:absolute;top:166px;font-size:22px;color:var(--grey);transform:translateX(-50%)}
 .time .e{position:absolute;transform:translateX(-50%);text-align:center;width:300px}
 .time .e i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto;background:var(--ink)}
-.time .e b{display:block;font:700 36px/1.05 var(--claim)}
+.time .e b{display:block;font:600 36px/1.05 var(--claim)}
 .time .e span{font-size:22px;color:var(--grey);line-height:1.3;display:block}
 .time .dt{position:absolute;top:141px;width:22px;height:22px;margin-left:-11px;border-radius:50%;box-shadow:0 0 0 4px #fff}
-.time .band{position:absolute;top:138px;height:28px;background:#f4c9b0;border-radius:4px}
+.time .band{position:absolute;top:138px;height:28px;background:rgba(10,132,255,.2);border-radius:4px}
 .title-slide{flex-direction:row!important;padding:0!important}
 .title-slide .tx{flex:1;padding:96px 72px 96px 96px;display:flex;flex-direction:column;justify-content:center}
-.title-slide h1{font:700 92px/1 var(--claim);letter-spacing:-.035em;margin:0 0 30px}
+.title-slide .brand{display:flex;align-items:center;gap:12px;font:600 30px/1 var(--claim);letter-spacing:-.01em;color:var(--ink);margin:0 0 56px}.title-slide .brand svg{width:34px;height:34px}
+.title-slide h1{font:600 80px/1.02 var(--claim);letter-spacing:-.04em;text-wrap:balance;margin:0 0 30px}
 .title-slide p{font-size:30px;line-height:1.35;color:var(--grey);margin:0 0 14px}
 .title-slide .im{width:820px;background:#000;display:grid;place-items:center}
 .title-slide .im img{width:100%;height:100%;object-fit:cover}
@@ -81,14 +84,16 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;heigh
 .duo figcaption{font-size:22px;color:var(--grey);line-height:1.3}
 /* section strip */
 .strip{position:absolute;left:80px;right:80px;bottom:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.strip span{font:700 14px/1 var(--read);letter-spacing:.1em;text-transform:uppercase;color:#9aa3ad;border-top:5px solid var(--rule);padding-top:8px}
-.strip span.on{color:var(--teal);border-top-color:var(--teal)}
-.strip span.done{border-top-color:#9fcfc9}
+.strip span{font:700 14px/1 var(--read);letter-spacing:.1em;text-transform:uppercase;color:#86868b;border-top:5px solid var(--rule);padding-top:8px}
+.strip span.on{color:var(--blue);border-top-color:var(--blue)}
+.strip span.done{border-top-color:rgba(0,113,227,.4)}
+p,li{text-wrap:pretty}.time .e{text-wrap:balance}   /* no one-word last lines, as on the website */
+.title-slide .strip{right:900px;grid-template-columns:repeat(5,minmax(0,1fr))}   /* stays on the white half, clear of the radar picture */
 /* chrome */
 .ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:5;font:400 14px/1 var(--read)}
-.ui button{min-width:44px;height:44px;border-radius:10px;border:1px solid #3a414b;background:#2a3038;color:#e8ebee;font:inherit;font-size:16px;cursor:pointer;padding:0 12px}
-.ui button:hover{background:#353c46}
-.hint{position:fixed;left:16px;bottom:18px;color:#8a939d;font:400 13px/1.4 var(--read);z-index:5}
+.ui button{min-width:44px;height:44px;border-radius:10px;border:1px solid #424245;background:#2c2c2e;color:#f5f5f7;font:inherit;font-size:16px;cursor:pointer;padding:0 12px}
+.ui button:hover{background:#3a3a3c}
+.hint{position:fixed;left:16px;bottom:18px;color:#86868b;font:400 13px/1.4 var(--read);z-index:5}
 #notes{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);width:min(900px,92vw);background:#fffbea;color:#231d00;border-radius:12px;padding:16px 20px;font:400 17px/1.5 var(--read);box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;z-index:6}
 #notes.on{display:block}
 #notes b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7a6400;margin-bottom:4px}
@@ -97,7 +102,7 @@ body.ov{overflow:auto}
 body.ov #viewport{position:static;display:block;padding:24px}
 body.ov #deck{transform:none!important;position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 body.ov .slide{display:flex;position:relative;inset:auto;width:1600px;height:900px;transform:scale(var(--ovs,.2));transform-origin:0 0;cursor:pointer;margin-bottom:calc(900px * (var(--ovs,.2) - 1));margin-right:calc(1600px * (var(--ovs,.2) - 1));border-radius:20px}
-body.ov .slide.on{outline:12px solid #5eead4}
+body.ov .slide.on{outline:12px solid #2997ff}
 body.ov .ui .nav,body.ov .hint{display:none}
 @media print{
  @page{size:1600px 900px;margin:0}
@@ -115,7 +120,8 @@ body.ov .ui .nav,body.ov .hint{display:none}
 
 <section class="slide title-slide" data-s="0" aria-label="Slide 1: title" data-notes="Introduce yourself and the question in one sentence. The picture is real NISAR radar of farm fields in Dickey County, ND.">
 <div class="tx">
-<p style="font:700 18px/1 var(--read);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)">Presidential SI Challenge 2027 · High School Trailblazer Track</p>
+<p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="17" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="17" y="9" width="6" height="6" rx="1.6"/><rect x="1" y="17" width="6" height="6" rx="1.6"/><rect x="9" y="17" width="6" height="6" rx="1.6"/><rect x="17" y="17" width="6" height="6" rx="1.6"/></g><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.2" fill="none" stroke="#0071e3" stroke-width="1.3"/></svg>Unsown</p>
+<p style="font:700 18px/1 var(--read);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)">Presidential SI Challenge 2027 · High School Trailblazer Track</p>
 <h1>Seeing the fields that never got planted</h1>
 <p>Detecting prevented-planting cropland with NASA-ISRO NISAR L-band radar, 2026</p>
 <p style="margin-top:28px;color:var(--ink)">[Your name]</p>
@@ -162,7 +168,7 @@ body.ov .ui .nav,body.ov .hint{display:none}
 <section class="slide" data-s="1" aria-label="Slide 6" data-notes="Point at May 23 first (wet), then the summer gap (less crop). The neighbors cancel weather and viewing angle.">
 <p class="sec">Method</p>
 <h2>What works is comparing each field with its neighbors: wetter in May, less crop all summer.</h2>
-<div class="ev fig" style="flex-direction:column;gap:18px"><img src="assets/fig2_signatures.png" alt="Radar and optical values relative to neighbors over the season for on-time and behind fields">
+<div class="ev fig" style="flex-direction:column;gap:18px"><img src="assets/site_signatures.png" alt="Radar echo and greenness compared with neighbors through the 2026 season, for fields planted on time and fields behind their neighbors">
 <p class="lab" style="margin:0">Each field minus the median field in its 10 km cell. May 23: about +4 dB (soaked soil). July: 2–3 dB darker in HV.</p></div>
 </section>
 
@@ -170,8 +176,8 @@ body.ov .ui .nav,body.ov .hint{display:none}
 <p class="sec">Method</p>
 <h2>From 18 radar passes to one tested estimate per county.</h2>
 <div class="ev"><div class="pipe">
-<div><b>18</b><span>NISAR passes, Mar 12 – Oct 14; only the needed chunks streamed from 6.8 GB files</span></div>
-<div><b>20 m</b><span>one grid for every pass; about 60 GB read, 5.9 GB kept</span></div>
+<div><b>18</b><span>NISAR passes, Mar 12 – Oct 14; only the needed chunks read from files of about 7 GB</span></div>
+<div><b>20 m</b><span>one grid for every pass; about 6 GB kept</span></div>
 <div><b>56,300</b><span>corn and soybean fields from USDA field outlines, 12 counties</span></div>
 <div><b>10 km</b><span>each field compared with the median field around it</span></div>
 <div><b>1 county</b><span>held out at a time: trained on the rest, scored against FSA</span></div>
@@ -182,8 +188,8 @@ body.ov .ui .nav,body.ov .hint{display:none}
 <p class="sec">Results</p>
 <h2>The radar picks out the unplanted fields in Dickey County, North Dakota.</h2>
 <div class="ev"><div class="duo">
-<figure><img src="assets/radar_dickey.jpg" alt="NISAR radar composite"><figcaption>NISAR, 20 × 20 km. Red: canopy on Jul 22. Blue: wet soil on May 23. Deep blue fields stayed wet and bare.</figcaption></figure>
-<figure><img src="assets/prob_dickey.png" alt="Model probability each field was never planted" style="background:#fff"><figcaption>Model: chance each corn or soybean field was never planted. Green unlikely, red likely.</figcaption></figure>
+<figure><img src="assets/radar_dickey.jpg" alt="NISAR radar picture of Dickey County fields"><figcaption>NISAR, 20 × 20 km. Green: leafy crops on Jul 22. Blue: wet ground on May 23. Deep blue fields stayed wet and bare.</figcaption></figure>
+<figure><img src="assets/prob_dickey.png" alt="The model's chance each field was never planted" style="background:#fff"><figcaption>Model: chance each corn or soybean field was never planted. Light blue unlikely, dark blue likely.</figcaption></figure>
 </div></div>
 </section>
 
@@ -191,7 +197,7 @@ body.ov .ui .nav,body.ov .hint{display:none}
 <p class="sec">Results</p>
 <h2>County totals matched FSA at r 0.90 in 12 counties, each held out from training.</h2>
 <div class="ev">
-<img src="assets/fig3_county_validation.png" alt="Predicted vs FSA prevented-planting acres for 12 counties" style="max-height:600px">
+<img src="assets/site_county_check.png" alt="The 12 counties: radar estimate against the share reported to FSA, each county estimated by a model which never saw it" style="max-height:600px">
 <div class="stack"><div><div class="big">0.90</div><div class="lab">county correlation, 95% interval 0.69–0.98</div></div>
 <div><div class="mid" style="color:var(--ink)">185k vs 255k</div><div class="lab">acres predicted vs reported: it undercounts</div></div>
 <div><div class="mid" style="color:var(--ink)">0.95</div><div class="lab">field-level ROC-AUC</div></div></div>
@@ -200,24 +206,24 @@ body.ov .ui .nav,body.ov .hint{display:none}
 
 <section class="slide" data-s="2" aria-label="Slide 10" data-notes="Same method, same counties, two radars. The gap is biggest early in the season.">
 <p class="sec">Results</p>
-<h2>L-band NISAR was ahead of C-band Sentinel-1 at every point in the season.</h2>
+<h2>L-band NISAR had a higher correlation with FSA than C-band Sentinel-1 at every point in the season.</h2>
 <div class="ev"><div class="bars" id="bars"></div></div>
-<p class="src">County correlation with FSA, 12 counties. Teal: NISAR L-band. Grey: Sentinel-1 C-band.</p>
+<p class="src">County correlation with FSA, 12 counties. Blue: NISAR L-band. Grey: Sentinel-1 C-band.</p>
 </section>
 
 <section class="slide" data-s="2" aria-label="Slide 11" data-notes="My first labels failed on new ground (r 0.21). Learning from county totals fixed it. Mention the frame holdout: 0.48.">
 <p class="sec">Results</p>
 <h2>At 97 counties, learning from county totals worked where my field labels failed.</h2>
-<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/fig10_multiregion_validation.png" alt="97 held-out counties: three methods compared with FSA">
-<p class="lab" style="margin:0">Field labels: r 0.21. Learning from other counties' FSA totals: <b style="color:var(--teal)">r 0.77</b>, 530k vs 555k acres. Holding out a whole NISAR frame: r 0.48.</p></div>
+<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/site_97_counties.png" alt="97 counties: camera-made examples, learning from county totals, and neighbors' FSA numbers, each against FSA">
+<p class="lab" style="margin:0">Field labels: r 0.21. Learning from other counties' FSA totals: <b style="color:var(--blue)">r 0.77</b>, 530k vs 555k acres. Holding out a whole NISAR frame: r 0.48.</p></div>
 </section>
 
-<section class="slide" data-s="2" aria-label="Slide 12" data-notes="This is the practical point: the estimate exists in early July, FSA publishes in mid August.">
+<section class="slide" data-s="2" aria-label="Slide 12" data-notes="The signal is there by late June. Be clear: in 2026 the spring files only came out Aug 10, and the 97-county model uses other counties' FSA totals.">
 <p class="sec">Results</p>
-<h2>The county estimate is ready by Jul 5, five weeks before FSA's first numbers.</h2>
+<h2>The county signal is there by late June, weeks before FSA's first numbers.</h2>
 <div class="ev">
-<img src="assets/fig4_time_to_detect.png" alt="How early radar can tell, at county and field level" style="max-height:600px">
-<div class="stack"><div><div class="big">Jul 5</div><div class="lab">97-county r 0.79 with radar through this date, as good as the full season</div></div>
+<img src="assets/site_timing.png" alt="How good the county estimate is, by the date the radar stops: 0.79 for 97 counties by Jul 5, before FSA's first numbers on Aug 12" style="max-height:600px">
+<div class="stack"><div><div class="big">0.86</div><div class="lab">12-county r with radar only through Jun 29; an early estimate also needs the data within days</div></div>
 <div><div class="mid" style="color:var(--ink)">0.79</div><div class="lab">12-county r with radar only through May 31</div></div></div>
 </div>
 </section>
@@ -225,22 +231,22 @@ body.ov .ui .nav,body.ov .hint{display:none}
 <section class="slide" data-s="3" aria-label="Slide 13" data-notes="NISAR has one season, so this uses SMAP and rainfall back to 2015. Totals work well; which counties is harder (r 0.48).">
 <p class="sec">Tests</p>
 <h2>Past years' soil moisture and rainfall forecast how big a bad year will be.</h2>
-<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/fig11_forecast_multiyear.png" alt="Yearly totals: FSA vs forecast vs history, and county correlation per year">
-<p class="lab" style="margin:0">Yearly totals vs FSA: <b style="color:var(--teal)">r 0.88</b> (8 years, interval 0.48–0.98). 2019: 4.9M forecast vs 5.7M. County pattern only r 0.48.</p></div>
+<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/site_forecast.png" alt="Unplanted acres each year, 2019 to 2026: reported to FSA, the forecast from earlier years, and the average of past years">
+<p class="lab" style="margin:0">Yearly totals vs FSA: <b style="color:var(--blue)">r 0.88</b> (8 years, interval 0.48–0.98). 2019: 4.6M forecast (average of five runs) vs 5.7M. County pattern only r 0.48.</p></div>
 </section>
 
 <section class="slide" data-s="3" aria-label="Slide 14" data-notes="NISAR wasn't flying in 2019, so this is Sentinel-1 with USDA's crop map as field truth. Three regions, 39 counties.">
 <p class="sec">Tests</p>
 <h2>The method held up in the 2019 flood year, with a different satellite.</h2>
-<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/fig12_s1_flood_year.png" alt="2019 flood year with Sentinel-1">
-<p class="lab" style="margin:0">Sentinel-1, 39 SD and MN counties: field AUC <b style="color:var(--teal)">0.95–0.99</b>, county r 0.88–0.98. Trained on another year: field AUC 0.91–0.98.</p></div>
+<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/site_flood_171D066.png" alt="2019 flood year with Sentinel-1: radar estimates and USDA's crop map against FSA, 10 South Dakota counties">
+<p class="lab" style="margin:0">Sentinel-1, 39 SD and MN counties: field AUC <b style="color:var(--blue)">0.95–0.99</b>, county r 0.88–0.98. Trained on another year: field AUC 0.91–0.98.</p></div>
 </section>
 
 <section class="slide" data-s="3" aria-label="Slide 15" data-notes="Hardest test: no labels at all from the year being estimated. Inside a year the radar ranks counties best.">
 <p class="sec">Tests</p>
 <h2>With no labels from the year itself, radar still ranked counties best.</h2>
-<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/fig13_no_labels.png" alt="Estimates without that year's labels: history, forecast, radar">
-<p class="lab" style="margin:0">Correlation inside each region-year, 7 region-years: radar <b style="color:var(--teal)">0.81</b>, soil-moisture and rainfall forecast 0.42, county history 0.33.</p></div>
+<div class="ev fig" style="flex-direction:column;gap:16px"><img src="assets/site_no_labels.png" alt="Estimates with nothing from that year: each county's past average, the forecast, and radar trained on another year">
+<p class="lab" style="margin:0">Correlation inside each region-year, 7 region-years: radar <b style="color:var(--blue)">0.81</b>, soil-moisture and rainfall forecast 0.42, county history 0.33.</p></div>
 </section>
 
 <section class="slide" data-s="4" aria-label="Slide 16" data-notes="Say these plainly. Each one is a next step, not an excuse.">
@@ -257,9 +263,9 @@ body.ov .ui .nav,body.ov .hint{display:none}
 
 <section class="slide" data-s="4" aria-label="Slide 17" data-notes="End on the main finding, then thank the data providers.">
 <p class="sec">Conclusion</p>
-<h2>NISAR can estimate prevented planting county by county by early July, weeks before the official numbers.</h2>
+<h2>NISAR radar shows prevented planting county by county by late June, weeks before the official numbers.</h2>
 <div class="ev" style="align-items:start"><ul class="pts" style="font-size:28px">
-<li>L-band beat C-band at every point in the season.</li>
+<li>L-band had a higher correlation than C-band at every point in the season.</li>
 <li>Learning from county totals works where hand-made field labels fail.</li>
 <li>Past years forecast how big a bad year will be; which counties get hit is still the hard part.</li>
 </ul></div>
@@ -285,12 +291,12 @@ const tl=document.getElementById('tl');
 tl.innerHTML='<div class="ax"></div>'+['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'].map((m,i)=>`<span class="m" style="left:${X(`2026-${String(i+3).padStart(2,'0')}-01`)}">${m}</span>`).join('')
  +`<div class="band" style="left:${X('2026-05-25')};width:calc(${X('2026-06-10')} - ${X('2026-05-25')})"></div>`
  +`<div class="e" style="left:${X('2026-06-02')};top:30px"><b>May 25 – Jun 10</b><span>final planting dates, corn and soybeans (ND, SD)</span></div>`
- +`<div class="e" style="left:${X('2026-07-05')};top:206px"><b style="color:var(--teal)">Jul 5</b><span>radar county estimate ready</span></div>`
+ +`<div class="e" style="left:${X('2026-06-29')};top:206px"><b style="color:var(--blue)">Jun 29</b><span>radar county signal there (r 0.86)</span></div>`
  +`<div class="e" style="left:${X('2026-08-12')};top:30px"><b>Aug 12</b><span>FSA's first 2026 county numbers</span></div>`
- +[['2026-07-05','var(--teal)'],['2026-08-12','var(--ink)']].map(([d,c])=>`<i class="dt" style="left:${X(d)};background:${c}"></i>`).join('');
+ +[['2026-06-29','var(--blue)'],['2026-08-12','var(--ink)']].map(([d,c])=>`<i class="dt" style="left:${X(d)};background:${c}"></i>`).join('');
 // L vs C bars
 const LC=[['Through Apr 30',.77,.56],['Through May 15',.79,.68],['Through Jun 30',.86,.73],['Full season',.90,.85]];
-document.getElementById('bars').innerHTML=LC.map(([h,l,c])=>`<span>${h}</span><div class="t l" style="width:${l*100}%"></div><span class="v" style="color:var(--teal)">${l.toFixed(2)}</span><span class="h">C-band</span><div class="t c" style="width:${c*100}%"></div><span class="v" style="color:var(--grey)">${c.toFixed(2)}</span>`).join('');
+document.getElementById('bars').innerHTML=LC.map(([h,l,c])=>`<span>${h}</span><div class="t l" style="width:${l*100}%"></div><span class="v" style="color:var(--blue)">${l.toFixed(2)}</span><span class="h">C-band</span><div class="t c" style="width:${c*100}%"></div><span class="v" style="color:var(--grey)">${c.toFixed(2)}</span>`).join('');
 // navigation
 let cur=0,ov=false,notes=false;
 const fit=()=>{if(ov)return;const s=Math.min((innerWidth-24)/1600,(innerHeight-68)/900);deck.style.transform=`translate(-50%,-50%) scale(${s})`};
@@ -314,6 +320,8 @@ let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:
 addEventListener('touchend',e=>{if(sx==null||ov)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
 addEventListener('resize',()=>ov?setOv(true):fit());
 const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);fit();
+// a link or typed address to another slide (#9) while the deck is open goes there too
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(!isNaN(n)&&n-1!==cur){if(ov)setOv(false);go(n-1)}});
 }
 </script>
 </body>

@@ -1,114 +1,96 @@
-/* Results: every county as a 3D prism. Height = share of corn and soybean acres not planted, either as farmers
-   reported to FSA or as the radar estimated without seeing that report. Toggle between them and between 2026
-   (NISAR, 97 counties) and 2019 (Sentinel-1, 39 counties); drag to turn, hover for numbers. */
-import { THREE, parsePath, ringsToShapes, lights, renderer, loop, webglOK, reduceMotion } from './common.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+/* Results: every county as a 3D prism on a real map (MapLibre GL fill-extrusions over Esri satellite imagery). Height =
+   share of corn and soybean acres not planted, either as farmers reported to FSA or as the radar estimated without seeing
+   that report. Toggle between them and between 2026 (NISAR, 97 counties) and 2019 (Sentinel-1, 39 counties); drag to
+   turn, point at (or tap) a county for its numbers. One finger on a phone still scrolls the page. */
+import { webglOK, reduceMotion, afterOpening } from './common.js';
+import { makeMap, baseStyle, fetchJSON } from './mapkit.js';
 
 const box = document.getElementById('c3d');
-if (box && webglOK() && window.PP_ATLAS) { try { init(); } catch (e) { console.warn('3D counties off:', e); } }
+// set up after the opening map (see afterOpening), so their satellite tiles don't compete on a slow connection
+if (box && webglOK()) afterOpening(box).then(init).catch(e => { console.warn('3D counties off:', e); document.documentElement.classList.remove('has3dc'); });
+else document.documentElement.classList.remove('has3dc');   // <head> marks the page for 3D up front; it can't run here
 
-function init() {
-  const A = window.PP_ATLAS, CX = A.w / 2, CZ = A.h / 2, RINGS = A.counties.map(c => parsePath(c.d));
-  const MAX = { n26: .16, s19: .7 }, HMAX = 190;
-  const canvas = box.querySelector('canvas'), R = renderer(canvas);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.fog = new THREE.Fog(0x000000, 1500, 3200);
-  const cam = new THREE.PerspectiveCamera(36, 1, 1, 6000);
-  lights(scene);
+async function init() {
+  const [cty, states] = await Promise.all(['assets/map/counties.geojson', 'assets/map/states.geojson'].map(fetchJSON));
+  const MAX = { 26: .16, 19: .7 }, HM = 260000;                       // full colour at these shares; tallest prisms ~260 km (not to scale)
+  document.documentElement.classList.add('has3dc');
+  const wrap = box.querySelector('.c3m');
+  const map = await makeMap({ container: wrap, style: baseStyle({ dim: .5, sat: -.4 }), interactive: false, center: [-97.6, 45.9], zoom: 5.2, pitch: 52, bearing: -18,
+    pixelRatio: Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2) });
+  map.addSource('cty', { type: 'geojson', data: cty, promoteId: 'fips' });
+  map.addSource('states', { type: 'geojson', data: states });
 
-  const parts = [];
-  A.counties.forEach((c, id) => {
-    const shapes = ringsToShapes(parsePath(c.d), ([x, y]) => [x - CX, -(y - CZ)]);
-    if (!shapes.length) return;
-    const g = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
-    g.rotateX(-Math.PI / 2); g.deleteAttribute('uv');
-    const n = g.attributes.position.count, a = c.n26, b = c.s19;
-    const H = [a ? a.fsa / MAX.n26 : 0, a ? a.nisar / MAX.n26 : 0, b ? b.fsa / MAX.s19 : 0, b ? b.radar / MAX.s19 : 0];
-    g.setAttribute('aH', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => H).flat(), 4));
-    g.setAttribute('aT', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [a ? 1 : 0, b ? 1 : 0]).flat(), 2));
-    g.setAttribute('aId', new THREE.Float32BufferAttribute(new Array(n).fill(id), 1));
-    parts.push(g);
-  });
-  const U = { uMix: { value: 0 }, uYear: { value: 0 }, uScale: { value: HMAX }, uHover: { value: -1 }, uL: { value: new THREE.Vector3(-.45, .8, .4).normalize() }, uGrow: { value: 0 } };
-  const mat = new THREE.ShaderMaterial({
-    uniforms: U,
-    vertexShader: `attribute vec4 aH; attribute vec2 aT; attribute float aId; uniform float uMix, uYear, uScale, uHover, uGrow;
-      varying vec3 vN; varying float vH; varying float vT; varying float vHov; varying float vTop;
-      void main(){ float h26 = mix(aH.x, aH.y, uMix), h19 = mix(aH.z, aH.w, uMix);
-        float t = mix(aT.x, aT.y, uYear); float hn = mix(h26*aT.x, h19*aT.y, uYear);
-        vec3 p = position; vTop = p.y; p.y = p.y * (1.5 + hn*uScale*uGrow) * (t > .01 ? 1. : .4);
-        vH = clamp(hn,0.,1.); vT = t; vHov = abs(aId-uHover) < .5 ? 1. : 0.;
-        vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform vec3 uL; varying vec3 vN; varying float vH; varying float vT; varying float vHov; varying float vTop;
-      void main(){ vec3 l = normalize((viewMatrix*vec4(uL,0.)).xyz); float d = max(dot(normalize(vN),l),0.);
-        vec3 lo = vec3(.11,.23,.42), mid = vec3(.04,.52,1.), hi = vec3(.55,.86,1.);
-        vec3 c = vH < .5 ? mix(lo, mid, vH*2.) : mix(mid, hi, (vH-.5)*2.);
-        c = mix(vec3(.13,.13,.15), c, vT); c = mix(c, vec3(1.,.22,.37), vHov);
-        c *= (.45 + .6*d) * mix(.7, 1., step(.99, vTop));
-        gl_FragColor = vec4(c, 1.); }`
-  });
-  const mesh = new THREE.Mesh(mergeGeometries(parts), mat); scene.add(mesh);
-  // state outlines on the ground
-  const v = []; A.states.forEach(s => parsePath(s.d).forEach(r => r.forEach((p, i) => { const q = r[(i + 1) % r.length]; v.push(p[0] - CX, 0, p[1] - CZ, q[0] - CX, 0, q[1] - CZ); })));
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-  scene.add(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: 0x8e8e93 })));
-  const grid = new THREE.GridHelper(4000, 80, 0x1c1c1e, 0x121214); grid.position.y = -.5; scene.add(grid);
-
-  cam.position.set(300, 470, 640);
-  const ctl = new OrbitControls(cam, canvas);
-  ctl.target.set(-20, 40, 30); ctl.enableZoom = false; ctl.enablePan = false; ctl.enableDamping = true;
-  ctl.minPolarAngle = .25; ctl.maxPolarAngle = 1.25; ctl.autoRotate = !reduceMotion; ctl.autoRotateSpeed = .35;
-  ctl.addEventListener('start', () => { ctl.autoRotate = false; });
-  ctl.update();
+  // a = 0 FSA .. 1 estimate, y = 0 for 2026 .. 1 for 2019; both animate, so heights and colours glide between views
+  const val = (a, y) => ['+', ['*', 1 - y, ['/', ['+', ['*', 1 - a, ['get', 'f26']], ['*', a, ['get', 'e26']]], MAX[26]]],
+                              ['*', y, ['/', ['+', ['*', 1 - a, ['get', 'f19']], ['*', a, ['get', 'e19']]], MAX[19]]]];
+  const inTest = y => ['+', ['*', 1 - y, ['get', 't26']], ['*', y, ['get', 't19']]];
+  const height = (a, y, g) => ['*', g, inTest(y), ['+', 2500, ['*', HM, ['min', 1.6, val(a, y)]]]];   // counties outside this year's test sink flat
+  const color = (a, y) => ['case', ['boolean', ['feature-state', 'hover'], false], '#ffffff',
+    ['<', inTest(y), .5], '#2c2c2e',
+    ['interpolate', ['linear'], val(a, y), 0, '#1c3a6b', .5, '#0a84ff', 1, '#8cdcff']];
+  map.addLayer({ id: 'cty-line', type: 'line', source: 'cty', paint: { 'line-color': 'rgba(255,255,255,.22)', 'line-width': .6 } });
+  map.addLayer({ id: 'ext', type: 'fill-extrusion', source: 'cty', filter: ['any', ['==', ['get', 't26'], 1], ['==', ['get', 't19'], 1]], paint: { 'fill-extrusion-color': color(0, 0), 'fill-extrusion-height': height(0, 0, 0), 'fill-extrusion-opacity': .92, 'fill-extrusion-vertical-gradient': true } });
+  map.addLayer({ id: 'states-line', type: 'line', source: 'states', paint: { 'line-color': '#f5f5f7', 'line-width': 1.2, 'line-opacity': .7 } });
 
   /* controls */
-  let mix = 0, year = 0;
+  let mix = 0, year = 0, A = 0, Y = 0, G = reduceMotion ? 1 : 0, dirty = true;
   const tip = box.querySelector('.tip'), sum = document.getElementById('c3d-sum');
   const btn = (id, f) => document.getElementById(id).addEventListener('click', f);
   const press = (on, off) => { document.getElementById(on).setAttribute('aria-pressed', 'true'); document.getElementById(off).setAttribute('aria-pressed', 'false'); };
   btn('c3-f', () => { mix = 0; press('c3-f', 'c3-e'); summary(); }); btn('c3-e', () => { mix = 1; press('c3-e', 'c3-f'); summary(); });
   btn('c3-26', () => { year = 0; press('c3-26', 'c3-19'); summary(); }); btn('c3-19', () => { year = 1; press('c3-19', 'c3-26'); summary(); });
-  const pct = x => (x * 100).toFixed(1) + '%';
+  const pct = x => (x * 100).toFixed(1) + '%', F = cty.features.map(f => f.properties);
   const summary = () => {
-    const k = year ? 's19' : 'n26', e = year ? 'radar' : 'nisar', C = A.counties.filter(c => c[k]);
-    const top = [...C].sort((a, b) => (mix ? b[k][e] - a[k][e] : b[k].fsa - a[k].fsa))[0];
+    const t = year ? 't19' : 't26', f = year ? 'f19' : 'f26', e = year ? 'e19' : 'e26', C = F.filter(c => c[t]);
+    const top = [...C].sort((a, b) => (mix ? b[e] - a[e] : b[f] - a[f]))[0];
     document.getElementById('c3-est').textContent = year ? 'Sentinel-1 estimate' : 'NISAR estimate';
-    sum.textContent = `${C.length} counties, ${year ? '2019' : '2026'}. Showing ${mix ? (year ? 'the Sentinel-1' : 'the NISAR') + ' estimate' : 'what farmers reported to FSA'}. Tallest: ${top.name} County, ${top.st} (${pct(mix ? top[k][e] : top[k].fsa)}).`;
+    sum.textContent = `${C.length} counties, ${year ? '2019' : '2026'}. Showing ${mix ? (year ? 'the Sentinel-1' : 'the NISAR') + ' estimate' : 'what farmers reported to FSA'}. Tallest: ${top.name} County, ${top.st} (${pct(mix ? top[e] : top[f])}).`;
+    dirty = true;
   };
   summary();
 
-  /* hover */
-  const ray = new THREE.Raycaster(), m = new THREE.Vector2(); let hov = -1, px = 0, py = 0;
-  const ids = mesh.geometry.attributes.aId;
-  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; m.set(px / r.width * 2 - 1, -(py / r.height) * 2 + 1); hov = -2; });
-  canvas.addEventListener('pointerleave', () => { hov = -1; U.uHover.value = -1; tip.style.opacity = 0; });
-  const pick = () => {
-    // raycast against the flat footprint (heights are drawn in the shader), close enough for hovering
-    ray.setFromCamera(m, cam);
-    const hit = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
-    let id = -1;
-    if (hit) { const x = hit.x + CX, y = hit.z + CZ; id = RINGS.findIndex(rs => rs.some(r => inside(x, y, r))); }
-    U.uHover.value = id;
-    if (id < 0) { tip.style.opacity = 0; return; }
-    const c = A.counties[id], k = year ? 's19' : 'n26', d = c[k], e = year ? 'radar' : 'nisar';
-    tip.innerHTML = d ? `<b>${c.name} County, ${c.st}</b><br>FSA ${pct(d.fsa)} · ${year ? 'Sentinel-1' : 'NISAR'} ${pct(d[e])}` : `<b>${c.name} County, ${c.st}</b><br>not in this test`;
-    tip.style.left = px + 'px'; tip.style.top = py + 'px'; tip.style.opacity = 1;
+  /* hover (mouse) and tap (touch): the county under the pointer, with its numbers */
+  let hov = null;
+  const pick = (x, y) => {
+    const f = map.queryRenderedFeatures([x, y], { layers: ['ext'] })[0], id = f ? f.properties.fips : null;
+    if (id !== hov) { if (hov) map.setFeatureState({ source: 'cty', id: hov }, { hover: false }); if (id) map.setFeatureState({ source: 'cty', id }, { hover: true }); hov = id; }
+    if (!f) { tip.style.opacity = 0; return; }
+    const c = f.properties, t = year ? c.t19 : c.t26;
+    tip.innerHTML = t ? `<b>${c.name} County, ${c.st}</b><br>FSA ${pct(year ? c.f19 : c.f26)} · ${year ? 'Sentinel-1' : 'NISAR'} ${pct(year ? c.e19 : c.e26)}` : `<b>${c.name} County, ${c.st}</b><br>not in this test`;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1; window.PPkeep && PPkeep(tip);
   };
-  const inside = (x, y, r) => { let o = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
+  const xy = e => { const r = wrap.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
-  const L0 = cam.position.distanceTo(ctl.target);
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const fit = Math.pow(Math.max(1, 1.5 / cam.aspect), .8), d = cam.position.clone().sub(ctl.target).normalize();
-    cam.position.copy(ctl.target).addScaledVector(d, L0 * fit); };
-  document.documentElement.classList.add('has3dc');
-  addEventListener('resize', size); size();
-  let grown = reduceMotion ? 1 : 0;
-  loop(canvas, () => {
-    grown = Math.min(1, grown + .012); U.uGrow.value = 1 - Math.pow(1 - grown, 3);
-    U.uMix.value += (mix - U.uMix.value) * (reduceMotion ? 1 : .08);
-    U.uYear.value += (year - U.uYear.value) * (reduceMotion ? 1 : .08);
-    if (canvas.clientWidth && Math.abs(canvas.width - Math.round(canvas.clientWidth * R.getPixelRatio())) > 2) size();
-    if (hov === -2) { pick(); hov = 0; }
-    ctl.update(); R.render(scene, cam);
+  /* drag to turn (mouse and pen): bearing with x, tilt with y. Touch keeps scrolling the page; a tap shows a county. */
+  let drag = null, auto = !reduceMotion;
+  wrap.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; auto = false; drag = { x: e.clientX, y: e.clientY, b: map.getBearing(), p: map.getPitch() }; wrap.setPointerCapture(e.pointerId); wrap.classList.add('grab'); });
+  wrap.addEventListener('pointermove', e => {
+    if (drag) { map.jumpTo({ bearing: drag.b - (e.clientX - drag.x) * .35, pitch: Math.min(75, Math.max(20, drag.p - (e.clientY - drag.y) * .25)) }); tip.style.opacity = 0; return; }
+    if (e.pointerType !== 'touch') pick(...xy(e));
   });
+  const up = () => { drag = null; wrap.classList.remove('grab'); };
+  wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+  wrap.addEventListener('pointerleave', () => { if (!drag) { tip.style.opacity = 0; if (hov) map.setFeatureState({ source: 'cty', id: hov }, { hover: false }); hov = null; } });
+  wrap.addEventListener('click', e => { if (matchMedia('(hover: none)').matches) pick(...xy(e)); });
+
+  /* fit the three states on narrow screens */
+  const fit = () => { const asp = wrap.clientWidth / Math.max(1, wrap.clientHeight); map.setZoom(5.2 - Math.log2(Math.pow(Math.max(1, 1.6 / asp), .85))); };
+  addEventListener('resize', fit); fit();
+
+  /* animate: prisms grow in once the map is on screen, glide between views, and the map turns slowly until touched */
+  let on = false, grow = false, lastT = 0;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { grow = true; requestAnimationFrame(tick); } }, { threshold: .25 }).observe(wrap);
+  function tick(t) {
+    if (!on) return;
+    const dt = Math.min(50, t - (lastT || t)) / 1000; lastT = t;
+    const k = reduceMotion ? 1 : 1 - Math.exp(-dt * 5);   // ≈ .08 per frame at 60 Hz, the same speed at 120 Hz
+    if (grow && G < 1) { G = Math.min(1, G + dt * .9); dirty = true; }
+    if (Math.abs(mix - A) > .002) { A += (mix - A) * k; dirty = true; } else if (A !== mix) { A = mix; dirty = true; }
+    if (Math.abs(year - Y) > .002) { Y += (year - Y) * k; dirty = true; } else if (Y !== year) { Y = year; dirty = true; }
+    if (dirty) { dirty = false; const g = 1 - Math.pow(1 - G, 3);
+      map.setPaintProperty('ext', 'fill-extrusion-height', height(+A.toFixed(3), +Y.toFixed(3), +g.toFixed(3)));
+      map.setPaintProperty('ext', 'fill-extrusion-color', color(+A.toFixed(3), +Y.toFixed(3))); }
+    if (auto) map.setBearing(map.getBearing() + dt * 2.2);
+    requestAnimationFrame(tick);
+  }
 }

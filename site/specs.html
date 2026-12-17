@@ -1,73 +1,98 @@
 <!DOCTYPE html>
 <!-- built by scripts/47_build_site.py from site/src/; edit the source, not this file -->
-<html lang="en">
+<html lang="en" data-page="specs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tech Specs · NISAR Prevented Planting</title>
-<meta name="description" content="Data, study areas, processing, models, validation, software, limits and AI use for the NISAR prevented-planting project.">
+<title>Unsown · Tech Specs</title>
+<meta name="description" content="The data, settings, tests, sources and AI use behind Unsown, the NISAR prevented-planting project.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unsown">
+<meta property="og:title" content="Unsown · Tech Specs">
+<meta property="og:description" content="The data, settings, tests, sources and AI use behind Unsown, the NISAR prevented-planting project.">
+<meta property="og:image" content="assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NISAR radar satellite beside the headline: Seeing the fields that never got planted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=a3f7cb5a">
-<script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=a3f7cb5a"}}</script>
-<script src="js/site.js?v=a3f7cb5a" defer></script>
+<link rel="stylesheet" href="css/site.css?v=a2c8ff06">
+<script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
+   has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
+   connection never swaps the page under the reader and the stand-in pictures aren't downloaded; undone if 3D fails */
+(()=>{const d=document.documentElement;let a=null;try{a=JSON.parse(sessionStorage.getItem('pp:arrive')||'null');sessionStorage.removeItem('pp:arrive')}catch(e){}
+/* arrived through the closing button of the page before: the same blue and name cover this page, then lift (html.arrive
+   in site.css). A trackpad flick keeps sending wheel events after the new page opens, which scrolled it down and past its
+   opening, so until they stop the page is held at its top; its first reveals wait for the cover to lift (PPshown, site.js) */
+if(!a||a.to!==location.pathname||Date.now()-a.at>15e3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.dataset.arrive=a.t;d.classList.add('arrive');window.PPshown=new Promise(r=>setTimeout(r,520));setTimeout(()=>d.classList.remove('arrive'),1300);
+const t0=performance.now(),K=['ArrowDown','ArrowUp','PageDown','PageUp',' ','End','Home'],o={capture:true,passive:false};let q=t0;
+const stop=e=>{q=performance.now();e.preventDefault();e.stopPropagation()},key=e=>{if(K.includes(e.key))stop(e)},pin=()=>{if(scrollY)scrollTo(0,0)};
+addEventListener('wheel',stop,o);addEventListener('touchmove',stop,o);addEventListener('keydown',key,true);addEventListener('scroll',pin,{passive:true});
+const free=()=>{const n=performance.now();if(n-t0<900||(n-q<250&&n-t0<4000))return setTimeout(free,50);
+removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);removeEventListener('keydown',key,true);removeEventListener('scroll',pin)};setTimeout(free,900)})();
+(()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
+if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
+setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=a2c8ff06","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=a2c8ff06","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
+<script src="js/site.js?v=a2c8ff06" defer></script>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lnav"><div class="in">
-<a class="ttl" href="index.html">NISAR Prevented Planting</a>
-<nav id="pages" aria-label="Pages"><a data-p="index" href="index.html">Overview</a><a data-p="how" href="how.html">How it works</a><a data-p="results" href="results.html">Results</a><a data-p="compare" href="compare.html">Compare</a><a data-p="specs" aria-current="page" href="specs.html">Tech Specs</a></nav>
+<a class="ttl" href="index.html" aria-label="Unsown, overview"><svg class="mark-u" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="17" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="17" y="9" width="6" height="6" rx="1.6"/><rect x="1" y="17" width="6" height="6" rx="1.6"/><rect x="9" y="17" width="6" height="6" rx="1.6"/><rect x="17" y="17" width="6" height="6" rx="1.6"/></g><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.2" fill="none" stroke="#0071e3" stroke-width="1.4"/></svg>Unsown</a>
+<nav id="pages" aria-label="Pages"><a data-p="deeper" href="deeper.html">Dive deeper</a><a data-p="story" href="story.html">The story</a><a data-p="model" href="model.html">Inside the model</a><a data-p="results" href="results.html">Results</a><a data-p="counties" href="counties.html">Counties</a><a data-p="simulate" href="simulate.html">Simulation</a><a data-p="beyond" href="beyond.html">Beyond 2026</a><a data-p="specs" aria-current="page" href="specs.html">Tech Specs</a></nav>
 <button class="menu" aria-expanded="false" aria-controls="pages" aria-label="Pages menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<a class="pill" href="results.html">See results</a>
 </div></header>
 
 <main id="main">
-<section class="sec tight" aria-labelledby="h1" style="padding-bottom:8px">
-<div class="wrap">
-<h1 class="t-head" id="h1" style="margin-bottom:6px">Tech Specs</h1>
-<p class="copy" style="margin:0">NISAR Prevented Planting · 2026 season</p>
-</div>
-</section>
 
+<section class="specs-wrap" id="specs" aria-labelledby="specs-h" data-ground="white" data-ch="Tech specs">
 <div class="specs">
+<header class="specs-top"><h1 class="t-head" id="specs-h">Tech Specs</h1><p class="copy">Unsown · NISAR prevented planting, 2026 season. The technical details behind the story.</p></header>
 
 <section class="spec" id="radar" aria-labelledby="sp1"><h2 id="sp1">Radar data</h2><div class="spec-b">
 <div><h3>NISAR (NASA-ISRO)</h3><ul><li>L-band radar, 24 cm wavelength</li><li>Level-2 GCOV backscatter, HH and HV</li><li>NISAR soil moisture and 12-day InSAR coherence</li><li>2026 data still labeled "provisional"</li></ul></div>
-<div><h3>Passes</h3><ul><li>18 passes, Mar 12 – Oct 14, 2026</li><li>About every 12 days</li><li>Track 033 ascending, frame 025 for the first 12 counties</li><li>13 frames for the 97-county test</li></ul></div>
-<div><h3>Volume</h3><ul><li>About 6.8 GB per file</li><li>About 60 GB streamed in chunks</li><li>5.9 GB kept</li></ul></div>
+<div><h3>Passes</h3><ul><li>18 passes, Mar 12 – Oct 14, 2026</li><li>About every 12 days</li><li>Track 033 ascending, frame 025 for the first 12 counties</li><li>13 frames for the 97-county test</li></ul></div>
+<div><h3>Volume</h3><ul><li>About 7 GB per file (6.6⁠–⁠7.5)</li><li>Read in chunks over the internet</li><li>About 6 GB kept</li></ul></div>
 </div></section>
 
 <section class="spec" id="satellites" aria-labelledby="sp2"><h2 id="sp2">Other satellites</h2><div class="spec-b">
 <div><h3>Sentinel-1</h3><ul><li>C-band radar, 5.6 cm wavelength</li><li>OPERA RTC-S1 backscatter</li><li>2019, 2020 and 2026</li></ul></div>
-<div><h3>Sentinel-2</h3><ul><li>Optical greenness (NDVI)</li><li>54 days, May 16 – Sep 29, 2026</li><li>Labels from Jun 30, one of the clearest days</li></ul></div>
-<div><h3>NASA</h3><ul><li>SMAP Level-4 soil moisture, 9 km, 2015–2026</li><li>GPM IMERG Late Run rainfall, 2015–2026</li><li>OPERA DSWx surface-water maps</li></ul></div>
+<div><h3>Sentinel-2</h3><ul><li>Optical greenness (NDVI)</li><li>54 days, May 16 – Sep 29, 2026</li><li>Labels from Jun 30, one of the clearest days</li></ul></div>
+<div><h3>NASA</h3><ul><li>SMAP Level-4 soil moisture, 9 km, 2015⁠–⁠2026</li><li>GPM IMERG Late Run rainfall, 2015⁠–⁠2026</li><li>OPERA DSWx surface-water maps</li></ul></div>
 <div><h3>Tested, no gain</h3><ul><li>VIIRS greenness</li><li>NOAA SNODAS snowpack</li><li>Surface-water maps alone</li></ul></div>
 </div></section>
 
 <section class="spec" id="truth" aria-labelledby="sp3"><h2 id="sp3">Ground truth</h2><div class="spec-b">
-<div><h3>USDA Farm Service Agency</h3><ul><li>Crop acreage data, 2015–2026</li><li>County prevented-planting and planted acres, corn and soybeans</li><li>2026 as of Nov 5 (released Nov 10)</li></ul></div>
-<div><h3>USDA NASS Cropland Data Layer</h3><ul><li>Fallow and idle cropland, 2019 and 2020</li><li>Field-level truth for the flood-year test</li><li>Follows FSA's county pattern at r 0.98–0.99, counts 1–9 points less</li></ul></div>
-<div><h3>USDA NASS Crop Sequence Boundaries</h3><ul><li>Field outlines, 2018–2025</li><li>205,399 polygons, 82,615 farmed fields in the first test area</li></ul></div>
+<div><h3>USDA Farm Service Agency</h3><ul><li>Crop acreage data, 2015⁠–⁠2026</li><li>County prevented-planting and planted acres, corn and soybeans</li><li>2026 as of Nov 5 (released Nov 10)</li></ul></div>
+<div><h3>USDA NASS Cropland Data Layer</h3><ul><li>Fallow and idle cropland, 2019 and 2020</li><li>Field-level truth for the flood-year test</li><li>Follows FSA's county pattern at r 0.98⁠–⁠0.99, counts 1⁠–⁠9 points less</li></ul></div>
+<div><h3>USDA NASS Crop Sequence Boundaries</h3><ul><li>Field outlines, 2018⁠–⁠2025</li><li>205,399 polygons, 82,615 farmed fields in the first test area</li></ul></div>
 </div></section>
 
 <section class="spec" id="area" aria-labelledby="sp4"><h2 id="sp4">Study areas</h2><div class="spec-b">
 <div><h3>First test</h3><ul><li>12 counties: 10 in North Dakota, 2 in South Dakota</li><li>One NISAR frame</li><li>56,300 corn and soybean fields, 2.93 million acres</li></ul></div>
 <div><h3>County test</h3><ul><li>97 counties in ND, SD and MN</li><li>13 NISAR frames</li><li>293,513 fields</li></ul></div>
-<div><h3>Forecast</h3><ul><li>All 206 counties of ND, SD and MN</li><li>2015–2026</li></ul></div>
+<div><h3>Forecast</h3><ul><li>All 206 counties of ND, SD and MN</li><li>2015⁠–⁠2026</li></ul></div>
 <div><h3>Flood year</h3><ul><li>3 Sentinel-1 regions, 39 counties in SD and MN</li><li>2019, 2020 and 2026</li></ul></div>
 </div></section>
 
 <section class="spec" id="processing" aria-labelledby="sp5"><h2 id="sp5">Processing</h2><div class="spec-b">
 <div><h3>Grid</h3><ul><li>20 m pixels, 12,032 × 13,568</li><li>UTM zone 14N</li><li>97.3% valid over the counties</li></ul></div>
 <div><h3>Fields</h3><ul><li>Radar averaged inside each field outline, every pass</li><li>Each field compared with the median field in its 10 km cell</li></ul></div>
-<div><h3>Labels</h3><ul><li>Sentinel-2 greenness relative to neighbors on Jun 30</li><li>3,092 of 53,335 fields (5.8%) labeled unplanted</li><li>Thresholds −0.20 to −0.35 tested</li></ul></div>
+<div><h3>Labels</h3><ul><li>Sentinel-2 greenness relative to neighbors on Jun 30</li><li>3,092 of 53,335 fields (5.8%) labeled unplanted</li><li>Thresholds −0.20 to −0.35 tested</li></ul></div>
 </div></section>
 
 <section class="spec" id="models" aria-labelledby="sp6"><h2 id="sp6">Models</h2><div class="spec-b">
-<div><h3>Field model</h3><ul><li>Gradient-boosted trees (XGBoost)</li><li>Radar features only</li></ul></div>
+<div><h3>Field model</h3><ul><li>Gradient-boosted trees (XGBoost): 400 trees, depth 5, learning rate 0.05, 80% row and column subsampling</li><li>107 radar features: HH and HV backscatter on 18 passes, raw and minus the median of the 10 km cell, plus monthly and season summaries</li><li>70% of total gain from the neighbor-relative features</li></ul></div>
 <div><h3>County model</h3><ul><li>Learning from label proportions: trained to add up to other counties' FSA shares</li></ul></div>
 <div><h3>Across years</h3><ul><li>EM prior-shift correction (Saerens et al., 2002)</li><li>Every crop counted as "planted" in training</li></ul></div>
 <div><h3>Forecast</h3><ul><li>County pattern from soil moisture and rainfall, scaled to the SMAP total</li><li>Trained only on earlier years</li></ul></div>
@@ -79,21 +104,21 @@
 </div></section>
 
 <section class="spec" id="keyresults" aria-labelledby="sp8"><h2 id="sp8">Key results</h2><div class="spec-b">
-<div><h3>County r vs FSA</h3><ul><li>0.90, first 12 counties (0.69–0.98)</li><li>0.77, 97 counties (0.61–0.90)</li><li>0.84, 97 counties with county history</li></ul></div>
-<div><h3>Acres</h3><ul><li>185k vs 255k, 12 counties</li><li>530k vs 555k, 97 counties</li></ul></div>
-<div><h3>Fields</h3><ul><li>ROC-AUC 0.95, 12 counties</li><li>ROC-AUC 0.95–0.99, 2019 flood year</li></ul></div>
-<div><h3>Timing</h3><ul><li>Estimate ready Jul 5 (r 0.79)</li><li>FSA first release Aug 12</li><li>FSA final, January 2027</li></ul></div>
-</div><p class="spec-more"><a class="chev" href="results.html">All results</a></p></section>
+<div><h3>County r vs FSA</h3><ul><li>0.90, first 12 counties (0.69⁠–⁠0.98; rank correlation 0.88)</li><li>0.77, 97 counties (0.61⁠–⁠0.90)</li><li>0.84, 97 counties with county history</li></ul></div>
+<div><h3>Acres</h3><ul><li>185k vs 255k, 12 counties</li><li>357k vs 255k, 12-county pixel model (r 0.94)</li><li>530k vs 555k, 97 counties</li></ul></div>
+<div><h3>Fields</h3><ul><li>ROC-AUC 0.95, 12 counties</li><li>ROC-AUC 0.95⁠–⁠0.99, 2019 flood year</li></ul></div>
+<div><h3>Timing</h3><ul><li>Signal by Jun 29 (r 0.86, 12 counties)</li><li>Earliest estimate about Jul 20 (labels)</li><li>FSA first release Aug 12</li></ul></div>
+</div><p class="spec-more"><a class="chev" href="results.html#results">All results</a> <a class="chev" href="counties.html">Every county</a></p></section>
 
 <section class="spec" id="software" aria-labelledby="sp9"><h2 id="sp9">Software and hardware</h2><div class="spec-b">
 <div><h3>Language</h3><ul><li>Python 3.12 or later, managed with uv</li></ul></div>
 <div><h3>Libraries</h3><ul><li>numpy, pandas, xarray, h5py, scipy</li><li>rasterio, rioxarray, geopandas, shapely, pyproj</li><li>scikit-learn, XGBoost, matplotlib</li><li>earthaccess, pystac-client, odc-stac</li></ul></div>
 <div><h3>Hardware</h3><ul><li>One laptop</li><li>Downloads stop if free disk space would drop below 50 GB</li></ul></div>
-<div><h3>This site</h3><ul><li>Plain HTML, CSS and JavaScript</li><li>Charts drawn from the result tables</li></ul></div>
+<div><h3>This site</h3><ul><li>Plain HTML, CSS and JavaScript</li><li>Charts drawn from the result tables</li><li>3D maps: MapLibre GL JS (open source) over Esri World Imagery</li><li>NISAR 3D model: built in Blender (open source) from NASA/JPL's published diagrams, shown with Three.js</li><li>Smooth scrolling: Lenis</li></ul></div>
 </div></section>
 
 <section class="spec" id="reproduce" aria-labelledby="sp10"><h2 id="sp10">Reproduce</h2><div class="spec-b">
-<div><h3>Code</h3><ul><li>Numbered Python scripts, steps 01 to 47, run in order</li><li>[Add a link if you publish the code]</li></ul></div>
+<div><h3>Code</h3><ul><li>Numbered Python scripts, steps 01 to 54, run in order</li><li>[Add a link if you publish the code]</li></ul></div>
 <div><h3>Records</h3><ul><li>Lab notebook with every run, including dead ends</li><li>Fact sheet naming the source table of every number</li><li>Result tables for every figure</li></ul></div>
 </div></section>
 
@@ -101,37 +126,67 @@
 <ul class="lim">
 <li>One NISAR season, and 2026 NISAR data is still "provisional".</li>
 <li>Field labels are an optical proxy, not field-level truth; FSA's field records are confidential. Field-level results were checked only in the first 12 counties.</li>
-<li>The label rule was informed by county data. Results hold for thresholds −0.20 to −0.35 (r 0.76–0.91) and weaken at −0.15 (r 0.53–0.77).</li>
+<li>The label rule was informed by county data. Results hold for thresholds −0.20 to −0.35 (r 0.76⁠–⁠0.91) and weaken at −0.15 (r 0.53⁠–⁠0.77).</li>
 <li>Holding out a whole NISAR frame drops the 97-county r from 0.77 to 0.48. Last year's FSA shares alone also reach r 0.77.</li>
-<li>Flood-year and cross-year tests use Sentinel-1 C-band in 3 regions, not NISAR. 2026 was close to 0% in two of those regions, so the near-zero-year pattern was tested in only one.</li>
-<li>USDA's fallow map counts 1–9 points less than FSA, so it checks the pattern, not the exact count.</li>
+<li>Flood-year and cross-year tests use Sentinel-1 C-band in 3 regions, not NISAR. 2026 was close to 0% in two of those regions, so the near-zero-year pattern was tested in only one.</li>
+<li>USDA's fallow map counts 1⁠–⁠9 points less than FSA, so it checks the pattern, not the exact count.</li>
 <li>Without same-year labels, the level in extreme years is not solved: the forecast was too low in 2019, and the EM correction is too low in small years.</li>
 <li>The forecast has only 7 test years; rainfall's gain is not statistically significant yet.</li>
-<li>Correlations over 5–12 counties are fragile; many-county and within-year averages are the numbers to trust.</li>
+<li>Correlations over 5⁠–⁠12 counties are fragile; many-county and within-year averages are the numbers to trust.</li>
 <li>Next checks: FSA's final 2026 numbers (January 2027) and USDA's 2026 crop map (early 2027).</li>
 </ul></div></section>
 
 <section class="spec" id="ai" aria-labelledby="sp12"><h2 id="sp12">AI use</h2><div class="spec-b one">
-<p class="body" style="max-width:70ch">I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site. Every number on the site was checked against the project's result tables. [Describe in your own words what you did yourself, for example the question, the decisions, the blind label check and the write-up.]</p>
+<p class="body" style="max-width:70ch">I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site. I also used Gemini 4 Hydrogen in Google Antigravity to put this site on Cloudflare and link the paper from it, and to direct reviewer agents (OpenCode) that checked the paper. Every number on the site was checked against the project's result tables. [Describe in your own words what you did yourself, for example the question, the decisions, the blind label check and the write-up.]</p>
 </div></section>
 
 <section class="spec" id="credits" aria-labelledby="sp13"><h2 id="sp13">Credits</h2><div class="spec-b one">
-<p class="body" style="max-width:70ch">NISAR data courtesy of NASA/JPL-Caltech and ISRO. Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. OPERA, SMAP and GPM IMERG from NASA. Cropland Data Layer and Crop Sequence Boundaries from USDA NASS. Crop acreage data from USDA FSA. 2019 national figures from Congressional Research Service report R46180. County outlines from the U.S. Census Bureau.</p>
+<p class="body" style="max-width:70ch">NISAR data courtesy of NASA/JPL-Caltech and ISRO. Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. OPERA, SMAP and GPM IMERG from NASA. Cropland Data Layer and Crop Sequence Boundaries from USDA NASS. Crop acreage data from USDA FSA. 2019 national figures from Congressional Research Service report R46180. County outlines from the U.S. Census Bureau. Satellite imagery under the 3D maps © Esri, Maxar and Earthstar Geographics, drawn with MapLibre GL JS. The NISAR model follows NASA/JPL-Caltech's published spacecraft diagrams; it was modelled for this site in Blender.</p>
 </div></section>
 </div>
+</section>
+
 </main>
 
+<section class="bigmq" aria-hidden="true">
+<p class="mq" aria-hidden="true"><span>Seen from orbit<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/></svg>Counted by county<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/></svg></span></p>
+<p class="mq r" aria-hidden="true"><span>Signal by late June<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/></svg>Checked against FSA<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/></svg></span></p>
+</section>
+<!-- the footer is on the last page (Tech Specs) only: Will, Dec 4 "remove the footers except for the last page so it
+     moves cleanly" (scripts/47_build_site.py takes it out of the others) -->
 <footer class="foot"><div class="in">
-
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">NISAR Prevented Planting</a><span aria-hidden="true">›</span><span>Tech Specs</span></nav>
+<div class="fn" id="footnotes"><ol>
+<li id="fn1" value="1">Out-of-sample: each county is estimated by a model which never saw that county's FSA number. One NISAR season (2026); NASA still labels 2026 NISAR data "provisional". Timing: with this year's labels (photos up to Jul 19) an estimate could be made around Jul 20, if the radar data arrive within days; in 2026 the spring NISAR files were only produced on Aug 10.</li>
+<li id="fn2" value="2">19.6 million acres and about $4.2 billion in 2019 prevented-planting claims: Congressional Research Service report R46180. 2026 figures: USDA FSA crop acreage data, all crops, as of Nov 5, 2026.</li>
+<li id="fn3" value="3">The label rule was informed by county data. The result holds for label thresholds −0.20 to −0.35 (county r 0.76⁠–⁠0.91) and weakens at −0.15 (r 0.53⁠–⁠0.77). Labels are an optical proxy, not field-level truth.</li>
+<li id="fn4" value="4">Correlations over 12 counties are fragile. The 97-county test is where differences between methods can show.</li>
+<li id="fn5" value="5">FSA 2026 numbers are the Nov 5 data (released Nov 10); FSA finalizes them in January 2027. Shares are of corn and soybean acres. One NISAR season; NASA still labels 2026 NISAR data "provisional".</li>
+<li id="fn6" value="6">Field labels are an optical proxy from Sentinel-2, not field-level truth; FSA's field records are confidential. Field-level results were checked only in these 12 counties.</li>
+<li id="fn7" value="7">C-band scores higher on single fields (PR-AUC 0.66 vs 0.56), but only because its Jul 2 pass nearly copies the optical label. With the label dates removed, county r is 0.77 for C-band vs 0.91 for L-band.</li>
+<li id="fn8" value="8">C-band has the higher field PR-AUC (0.66 vs 0.56), but only because its Jul 2 pass nearly copies the optical label. With the label dates removed, county r is 0.77 for C-band vs 0.91 for L-band.</li>
+<li id="fn9" value="9">FSA 2026 data as of Nov 5. The 12-county field scores use optical labels from Sentinel-2, not field-level truth; FSA's field records are confidential.</li>
+<li id="fn10" value="10">With the label-window dates removed, Sentinel-1's county r falls to 0.77 and its field PR-AUC to 0.42, against 0.91 and 0.43 for NISAR L-band.</li>
+<li id="fn11" value="11">Correlations over 12 counties are fragile, and differences between the 12-county methods were not tested for significance. The 97-county numbers are the more reliable comparison.</li>
+<li id="fn12" value="12">Part of the 97-county model's skill comes from neighboring counties imaged on the same dates. Last year's FSA shares alone also reach r 0.77; combining them with the radar estimate gives 0.82⁠–⁠0.84.</li>
+<li id="fn13" value="13">7 test years (2019⁠–⁠2025), each trained on 4⁠–⁠10 earlier years. Adding rainfall helped pick counties in 5 of 7 years, which is not statistically significant yet.</li>
+<li id="fn14" value="14">USDA's fallow map counts 1⁠–⁠9 points less than FSA, so it is used for the pattern, not the exact count. Three regions and three years, Sentinel-1 C-band, not NISAR.</li>
+<li id="fn15" value="15">Spread means a county standard deviation above 1 point. Pooled across all years the radar's r is 0.95, but pooled numbers mostly reward getting each year's level right. In two of three regions 2026 was close to 0% everywhere, so there was no pattern to score.</li>
+</ol></div>
 <div class="dir">
-<div><h3>Explore</h3><ul><li><a href="index.html">Overview</a></li><li><a href="how.html">How it works</a></li><li><a href="results.html">Results</a></li><li><a href="compare.html">Compare</a></li><li><a href="specs.html">Tech Specs</a></li></ul></div>
-<div><h3>Data sources</h3><ul><li><a href="https://nisar.jpl.nasa.gov/">NISAR mission (NASA JPL)</a></li><li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li><li><a href="https://smap.jpl.nasa.gov/">NASA SMAP</a></li><li><a href="https://gpm.nasa.gov/data/imerg">NASA GPM IMERG</a></li><li><a href="https://dataspace.copernicus.eu/">Copernicus Data Space (Sentinel-1, -2)</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php">USDA NASS Cropland Data Layer</a></li><li><a href="https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php">USDA NASS Crop Sequence Boundaries</a></li><li><a href="https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data">USDA FSA crop acreage data</a></li></ul></div>
-<div><h3>About this project</h3><ul><li>Presidential SI Challenge 2027</li><li>High School Trailblazer Track, solo entry</li><li><a href="specs.html#ai">How I used AI</a></li><li><a href="specs.html#reproduce">Reproduce the results</a></li><li><a href="specs.html#limits">Limits</a></li></ul></div>
+<div><h3>Pages</h3><ul><li><a href="index.html">Overview</a></li><li><a href="deeper.html">Dive deeper</a></li><li><a href="story.html">The story</a></li><li><a href="model.html">Inside the model</a></li><li><a href="results.html">Results</a></li><li><a href="beyond.html">Beyond 2026</a></li><li><a href="specs.html">Tech Specs</a></li></ul></div>
+<div><h3>Data sources</h3><ul><li><a href="https://science.nasa.gov/mission/nisar/">NISAR mission (NASA JPL)</a></li><li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li><li><a href="https://smap.jpl.nasa.gov/">NASA SMAP</a></li><li><a href="https://gpm.nasa.gov/data/imerg">NASA GPM IMERG</a></li><li><a href="https://dataspace.copernicus.eu/">Copernicus Data Space (Sentinel-1, -2)</a></li><li><a href="https://www.nass.usda.gov/research-and-science/cropland/sars1a">USDA NASS Cropland Data Layer</a></li><li><a href="https://www.nass.usda.gov/research-and-science/crop-sequence-boundaries">USDA NASS Crop Sequence Boundaries</a></li><li><a href="https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data">USDA FSA crop acreage data</a></li><li><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery (3D map background)</a></li></ul></div>
+<div><h3>About this project</h3><ul><li>Presidential SI Challenge 2027</li><li>High School Trailblazer Track, solo entry</li><li><a href="#ai">How I used AI</a></li><li><a href="#reproduce">Reproduce the results</a></li><li><a href="#limits">Limits</a></li></ul></div>
 </div>
 <div class="legal"><p>Copyright © 2026 [Your name]. Presidential SI Challenge 2027 entry.</p>
 <p>I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site; every number was checked against the project's result tables. NISAR data courtesy of NASA/JPL-Caltech and ISRO; Sentinel data from the EU Copernicus programme. This site is not affiliated with NASA, ISRO, ESA or USDA.</p></div>
 </div></footer>
+<!-- Will, Dec 4: "instead of having the black bit at the bottom we need a full page button" to the next page, and
+     "either the button takes them there or they scroll down and it says the title and it expands across their page and
+     then they are on that next page" (site.js, end) -->
+<section class="dive nextp" aria-label="Back to all chapters">
+<a href="deeper.html"><span class="t" data-reveal>Back to all chapters</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
+</section>
+
 
 </body>
 </html>

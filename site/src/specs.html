@@ -1,24 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="specs">
 <head>
-{{HEAD:Tech Specs · NISAR Prevented Planting|Data, study areas, processing, models, validation, software, limits and AI use for the NISAR prevented-planting project.}}
+{{HEAD:Unsown · Tech Specs|The data, settings, tests, sources and AI use behind Unsown, the NISAR prevented-planting project.}}
 </head>
 <body>
 {{NAV}}
 <main id="main">
-<section class="sec tight" aria-labelledby="h1" style="padding-bottom:8px">
-<div class="wrap">
-<h1 class="t-head" id="h1" style="margin-bottom:6px">Tech Specs</h1>
-<p class="copy" style="margin:0">NISAR Prevented Planting · 2026 season</p>
-</div>
-</section>
 
+<section class="specs-wrap" id="specs" aria-labelledby="specs-h" data-ground="white" data-ch="Tech specs">
 <div class="specs">
+<header class="specs-top"><h1 class="t-head" id="specs-h">Tech Specs</h1><p class="copy">Unsown · NISAR prevented planting, 2026 season. The technical details behind the story.</p></header>
 
 <section class="spec" id="radar" aria-labelledby="sp1"><h2 id="sp1">Radar data</h2><div class="spec-b">
 <div><h3>NISAR (NASA-ISRO)</h3><ul><li>L-band radar, 24 cm wavelength</li><li>Level-2 GCOV backscatter, HH and HV</li><li>NISAR soil moisture and 12-day InSAR coherence</li><li>2026 data still labeled "provisional"</li></ul></div>
 <div><h3>Passes</h3><ul><li>18 passes, Mar 12 – Oct 14, 2026</li><li>About every 12 days</li><li>Track 033 ascending, frame 025 for the first 12 counties</li><li>13 frames for the 97-county test</li></ul></div>
-<div><h3>Volume</h3><ul><li>About 6.8 GB per file</li><li>About 60 GB streamed in chunks</li><li>5.9 GB kept</li></ul></div>
+<div><h3>Volume</h3><ul><li>About 7 GB per file (6.6–7.5)</li><li>Read in chunks over the internet</li><li>About 6 GB kept</li></ul></div>
 </div></section>
 
 <section class="spec" id="satellites" aria-labelledby="sp2"><h2 id="sp2">Other satellites</h2><div class="spec-b">
@@ -48,7 +44,7 @@
 </div></section>
 
 <section class="spec" id="models" aria-labelledby="sp6"><h2 id="sp6">Models</h2><div class="spec-b">
-<div><h3>Field model</h3><ul><li>Gradient-boosted trees (XGBoost)</li><li>Radar features only</li></ul></div>
+<div><h3>Field model</h3><ul><li>Gradient-boosted trees (XGBoost): 400 trees, depth 5, learning rate 0.05, 80% row and column subsampling</li><li>107 radar features: HH and HV backscatter on 18 passes, raw and minus the median of the 10 km cell, plus monthly and season summaries</li><li>70% of total gain from the neighbor-relative features</li></ul></div>
 <div><h3>County model</h3><ul><li>Learning from label proportions: trained to add up to other counties' FSA shares</li></ul></div>
 <div><h3>Across years</h3><ul><li>EM prior-shift correction (Saerens et al., 2002)</li><li>Every crop counted as "planted" in training</li></ul></div>
 <div><h3>Forecast</h3><ul><li>County pattern from soil moisture and rainfall, scaled to the SMAP total</li><li>Trained only on earlier years</li></ul></div>
@@ -60,21 +56,21 @@
 </div></section>
 
 <section class="spec" id="keyresults" aria-labelledby="sp8"><h2 id="sp8">Key results</h2><div class="spec-b">
-<div><h3>County r vs FSA</h3><ul><li>0.90, first 12 counties (0.69–0.98)</li><li>0.77, 97 counties (0.61–0.90)</li><li>0.84, 97 counties with county history</li></ul></div>
-<div><h3>Acres</h3><ul><li>185k vs 255k, 12 counties</li><li>530k vs 555k, 97 counties</li></ul></div>
+<div><h3>County r vs FSA</h3><ul><li>0.90, first 12 counties (0.69–0.98; rank correlation 0.88)</li><li>0.77, 97 counties (0.61–0.90)</li><li>0.84, 97 counties with county history</li></ul></div>
+<div><h3>Acres</h3><ul><li>185k vs 255k, 12 counties</li><li>357k vs 255k, 12-county pixel model (r 0.94)</li><li>530k vs 555k, 97 counties</li></ul></div>
 <div><h3>Fields</h3><ul><li>ROC-AUC 0.95, 12 counties</li><li>ROC-AUC 0.95–0.99, 2019 flood year</li></ul></div>
-<div><h3>Timing</h3><ul><li>Estimate ready Jul 5 (r 0.79)</li><li>FSA first release Aug 12</li><li>FSA final, January 2027</li></ul></div>
-</div><p class="spec-more"><a class="chev" href="results.html">All results</a></p></section>
+<div><h3>Timing</h3><ul><li>Signal by Jun 29 (r 0.86, 12 counties)</li><li>Earliest estimate about Jul 20 (labels)</li><li>FSA first release Aug 12</li></ul></div>
+</div><p class="spec-more"><a class="chev" href="#results">All results</a> <a class="chev" href="counties.html">Every county</a></p></section>
 
 <section class="spec" id="software" aria-labelledby="sp9"><h2 id="sp9">Software and hardware</h2><div class="spec-b">
 <div><h3>Language</h3><ul><li>Python 3.12 or later, managed with uv</li></ul></div>
 <div><h3>Libraries</h3><ul><li>numpy, pandas, xarray, h5py, scipy</li><li>rasterio, rioxarray, geopandas, shapely, pyproj</li><li>scikit-learn, XGBoost, matplotlib</li><li>earthaccess, pystac-client, odc-stac</li></ul></div>
 <div><h3>Hardware</h3><ul><li>One laptop</li><li>Downloads stop if free disk space would drop below 50 GB</li></ul></div>
-<div><h3>This site</h3><ul><li>Plain HTML, CSS and JavaScript</li><li>Charts drawn from the result tables</li></ul></div>
+<div><h3>This site</h3><ul><li>Plain HTML, CSS and JavaScript</li><li>Charts drawn from the result tables</li><li>3D maps: MapLibre GL JS (open source) over Esri World Imagery</li><li>NISAR 3D model: built in Blender (open source) from NASA/JPL's published diagrams, shown with Three.js</li><li>Smooth scrolling: Lenis</li></ul></div>
 </div></section>
 
 <section class="spec" id="reproduce" aria-labelledby="sp10"><h2 id="sp10">Reproduce</h2><div class="spec-b">
-<div><h3>Code</h3><ul><li>Numbered Python scripts, steps 01 to 47, run in order</li><li>[Add a link if you publish the code]</li></ul></div>
+<div><h3>Code</h3><ul><li>Numbered Python scripts, steps 01 to 54, run in order</li><li>[Add a link if you publish the code]</li></ul></div>
 <div><h3>Records</h3><ul><li>Lab notebook with every run, including dead ends</li><li>Fact sheet naming the source table of every number</li><li>Result tables for every figure</li></ul></div>
 </div></section>
 
@@ -93,16 +89,18 @@
 </ul></div></section>
 
 <section class="spec" id="ai" aria-labelledby="sp12"><h2 id="sp12">AI use</h2><div class="spec-b one">
-<p class="body" style="max-width:70ch">I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site. Every number on the site was checked against the project's result tables. [Describe in your own words what you did yourself, for example the question, the decisions, the blind label check and the write-up.]</p>
+<p class="body" style="max-width:70ch">I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site. I also used Gemini 4 Hydrogen in Google Antigravity to put this site on Cloudflare and link the paper from it, and to direct reviewer agents (OpenCode) that checked the paper. Every number on the site was checked against the project's result tables. [Describe in your own words what you did yourself, for example the question, the decisions, the blind label check and the write-up.]</p>
 </div></section>
 
 <section class="spec" id="credits" aria-labelledby="sp13"><h2 id="sp13">Credits</h2><div class="spec-b one">
-<p class="body" style="max-width:70ch">NISAR data courtesy of NASA/JPL-Caltech and ISRO. Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. OPERA, SMAP and GPM IMERG from NASA. Cropland Data Layer and Crop Sequence Boundaries from USDA NASS. Crop acreage data from USDA FSA. 2019 national figures from Congressional Research Service report R46180. County outlines from the U.S. Census Bureau.</p>
+<p class="body" style="max-width:70ch">NISAR data courtesy of NASA/JPL-Caltech and ISRO. Sentinel-1 and Sentinel-2 data from the EU Copernicus programme. OPERA, SMAP and GPM IMERG from NASA. Cropland Data Layer and Crop Sequence Boundaries from USDA NASS. Crop acreage data from USDA FSA. 2019 national figures from Congressional Research Service report R46180. County outlines from the U.S. Census Bureau. Satellite imagery under the 3D maps © Esri, Maxar and Earthstar Geographics, drawn with MapLibre GL JS. The NISAR model follows NASA/JPL-Caltech's published spacecraft diagrams; it was modelled for this site in Blender.</p>
 </div></section>
 </div>
+</section>
+
 </main>
 
-{{FOOT:Tech Specs}}
-{{/FOOT}}
+{{FOOT}}
+
 </body>
 </html>

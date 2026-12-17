@@ -1,130 +1,102 @@
-/* Overview opening: a scroll-driven flight from orbit to the fields.
-   NISAR crosses the three-state map and images frame 033A025, the camera dives to the 20 x 20 km Dickey County
-   window (real NISAR composite), then each corn/soy field rises by the model's probability that it was never
-   planted (assets/terrain.json from scripts/48_terrain_assets.py). Falls back to the static hero if WebGL,
-   the module CDN or motion is unavailable. */
-import { THREE, parsePath, ringsToShapes, rampRYG, buildSatellite, lights, renderer, loop, webglOK, reduceMotion } from './common.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+/* Overview opening: a scroll-driven flight from orbit to the fields, on a real map (MapLibre GL + Esri satellite imagery).
+   NISAR crosses the three states and images frame 033A025 (the Three.js model flies inside the map as a custom layer),
+   the camera dives to the 20 x 20 km Dickey County window, where the real NISAR composite is pinned to its true corners,
+   then each corn/soy field rises by the model's probability that it was never planted (assets/terrain.json, placed in
+   longitude/latitude from assets/map/dickey.json). Falls back to the static hero if WebGL, the map or motion is unavailable. */
+import { THREE, loadSatellite, studioEnv, lights, webglOK, reduceMotion } from './common.js';
+import { makeMap, baseStyle, fetchJSON, probExpr, quadLngLat, threeLayer } from './mapkit.js';
 
 const sec = document.getElementById('h3d');
-if (sec && webglOK() && !reduceMotion && window.PP_ATLAS) init().catch(e => console.warn('3D hero off:', e));
+if (sec && webglOK() && !reduceMotion) init().catch(e => { console.warn('3D hero off:', e); document.documentElement.classList.remove('has3d'); });
+else document.documentElement.classList.remove('has3d');   // <head> marks the page for 3D up front; it can't run here
 
 async function init() {
-  const A = window.PP_ATLAS, T = await (await fetch('assets/terrain.json', { cache: 'no-cache' })).json();
-  const tex = await new THREE.TextureLoader().loadAsync('assets/terrain_radar.jpg');
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const CX = A.w / 2, CZ = A.h / 2, W = (x, y) => [x - CX, y - CZ];              // atlas -> world x,z
-  const canvas = document.getElementById('h3dc'), R = renderer(canvas);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.fog = new THREE.Fog(0x000000, 900, 3000);
-  const cam = new THREE.PerspectiveCamera(42, 1, .05, 6000);
-  lights(scene);
+  const [cty, frames, states, T, W] = await Promise.all(['assets/map/counties.geojson', 'assets/map/frames.geojson', 'assets/map/states.geojson', 'assets/terrain.json', 'assets/map/dickey.json'].map(fetchJSON));
+  const FR = '033A025', frame = frames.features.find(f => f.properties.frame === FR);
 
-  /* ground grid + stars */
-  const grid = new THREE.GridHelper(5000, 100, 0x1c1c1e, 0x111113); grid.position.y = -.3; scene.add(grid);
-  const sp = new Float32Array(1800 * 3);
-  for (let i = 0; i < 1800; i++) { const a = Math.random() * Math.PI * 2, e = Math.random() * .9 + .05, r = 3500; sp.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3); }
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: .8 })));
+  /* the imaged frame: centre and long axis (the satellite's ground track), in local metres (x east, z south) */
+  const ring = frame.geometry.type === 'Polygon' ? frame.geometry.coordinates[0] : frame.geometry.coordinates.flatMap(p => p[0]);
+  const lng0 = ring.reduce((a, p) => a + p[0], 0) / ring.length, lat0 = ring.reduce((a, p) => a + p[1], 0) / ring.length;
+  const kx = 111320 * Math.cos(lat0 * Math.PI / 180), kz = 110540;
+  const loc = ring.map(([x, y]) => [(x - lng0) * kx, -(y - lat0) * kz]);
+  let sxx = 0, szz = 0, sxz = 0; loc.forEach(([x, z]) => { sxx += x * x; szz += z * z; sxz += x * z; });
+  const ang = .5 * Math.atan2(2 * sxz, sxx - szz); let dir = [Math.cos(ang), Math.sin(ang)];
+  if (dir[1] > 0) dir = [-dir[0], -dir[1]];                                    // ascending pass: fly north (towards -z)
+  const nrm = [-dir[1], dir[0]];
+  const along = loc.map(([x, z]) => x * dir[0] + z * dir[1]), aMin = Math.min(...along), aMax = Math.max(...along);
+  const across = loc.map(([x, z]) => x * nrm[0] + z * nrm[1]), half = (Math.max(...across) - Math.min(...across)) / 2;
 
-  /* county map: shapes in the XY plane with y = -z, rotated flat */
-  const flat = geo => { geo.rotateX(-Math.PI / 2); return geo; };
-  const toShape = ([x, y]) => { const [wx, wz] = W(x, y); return [wx, -wz]; };
-  const shapesOf = d => ringsToShapes(parsePath(d), toShape);
-  const tinted = (cs, col) => { const g = mergeGeometries(cs.map(c => new THREE.ShapeGeometry(shapesOf(c.d)))); return flat(g); };
-  const base = new THREE.Mesh(tinted(A.counties), new THREE.MeshBasicMaterial({ color: 0x222227 }));
-  const tested = new THREE.Mesh(tinted(A.counties.filter(c => c.n26)), new THREE.MeshBasicMaterial({ color: 0x27324d })); tested.position.y = .02;
-  const twelve = A.counties.filter(c => c.n26 && c.n26.frame === '033A025');
-  const hiMat = new THREE.MeshBasicMaterial({ color: 0x0a84ff, transparent: true, opacity: 0 });
-  const hi = new THREE.Mesh(tinted(twelve), hiMat); hi.position.y = .04;
-  scene.add(base, tested, hi);
-  const lineGeo = (ds, y) => { const v = []; ds.forEach(d => parsePath(d).forEach(r => r.forEach((p, i) => { const q = r[(i + 1) % r.length], [ax, az] = W(...p), [bx, bz] = W(...q); v.push(ax, y, az, bx, y, bz); }))); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return g; };
-  const countyLines = new THREE.LineSegments(lineGeo(A.counties.map(c => c.d), .06), new THREE.LineBasicMaterial({ color: 0x55555e, transparent: true, opacity: 1 }));
-  const stateLines = new THREE.LineSegments(lineGeo(A.states.map(s => s.d), .08), new THREE.LineBasicMaterial({ color: 0xe5e5ea }));
-  const fr = A.frames.find(f => f.id === '033A025');
-  const frameLines = new THREE.LineSegments(lineGeo(A.frames.filter(f => f.id !== '033A025').map(f => f.d), .07), new THREE.LineBasicMaterial({ color: 0x5a5a60, transparent: true, opacity: .9 }));
-  const frameMat = new THREE.LineBasicMaterial({ color: 0x0a84ff, transparent: true, opacity: .9 });
-  const frameLine = new THREE.LineSegments(lineGeo([fr.d], .1), frameMat);
-  scene.add(countyLines, stateLines, frameLines, frameLine);
+  /* fields: terrain.json rings (km from the window's top left) placed between the window's lon/lat corners */
+  const C = W.corners, uv = (x, y) => quadLngLat(C, x / T.w_km, y / T.h_km);
+  const area = r => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return a; };
+  const fields = { type: 'FeatureCollection', features: T.fields.map(f => {
+    const rings = f.r.map(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push(uv(r[i], r[i + 1])); o.push(o[0]); return o; });
+    const polys = [], s0 = Math.sign(area(rings[0]));
+    rings.forEach(r => { if (Math.sign(area(r)) === s0 || !polys.length) polys.push([r]); else polys[polys.length - 1].push(r); });
+    return { type: 'Feature', properties: { p: f.p }, geometry: { type: 'MultiPolygon', coordinates: polys } };
+  }) };
+  const mid = quadLngLat(C, .5, .5);
 
-  /* frame geometry: centre and long axis (the satellite's ground track) */
-  const fp = parsePath(fr.d).flat().map(p => W(...p));
-  const fc = fp.reduce((a, p) => [a[0] + p[0] / fp.length, a[1] + p[1] / fp.length], [0, 0]);
-  let sxx = 0, szz = 0, sxz = 0; fp.forEach(([x, z]) => { const dx = x - fc[0], dz = z - fc[1]; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; });
-  const ang = .5 * Math.atan2(2 * sxz, sxx - szz), dir = new THREE.Vector2(Math.cos(ang), Math.sin(ang));
-  if (dir.y > 0) dir.multiplyScalar(-1);                                           // ascending: fly north (towards -z)
-  const nrm = new THREE.Vector2(-dir.y, dir.x);
-  const along = fp.map(([x, z]) => (x - fc[0]) * dir.x + (z - fc[1]) * dir.y), aMin = Math.min(...along), aMax = Math.max(...along);
-  const across = fp.map(([x, z]) => (x - fc[0]) * nrm.x + (z - fc[1]) * nrm.y), half = (Math.max(...across) - Math.min(...across)) / 2;
-
-  /* frame fill that lights up behind the satellite (imaged area) */
-  const fillMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false,
-    uniforms: { uPos: { value: -1e4 }, uC: { value: new THREE.Vector2(...fc) }, uD: { value: dir }, uOn: { value: 1 } },
-    vertexShader: 'varying vec2 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xz; gl_Position = projectionMatrix*viewMatrix*w; }',
-    fragmentShader: 'uniform float uPos; uniform vec2 uC; uniform vec2 uD; uniform float uOn; varying vec2 vW; void main(){ float a = dot(vW-uC,uD); float lit = smoothstep(uPos+4.,uPos-30.,a); float edge = exp(-abs(a-uPos)*.25); gl_FragColor = vec4(vec3(.04,.52,1.), uOn*(lit*.16+edge*.45)); }'
-  });
-  const fill = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapesOf(fr.d))), fillMat); fill.position.y = .09; scene.add(fill);
-
-  /* satellite, radar beam */
-  const sat = buildSatellite(); sat.scale.setScalar(3); scene.add(sat);
-  const ALT = 170;
-  const beamGeo = new THREE.BufferGeometry(); beamGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3));
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0x0a84ff, transparent: true, opacity: .14, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
-  const beam = new THREE.Mesh(beamGeo, beamMat); scene.add(beam);
-
-  /* the Dickey window: radar texture on a quad at the atlas corners */
-  const Cn = T.atlas_corners.map(([x, y]) => W(x, y));
-  const tg = new THREE.BufferGeometry();
-  tg.setAttribute('position', new THREE.Float32BufferAttribute(Cn.flatMap(([x, z]) => [x, .16, z]), 3));
-  tg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
-  tg.setIndex([0, 3, 1, 1, 3, 2]);
-  const tileMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, fog: false, side: THREE.DoubleSide });
-  const tile = new THREE.Mesh(tg, tileMat); scene.add(tile);
-  const tc = Cn.reduce((a, p) => [a[0] + p[0] / 4, a[1] + p[1] / 4], [0, 0]);
-  const loc = (u, v) => { const [c0, c1, , c3] = Cn; return [c0[0] + u / T.w_km * (c1[0] - c0[0]) + v / T.h_km * (c3[0] - c0[0]), c0[1] + u / T.w_km * (c1[1] - c0[1]) + v / T.h_km * (c3[1] - c0[1])]; };
-
-  /* fields: extruded prisms, height and colour from the model's probability */
-  const parts = [];
-  T.fields.forEach(f => {
-    const rings = f.r.map(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i], r[i + 1]]); return o; });
-    const shapes = ringsToShapes(rings, ([u, v]) => { const [x, z] = loc(u, v); return [x, -z]; });
-    if (!shapes.length) return;
-    const g = flat(new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 }));
-    const n = g.attributes.position.count, c = rampRYG(f.p / T.pmax_color);
-    g.setAttribute('aCol', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [c.r, c.g, c.b]).flat(), 3));
-    g.setAttribute('aP', new THREE.Float32BufferAttribute(new Array(n).fill(f.p), 1));
-    g.deleteAttribute('uv'); parts.push(g);
-  });
-  const fieldMat = new THREE.ShaderMaterial({
-    transparent: true,
-    uniforms: { uRise: { value: 0 }, uLift: { value: 2.4 }, uShow: { value: 0 }, uL: { value: new THREE.Vector3(-.5, .8, .35).normalize() } },
-    vertexShader: `attribute vec3 aCol; attribute float aP; uniform float uRise, uLift; varying vec3 vC; varying vec3 vN; varying float vTop;
-      void main(){ float k = clamp((uRise - (1. - min(aP/.6,1.))*.55)/.45, 0., 1.); k = k*k*(3.-2.*k);
-        vec3 p = position; float h = .03 + uLift*aP*k; vTop = p.y; p.y = .17 + p.y*h;
-        vC = aCol; vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform float uShow; uniform vec3 uL; varying vec3 vC; varying vec3 vN; varying float vTop;
-      void main(){ vec3 l = normalize((viewMatrix*vec4(uL,0.)).xyz); float d = max(dot(normalize(vN),l),0.);
-        vec3 c = vC*(.5+.55*d) * mix(.72, 1., step(.99,vTop)); gl_FragColor = vec4(c, uShow); }`
-  });
-  const fields = new THREE.Mesh(mergeGeometries(parts), fieldMat); fields.frustumCulled = false; scene.add(fields);
-
-  /* camera keyframes: target, distance, polar (from vertical), azimuth */
-  const V = (x, z) => new THREE.Vector3(x, 0, z);
+  /* camera keyframes: centre, zoom, pitch, bearing */
   const K = [
-    { p: 0, t: V(0, 40), d: 1150, po: 62, az: -18 },
-    { p: .24, t: V(...fc), d: 420, po: 44, az: -8 },
-    { p: .46, t: V(...tc), d: 30, po: 26, az: 4 },
-    { p: .68, t: V(...tc), d: 25, po: 54, az: 22 },
-    { p: 1, t: V(...tc), d: 23, po: 60, az: 118 }
+    { p: 0, c: [-96.9, 45.75], z: 5.25, pt: 56, b: 14 },
+    { p: .24, c: [lng0, lat0], z: 7.05, pt: 46, b: 6 },
+    { p: .46, c: mid, z: 11.25, pt: 24, b: -4 },
+    { p: .68, c: mid, z: 11.45, pt: 56, b: -26 },
+    { p: 1, c: mid, z: 11.6, pt: 62, b: -122 },
   ];
-  const ease = x => x * x * (3 - 2 * x);
+  const ease = x => x * x * (3 - 2 * x), ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
   const camAt = p => {
     let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++;
     const a = K[i], b = K[i + 1], u = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
-    const t = a.t.clone().lerp(b.t, u), d = Math.exp(Math.log(a.d) + (Math.log(b.d) - Math.log(a.d)) * u);
-    return { t, d, po: a.po + (b.po - a.po) * u, az: a.az + (b.az - a.az) * u };
+    // fly the centre in Mercator space and the zoom linearly, so the dive keeps a steady speed
+    const my = l => Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360)), iy = y => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI;
+    const uc = 1 - Math.pow(1 - u, 2.4);                                        // the centre arrives before the zoom does, so the target stays in view
+    return { c: [a.c[0] + (b.c[0] - a.c[0]) * uc, iy(my(a.c[1]) + (my(b.c[1]) - my(a.c[1])) * uc)], z: a.z + (b.z - a.z) * u, pt: a.pt + (b.pt - a.pt) * u, b: a.b + (b.b - a.b) * u };
   };
-  const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+
+  /* the map */
+  document.documentElement.classList.add('has3d');
+  const box = document.getElementById('h3dm'), k0 = K[0];
+  const map = await makeMap({ container: box, style: baseStyle({ dim: .9 }), interactive: false, center: k0.c, zoom: k0.z, pitch: k0.pt, bearing: k0.b,
+    pixelRatio: Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2) });
+  map.addSource('cty', { type: 'geojson', data: cty });
+  map.addSource('frames', { type: 'geojson', data: frames });
+  map.addSource('states', { type: 'geojson', data: states });
+  map.addSource('fields', { type: 'geojson', data: fields });
+  map.addLayer({ id: 'tested', type: 'fill', source: 'cty', filter: ['==', ['get', 't26'], 1], paint: { 'fill-color': '#0a84ff', 'fill-opacity': .2 } });
+  map.addLayer({ id: 'twelve', type: 'fill', source: 'cty', filter: ['==', ['get', 'frame'], FR], paint: { 'fill-color': '#0a84ff', 'fill-opacity': 0 } });
+  map.addLayer({ id: 'cty-line', type: 'line', source: 'cty', paint: { 'line-color': 'rgba(255,255,255,.32)', 'line-width': .6 } });
+  map.addLayer({ id: 'frames-line', type: 'line', source: 'frames', filter: ['!=', ['get', 'frame'], FR], paint: { 'line-color': 'rgba(255,255,255,.55)', 'line-width': 1, 'line-dasharray': [2, 2] } });
+  map.addLayer({ id: 'frame-line', type: 'line', source: 'frames', filter: ['==', ['get', 'frame'], FR], paint: { 'line-color': '#0a84ff', 'line-width': 2.2 } });
+  map.addLayer({ id: 'states-line', type: 'line', source: 'states', paint: { 'line-color': '#f5f5f7', 'line-width': 1.4, 'line-opacity': .9 } });
+  map.addLayer({ id: 'fields', type: 'fill-extrusion', source: 'fields', paint: { 'fill-extrusion-color': probExpr('p', T.pmax_color), 'fill-extrusion-opacity': 0, 'fill-extrusion-height': 30, 'fill-extrusion-vertical-gradient': true } });
+
+  /* NISAR and its beam, flying inside the map */
+  const ALT = 240000, SC = 3900;
+  const sat = new THREE.Group(); sat.scale.setScalar(SC);
+  // the model (784 kB) waits for the first view's satellite imagery (see `ready` below), so on a slow connection the map
+  // comes first. Turned so the reflector reaches out to the side of the track; its shaders compile before it shows (warm)
+  let asked = false; const getSat = () => { if (asked) return; asked = true; loadSatellite().then(m => { m.rotation.y = -.72; sat.add(m); lay.warm(m); }); };
+  const beamGeo = new THREE.BufferGeometry(); beamGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3));
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x0a84ff, transparent: true, opacity: .16, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  const swathMat = new THREE.MeshBasicMaterial({ color: 0x0a84ff, transparent: true, opacity: .2, side: THREE.DoubleSide, depthWrite: false });
+  const swath = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), swathMat);   // the strip imaged so far on this pass
+  const lay = threeLayer(THREE, 'nisar', [lng0, lat0], (scene, r) => { lights(scene); scene.environment = studioEnv(r); scene.add(sat, beam, swath); });
+  map.addLayer(lay);
+  // the real NISAR composite (463 kB, shown a third of the way in) is added once the first view is in, under the fields
+  const addRadar = () => { if (map.getSource('radar')) return; map.addSource('radar', { type: 'image', url: 'assets/terrain_radar.jpg', coordinates: C });
+    map.addLayer({ id: 'radar', type: 'raster', source: 'radar', paint: { 'raster-opacity': 0, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, 'fields'); };
+  // ready: the satellite imagery for the first view is in - every tile it asked for, or (as the camera's slight sway keeps
+  // asking for more) at least 6 and then a second without a new one; 6 s at the latest. Not MapLibre's 'load', which waits
+  // for every overlay. The opening's scroll hint waits for this (a little: see the splash in site.js), then the rest loads
+  let tiles = 0, lastTile = 0, done = false;
+  const ready = () => { if (done) return; done = true; map.off('sourcedata', onTile); clearInterval(settle);
+    document.documentElement.classList.add('h3d-ready'); document.dispatchEvent(new Event('pp:h3d-ready')); addRadar(); getSat(); };
+  const onTile = e => { if (e.sourceId !== 'img' || !e.tile) return; tiles++; lastTile = performance.now(); if (map.isSourceLoaded('img')) ready(); };
+  const settle = setInterval(() => { if (tiles >= 6 && performance.now() - lastTile > 1000) ready(); }, 250);
+  map.on('sourcedata', onTile); setTimeout(ready, 6000);
 
   /* captions */
   const caps = [...sec.querySelectorAll('.h3d-cap')], legend = sec.querySelector('.h3d-legend'), hint = sec.querySelector('.h3d-hint');
@@ -134,36 +106,58 @@ async function init() {
   let mx = 0, my = 0, sx = 0, sy = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 
-  let fit = 1;   // pull the camera back on tall, narrow screens
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    fit = Math.pow(Math.max(1, 1.25 / cam.aspect), .85); scene.fog.near = 900 * fit; scene.fog.far = 3000 * fit; };
-  addEventListener('resize', size);
-  document.documentElement.classList.add('has3d'); size();
-
+  /* the scene opens as an edge-to-edge band under the title, then grows up to fill the screen */
+  const stick = sec.querySelector('.h3d-stick'), c0 = sec.querySelector('.c0');
+  let wt = 0, lastE = -1, fit = 0;
+  const size = () => { const h = innerHeight; wt = Math.min(h * .72, c0.offsetTop + c0.offsetHeight + Math.max(24, h * .04)); lastE = -1;
+    const asp = box.clientWidth / Math.max(1, box.clientHeight); fit = Math.log2(Math.pow(Math.max(1, 1.25 / asp), .85)); };
+  addEventListener('resize', size); size();
   const prog = () => { const r = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
-  loop(canvas, time => {
-    if (canvas.clientWidth && Math.abs(canvas.width - Math.round(canvas.clientWidth * R.getPixelRatio())) > 2) size();
-    const p = prog(), s = time / 1000;
-    sx += (mx - sx) * .05; sy += (my - sy) * .05;
-    const c = camAt(p); c.d *= fit; const po = THREE.MathUtils.degToRad(Math.max(14, c.po - (fit - 1) * 14) + sy * 5), az = THREE.MathUtils.degToRad(c.az + sx * 8);
-    cam.position.set(c.t.x + c.d * Math.sin(po) * Math.sin(az), c.d * Math.cos(po), c.t.z + c.d * Math.sin(po) * Math.cos(az));
-    cam.lookAt(c.t);
+  const paint = new Map(), setP = (layer, prop, v) => { if (!map.getLayer(layer)) return; const k = layer + prop, o = paint.get(k); if (o !== undefined && Math.abs(o - v) < .004) return; paint.set(k, v); map.setPaintProperty(layer, prop, v); };
+
+  let on = true, last = -1, lastT = 0, lastCam = '', lastScrim = '', lastHint = '';
+  new IntersectionObserver(es => { on = es[0].isIntersecting; lastT = 0; if (on) requestAnimationFrame(tick); }, { rootMargin: '100px' }).observe(sec);
+  function tick(time) {
+    if (!on) return;
+    const p = prog(), s = time / 1000, dt = Math.min(.05, (time - (lastT || time)) / 1000); lastT = time;
+    // opening card
+    const e = ease(ramp(p, 0, .06));
+    if (Math.abs(e - lastE) > 1e-4) { lastE = e; stick.style.setProperty('--wt', (wt * (1 - e)).toFixed(1) + 'px'); c0.classList.toggle('over', e > .98);
+ }
+    const scrim = ramp(p, .07, .12).toFixed(3); if (scrim !== lastScrim) { lastScrim = scrim; stick.style.setProperty('--scrim', scrim); }
+    // camera
+    const kp = 1 - Math.exp(-dt * 3.1); sx += (mx - sx) * kp; sy += (my - sy) * kp;   // pointer parallax, eased by time (same at 60 and 120 Hz)
+    const c = camAt(p), cam = { center: c.c, zoom: c.z - fit, pitch: Math.min(80, Math.max(0, c.pt + sy * 5)), bearing: c.b + sx * 8, padding: { top: Math.round(wt * (1 - e)), bottom: 0, left: 0, right: 0 } };
+    const key = [cam.center[0].toFixed(6), cam.center[1].toFixed(6), cam.zoom.toFixed(4), cam.pitch.toFixed(3), cam.bearing.toFixed(3), cam.padding.top].join();
+    if (key !== lastCam) { lastCam = key; map.jumpTo(cam); }       // the map redraws only when the camera really moves
     // satellite pass along the frame, repeating
-    const span = aMax - aMin + 160, a = aMin - 80 + ((s * 26) % span), gx = fc[0] + dir.x * a, gz = fc[1] + dir.y * a;
     const satOn = 1 - ramp(p, .3, .4);
-    sat.visible = satOn > 0.01; beam.visible = sat.visible;
-    sat.position.set(gx, ALT, gz); sat.rotation.y = -Math.atan2(dir.y, dir.x); sat.rotation.x = .25;
-    const pos = beamGeo.attributes.position; pos.setXYZ(0, gx, ALT - 3, gz); pos.setXYZ(1, gx + nrm.x * half, .2, gz + nrm.y * half); pos.setXYZ(2, gx - nrm.x * half, .2, gz - nrm.y * half); pos.needsUpdate = true;
-    beamMat.opacity = .16 * satOn;
-    fillMat.uniforms.uPos.value = a; fillMat.uniforms.uOn.value = satOn;
-    hiMat.opacity = .5 * ramp(p, .12, .26) * (1 - .6 * ramp(p, .4, .5));
-    tileMat.opacity = ramp(p, .26, .38) * (1 - .55 * ramp(p, .56, .68));
-    countyLines.material.opacity = 1 - ramp(p, .38, .46);
-    fieldMat.uniforms.uShow.value = ramp(p, .54, .62);
-    fieldMat.uniforms.uRise.value = ramp(p, .56, .74);
+    lay.visible = satOn > .01;
+    if (lay.visible) {
+      const span = aMax - aMin + 220000, a = aMin - 110000 + ((s * 36000) % span), gx = dir[0] * a, gz = dir[1] * a;
+      sat.position.set(gx, ALT, gz); sat.rotation.set(.25, -Math.atan2(dir[1], dir[0]), 0, 'YXZ');
+      const P = beamGeo.attributes.position; P.setXYZ(0, gx, ALT - 8000, gz); P.setXYZ(1, gx + nrm[0] * half, 300, gz + nrm[1] * half); P.setXYZ(2, gx - nrm[0] * half, 300, gz - nrm[1] * half); P.needsUpdate = true;
+      const a0 = Math.max(aMin, Math.min(aMax, a)), len = Math.max(1, a0 - aMin);   // the imaged strip, from where the pass entered the frame to the beam
+      swath.scale.set(len, 1, half * 2); swath.position.set(dir[0] * (aMin + len / 2), 250, dir[1] * (aMin + len / 2)); swath.rotation.y = -Math.atan2(dir[1], dir[0]);
+      beamMat.opacity = .18 * satOn; swathMat.opacity = .22 * satOn * (a > aMin ? 1 : 0);
+      map.triggerRepaint();
+    }
+    // layers
+    setP('twelve', 'fill-opacity', .5 * ramp(p, .12, .26) * (1 - ramp(p, .3, .38)));
+    setP('tested', 'fill-opacity', .2 * (1 - ramp(p, .3, .42)));
+    setP('radar', 'raster-opacity', ramp(p, .26, .38) * (1 - .5 * ramp(p, .56, .68)));
+    setP('cty-line', 'line-opacity', 1 - ramp(p, .38, .46));
+    setP('frames-line', 'line-opacity', 1 - ramp(p, .3, .42));
+    setP('frame-line', 'line-opacity', 1 - .7 * ramp(p, .42, .5));
+    setP('fields', 'fill-extrusion-opacity', .95 * ramp(p, .54, .62));
+    // fields rise, likeliest first (height in metres)
+    const rise = ramp(p, .56, .74);
+    if (Math.abs(rise - last) > .003) { last = rise;
+      map.setPaintProperty('fields', 'fill-extrusion-height', ['+', 30, ['*', 2400, ['get', 'p'], ['max', 0, ['min', 1, ['/', ['-', rise, ['*', .55, ['-', 1, ['min', 1, ['/', ['get', 'p'], .6]]]]], .45]]]]]); }
     legend.classList.toggle('on', p > .56);
-    hint.style.opacity = 1 - ramp(p, 0, .04);
+    const ho = (1 - ramp(p, 0, .04)).toFixed(3); if (ho !== lastHint) { lastHint = ho; hint.style.opacity = ho; }
     show(p);
-    R.render(scene, cam);
-  });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }

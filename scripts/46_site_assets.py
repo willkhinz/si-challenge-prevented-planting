@@ -1,7 +1,9 @@
 """Step 46: rebuild the website drafts' assets from the result tables and figures (site/assets/, site/v3.html).
 
   - web-sized copies of outputs/figures/fig*.png (max 1800 px wide; fig7 is left out, the drafts draw their own pipeline)
-  - radar_dickey.jpg / prob_dickey.png: the two 20 x 20 km panels of fig6
+  - radar_dickey.jpg / prob_dickey.png: the two 20 x 20 km panels of fig6, recoloured for the website (which uses no
+    red): the radar in two colours, green = HV Jul 22 (leafy crops) and blue = HH May 23 (wet ground), like step 48's
+    terrain_radar.jpg; the probability on the site's blue scale (light = unlikely, dark = likely never planted)
   - data.json for the interactive draft (v3): forecast by year, 97-county NISAR results, L- vs C-band, no-label counties
   - data.js: the same data as window.PP_DATA, plus NISAR pass dates and the early-season tables (for the current drafts)
   - atlas.js: window.PP_ATLAS, simplified county outlines of ND, SD and MN (Albers, SVG path strings) with the 2026 NISAR
@@ -17,6 +19,8 @@ import pathlib
 import geopandas as gpd
 import pandas as pd
 import shapely
+import matplotlib
+import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -25,8 +29,33 @@ OUT = "site/assets/"
 os.makedirs(OUT, exist_ok=True)
 
 im = Image.open("outputs/figures/fig6_radar_change.png").convert("RGB")
-im.crop((20, 180, 865, 1025)).save(OUT + "radar_dickey.jpg", quality=86, optimize=True)
-im.crop((1035, 180, 1880, 1025)).save(OUT + "prob_dickey.png", optimize=True)
+# radar panel: fig6 has red = HV Jul 22, green = HV Jun 16, blue = HH May 23; keep July (as green) and May (blue)
+rad = np.asarray(im.crop((20, 180, 865, 1025)))
+Image.fromarray(np.dstack([np.zeros_like(rad[..., 0]), rad[..., 0], rad[..., 2]])).save(OUT + "radar_dickey.jpg", quality=86, optimize=True)
+# probability panel: every pixel on fig6's RdYlGn_r scale moves to the same place on the site's blue scale (results.js RAMP)
+prob = np.asarray(im.crop((1035, 180, 1880, 1025))).astype(np.float32)
+ts = np.linspace(0, 1, 64); ref = np.array([matplotlib.colormaps["RdYlGn_r"](t)[:3] for t in ts]) * 255
+RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+rc = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in RAMP], np.float32)
+blue = np.stack([np.interp(ts, np.linspace(0, 1, len(RAMP)), rc[:, k]) for k in range(3)], 1)
+px = prob.reshape(-1, 3); d = ((px[:, None, :] - ref[None]) ** 2).sum(-1); j = d.argmin(1)
+on = np.sqrt(d[np.arange(len(j)), j]) < 40                      # only colours on the scale (not white, grey, outlines)
+px[on] = blue[j[on]]
+# edge pixels are a mix of a scale colour, fig6's green field outline O and white: solve the mix, swap in the blue
+# colour and a slate outline, so no red or green fringe survives (Will, Dec 4: no red anywhere)
+O, O2, W = np.array([79, 128, 105], np.float32), np.array([90, 105, 125], np.float32), np.full(3, 255, np.float32)
+rest = np.where(~on & (px.max(1) - px.min(1) > 20))[0]
+if len(rest):
+    q = px[rest] - W                                                   # (n, 3)
+    A = np.stack([ref - W, np.broadcast_to(O - W, ref.shape)], -1)      # (64, 3, 2): columns for the scale colour and the outline
+    best = np.full(len(rest), np.inf); out = px[rest].copy()
+    for k in range(len(ref)):
+        ab = np.clip(np.linalg.lstsq(A[k], q.T, rcond=None)[0].T, 0, 1)  # (n, 2) shares of scale colour and outline
+        s = ab.sum(1, keepdims=True); ab = np.where(s > 1, ab / s, ab)
+        res = ((q - ab @ A[k].T) ** 2).sum(1); m = res < best
+        best[m] = res[m]; out[m] = W + ab[m, :1] * (blue[k] - W) + ab[m, 1:] * (O2 - W)
+    px[rest] = out
+Image.fromarray(px.reshape(prob.shape).round().astype(np.uint8)).save(OUT + "prob_dickey.png", optimize=True)
 for f in sorted(glob.glob("outputs/figures/fig*.png")):
     n = os.path.basename(f)
     if n.startswith("fig7"):
@@ -44,7 +73,11 @@ A = R[R.counties == "all"]
 c = A[(A.model == "combined (rain pattern, SMAP total)") & (A.cutoff == "Jul 5")].set_index("test_year")
 s = A[(A.model == "SMAP + history") & (A.cutoff == "Jul 5")].set_index("test_year")
 h = A[A.model == "history (mean of past years)"].set_index("test_year")
-D["forecast"] = [{"year": int(y), "fsa": round(c.fsa_total[y] / 1e6, 3), "forecast": round(c.pred_total[y] / 1e6, 3),
+# Yearly totals: the mean of the five seeds (seed 0 + seeds/1-4), as the papers and site text quote (2019: 4.6M).
+_runs = [R] + [pd.read_csv(f"outputs/tables/seeds/forecast_multiyear_seed{i}.csv") for i in range(1, 5)]
+tot = pd.concat([r[(r.counties == "all") & (r.model == "combined (rain pattern, SMAP total)") & (r.cutoff == "Jul 5")]
+                 .set_index("test_year").pred_total for r in _runs], axis=1).mean(axis=1)
+D["forecast"] = [{"year": int(y), "fsa": round(c.fsa_total[y] / 1e6, 3), "forecast": round(tot[y] / 1e6, 3),
                   "history": round(h.pred_total[y] / 1e6, 3), "r_forecast": round(c.r[y], 3), "r_smap": round(s.r[y], 3),
                   "r_history": round(h.r[y], 3)} for y in c.index]
 P = pd.read_csv("outputs/tables/llp_county_predictions.csv", dtype={"fips": str})

@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Site Review</title>
+<title>Unsown · Site Review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
 /* VOICE work: a private review board for the website drafts
    IDEA a designer's wall of printouts: every draft pinned at the same scale, live and scrollable
@@ -39,8 +41,8 @@ select{font:16px system-ui;background:var(--panel);color:var(--ink);border:1px s
 <body>
 <header>
 <div>
-<h1>The site, page by page</h1>
-<p>Temporary review link for the SI Challenge site (Apple product-page style). Each frame is the live page; scroll inside it, or open it full size. The site itself starts at <a href="index.html" style="color:var(--b)">index.html</a>.</p>
+<h1>The site, one story</h1>
+<p>Temporary review link for Unsown, the SI Challenge site: one storytelling page from orbit to the limits (Apple product-page design and colours, 3D maps on MapLibre with real satellite imagery, a NISAR model built in Blender, sunday.ai's opening and thepitch.pt-style scroll motion; the opening plays on every load and waits for a scroll). Each frame is live; scroll inside it, or open it full size. The site itself starts at <a href="index.html" style="color:var(--b)">index.html</a>.</p>
 </div>
 <div class="ctl">
 <div class="seg" role="group" aria-label="Device width"><button id="w-lap" aria-pressed="true">Laptop</button><button id="w-ph" aria-pressed="false">Phone</button></div>
@@ -49,14 +51,11 @@ select{font:16px system-ui;background:var(--panel);color:var(--ink);border:1px s
 </div>
 </header>
 <main class="grid" id="grid"></main>
-<p class="old">Earlier drafts: <a href="archive/product.html">Product page draft</a><a href="archive/atlas.html">County atlas</a><a href="archive/season.html">Season, pass by pass</a><a href="archive/v1.html">1. Research paper</a><a href="archive/v2.html">2. Radar story</a><a href="archive/v3.html">3. Interactive explorer</a><a href="archive/v4.html">4. Science-fair board</a><a href="archive/v5.html">5. Claim ledger</a></p>
+<p class="old">Earlier drafts: <a href="archive/multipage/index.html">Five separate pages, before the single story (Dec 3)</a><a href="archive/sunday-blend/index.html">Apple + sunday.ai colours, before the new motion (Dec 3)</a><a href="archive/apple-3d/index.html">Apple 3D, before the sunday.ai visuals (Dec 3)</a><a href="archive/product.html">Product page draft</a><a href="archive/atlas.html">County atlas</a><a href="archive/season.html">Season, pass by pass</a><a href="archive/v1.html">1. Research paper</a><a href="archive/v2.html">2. Radar story</a><a href="archive/v3.html">3. Interactive explorer</a><a href="archive/v4.html">4. Science-fair board</a><a href="archive/v5.html">5. Claim ledger</a></p>
 <script>
 {
-const V=[['index.html','Overview','Hero, radar-to-model scroll, highlights with + detail sheets, results, L vs C.'],
-['how.html','How it works','Five pinned steps, why radar, the surprise, signals, scaling up, dead ends.'],
-['results.html','Results','12 counties, drag-to-compare county map, timing, L vs C, forecast, flood year, misses.'],
-['compare.html','Compare','Pick any three of 17 methods and sensors, side by side.'],
-['specs.html','Tech Specs','Data, study areas, processing, models, validation, limits, AI use.'],
+const V=[['index.html','The story','Orbit to field, the problem, why radar, how it works, results, compare, beyond 2026, limits, what it adds up to, tech specs.'],
+['assets/nisar_studio.webp','NISAR model (still)','Built in Blender from NASA/JPL diagrams (scripts/50_nisar_model.py); the page shows it live in 3D.'],
 ['deck.html','Slide deck (for the video)','17 claim-and-evidence slides: arrows, overview (O), cue notes (N), prints.',1]];
 const g=document.getElementById('grid'),A=document.getElementById('a'),B=document.getElementById('b');
 g.innerHTML=V.map(([f,t,d,dk],i)=>`<section class="card" data-i="${i}"><h2>${t}</h2><p>${d}</p><div class="frame"${dk?' data-deck="1"':''}><iframe src="${f}" title="${t}" loading="lazy"></iframe></div><a href="${f}" target="_blank" rel="noopener">Open full page</a></section>`).join('');

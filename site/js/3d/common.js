@@ -1,8 +1,48 @@
 /* Shared pieces for the 3D scenes: Three.js import, atlas path parsing, the NISAR model, colour ramps. */
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 export { THREE };
+const VER = new URL(import.meta.url).searchParams.get('v');
+
+/* NISAR as modelled in Blender from NASA/JPL's drawings (scripts/50_nisar_model.py): real size in metres, y up, the bus
+   at the origin, the instrument structure along +x, the solar wings along z and the 12 m reflector overhead. Each call
+   gets its own copy; if the file can't load, the simple stand-in below is used instead. */
+let satReq = null;
+export function loadSatellite() {
+  satReq ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('../../assets/nisar.glb' + (VER ? '?v=' + VER : ''), import.meta.url).href).then(g => {
+    g.scene.traverse(o => {
+      if (o.isLine || o.isLineSegments) { o.material = new THREE.LineBasicMaterial({ color: 0xb4b9c2, transparent: true, opacity: .3, depthWrite: false }); o.renderOrder = 2; }
+      else if (o.isMesh) {
+        const m = o.material;
+        ['map', 'normalMap'].forEach(k => { if (m[k]) m[k].anisotropy = 8; });
+        if (/Reflector_Mesh/.test(m.name)) {   // gold-plated wire mesh: see-through, and warmer than the studio light makes it
+          m.color.set(0xcf9532); m.metalness = .35; m.roughness = .45; m.transparent = true; m.opacity = .52; m.depthWrite = false; m.side = THREE.DoubleSide; o.renderOrder = 1; }
+      }
+    });
+    return g.scene;
+  }).catch(e => { console.warn('NISAR model: using the simple stand-in,', e); return buildSatellite(); });
+  return satReq.then(m => m.clone());
+}
+
+/* soft studio reflections, so the gold blankets and aluminium read as metal */
+export function studioEnv(renderer) {
+  const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(new RoomEnvironment(), .04).texture;
+  pm.dispose(); return t;
+}
 
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the 3D further down the page (studio model, county map) sets up once the opening map has its first view in, so on a
+   slow connection they don't fight over it; after 8 s at the latest, or as soon as the reader gets within two screens */
+export function afterOpening(el) {
+  return new Promise(res => {
+    const H = document.documentElement; if (!H.classList.contains('has3d') || H.classList.contains('h3d-ready')) return res();
+    document.addEventListener('pp:h3d-ready', res, { once: true }); setTimeout(res, 8000);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); res(); } }, { rootMargin: '200% 0px' }).observe(el);
+  });
+}
 
 export function webglOK() {
   try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
@@ -29,18 +69,7 @@ export function ringsToShapes(rings, map) {
   return shapes;
 }
 
-/* probability colour ramp, matching the 2D maps (RdYlGn reversed, 0 to 0.6) */
-const RYG = [[0, [26, 152, 80]], [.25, [145, 207, 96]], [.5, [254, 224, 139]], [.75, [252, 141, 89]], [1, [215, 48, 39]]];
-export function rampRYG(t) {
-  t = Math.min(1, Math.max(0, t));
-  for (let i = 1; i < RYG.length; i++) if (t <= RYG[i][0]) {
-    const [a, ca] = RYG[i - 1], [b, cb] = RYG[i], u = (t - a) / (b - a);
-    return new THREE.Color(...ca.map((c, k) => (c + (cb[k] - c) * u) / 255));
-  }
-  return new THREE.Color(215 / 255, 48 / 255, 39 / 255);
-}
-
-/* A stylised NISAR: gold bus, one solar wing, boom and a 12 m mesh reflector. Not to scale. */
+/* Fallback stand-in for NISAR (used only if the model file fails): gold bus, one solar wing, boom and a mesh reflector. */
 export function buildSatellite() {
   const g = new THREE.Group();
   const gold = new THREE.MeshStandardMaterial({ color: 0xc8a24a, metalness: .85, roughness: .32 });

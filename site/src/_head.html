@@ -2,10 +2,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
+<meta property="og:type" content="website">
+{{CANON}}<meta property="og:site_name" content="Unsown">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{SITE}}assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NISAR radar satellite beside the headline: Seeing the fields that never got planted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v={{V}}"}}</script>
+<script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
+   has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
+   connection never swaps the page under the reader and the stand-in pictures aren't downloaded; undone if 3D fails */
+{{REDIRECT}}(()=>{const d=document.documentElement;let a=null;try{a=JSON.parse(sessionStorage.getItem('pp:arrive')||'null');sessionStorage.removeItem('pp:arrive')}catch(e){}
+/* arrived through the closing button of the page before: the same blue and name cover this page, then lift (html.arrive
+   in site.css). A trackpad flick keeps sending wheel events after the new page opens, which scrolled it down and past its
+   opening, so until they stop the page is held at its top; its first reveals wait for the cover to lift (PPshown, site.js) */
+if(!a||a.to!==location.pathname||Date.now()-a.at>15e3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.dataset.arrive=a.t;d.classList.add('arrive');window.PPshown=new Promise(r=>setTimeout(r,520));setTimeout(()=>d.classList.remove('arrive'),1300);
+const t0=performance.now(),K=['ArrowDown','ArrowUp','PageDown','PageUp',' ','End','Home'],o={capture:true,passive:false};let q=t0;
+const stop=e=>{q=performance.now();e.preventDefault();e.stopPropagation()},key=e=>{if(K.includes(e.key))stop(e)},pin=()=>{if(scrollY)scrollTo(0,0)};
+addEventListener('wheel',stop,o);addEventListener('touchmove',stop,o);addEventListener('keydown',key,true);addEventListener('scroll',pin,{passive:true});
+const free=()=>{const n=performance.now();if(n-t0<900||(n-q<250&&n-t0<4000))return setTimeout(free,50);
+removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);removeEventListener('keydown',key,true);removeEventListener('scroll',pin)};setTimeout(free,900)})();
+(()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
+if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
+setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v={{V}}","./js/3d/mapkit.js":"./js/3d/mapkit.js?v={{V}}","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
 <script src="js/site.js" defer></script>

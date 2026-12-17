@@ -59,7 +59,9 @@ See `docs/FACT_SHEET.md` for every number and `docs/LAB_NOTEBOOK.md` for how we 
 | `data/` | downloaded and derived data (git-ignored, re-creatable) |
 | `outputs/figures`, `outputs/tables` | results that go in the write-up |
 | `docs/LAB_NOTEBOOK.md` | dated log of every decision and result, in plain English |
-| `docs/` | data notes, PDF outline, fact sheet, video plan |
+| `docs/` | data notes, PDF outline, fact sheet, video plan; `docs/SUBMISSION_CHECKLIST.md` lists what Will still fills in before submitting |
+| `site/` | the website (built from `site/src/` by step 47) and the video slide deck |
+| `tools/sitecheck/` | browser checks for the website: glitches, Safari, accessibility, smoothness, print (see its README) |
 
 ## Running it
 ```bash
@@ -70,9 +72,42 @@ uv run python scripts/01_fsa_download.py
 # 38 Sentinel-1 for a past year, 39 flood-year test, 41 cross-year test, 43 no-label estimate, 45 small analyses,
 # 35/42/44 figures 11-13 (42 <region> for each Sentinel-1 region; 41 takes --train 2019,2020 for two years),
 # 46 website assets (site/assets/: figures, data.js, atlas.js; site/archive/v3.html), 48 3D scene data (terrain.json,
-# terrain_radar.jpg: the Dickey County window's fields and radar), 47 build the website
-# (site/index, how, results, compare, specs .html from site/src/ + shared css/site.css, js/; edit site/src/, not the
-# built pages). Slides for the video: site/deck.html. Review board: site/review.html. Earlier drafts: site/archive/
+# terrain_radar.jpg: the Dickey County window's fields and radar; map/dickey.json: its lon/lat corners), 49 map data
+# (site/assets/map/: counties, frames, states as lon/lat GeoJSON for the MapLibre maps), 50 the NISAR 3D model (run
+# in Blender 5.2: blender -b --factory-startup -P scripts/50_nisar_model.py -- --render review,studio,space; real size
+# from NASA/JPL diagrams, procedural textures; writes site/assets/nisar.glb (meshopt), site/assets/nisar_studio.webp,
+# models/nisar.blend and Cycles stills in models/renders/), 47 build the website: seven pages (Dec 4), a short overview
+# (index.html: the opening flight, In short, one full-screen Dive deeper button; no nav bar), the Dive deeper page
+# (deeper.html: a card per chapter) and story, model, results, beyond and specs.html, each with the top nav, from site/src/<page>.html + _head/_splash/_nav/_foot/_footnotes + shared
+# css/site.css, js/ (edit site/src/, not the built pages); a link to an id on another page is pointed at that page, and
+# how.html / compare.html redirect to their chapters. Earlier versions: site/archive/overview-cards-dec4/ (the overview with chapter cards), site/archive/onepage-dec4/ (one long page),
+# site/archive/multipage/ (the first five pages). Slides for the video: site/deck.html. Review board: site/review.html. Earlier drafts: site/archive/
+# 52 the folder to upload (dist/site/: only what the public site uses; run after 47, with the same SITE_URL).
+# 53 plain-language website charts (site/assets/site_signatures|signals|no_labels[_m].png: fig2, fig8 and fig13 redrawn
+# with plain titles and site colours, a laptop and a phone layout each; run before 47; the paper figures are untouched).
+# 54 data for the website's "Inside the model" chapter (site/assets/model.js): rebuilds Dickey County's field model
+# exactly (checked against step 9c), three real example fields, their path through tree 1 and their chance after each of
+# the 400 trees, and the final model's input shares (outputs/tables/model_design.json); run before 53 (site_model.png).
+# It also writes site/assets/model3d.js for the model page's 3D view: every Dickey field's May 23 and Jul 22 leaf echo
+# vs neighbors, its chance, camera label and acres, and the walk-through field's cuts in tree 1. The view's still
+# pictures (site/assets/model3d_still[_m].jpg, shown without WebGL, with reduced motion and in print) are screenshots of
+# it with the captions hidden.
+# 51 the link-preview card for chat apps and social sites (site/assets/share.jpg, 1200x630, from the step 50 render)
+# and the iPhone/iPad home-screen icon (site/assets/icon-180.png;
+# needs Playwright: python3 scripts/51_share_card.py). Once the site has a home, build with SITE_URL=https://.../ so the
+# preview image gets the full address that Facebook, X and LinkedIn need. The page also prints / saves as a clean PDF
+# (the "print / save as PDF" @media print block in site/css/site.css).
+# Name: Unsown (mark: a 3x3 grid of fields with the middle one empty). Look: Apple product page (type, nav, copy, +
+# sheets, compare, specs) in Apple colours only (white, #f5f5f7, black), with sunday.ai's opening splash (pictograms
+# turn into U-N-S-O-W-N; it plays on every load and reload, and the visitor scrolls to lift it) and visuals (inset
+# night cards that widen, closing curtain; no top bar, no chapter rail and no red since Dec 4), plus thepitch.pt-style scroll motion (Lenis,
+# word-mask headlines, odometer digits, self-drawing rules, media wipes, statement fill, ribbons, closing marquee).
+# Skills: ~/.claude/skills/sunday-ai-design and ~/.claude/skills/thepitch-motion. Motion code: end of site/js/site.js
+# and the MOTION block in site/css/site.css; all of it is off under reduced motion. Earlier versions: site/archive/
+# sunday-blend/ (sunday colours) and site/archive/apple-3d/ (pure Apple 3D).
+# 3D maps: MapLibre GL JS 6.18 (vendored in site/js/vendor/maplibre, BSD-3, the same library as the NASA Space Apps
+# project) over Esri World Imagery; site/js/3d/mapkit.js sets it up, hero.js is the opening flight (the Blender NISAR as a
+# Three.js custom layer, real radar image pinned to its corners, fields as fill-extrusions), counties.js the Results prisms.
 ```
 
 NISAR access needs a free NASA Earthdata login (token in `~/.earthdata_token`). Downloads stop themselves if the

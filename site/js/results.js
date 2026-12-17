@@ -1,4 +1,5 @@
-/* Results page: the county swipe map, the county list, three charts and the flood-year tabs.
+/* The county swipe map, the county list, three charts and the flood-year tabs. Used by results.html (map, list, charts
+   B and A) and beyond.html (chart D, flood-year tabs): each part runs only where its elements are on the page.
    Data: assets/data.js (window.PP_DATA) and assets/atlas.js (window.PP_ATLAS), both written by scripts/46_site_assets.py. */
 (() => {
   const D = window.PP_DATA, A = window.PP_ATLAS, NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id);
@@ -11,8 +12,9 @@
   const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 
   /* ---------------- county swipe map ---------------- */
+  if ($('mapwrap')) {
   const MODES = {
-    n26: { key: 'n26', est: 'nisar', estName: 'NISAR estimate', short: 'NISAR', cuts: [.005, .01, .02, .04, .08, .12], axisMax: .16, frameLabel: 'NISAR frame' },
+    n26: { key: 'n26', est: 'nisar', estName: 'NISAR estimate', short: 'NISAR', cuts: [.005, .01, .02, .04, .08, .12], axisMax: .16, frameLabel: 'NISAR area' },
     s19: { key: 's19', est: 'radar', estName: 'Sentinel-1 estimate', short: 'Sentinel-1', cuts: [.05, .1, .2, .3, .4, .5], axisMax: .7, frameLabel: 'Region' }
   };
   let mode = MODES.n26, sel = null, split = .5;
@@ -44,9 +46,10 @@
     document.querySelectorAll('#tb tr').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
     if (!d) { $('sel').innerHTML = `<p class="cname">${c.name}</p><p class="cmeta">${c.st} · not in this test</p><p class="empty">Outside the ${mode.key === 'n26' ? '97 counties I ran NISAR on' : 'three Sentinel-1 regions'}.</p>`; return; }
     const diff = (d[mode.est] - d.fsa) * 100;
-    $('sel').innerHTML = `<p class="cname">${c.name} County</p><p class="cmeta">${c.st} · ${mode.key === 'n26' ? 'NISAR frame ' + d.frame + ' · ' + Math.round(d.acres / 1e3) + 'k corn + soybean acres' : 'Sentinel-1 region ' + d.region}</p>
+    $('sel').innerHTML = `<p class="cname">${c.name} County</p><p class="cmeta">${c.st} · ${mode.key === 'n26' ? 'NISAR area ' + d.frame + ' · ' + Math.round(d.acres / 1e3) + 'k corn + soybean acres' : 'Sentinel-1 region ' + d.region}</p>
       <div class="cpair"><div><b>${pct(d.fsa)}</b><span>FSA reported</span></div><div><b class="e">${pct(d[mode.est])}</b><span>${mode.estName}</span></div></div>
-      <p class="cnote">${Math.abs(diff).toFixed(1)} points ${diff >= 0 ? 'above' : 'below'} the report.${mode.key === 'n26' ? ` About ${Math.round(Math.abs(d.nisar - d.fsa) * d.acres).toLocaleString()} acres apart.` : ` USDA's crop map: ${pct(d.cdl)} fallow.`}</p>`;
+      <p class="cnote">${Math.abs(diff).toFixed(1)} points ${diff >= 0 ? 'above' : 'below'} the report.${mode.key === 'n26' ? ` About ${Math.round(Math.abs(d.nisar - d.fsa) * d.acres).toLocaleString()} acres apart.` : ` USDA's crop map: ${pct(d.cdl)} fallow.`}</p>
+      ${c.n26 ? `<p class="cnote"><a class="chev" href="counties.html?c=${c.fips}">${c.name} County up close: every model, the data and every field</a></p>` : ''}`;
   };
   const table = () => {
     const k = mode.key, st = $('stf').value, s = $('sort').value;
@@ -67,7 +70,7 @@
   const wrap = $('mapwrap'), tip = $('tip'), H = $('gHit');
   H.addEventListener('pointermove', e => { const i = e.target.getAttribute('data-i'); if (i == null) return; const c = A.counties[i], d = c[mode.key], r = wrap.getBoundingClientRect();
     tip.innerHTML = d ? `<b>${c.name}, ${c.st}</b><br>FSA ${pct(d.fsa)} · ${mode.short} ${pct(d[mode.est])}` : `<b>${c.name}, ${c.st}</b><br>not in this test`;
-    tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1; });
+    tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1; window.PPkeep && PPkeep(tip); });
   H.addEventListener('pointerleave', () => tip.style.opacity = 0);
   H.addEventListener('click', e => { const i = e.target.getAttribute('data-i'); if (i != null) show(+i); });
   const knob = $('knob');
@@ -77,6 +80,7 @@
   knob.addEventListener('pointerdown', e => { drag = true; knob.setPointerCapture(e.pointerId); });
   knob.addEventListener('pointermove', e => { if (!drag) return; const r = wrap.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); });
   knob.addEventListener('pointerup', () => drag = false);
+  knob.addEventListener('pointercancel', () => drag = false);
   knob.addEventListener('keydown', e => { const s = { ArrowLeft: -.05, ArrowRight: .05, ArrowDown: -.05, ArrowUp: .05 }[e.key]; if (s) { e.preventDefault(); setSplit(split + s); } if (e.key === 'Home') { e.preventDefault(); setSplit(0); } if (e.key === 'End') { e.preventDefault(); setSplit(1); } });
   $('frames').onchange = e => $('gFrames').style.display = e.target.checked ? '' : 'none';
   const setMode = k => { mode = MODES[k]; $('m26').setAttribute('aria-pressed', k === 'n26'); $('m19').setAttribute('aria-pressed', k === 's19');
@@ -85,14 +89,15 @@
     paint(); legend(); nums(); table(); if (sel != null) show(sel); };
   $('m26').onclick = () => setMode('n26'); $('m19').onclick = () => setMode('s19');
   setSplit(.5); setMode('n26');
+  }
 
   /* ---------------- charts ---------------- */
   const T0 = Date.UTC(2026, 2, 1), T1 = Date.UTC(2026, 10, 1), tx = d => (Date.parse(d) - T0) / (T1 - T0);
-  const fmtD = d => new Date(Date.parse(d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const fmtD = d => new Date(Date.parse(d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0');   // a date never splits over two lines
   const MONTHS = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
   const txt = (p, x, y, s, a = {}) => { const e = mk('text', { x, y, ...a }, p); e.textContent = s; return e; };
   const frame = (id, W, H, m) => { const fig = $(id); return { fig, svg: fig.querySelector('svg'), tip: fig.querySelector('.tip'), W, H, m, iw: W - m.l - m.r, ih: H - m.t - m.b }; };
-  const showTip = (f, html, vx, vy) => { const r = f.svg.getBoundingClientRect(), fr = f.fig.getBoundingClientRect(), k = r.width / f.W; f.tip.innerHTML = html; f.tip.style.left = (r.left - fr.left + vx * k) + 'px'; f.tip.style.top = (r.top - fr.top + vy * k) + 'px'; f.tip.style.opacity = 1; };
+  const showTip = (f, html, vx, vy) => { const r = f.svg.getBoundingClientRect(), fr = f.fig.getBoundingClientRect(), k = r.width / f.W; f.tip.innerHTML = html; f.tip.style.left = (r.left - fr.left + vx * k) + 'px'; f.tip.style.top = (r.top - fr.top + vy * k) + 'px'; f.tip.style.opacity = 1; window.PPkeep && PPkeep(f.tip); };
   const hideTip = f => f.tip.style.opacity = 0;
   const grid = (f, g, ticks, y, fmt) => ticks.forEach(t => { mk('line', { x1: f.m.l, x2: f.W - f.m.r, y1: y(t), y2: y(t), stroke: '#e8e8ed' }, g); txt(g, f.m.l - 10, y(t) + 4, fmt(t), { 'text-anchor': 'end' }); });
   const line = (g, pts, c) => { mk('path', { d: 'M' + pts.map(p => p.join(',')).join('L'), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g); pts.forEach(p => mk('circle', { cx: p[0], cy: p[1], r: 4.5, fill: c, stroke: '#fff', 'stroke-width': 2 }, g)); };
@@ -103,7 +108,7 @@
     hit.addEventListener('pointerleave', () => { hideTip(f); hair.setAttribute('opacity', 0); }); };
 
   // B: how early
-  { const f = frame('cB', 920, 300, { l: 44, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
+  if ($('cB')) { const f = frame('cB', 920, 300, { l: 44, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
     const x = d => f.m.l + tx(d) * f.iw, y = v => f.m.t + (1 - (v - .4) / .6) * f.ih;
     grid(f, g, [.4, .6, .8, 1], y, t => t.toFixed(1)); months(g, f, x);
     const fx = x('2026-08-12'); mk('line', { x1: fx, x2: fx, y1: f.m.t, y2: f.H - f.m.b, stroke: INK, 'stroke-dasharray': '3 4' }, g); txt(g, fx + 6, f.m.t + 12, 'FSA first release, Aug 12', { fill: INK });
@@ -112,28 +117,28 @@
     line(g, P97.map(p => [x(p.d), y(p.r)]), S2); line(g, P12.map(p => [x(p.d), y(p.r)]), S1);
     txt(g, x(P12.at(-1).d) + 10, y(P12.at(-1).r) + 4, '12 counties', { class: 'lab', fill: S1 }); txt(g, x(P97.at(-1).d) + 10, y(P97.at(-1).r) + 4, '97 counties', { class: 'lab', fill: S2 });
     [...P12, ...P97].forEach(p => { const h = mk('circle', { cx: x(p.d), cy: y(p.r), r: 14, fill: 'transparent' }, f.svg);
-      h.addEventListener('pointerenter', () => showTip(f, `<i style="background:${p.c}"></i><b>${p.n}</b><br>data through ${fmtD(p.d)}: r ${p.r.toFixed(2)}`, x(p.d), y(p.r))); h.addEventListener('pointerleave', () => hideTip(f)); });
-    dtable('tB', ['Data through', 'Model', 'County r'], [...P12, ...P97].map(p => [fmtD(p.d), p.n, p.r.toFixed(2)])); }
+      h.addEventListener('pointerenter', () => showTip(f, `<i style="background:${p.c}"></i><b>${p.n}</b><br>radar up to ${fmtD(p.d)}: correlation ${p.r.toFixed(2)}`, x(p.d), y(p.r))); h.addEventListener('pointerleave', () => hideTip(f)); });
+    dtable('tB', ['Radar up to', 'Model', 'Correlation with FSA'], [...P12, ...P97].map(p => [fmtD(p.d), p.n, p.r.toFixed(2)])); }
 
   // A: L vs C by pass
-  { const f = frame('cA', 920, 340, { l: 44, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
+  if ($('cA')) { const f = frame('cA', 920, 340, { l: 44, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
     const x = d => f.m.l + tx(d) * f.iw, y = v => f.m.t + (1 - v) * f.ih;
     grid(f, g, [0, .25, .5, .75, 1], y, t => t.toFixed(2)); months(g, f, x);
     mk('line', { x1: f.m.l, x2: f.W - f.m.r, y1: y(.5), y2: y(.5), stroke: GREY, 'stroke-dasharray': '4 4' }, g);
-    txt(g, f.W - f.m.r + 8, y(.5) + 4, 'no difference'); txt(g, f.W - f.m.r + 8, y(.9), 'brighter'); txt(g, f.W - f.m.r + 8, y(.1), 'darker');
+    txt(g, f.W - f.m.r + 8, y(.5) + 4, 'no difference'); txt(g, f.W - f.m.r + 8, y(.9), 'stronger echo'); txt(g, f.W - f.m.r + 8, y(.1), 'weaker echo');
     const L = D.lvc_timeline.filter(r => r.sensor.startsWith('NISAR')), C = D.lvc_timeline.filter(r => r.sensor.startsWith('Sentinel'));
     line(g, C.map(r => [x(r.date), y(r.auc)]), S2); line(g, L.map(r => [x(r.date), y(r.auc)]), S1);
     const m23 = L.find(r => r.date === '2026-05-23'), j22 = L.find(r => r.date === '2026-07-22');
     txt(g, x(m23.date) - 8, y(m23.auc) - 10, 'May 23: soaked', { class: 'lab', fill: S1, 'text-anchor': 'end' });
     txt(g, x(j22.date) + 10, y(j22.auc) + 18, 'Jul 22: less crop', { class: 'lab', fill: S1 });
-    txt(g, x(L.at(-1).date) + 8, y(L.at(-1).auc) + 4, 'L-band', { class: 'lab', fill: S1 }); txt(g, x(C.at(-1).date) + 8, y(C.at(-1).auc) + 4, 'C-band', { class: 'lab', fill: S2 });
+    txt(g, x(L.at(-1).date) + 8, y(L.at(-1).auc) + 4, 'NISAR', { class: 'lab', fill: S1 }); txt(g, x(C.at(-1).date) + 8, y(C.at(-1).auc) + 4, 'Sentinel-1', { class: 'lab', fill: S2 });
     const near = (arr, t) => arr.reduce((a, b) => Math.abs(Date.parse(b.date) - t) < Math.abs(Date.parse(a.date) - t) ? b : a);
     crosshair(f, vx => { const t = T0 + (vx - f.m.l) / f.iw * (T1 - T0), a = near(L, t), b = near(C, t);
-      showTip(f, `<i style="background:${S1}"></i>L-band ${fmtD(a.date)}: ${a.auc.toFixed(2)}<br><i style="background:${S2}"></i>C-band ${fmtD(b.date)}: ${b.auc.toFixed(2)}`, x(a.date), Math.min(y(a.auc), y(b.auc))); return x(a.date); });
-    dtable('tA', ['Date', 'Sensor', 'AUC'], D.lvc_timeline.map(r => [fmtD(r.date), r.sensor, r.auc.toFixed(2)])); }
+      showTip(f, `<i style="background:${S1}"></i>NISAR ${fmtD(a.date)}: ${a.auc.toFixed(2)}<br><i style="background:${S2}"></i>Sentinel-1 ${fmtD(b.date)}: ${b.auc.toFixed(2)}`, x(a.date), Math.min(y(a.auc), y(b.auc))); return x(a.date); });
+    dtable('tA', ['Date', 'Satellite', 'Score (AUC)'], D.lvc_timeline.map(r => [fmtD(r.date), r.sensor, r.auc.toFixed(2)])); }
 
   // D: forecast by year
-  { const f = frame('cD', 920, 320, { l: 52, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
+  if ($('cD')) { const f = frame('cD', 920, 320, { l: 52, r: 110, t: 14, b: 30 }), g = mk('g', {}, f.svg);
     const Y = D.forecast, n = Y.length, x = i => f.m.l + i / (n - 1) * f.iw, y = v => f.m.t + (1 - v / 6) * f.ih;
     grid(f, g, [0, 2, 4, 6], y, t => t + 'M'); Y.forEach((r, i) => txt(g, x(i), f.H - 8, r.year, { 'text-anchor': 'middle' }));
     const S = [['history', S2, 'Past years'], ['forecast', S1, 'Forecast'], ['fsa', INK, 'FSA']];
