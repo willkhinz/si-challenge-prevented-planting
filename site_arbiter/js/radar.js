@@ -20,8 +20,18 @@ const easeO = x => 1 - Math.pow(1 - cl(x), 3);
 const url = p => new URL('../assets/radar/' + p + (VER ? '?v=' + VER : ''), import.meta.url).href;
 
 if (sec) {
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); init().catch(e => { console.warn('Radar frames off:', e); sec.classList.remove('on3d'); }); } }, { rootMargin: '150% 0px' });
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    io.disconnect();
+    init().catch(e => { console.warn('Radar frames off:', e); sec.classList.remove('on3d'); });
+  };
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) start(); }, { rootMargin: '350% 0px' });
   io.observe(sec);
+  // Warm up before the reader reaches #why-radar so the first Blender frame is already painted on entry
+  if (document.readyState === 'complete') setTimeout(start, 800);
+  else addEventListener('load', () => setTimeout(start, 800), { once: true });
 }
 
 async function init() {
@@ -43,33 +53,65 @@ async function init() {
   lab('bounce', 'Bounces off the leaf tops', 'l note', i => i === 2 ? 1 : 0);
   lab('nisar', '<b>NISAR</b><span>long-wave radar · 24 cm</span><span class="b">every 12 days</span>', 'l', i => i >= 3 ? 1 : 0);
   lab('reach', 'Reaches the stems and soil', 'r note', i => i === 3 ? 1 : 0);
-  [['planted_l', 'Planted'], ['wet', 'Too wet to plant'], ['planted_r', 'Planted']].forEach(([k, s]) => lab(k, s, 'c gnd', i => i === 0 ? 1 : .7));
+  [['planted_l', 'Planted'], ['wet', 'Too wet to plant'], ['planted_r', 'Planted']].forEach(([k, s]) => lab(k, s, 'c gnd', i => i === 0 ? 1 : 0));
   const size = () => labs.forEach(L => { L.w = L.e.offsetWidth; L.h = L.e.offsetHeight; });
 
-  /* frames: the four key views first, then halves, quarters, ... so a fast scroll always has a near one to show */
+  /* frames: load the initial resting frame first so Step 0 never flashes a cloud frame or cartoon SVG, then load the
+     other key views and progressive transition frames without starving them behind multi-MB video downloads */
   const phone = () => innerWidth < 834;
   let set = phone() ? 'm' : 'd';
   const imgs = new Array(N).fill(null);
   let want = 0, have = -1, cur = 0, raf = 0, last = 0, shown = -1, dirty = true, vis = false;
+  let lastT = -1, lastMove = 0, pending = 0;
   const order = [];
   for (let step = PER; step >= 1; step = Math.floor(step / 2)) for (let j = 0; j < N; j += step) if (!order.includes(j)) order.push(j);
   const need = RM ? order.filter(j => j % PER === 0) : order;
   let gen = 0;
-  const load = () => {
-    const my = ++gen, queue = need.slice();
+  const loadOne = (j, my) => new Promise(res => {
+    if (imgs[j] && imgs[j].set === set) return res();
+    const im = new Image(); im.decoding = 'async';
+    im.src = url(`${set}/f${String(j).padStart(3, '0')}.webp`);
+    im.decode().then(() => {
+      if (my !== gen) return;
+      imgs[j] = { im, set }; dirty = true;
+      // Paint the first decoded frame immediately even before entering the viewport so the SVG is already hidden
+      if (shown < 0 && W > 0 && H > 0) {
+        draw(j); shown = j; dirty = false;
+        place(j, 1);
+        sec.classList.add('on3d');
+      }
+      kick();
+    }, () => {}).finally(res);
+  });
+  const load = async () => {
+    const my = ++gen;
+    const j0 = Math.round(cl(want, 0, (N - 1) / PER)) * PER;
+    const queue = need.filter(j => j !== j0 && !(imgs[j] && imgs[j].set === set));
+    pending = queue.length + (imgs[j0] && imgs[j0].set === set ? 0 : 1);
+    await loadOne(j0, my);
+    if (my !== gen) return;
+    pending = queue.length;
+    const pick = () => {
+      const target = cl(want, 0, (N - 1) / PER) * PER;
+      // Keep the remaining key frames first; within transition frames, prefer ones near the reader's position
+      if (queue[0] % PER === 0) return queue.shift();
+      let best = 0, bestD = Math.abs(queue[0] - target), lim = Math.min(queue.length, 16);
+      for (let i = 1; i < lim; i++) {
+        if (queue[i] % PER === 0) { best = i; break; }
+        const d = Math.abs(queue[i] - target);
+        if (d < bestD) { best = i; bestD = d; }
+      }
+      return queue.splice(best, 1)[0];
+    };
     const next = () => {
       if (my !== gen || !queue.length) return;
-      const j = queue.shift();
-      if (imgs[j] && imgs[j].set === set) return next();
-      const im = new Image(); im.decoding = 'async';
-      im.src = url(`${set}/f${String(j).padStart(3, '0')}.webp`);
-      im.decode().then(() => { if (my === gen) { imgs[j] = { im, set }; dirty = true; kick(); } }, () => {}).finally(next);
+      const j = pick();
+      loadOne(j, my).finally(() => { if (my === gen) { pending = Math.max(0, pending - 1); vcheck(); next(); } });
     };
     for (let k = 0; k < 4; k++) next();
   };
 
-  /* where the picture goes: wide screens fill the stage (cover); phones fit the crop across the stage's width, centred
-     in the drawing's place above the cards */
+  /* where the picture goes: wide screens fill the stage (cover); narrow screens fit the crop inside the stage's art area */
   let W = 0, H = 0, dpr = 1, fit = { s: 1, dx: 0, dy: 0, sx: 0 };
   const layout = () => {
     const r = stage.getBoundingClientRect();
@@ -80,23 +122,30 @@ async function init() {
       const s = Math.max(W / FW, H / FH);
       fit = { s, dx: (W - FW * s) / 2, dy: (H - FH * s) / 2, sx: 0 };
     } else {
-      const a = art.getBoundingClientRect(), cw = FW * (1 - C0), s = W / cw;
-      const top = a.top - r.top, ah = a.height;
-      fit = { s, dx: 0, dy: top + Math.max(0, (ah - FH * s) / 2), sx: C0 * FW };
+      const a = art.getBoundingClientRect(), cw = FW * (1 - C0), ah = Math.max(1, a.height), s = Math.min(W / cw, ah / FH);
+      const top = a.top - r.top;
+      fit = { s, dx: (W - cw * s) / 2, dy: top + Math.max(0, (ah - FH * s) / 2), sx: C0 * FW };
     }
-    const want = phone() ? 'm' : 'd';
-    if (want !== set) { set = want; load(); }
+    const wantSet = phone() ? 'm' : 'd';
+    if (wantSet !== set) { set = wantSet; load(); }
     vids.forEach((o, h) => { if (!o) return; if (o.set !== set) vdrop(h); else vplace(o); });
-    size(); dirty = true; kick();
+    size(); dirty = true;
+    if (shown >= 0 && W > 0 && H > 0) { draw(shown); place(shown, 1); dirty = false; }
+    kick();
   };
 
-  /* the loops: one video per view, made when the reader reaches the step before it (once its still is in); started a
-     quarter second after the reader comes to rest on the view, shown from its first frame on screen, paused after its
-     fade-out. Each is downloaded whole and played from memory: the site's host ignores partial (range) requests, which
-     Safari needs to play a video straight from a server. */
+  /* the loops: one video per view, downloaded after its step's scroll frames are in so it never stalls scrolling; started
+     after the reader rests on a view, seeked cleanly to t = 0 before reveal, and hidden immediately when scrolling starts */
   const LO = meta.loops && !RM && !(navigator.connection && navigator.connection.saveData) ? meta.loops : null;
   const vids = [];
   let act = -1, wait = 0;
+  const stepReady = k => {
+    if (!imgs[k * PER] || imgs[k * PER].set !== set) return false;
+    if (RM) return true;
+    const lo = Math.max(0, (k - 1) * PER), hi = Math.min(N - 1, (k + 1) * PER);
+    for (let j = lo; j <= hi; j += 6) if (!imgs[j] || imgs[j].set !== set) return false;
+    return true;
+  };
   const vplace = o => {
     const x0 = o.set === 'm' ? LO.crop : 0, s = fit.s;     // the share of the frame's width where the video starts
     Object.assign(o.v.style, { left: (fit.dx + (x0 * FW - fit.sx) * s) + 'px', top: fit.dy + 'px', width: FW * (1 - x0) * s + 'px', height: FH * s + 'px' });
@@ -107,7 +156,7 @@ async function init() {
     const v = document.createElement('video');
     v.className = 'rd-v'; v.muted = v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disablePictureInPicture = true;
-    const o = vids[h] = { v, set, bad: false, src: '' };
+    const o = vids[h] = { v, set, bad: false, src: '', tok: 0 };
     v.addEventListener('error', () => { o.bad = true; if (act === h) vstop(); });
     fetch(url(`${set}/loop${h}.mp4`)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
       if (vids[h] !== o) return;
@@ -121,6 +170,7 @@ async function init() {
   const vdrop = h => {
     const o = vids[h];
     if (act === h) vstop();
+    o.tok++;
     o.v.removeAttribute('src'); o.v.load(); o.v.remove();
     if (o.src) URL.revokeObjectURL(o.src);
     vids[h] = null;
@@ -132,21 +182,35 @@ async function init() {
     if (o.src) vplay(h);
   };
   const vplay = h => {
-    const o = vids[h], v = o.v, show = () => { if (act === h) v.classList.add('on'); };
-    const first = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else show(); };
-    try { v.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
-    if (!v.paused) return first();             // back before its fade-out ended: it is still playing
-    v.addEventListener('playing', first, { once: true });
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});      // not allowed (e.g. Low Power Mode) or cut short: the still stays
+    const o = vids[h], v = o.v, tok = ++o.tok;
+    const reveal = () => {
+      if (act !== h || o.tok !== tok) return;
+      const show = () => { if (act === h && o.tok === tok) v.classList.add('on'); };
+      v.requestVideoFrameCallback ? v.requestVideoFrameCallback(show) : show();
+    };
+    const playNow = () => {
+      if (act !== h || o.tok !== tok) return;
+      if (!v.paused) return reveal();
+      v.addEventListener('playing', reveal, { once: true });
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});      // not allowed (e.g. Low Power Mode) or cut short: the still stays
+    };
+    if (!v.paused) v.pause();
+    if (v.readyState >= 1 && v.currentTime > .02) {
+      v.addEventListener('seeked', playNow, { once: true });
+      try { v.currentTime = 0; } catch (e) { playNow(); }
+    } else {
+      playNow();
+    }
   };
   function vstop() {
     clearTimeout(wait); wait = 0;
     if (act < 0) return;
     const h = act, o = vids[h]; act = -1;
     if (!o) return;
+    o.tok++;
     o.v.classList.remove('on');
-    setTimeout(() => { if (act !== h) o.v.pause(); }, 650);
+    setTimeout(() => { if (act !== h && o.v && !o.v.paused) o.v.pause(); }, 80);
   }
   const hold = () => {                        // the view the reader rests on, with its still on screen; else -1
     const h = Math.round(want);
@@ -154,15 +218,34 @@ async function init() {
   };
   const vcheck = () => {
     if (!LO) return;
-    if (vis) for (const k of [cur, cur + 1]) if (k < LO.n && imgs[k * PER] && imgs[k * PER].set === set) vget(k);
+    const ready = stepReady(cur);
+    if (vis && ready && (!pending || hold() === cur)) {
+      vget(cur);
+      if (!pending && cur + 1 < LO.n) vget(cur + 1);
+    }
     const h = hold();
     if (act >= 0 && act !== h) vstop();
-    if (h < 0) { clearTimeout(wait); wait = 0; return; }
-    if (act !== h && !wait) wait = setTimeout(() => { wait = 0; const k = hold(); if (k >= 0 && act !== k) vstart(k); }, 250);
+    if (h < 0 || !stepReady(h)) { clearTimeout(wait); wait = 0; return; }
+    if (act !== h && !wait) {
+      const delay = Math.max(120, 250 - (performance.now() - lastMove));
+      wait = setTimeout(() => {
+        wait = 0;
+        const k = hold();
+        if (k < 0 || act === k) return;
+        if (performance.now() - lastMove < 230) vcheck();
+        else vstart(k);
+      }, delay);
+    }
   };
 
   /* the story's position: a step holds for its first 42%, then glides to the next view */
-  const update = (t, i, lp) => { want = i + (RM ? 0 : easeO((lp - .42) / .58) * (i < 3 ? 1 : 0)); cur = i; kick(); };
+  const update = (t, i, lp) => {
+    if (Math.abs(t - lastT) > 1e-4) { lastT = t; lastMove = performance.now(); }
+    want = i + (RM ? 0 : easeO((lp - .42) / .58) * (i < 3 ? 1 : 0));
+    cur = i;
+    if (act >= 0 && Math.abs(want - act) > .001) vstop();
+    kick();
+  };
   sec.dispatchEvent(new CustomEvent('pp:3d', { detail: update }));
 
   const nearest = j => { for (let d = 0; d < N; d++) { if (imgs[j - d]) return j - d; if (imgs[j + d]) return j + d; } return -1; };
@@ -178,7 +261,9 @@ async function init() {
   const place = (j, dt) => {
     const A = meta.frames[j], f = RM ? 1 : 1 - Math.exp(-dt * 9);   // the fade takes the same time at any frame rate
     labs.forEach(L => {
-      const target = L.show(cur); L.op += (target - L.op) * f;
+      const target = L.show(cur);
+      L.op += (target - L.op) * f;
+      if (Math.abs(target - L.op) < .004) L.op = target;
       const p = A[L.key];
       let ok = p && L.op > .01;
       let x = 0, y = 0;
@@ -190,6 +275,8 @@ async function init() {
       if (!ok) return;
       const k = L.e.classList;
       let left = k.contains('l') ? x + 14 : k.contains('r') ? x - 14 - L.w : x - L.w / 2;
+      if (L.key === 's1' && k.contains('r') && left < 10) { left = Math.max(x + 14, W * .52); k.add('flip'); }
+      else k.remove('flip');
       left = Math.min(Math.max(left, 10), W - L.w - 10);
       L.e.style.transform = `translate(${left.toFixed(1)}px,${(y - L.h / 2).toFixed(1)}px)`;
     });
@@ -201,13 +288,13 @@ async function init() {
     const c = cl(have, 0, (N - 1) / PER), j = Math.round(c * PER), k = nearest(j);
     if (k >= 0 && (k !== shown || dirty)) { draw(k); shown = k; dirty = false; if (!sec.classList.contains('on3d')) sec.classList.add('on3d'); }
     if (shown >= 0) place(shown, dt || 1 / 60);
-    const moving = Math.abs(want - have) > .0008 || labs.some(L => Math.abs(L.show(cur) - L.op) > .01);
+    const moving = Math.abs(want - have) > .0008 || labs.some(L => L.op !== L.show(cur));
     vcheck();
     if (vis && (moving || k !== j)) kick();
   };
   function kick() { if (!raf && vis) raf = requestAnimationFrame(tick); }
 
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = 0; kick(); } else vcheck(); }, { rootMargin: '10% 0px' }).observe(sec);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = 0; kick(); } else { vstop(); vcheck(); } }, { rootMargin: '10% 0px' }).observe(sec);
   new ResizeObserver(layout).observe(stage);
   document.fonts && document.fonts.ready.then(() => { size(); dirty = true; kick(); });
   layout(); load();

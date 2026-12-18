@@ -104,7 +104,7 @@ html.mo .scn-step.on .scn-card{opacity:1;transform:none}
 @media(max-width:833px){
   .scn-stage{align-items:flex-start;justify-content:center;padding:14px 16px 0}
   .scn-art{width:100%;height:56%;max-height:none}
-  .scn-step{min-height:100svh;align-items:flex-end;padding-bottom:5svh}
+  .scn-step{min-height:100svh;align-items:flex-end;padding-bottom:max(5svh,34px)}
   .scn-step:first-child{min-height:calc(100svh - var(--navh))}
   .scn-card{width:100%;max-height:41svh;overflow:auto;padding:20px 20px 22px;border-radius:20px}
   .scn-card .t-head{font-size:clamp(26px,7vw,32px);margin-bottom:10px}
@@ -233,25 +233,28 @@ html.has3d .h3d{height:660vh}
    a quiet credit saying what is drawn rather than measured ---------- */
 .st-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .st-labels span{position:absolute;left:0;top:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.82);white-space:nowrap;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.95);will-change:transform,opacity}
-.st-credit{position:absolute;left:max(22px,calc((100vw - 1180px)/2 + 22px));bottom:12px;margin:0;font-size:11px;letter-spacing:.01em;color:#6e6e73;z-index:3;pointer-events:none}
+.st-credit{position:absolute;left:max(22px,calc((100vw - 1180px)/2 + 22px));bottom:12px;margin:0;font-size:11px;letter-spacing:.01em;color:rgba(245,245,247,.56);text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 2px #000;z-index:3;pointer-events:none}
+@media(max-width:833px){.st-credit{left:16px;right:16px;bottom:8px;font-size:10px;text-align:center}}
 .c3d .c3m{overflow:hidden}
 
 /* the picture inside the "Why radar" pinned scene (js/radar.js, rendered frames): the canvas fills the stage behind the cards; the drawing it
    replaces is hidden once the first frame is in (its step dots stay) */
 .scn .st3d{position:absolute;inset:0;z-index:0;pointer-events:none}
-.scn .st3d canvas{opacity:0;transition:opacity 1s var(--osmo)}.scn.on3d .st3d canvas{opacity:1}
-.scn-art>svg{transition:opacity .6s}.scn.on3d .scn-art>svg{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.scn .st3d canvas{opacity:0;transition:opacity .25s var(--osmo)}.scn.on3d .st3d canvas{opacity:1}
+.scn-art>svg{transition:opacity .18s}.scn.on3d .scn-art>svg{opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.scn.on3d .scn-dots{filter:drop-shadow(0 1px 4px rgba(0,0,0,.95))}.scn.on3d .scn-dots i{background:rgba(255,255,255,.38)}.scn.on3d .scn-dots i.on{background:#f5f5f7}
 .rd-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .rdq canvas{display:block;position:absolute;left:0;top:0}   /* js/radar.js: the rendered frames */
 .rdq{overflow:hidden}
-.rd-v{position:absolute;left:0;top:0;display:block;object-fit:fill;opacity:0;transition:opacity .5s ease;pointer-events:none}   /* the loops */
-.rd-v.on{opacity:1}
-.rd-l{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;font-size:12px;line-height:1.35;color:#a1a1a6;text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8);will-change:transform,opacity}
+.rd-v{position:absolute;left:0;top:0;display:block;object-fit:fill;opacity:0;transition:opacity .06s linear;pointer-events:none}   /* the loops: snap out on scroll to avoid double-exposure */
+.rd-v.on{opacity:1;transition:opacity .35s ease}
+.rd-l{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;font-size:12px;line-height:1.35;color:#a1a1a6;text-shadow:0 1px 10px #000,0 0 18px rgba(0,0,0,.95),0 0 3px #000;will-change:transform,opacity}
 .rd-l>*{display:block}
 .rd-l b{font-size:15px;font-weight:600;color:#f5f5f7;letter-spacing:-.01em}
 .rd-l .b{color:#2997ff;font-weight:600}
 .rd-l b.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .rd-l.c{text-align:center}.rd-l.r{text-align:right}
+.rd-l.r.flip{text-align:left}.rd-l.l.flip{text-align:right}
 .rd-l.note{font-size:13px;font-weight:600;color:#f5f5f7}
 .rd-l.gnd{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.75)}
 
