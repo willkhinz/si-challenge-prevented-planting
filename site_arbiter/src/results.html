@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-page="results">
+<head>
+{{HEAD:Unsown · Results|County by county: NISAR radar estimates of unplanted farmland, checked against the official FSA numbers, and against short-wave radar.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="grey">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>3</b> of 7</p>
+<h1 class="cho-t" id="cho-h">Results</h1>
+<p class="cho-q">Every county on a map you can drag, checked against the official numbers and against another radar.</p>
+<nav class="jr" data-cur="results" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
+<section class="sec hero" id="results" aria-labelledby="results-h" data-ground="grey" data-ch="Results">
+<p class="eyebrow">Results</p>
+<h2 class="t-hero" id="results-h">The numbers,<br>county by county.</h2>
+<p class="copy">Every estimate below was made for a county the model never saw, then checked against what farmers reported to the <b>USDA Farm Service Agency</b>. The match is a correlation: 1.0 means the estimates rise and fall exactly with FSA's numbers, and 0 means no relation.<sup><a href="#fn5">5</a></sup></p>
+<p class="ctas" style="margin-top:18px"><a class="chev" href="counties.html">Look up any county: estimates, data and every field</a></p>
+<div class="hero-stats">
+<div><b class="grad">0.90</b><span>correlation with FSA, first 12 counties, radar only</span></div>
+<div><b>0.77</b><span>correlation with FSA across 97 counties</span></div>
+<div><b>0.86</b><span>with radar only up to Jun 29, first 12 counties</span></div>
+<div><b>0.95–0.99</b><span>chance an unplanted field ranks above a planted one, 2019 flood year</span></div>
+</div>
+</section>
+<section class="sec dark c3d-sec" id="in3d" aria-labelledby="c3-h" data-ground="grey">
+<div class="wrap center">
+<p class="eyebrow">In three dimensions</p>
+<h2 class="t-head" id="c3-h">Every county,<br>raised to scale.</h2>
+<p class="copy">Height is the share of corn and soybean acres not planted. Switch between what farmers <b>reported</b> and what the radar <b>estimated</b> without seeing that report, then pick out any county for its numbers.</p>
+<div class="c3d-ctl"><div class="seg" role="group" aria-label="Height shows"><button id="c3-f" aria-pressed="true">FSA reported</button><button id="c3-e" aria-pressed="false"><span id="c3-est">NISAR estimate</span></button></div>
+<div class="seg" role="group" aria-label="Year"><button id="c3-26" aria-pressed="true">2026 · NISAR</button><button id="c3-19" aria-pressed="false">2019 flood · Sentinel-1</button></div></div>
+</div>
+<div class="c3d" id="c3d"><div class="c3m" role="img" aria-label="3D scale model of North Dakota, South Dakota and Minnesota cut into counties: each tested county's piece rises as tall as its share of cropland not planted"></div><div class="tip"></div></div>
+<p class="cap center" id="c3d-sum" aria-live="polite" style="max-width:720px;margin:14px auto 0"></p>
+</section>
+<section class="sec" id="first12" aria-labelledby="f-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow">First 12 counties</p>
+<h2 class="t-head" id="f-h" data-reveal>Radar alone matched<br>FSA's county pattern.</h2>
+<p class="copy" data-reveal>Ten North Dakota and two South Dakota counties, 56,300 corn and soybean fields. <b>Each county was estimated by a model which learned only from the other 11.</b> <a class="chev" href="counties.html?c=38021">See each one up close</a></p>
+<div class="split" style="align-items:start">
+<div class="stats" style="grid-template-columns:minmax(0,1fr);margin-top:0" data-reveal>
+<div><b class="grad">0.90</b><span>correlation with FSA's county numbers (likely range 0.69–0.98)</span></div>
+<div><b>185k <small>vs</small> 255k</b><span>unplanted acres estimated vs reported: it gets the pattern right but counts too few, about 7,300 acres off per county</span></div>
+<div><b>0.95</b><span>chance it ranks an unplanted field above a planted one (0.5 is a coin flip). Of the fields it flagged, 67% were on the unplanted list, and it found 38% of that list.<sup><a href="#fn6">6</a></sup></span></div>
+</div>
+<div class="panel" data-reveal><img decoding="async" src="assets/site_county_check.png" alt="Scatter plot of the 12 counties: radar estimate against the share reported to FSA, each county estimated by a model which never saw it; correlation 0.90. Dickey and Sargent are highest on both." loading="lazy" style="width:min(100%,520px)" width="914" height="890"></div>
+</div>
+</div>
+</section>
+<section class="sec" id="map" aria-labelledby="map-h" data-ground="grey">
+<div class="wrap center">
+<p class="eyebrow b">County map</p>
+<h2 class="t-head" id="map-h" data-reveal>Drag to compare.</h2>
+<p class="copy" data-reveal>Left of the line, each county is shaded by the share of its corn and soybean acres which farmers <b>reported</b> as never planted. Right of the line, the share the radar <b>estimated</b> without seeing that report.</p>
+<div class="seg" role="group" aria-label="Year and satellite" style="margin-top:14px"><button id="m26" aria-pressed="true">2026 · NISAR</button><button id="m19" aria-pressed="false">2019 flood · Sentinel-1</button></div>
+</div>
+<div class="wide atlas">
+<div class="mapcard">
+<div class="mapwrap" id="mapwrap">
+<svg id="cmap" role="img" aria-labelledby="maptitle"><title id="maptitle">County map: left of the line, FSA reported share; right of the line, radar estimate</title>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#161617"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2c2c2e" stroke-width="1.4"/></pattern>
+<clipPath id="clipL"><rect id="clipLr" x="0" y="0" width="500" height="2000"/></clipPath><clipPath id="clipR"><rect id="clipRr" x="500" y="0" width="1000" height="2000"/></clipPath></defs>
+<g id="gL" clip-path="url(#clipL)"></g><g id="gR" clip-path="url(#clipR)"></g>
+<g id="gFrames" fill="none" stroke="#f5f5f7" stroke-width="1.6" stroke-dasharray="6 4" style="display:none"></g>
+<g id="gStates" fill="none" stroke="#a1a1a6" stroke-width="1.6"></g>
+<g id="gHit" fill="transparent"></g>
+<path id="selp" fill="none" stroke="#f5f5f7" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>
+</svg>
+<span class="mtag l" id="tagL">FSA reported</span><span class="mtag r" id="tagR">NISAR estimate</span>
+<div class="knob" id="knob" tabindex="0" role="slider" aria-label="Comparison line position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"><svg viewBox="0 0 20 12" width="20" height="12"><path d="M6 1L1 6l5 5M14 1l5 5-5 5" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="tip" id="tip" role="status"></div>
+</div>
+<div class="mlegend"><span id="legT">Share of corn + soybean acres not planted</span><span class="ramp-w"><span class="ramp" id="ramp"></span><span class="ramp-lab" id="rampl"></span></span><span><span class="sw"></span>not in this test</span>
+<label class="switch"><input type="checkbox" id="frames" role="switch"><span></span>NISAR image areas</label></div>
+</div>
+<div class="aside">
+<div class="acard"><div class="anums" id="nums"></div></div>
+<div class="acard" id="sel" aria-live="polite"><p class="empty">Click a county on the map or in the list to see its numbers.</p></div>
+<div class="acard note"><b>Biggest miss.</b> <button class="linkbtn" data-go="46091">Marshall County, SD</button>: FSA 16.0%, NISAR 2.8%. This county often has unplanted fields, but NISAR only started imaging it on Jun 21, after the wettest weeks. <a class="chev" href="counties.html?c=46091">See it up close</a></div>
+</div>
+</div>
+<div class="wide" style="margin-top:20px">
+<details class="clist"><summary>Show every county</summary>
+<div class="clist-ctl"><label>Sort <select id="sort"><option value="fsa">Largest reported share</option><option value="miss">Biggest miss</option><option value="name">Name</option></select></label>
+<label>State <select id="stf"><option value="">All</option><option>ND</option><option>SD</option><option>MN</option></select></label>
+<span class="dkey"><i class="dot f"></i>FSA reported <i class="dot e"></i><span id="ekey">NISAR estimate</span></span></div>
+<table class="ctable"><thead><tr><th>County</th><th class="st">State</th><th class="fr" id="frh">NISAR area</th><th class="n">FSA</th><th class="n" id="eh">NISAR</th><th class="bar"><div class="axis" id="axis"></div></th></tr></thead><tbody id="tb"></tbody></table>
+</details>
+</div>
+</section>
+<section class="scn scn-early" id="early" data-scn="early" aria-labelledby="e-h" data-ground="white">
+<div class="scn-stage"><div class="scn-art">
+<div class="early-read" aria-hidden="true"><div class="d"><span>Radar up to</span><b>Mar 12</b></div><div class="c1"><span>12 counties</span><b>–</b></div><div class="c2"><span>97 counties</span><b>–</b></div></div>
+<figure class="chart panel" id="cB" style="padding:clamp(18px,2.4vw,32px)">
+<div class="legend"><span><i style="background:var(--s1)"></i>12 counties, field model</span><span><i style="background:var(--s2)"></i>97 counties, county model</span></div>
+<svg viewBox="0 0 920 300" role="img" aria-label="Line chart: county correlation with FSA by data cutoff date"></svg>
+<div class="tip"></div>
+
+</figure>
+</div></div>
+<div class="scn-steps">
+<div class="scn-step" data-d="2026-03-12"><div class="scn-card"><p class="eyebrow">Timing</p><h2 class="t-head" id="e-h">The signal comes early.</h2><p>How well the county estimate matches FSA if the model only gets radar up to a given date.</p></div></div>
+<div class="scn-step" data-d="2026-05-31"><div class="scn-card"><b class="big b">0.79</b><p>12 counties, radar up to May 31</p></div></div>
+<div class="scn-step" data-d="2026-06-29"><div class="scn-card"><b class="big b">0.86</b><p>12 counties, up to Jun 29</p><p>With radar up to Jun 29 the first 12 counties already reached <b>0.86</b>.</p></div></div>
+<div class="scn-step" data-d="2026-07-05"><div class="scn-card"><b class="big p">0.79</b><p>97 counties, up to Jul 5 (whole season 0.77)</p><p>The 97-county model reached 0.79 by Jul 5, but it learns from other counties' FSA totals, so it is not an early warning.</p><p><b>0.73</b>: 97 counties, NASA's SMAP soil-moisture satellite alone, by Jun 10</p></div></div>
+<div class="scn-step" data-d="2026-08-12"><div class="scn-card"><p>And in 2026 the spring radar files only came out on Aug 10: an early estimate needs NISAR data within days, as it arrived from late June on.</p></div></div>
+</div>
+<div class="wrap scn-after"><details class="nums"><summary>Show the numbers</summary><div id="tB"></div></details></div>
+</section>
+<section class="sec" id="waves" aria-labelledby="cmp-h" data-ground="grey" data-ch="L-band vs C-band">
+<div class="wrap center">
+<p class="eyebrow b">Long waves vs short waves</p>
+<h2 class="t-head" id="cmp-h" data-reveal>Long waves matched FSA more closely.</h2>
+<p class="copy" data-reveal>The same method run on NISAR's long-wave radar and on Sentinel-1's short-wave radar, scored on the same 12 counties at four points in the season. NISAR had the higher correlation at all four; ranked by order alone, the two were close.</p>
+</div>
+<div class="wrap duel" data-reveal>
+<div class="col win"><div class="glyph"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><path d="M8 60 C23 20 38 20 53 60 S83 100 98 60 S113 40 118 50" fill="none" stroke="#0a84ff" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h3>NISAR</h3><p class="sub">Long waves, 24 cm (L-band)</p>
+<dl><dt>Full season</dt><dd>0.90</dd><dt>Data through Jun 30</dt><dd>0.86</dd><dt>Through May 15</dt><dd>0.79</dd><dt>Through Apr 30</dt><dd>0.77</dd></dl></div>
+<div class="col lose"><div class="glyph"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><path d="M8 60 C11 50 14 50 17 60 S23 70 26 60 S32 50 35 60 S41 70 44 60 S50 50 53 60 S59 70 62 60 S68 50 71 60 S77 70 80 60 S86 50 89 60 S95 70 98 60 S104 50 107 60 S113 70 116 60" fill="none" stroke="#86868b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h3>Sentinel-1</h3><p class="sub">Short waves, 5.6 cm (C-band)</p>
+<dl><dt>Full season</dt><dd>0.85</dd><dt>Data through Jun 30</dt><dd>0.73</dd><dt>Through May 15</dt><dd>0.68</dd><dt>Through Apr 30</dt><dd>0.56</dd></dl></div>
+</div>
+<p class="cap center" style="max-width:640px;margin:44px auto 0">Correlation with FSA, county by county. Longer waves pass through the leaves to the stems and soil, so NISAR picks up soaked ground earlier in the season.<sup><a href="#fn7">7</a></sup></p>
+<div class="ctas"><a class="chev" href="#compare">Compare every sensor and method</a></div>
+</section>
+<section class="sec" id="lvc" aria-labelledby="l-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow b">Every pass</p>
+<h2 class="t-head" id="l-h" data-reveal>Pass by pass,<br>two radars.</h2>
+<p class="copy" data-reveal>How well each single radar pass tells unplanted fields from their neighbors. Above 0.5, unplanted fields gave a <b>stronger</b> echo than their neighbors (wet soil); below 0.5, a <b>weaker</b> one (less crop). The further from 0.5, the clearer the difference.</p>
+<figure class="chart panel" id="cA" data-reveal style="padding:clamp(18px,2.4vw,32px)">
+<div class="legend"><span><i style="background:var(--s1)"></i>NISAR, long waves</span><span><i style="background:var(--s2)"></i>Sentinel-1, short waves</span></div>
+<svg viewBox="0 0 920 340" role="img" aria-label="Line chart: for each radar pass, how well NISAR and Sentinel-1 tell unplanted fields from their neighbors"></svg>
+<div class="tip"></div>
+<details class="nums"><summary>Show the numbers</summary><div id="tA"></div></details>
+</figure>
+<p class="cap">Each point is one radar pass over the 12 counties.<sup><a href="#fn8">8</a></sup> <a class="chev" href="#compare">Compare every sensor</a></p>
+</div>
+</section>
+<section class="cmp" id="compare" aria-labelledby="cmp2-h" data-ground="grey" data-ch="Compare">
+<div class="sec tight center" style="padding-bottom:24px">
+<p class="eyebrow b">Compare</p>
+<h2 class="t-head" id="cmp2-h">Compare methods.</h2>
+<p class="copy">Pick any three methods to see them side by side. Every number comes from counties the model never saw, checked against FSA's 2026 county reports.<sup><a href="#fn9">9</a></sup></p>
+</div>
+
+<div class="cmp-pick" id="pick" aria-label="Choose methods to compare">
+<div class="cmp-in">
+<label class="pk"><span class="vh">First method</span><select id="s0"></select></label>
+<label class="pk"><span class="vh">Second method</span><select id="s1"></select></label>
+<label class="pk k3"><span class="vh">Third method</span><select id="s2"></select></label>
+</div>
+</div>
+
+<div class="cmp-body" aria-live="polite">
+<div class="cmp-in" id="cols"></div>
+</div>
+
+<div class="sec tight">
+<div class="wrap">
+<h3 class="t-sub">How to read this</h3>
+<div class="stats" style="margin-top:20px">
+<div><b style="font-size:28px">County correlation</b><span>How closely the estimated share of unplanted corn and soybean acres follows FSA's, county by county. 1.0 would be perfect; 0 means no relation.</span></div>
+<div><b style="font-size:28px">Field ranking score</b><span>ROC-AUC: how often the model ranks an unplanted field above a planted one. 0.5 is a coin flip; 1.0 is perfect.</span></div>
+<div><b style="font-size:28px">Stricter field score</b><span>PR-AUC: built for rare cases. Only about 6% of fields were marked unplanted, so random guessing scores about 0.06.</span></div>
+</div>
+<p class="cap" style="margin-top:28px">12-county methods were tested one hidden county at a time; 97-county methods by hiding a tenth of the counties at a time and, where shown, a whole NISAR image area at once.<sup><a href="#fn11">11</a></sup></p>
+</div>
+</div>
+</section>
+<section class="sec dark" id="scale" aria-labelledby="sc-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow">Scaling up</p>
+<h2 class="t-head" id="sc-h" data-reveal>When the examples broke,<br>county totals took over.</h2>
+<p class="copy" data-reveal>Across 97 counties, the "behind the neighbors" examples stopped working: in new places, late planting and a different mix of crops look like unplanted land to a camera satellite. So the county model learns straight from <b>other counties' FSA totals</b>. It works out which radar patterns in the fields add up to the shares those counties reported, then estimates a county it hasn't seen.</p>
+<div class="llp" data-reveal><svg viewBox="0 0 900 260" role="img" aria-label="Fields in training counties add up to known FSA totals; the model learns the pattern and estimates a county it hasn't seen">
+<g font-size="14" fill="#86868b">
+<g id="llp-c"></g>
+</g></svg></div>
+<div class="stats sm" data-reveal>
+<div><b>0.21 <small>→</small> 0.77</b><span>correlation with FSA: camera-made examples vs learning from county totals</span></div>
+<div><b>530k <small>vs</small> 555k</b><span>unplanted acres estimated vs FSA, 97 counties</span></div>
+<div><b>0.48</b><span>correlation if a whole NISAR image area is hidden at once, instead of one county<sup><a href="#fn12">12</a></sup></span></div>
+</div>
+<div class="panel" data-reveal><picture><source media="(max-width:640px)" srcset="assets/site_97_counties_m.png" width="797" height="2335"><img decoding="async" src="assets/site_97_counties.png" alt="Three scatter plots of 97 counties, estimate against FSA's share: camera-made examples, correlation 0.21; learning from county totals, 0.77; neighbors' FSA numbers, 0.76." loading="lazy" width="1757" height="669"></picture></div>
+</div>
+</section>
+
+</main>
+
+{{FOOT}}
+<script src="assets/data.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="js/results.js"></script>
+<script type="module" src="js/3d/counties.js" onerror="document.documentElement.classList.remove('has3dc')"></script>
+<script>
+(() => {
+  // county-totals diagram
+  const L = document.getElementById('llp-c'); let h = '';
+  const cs = [[.06, 'known'], [.02, 'known'], [.11, 'known'], [null, 'held out']];
+  cs.forEach(([f, t], i) => {
+    const x = 30 + i * 220, held = f === null;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) h += `<rect x="${x + c * 26}" y="${20 + r * 26}" width="22" height="22" rx="4" fill="${held ? '#3a3a3c' : ((r * 6 + c) % (i + 4) === 0 ? '#64d2ff' : '#48484a')}"/>`;
+    h += `<text x="${x + 76}" y="150" text-anchor="middle" fill="${held ? '#64d2ff' : '#f5f5f7'}" font-weight="500" font-size="16">${held ? 'County it hasn\'t seen' : 'Training county ' + (i + 1)}</text>`;
+    h += `<text x="${x + 76}" y="174" text-anchor="middle">${held ? 'estimate = sum of its fields' : 'FSA total: ' + Math.round(f * 100) + '%'}</text>`;
+    h += `<rect x="${x + 16}" y="196" width="120" height="14" rx="7" fill="#2c2c2e"/><rect x="${x + 16}" y="196" width="${held ? 60 : 120 * f / .12}" height="14" rx="7" fill="${held ? '#64d2ff' : '#0a84ff'}"${held ? ' opacity=".6"' : ''}/>`;
+  });
+  h += '<text x="30" y="246">Grey squares are fields. Light blue ones are the fields the model thinks went unplanted; it is only told each county\'s total.</text>';
+  L.innerHTML = h;
+})();
+</script>
+<script>
+(() => {
+  const G = {
+    long: '<path d="M6 40 C16 12 26 12 36 40 S56 68 66 40 S78 24 82 32" fill="none" stroke="#0a84ff" stroke-width="4" stroke-linecap="round"/>',
+    short: '<path d="M6 40 C8 33 10 33 12 40 S16 47 18 40 S22 33 24 40 S28 47 30 40 S34 33 36 40 S40 47 42 40 S46 33 48 40 S52 47 54 40 S58 33 60 40 S64 47 66 40 S70 33 72 40 S76 47 78 40" fill="none" stroke="#86868b" stroke-width="4" stroke-linecap="round"/>',
+    drop: '<path d="M44 12 C32 30 26 40 26 50 a18 18 0 0 0 36 0 C62 40 56 30 44 12Z" fill="#0a84ff"/>',
+    rings: '<circle cx="34" cy="40" r="18" fill="none" stroke="#bf5af2" stroke-width="4"/><circle cx="54" cy="40" r="18" fill="none" stroke="#0a84ff" stroke-width="4"/>',
+    all: '<path d="M6 30 C16 10 26 10 36 30 S56 50 66 30" fill="none" stroke="#0a84ff" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="52" r="12" fill="none" stroke="#bf5af2" stroke-width="4"/><path d="M24 44 C18 54 16 58 16 62 a8 8 0 0 0 16 0 C32 58 30 54 24 44Z" fill="#0a84ff"/>',
+    both: '<path d="M6 32 C16 12 26 12 36 32 S56 52 66 32 S78 18 82 24" fill="none" stroke="#0a84ff" stroke-width="4" stroke-linecap="round"/><path d="M6 56 C8 50 10 50 12 56 S16 62 18 56 S22 50 24 56 S28 62 30 56 S34 50 36 56 S40 62 42 56 S46 50 48 56 S52 62 54 56 S58 50 60 56 S64 62 66 56 S70 50 72 56 S76 62 78 56" fill="none" stroke="#86868b" stroke-width="4" stroke-linecap="round"/>',
+    water: '<path d="M8 34 q9 -8 18 0 t18 0 t18 0 t18 0M8 50 q9 -8 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#86868b" stroke-width="4" stroke-linecap="round"/>',
+    rule: '<path d="M10 60 L78 20" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/><path d="M10 40 h68" stroke="#d2d2d7" stroke-width="4" stroke-dasharray="6 6"/>',
+    pixels: '<g fill="#bf5af2">' + Array.from({ length: 16 }, (_, i) => `<rect x="${14 + (i % 4) * 16}" y="${8 + Math.floor(i / 4) * 16}" width="13" height="13" rx="2" opacity="${[1, .4, .7, .3, .5, 1, .2, .8, .9, .3, 1, .6, .4, .7, .5, 1][i]}"/>`).join('') + '</g>',
+    history: '<circle cx="44" cy="40" r="26" fill="none" stroke="#1d1d1f" stroke-width="4"/><path d="M44 24 V40 L56 48" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/>',
+    bars: '<rect x="14" y="40" width="14" height="30" rx="3" fill="#0a84ff"/><rect x="34" y="22" width="14" height="48" rx="3" fill="#0a84ff"/><rect x="54" y="32" width="14" height="38" rx="3" fill="#1757ac"/>',
+    leaf: '<path d="M20 64 C20 30 46 14 74 14 C74 44 54 66 20 64Z" fill="#34c759"/>',
+    map: '<path d="M10 20 L32 12 L56 20 L78 12 V60 L56 68 L32 60 L10 68Z" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-linejoin="round"/>',
+    sat: '<rect x="34" y="30" width="20" height="20" rx="3" fill="#1d1d1f"/><rect x="6" y="34" width="24" height="12" fill="#0a84ff"/><rect x="58" y="34" width="24" height="12" fill="#0a84ff"/>'
+  };
+  const M = [
+    { g: '12 counties · 2026', id: 'L', name: 'NISAR radar echo', icon: 'long', scale: '12 counties, 56,300 fields', r: .90, roc: .95, pr: .56, acres: '185k vs 255k', err: '7,300 acres per county', early: '0.86 by Jun 30 · 0.77 by Apr 30', uses: 'NISAR radar echo off leaves and soil, each field compared with its neighbors', catch: 'Undercounts acres; gets the pattern' },
+    { g: '12 counties · 2026', id: 'C', name: 'Sentinel-1 radar', icon: 'short', scale: '12 counties, 56,300 fields', r: .85, roc: .96, pr: .66, early: '0.73 by Jun 30 · 0.56 by Apr 30', uses: 'Sentinel-1 short-wave radar echo, compared with neighbors', catch: 'Its Jul 2 pass nearly copies the camera-made examples', fn: 10 },
+    { g: '12 counties · 2026', id: 'SM', name: 'NISAR soil moisture', icon: 'drop', scale: '12 counties', r: .94, roc: .90, pr: .41, early: '0.90 by Jun 30 · 0.91 by Apr 30', uses: 'NISAR soil moisture product, 200 m', catch: 'Too coarse for single fields; pre-season values flip from date to date' },
+    { g: '12 counties · 2026', id: 'COH', name: 'NISAR ground change', icon: 'rings', scale: '12 counties', r: .96, roc: .91, pr: .45, early: '0.79 by Jun 30 · 0.81 by Apr 30', uses: 'How much each field changed between 12-day passes', catch: 'Strongest around planting (Apr 29 → May 11 pair: AUC 0.81)' },
+    { g: '12 counties · 2026', id: 'SMCOH', name: 'Soil moisture + ground change', icon: 'rings', scale: '12 counties', r: .97, roc: .93, pr: .50, early: '0.90 by Jun 30', uses: 'NISAR soil moisture and ground change', catch: 'Best county correlation, weaker on single fields' },
+    { g: '12 counties · 2026', id: 'ALL', name: 'All NISAR signals', icon: 'all', scale: '12 counties', r: .95, roc: .95, pr: .60, early: '0.89 by Jun 30', uses: 'Radar echo, soil moisture, standing water and ground change', catch: 'Not clearly better than radar echo alone with 12 counties' },
+    { g: '12 counties · 2026', id: 'LC', name: 'NISAR + Sentinel-1', icon: 'both', scale: '12 counties', r: .83, roc: .97, pr: .68, early: '0.86 by Jun 30 · 0.71 by Apr 30', uses: 'Long- and short-wave radar together', catch: 'Better on fields, worse on counties than NISAR alone' },
+    { g: '12 counties · 2026', id: 'PX', name: 'NISAR pixel model', icon: 'pixels', scale: '12 counties, every 20 m pixel', r: .94, acres: '357k vs 255k', uses: 'NISAR radar echo pixel by pixel, so partly unplanted fields count', catch: 'Overcounts acres; FSA falls between pixel and field models' },
+    { g: '12 counties · 2026', id: 'RULE', name: 'Simple radar rule', icon: 'rule', scale: '12 counties', r: .76, uses: 'Echo at least 3 dB weaker than the neighbors in July, no model', catch: 'One threshold; no early warning' },
+    { g: '12 counties · 2026', id: 'W', name: 'Standing-water maps', icon: 'water', scale: '12 counties', r: -.28, roc: .46, pr: .05, early: '−0.35 by Jun 30', uses: 'NASA OPERA standing-water maps (DSWx)', catch: 'Fields were soaked, not flooded' },
+    { g: '12 counties · 2026', id: 'FH', name: 'Field history', icon: 'history', scale: '12 counties', roc: .59, uses: 'Past fallow years of each field', catch: 'Barely better than a coin flip' },
+    { g: '97 counties · 2026', id: 'LLP', name: 'NISAR county model', icon: 'bars', scale: '97 counties, 13 frames, 293,513 fields', r: .77, acres: '530k vs 555k', err: '1.07 share points', early: '0.79 by Jul 5 · 0.55 by Jun 10', lofo: .48, uses: 'NISAR and OPERA, learned from other counties\' FSA totals', catch: 'Part of its skill comes from neighbors imaged on the same dates' },
+    { g: '97 counties · 2026', id: 'OPT', name: 'Camera examples at scale', icon: 'leaf', scale: '97 counties', r: .21, acres: '1.66M vs 555k', err: '5.18 share points', lofo: 0, uses: 'NISAR field model taught by Sentinel-2 "behind the neighbors" examples', catch: 'The examples don\'t carry over to new regions' },
+    { g: '97 counties · 2026', id: 'GEO', name: 'Neighbors\' FSA shares', icon: 'map', scale: '97 counties', r: .76, acres: '544k vs 555k', err: '1.39 share points', lofo: .49, uses: 'The same year\'s FSA shares of neighboring counties', catch: 'Not available in real time: it needs the report it predicts' },
+    { g: '97 counties · 2026', id: 'SMAP', name: 'NASA SMAP alone', icon: 'sat', scale: '97 counties', r: .70, acres: '491k vs 555k', err: '1.14 share points', early: '0.73 by Jun 10', lofo: .36, uses: 'NASA SMAP soil moisture, 9 km', catch: 'Early, but coarse' },
+    { g: '97 counties · 2026', id: 'LAST', name: 'Last year\'s FSA shares', icon: 'history', scale: '97 counties', r: .77, acres: '322k vs 555k', err: '1.04 share points', uses: 'Each county\'s 2025 FSA share', catch: 'Gets the pattern, not the level' },
+    { g: '97 counties · 2026', id: 'BLEND', name: 'County model + history', icon: 'bars', scale: '97 counties', r: .84, acres: '490k vs 555k', err: '0.99 share points', uses: 'Radar estimate averaged with each county\'s median share, 2015–2025', catch: 'Needs each county\'s history; the best 97-county result' }
+  ];
+  const ROWS = [
+    ['scale', 'Tested on'], ['r', 'County correlation with FSA', 'big'], ['roc', 'Field ranking score (ROC-AUC)', 'num'], ['pr', 'Stricter field score (PR-AUC)', 'num'],
+    ['acres', 'Unplanted acres, estimated vs FSA'], ['err', 'Average county error'], ['early', 'County correlation earlier in the season'],
+    ['lofo', 'County correlation with a whole NISAR area hidden', 'num'], ['uses', 'Uses'], ['catch', 'The catch']
+  ];
+  const sels = [0, 1, 2].map(i => document.getElementById('s' + i));
+  const groups = [...new Set(M.map(m => m.g))];
+  const opts = groups.map(g => `<optgroup label="${g}">${M.filter(m => m.g === g).map(m => `<option value="${m.id}">${m.name}</option>`).join('')}</optgroup>`).join('');
+  sels.forEach(s => s.innerHTML = opts);
+  const init = ['L', 'C', 'LLP'];
+  sels.forEach((s, i) => s.value = M.some(m => m.id === init[i]) ? init[i] : ['L', 'C', 'LLP'][i]);
+  const fmt = v => v.toFixed(2).replace('-', '−');
+  const render = () => {
+    const picked = sels.map(s => M.find(m => m.id === s.value));
+    document.getElementById('cols').innerHTML = picked.map((m, k) => `<div class="cmp-col${k === 2 ? ' k3' : ''}">
+      <div class="cmp-head"><svg viewBox="0 0 88 80" width="88" height="80" aria-hidden="true">${G[m.icon]}</svg><h2>${m.name}</h2><p>${m.g}</p></div>
+      ${ROWS.map(([key, label, kind]) => { const v = m[key];
+        const val = v === undefined ? '<span class="na">—</span>' : kind === 'big' ? `<b class="vbig">${fmt(v)}</b>` : kind === 'num' ? `<b class="vnum">${fmt(v)}</b>` : `<span class="vtxt">${v}</span>`;
+        return `<div class="cmp-cell"><div class="cv">${val}${key === 'r' && m.fn ? `<sup><a href="#fn${m.fn}">${m.fn}</a></sup>` : ''}</div><div class="cl">${label}</div></div>`; }).join('')}
+    </div>`).join('');
+  };
+  sels.forEach(s => s.addEventListener('change', render)); render();
+})();
+</script>
+</body>
+</html>

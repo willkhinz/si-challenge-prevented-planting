@@ -1,0 +1,23 @@
+<!-- the two big closing lines: each page's own words and its own symbol (scripts/62_build_site_v2.py, MQ) -->
+<section class="bigmq" aria-hidden="true">
+<p class="mq" aria-hidden="true"><span>{{MQ1}}</span></p>
+<p class="mq r" aria-hidden="true"><span>{{MQ2}}</span></p>
+</section>
+<!-- the footer is on the last page (Tech Specs) only: Will, Dec 4 "remove the footers except for the last page so it
+     moves cleanly" (scripts/47_build_site.py takes it out of the others) -->
+<footer class="foot"><div class="in">
+{{FOOTNOTES}}
+<div class="dir">
+<div><h3>Pages</h3><ul><li><a href="index.html">Overview</a></li><li><a href="deeper.html">Dive deeper</a></li><li><a href="story.html">The story</a></li><li><a href="model.html">Inside the model</a></li><li><a href="results.html">Results</a></li><li><a href="beyond.html">Beyond 2026</a></li><li><a href="built.html">How it’s built</a></li><li><a href="specs.html">Tech Specs</a></li></ul></div>
+<div><h3>Data sources</h3><ul><li><a href="https://science.nasa.gov/mission/nisar/">NISAR mission (NASA JPL)</a></li><li><a href="https://www.earthdata.nasa.gov/">NASA Earthdata</a></li><li><a href="https://smap.jpl.nasa.gov/">NASA SMAP</a></li><li><a href="https://gpm.nasa.gov/data/imerg">NASA GPM IMERG</a></li><li><a href="https://dataspace.copernicus.eu/">Copernicus Data Space (Sentinel-1, -2)</a></li><li><a href="https://www.nass.usda.gov/research-and-science/cropland/sars1a">USDA NASS Cropland Data Layer</a></li><li><a href="https://www.nass.usda.gov/research-and-science/crop-sequence-boundaries">USDA NASS Crop Sequence Boundaries</a></li><li><a href="https://www.fsa.usda.gov/tools/informational/freedom-information-act-foia/electronic-reading-room/frequently-requested/crop-acreage-data">USDA FSA crop acreage data</a></li><li><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery (3D map background)</a></li></ul></div>
+<div><h3>About this project</h3><ul><li>Built for Arbiter Hacks V1</li><li><a href="https://github.com/willkhinz/si-challenge-prevented-planting" target="_blank" rel="noopener">Source code on GitHub</a></li><li><a href="#ai">How I used AI</a></li><li><a href="#reproduce">Reproduce the results</a></li><li><a href="#limits">Limits</a></li></ul></div>
+</div>
+<div class="legal"><p>Copyright © 2026 Will Hinz. Built for Arbiter Hacks V1.</p>
+<p>I used Claude (Anthropic) as an AI assistant for code, the data pipeline, checking analysis and drafting this site; every number was checked against the project's result tables. NISAR data courtesy of NASA/JPL-Caltech and ISRO; Sentinel data from the EU Copernicus programme. This site is not affiliated with NASA, ISRO, ESA or USDA.</p></div>
+</div></footer>
+<!-- Will, Dec 4: "instead of having the black bit at the bottom we need a full page button" to the next page, and
+     "either the button takes them there or they scroll down and it says the title and it expands across their page and
+     then they are on that next page" (site.js, end) -->
+<section class="dive nextp"{{NEXTID}} aria-label="{{NEXT}}">
+<a href="{{NEXTHREF}}">{{NEXTK}}<span class="t" data-reveal>{{NEXTT}}</span>{{NEXTSUB}}<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
+</section>

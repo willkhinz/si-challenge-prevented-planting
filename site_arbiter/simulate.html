@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- built by scripts/80_build_site_arbiter.py from site_arbiter/src/; edit the source, not this file -->
+<html lang="en" data-page="simulate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsown · Simulation</title>
+<meta name="description" content="Change the settings of the simple radar rule and watch it work on the real fields of 12 counties, then simulate cells from a normal year to a flood year and see exactly where it stops working.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unsown">
+<meta property="og:title" content="Unsown · Simulation">
+<meta property="og:description" content="Change the settings of the simple radar rule and watch it work on the real fields of 12 counties, then simulate cells from a normal year to a flood year and see exactly where it stops working.">
+<meta property="og:image" content="assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NISAR radar satellite beside the headline: Seeing the fields that never got planted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231d1d1f'%3E%3Crect x='0.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='0.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='8.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='0.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='8.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3Crect x='16.8' y='16.8' width='6.4' height='6.4' rx='1.6'/%3E%3C/g%3E%3Crect x='9.6' y='9.6' width='4.8' height='4.8' rx='1.2' fill='none' stroke='%230071e3' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=aeaa09aa">
+<link rel="stylesheet" href="css/story.css?v=aeaa09aa">
+<link rel="stylesheet" href="css/dark.css?v=aeaa09aa">
+<link rel="stylesheet" href="css/arbiter.css?v=aeaa09aa">
+<meta name="theme-color" content="#000000">
+<script>/* js: scripts run. mo: motion allowed. intro: the opening splash plays (overview only), on every load and reload, from the top.
+   has3dc / has3d: the 3D county map / 3D opening will be tried, decided now (not when their code arrives) so a slow
+   connection never swaps the page under the reader and the stand-in pictures aren't downloaded; undone if 3D fails */
+(()=>{const d=document.documentElement;let a=null;try{a=JSON.parse(sessionStorage.getItem('pp:arrive')||'null');sessionStorage.removeItem('pp:arrive')}catch(e){}
+/* arrived through the closing button of the page before: the same blue and name cover this page, then lift (html.arrive
+   in site.css). A trackpad flick keeps sending wheel events after the new page opens, which scrolled it down and past its
+   opening, so until they stop the page is held at its top; its first reveals wait for the cover to lift (PPshown, site.js) */
+if(!a||a.to!==location.pathname||Date.now()-a.at>15e3||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.dataset.arrive=a.t;d.classList.add('arrive');window.PPshown=new Promise(r=>setTimeout(r,520));setTimeout(()=>d.classList.remove('arrive'),1300);
+const t0=performance.now(),K=['ArrowDown','ArrowUp','PageDown','PageUp',' ','End','Home'],o={capture:true,passive:false};let q=t0;
+const stop=e=>{q=performance.now();e.preventDefault();e.stopPropagation()},key=e=>{if(K.includes(e.key))stop(e)},pin=()=>{if(scrollY)scrollTo(0,0)};
+addEventListener('wheel',stop,o);addEventListener('touchmove',stop,o);addEventListener('keydown',key,true);addEventListener('scroll',pin,{passive:true});
+const free=()=>{const n=performance.now();if(n-t0<900||(n-q<250&&n-t0<4000))return setTimeout(free,50);
+removeEventListener('wheel',stop,o);removeEventListener('touchmove',stop,o);removeEventListener('keydown',key,true);removeEventListener('scroll',pin)};setTimeout(free,900)})();
+(()=>{const d=document.documentElement,g=!!window.WebGLRenderingContext,o=d.dataset.page==='index';d.classList.add('js');try{history.scrollRestoration='manual'}catch(e){}if(g)d.classList.add('has3dc');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');
+if(g)d.classList.add('has3d');if(o)d.classList.add('intro');
+setTimeout(()=>{if(!window.PPM)d.classList.remove('mo','intro')},4500)})()</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","./js/3d/common.js":"./js/3d/common.js?v=aeaa09aa","./js/3d/stage.js":"./js/3d/stage.js?v=aeaa09aa","./js/3d/mapkit.js":"./js/3d/mapkit.js?v=aeaa09aa","maplibre-gl":"./js/vendor/maplibre/maplibre-gl.mjs"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" async onload="window.PPL&&PPL()"></script>
+<script src="js/site.js?v=aeaa09aa" defer></script>
+<script src="js/story.js?v=aeaa09aa" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav"><div class="in">
+<a class="ttl" href="index.html" aria-label="Unsown, overview"><svg class="mark-u" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="17" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="17" y="9" width="6" height="6" rx="1.6"/><rect x="1" y="17" width="6" height="6" rx="1.6"/><rect x="9" y="17" width="6" height="6" rx="1.6"/><rect x="17" y="17" width="6" height="6" rx="1.6"/></g><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.2" fill="none" stroke="#0071e3" stroke-width="1.4"/></svg>Unsown</a>
+<nav id="pages" aria-label="Pages"><a data-p="deeper" href="deeper.html">Dive deeper</a><a data-p="story" href="story.html">The story</a><a data-p="model" href="model.html">Inside the model</a><a data-p="results" href="results.html">Results</a><a data-p="counties" href="counties.html">Counties</a><a data-p="simulate" aria-current="page" href="simulate.html">Simulation</a><a data-p="beyond" href="beyond.html">Beyond 2026</a><a data-p="built" href="built.html">How it’s built</a><a data-p="specs" href="specs.html">Tech Specs</a><a class="gh" href="https://github.com/willkhinz/si-challenge-prevented-planting" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<button class="menu" aria-expanded="false" aria-controls="pages" aria-label="Pages menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="grey">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>5</b> of 7</p>
+<h1 class="cho-t" id="cho-h">Simulation</h1>
+<p class="cho-q">Change the settings of the simple radar rule: the threshold, how many fields are unplanted, whose fields, how many fields in an area. Watch it follow the real counties, then break as a normal year turns into a flood year.</p>
+<nav class="jr" data-cur="simulate" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+<!-- Will, Dec 15: "Build it as an interactive simulation linked on the actual site that allows you to mess with the variables".
+     This is the school report's simulation (school_report/sim_school.py) running in the browser: js/simcore.js is the engine,
+     js/simulate.js the page, assets/sim/data.js (scripts/60_sim_assets.py) the real 2026 fields it samples. -->
+
+<section class="sec hero opener" id="simulate" aria-labelledby="sx-h" data-ground="grey" data-ch="Simulation">
+<p class="eyebrow">Simulation</p>
+<h2 class="t-hero" id="sx-h">Change the rule. <br>Watch where it breaks.</h2>
+<p class="copy">The simplest version of the idea has no model at all: <b>flag a field as unplanted when its July radar echo is well below its neighbors’.</b> Below it runs on the real fields of 12 counties, then on simulated 10&nbsp;km areas from a normal year to a flood year. Every setting is yours to change.</p>
+</section>
+
+<section class="sec cx sx" id="play" aria-labelledby="sx2-h" data-ground="grey">
+<h2 class="vh" id="sx2-h">Simulation controls and results</h2>
+<div class="cx-grid">
+<form class="cx-pick sx-ctl" id="sxform" onsubmit="return false" aria-label="Simulation settings">
+<div class="sx-live" id="sx-live" role="group" aria-label="Your setting at a glance" aria-live="off">
+<p class="sx-live-h">Your setting at a glance</p>
+<div data-k="nb"><b>–</b><span>neighbor rule’s estimate</span></div>
+<div data-k="rg"><b>–</b><span>single areas range (5⁠–⁠95%)</span></div>
+<div data-k="ab"><b>–</b><span>fixed-level rule’s estimate</span></div>
+<div data-k="bk"><b>–</b><span>unplanted share where it breaks</span></div>
+</div>
+<div class="sx-pre" role="group" aria-label="Starting points">
+<button type="button" data-pre="normal">A normal year<span>5% unplanted</span></button>
+<button type="button" data-pre="bad">A bad year<span>15% unplanted</span></button>
+<button type="button" data-pre="flood">A flood year<span>50% unplanted</span></button>
+<button type="button" data-pre="dickey">Dickey County<span>its own fields</span></button>
+</div>
+<fieldset class="sx-grp"><legend>The rule</legend>
+<label class="sx-f"><span class="sx-l">Threshold <output id="o-T">3 dB</output></span><input id="i-T" type="range" min="0.5" max="6" step="0.25" value="3"><span class="sx-h">How far below its neighbors a field’s leaf echo must be to count as unplanted.</span></label>
+</fieldset>
+<fieldset class="sx-grp"><legend>The world</legend>
+<label class="sx-f"><span class="sx-l">Truly unplanted <output id="o-u">10%</output></span><input id="i-u" type="range" min="0" max="90" step="1" value="10"><span class="sx-h">Share of the area’s fields that were never planted. Card 1 uses the real counties, so only cards 2 and 3 and the numbers above move.</span></label>
+<label class="sx-f"><span class="sx-l">Fields in the area <output id="o-n">110</output></span><input id="i-n" type="range" min="20" max="400" step="10" value="110"><span class="sx-h">A real 10&nbsp;km area holds 110 at the median. Fewer fields make single areas noisier: the range above and the shaded band in card 2 widen; the average barely moves.</span></label>
+<label class="sx-f"><span class="sx-l">Whose fields <output id="o-c"></output></span><select id="i-c"></select><span class="sx-h">Draw the fields from all 12 counties, or from one county only.</span></label>
+<label class="sx-f"><span class="sx-l">Area-to-area echo differences <output id="o-o">1×</output></span><input id="i-o" type="range" min="0" max="2" step="0.25" value="1"><span class="sx-h">How much one area’s echo differs from the next one’s. Only the fixed-level rule feels it: watch its number above and the purple line in card 2.</span></label>
+</fieldset>
+<fieldset class="sx-grp"><legend>The run</legend>
+<label class="sx-f"><span class="sx-l">Areas simulated per point <output id="o-r">300</output></span><input id="i-r" type="range" min="50" max="1000" step="50" value="300"><span class="sx-h">Does not change the answer, only how smooth the lines are (more areas) and how long a run takes.</span></label>
+<div class="sx-row"><label class="sx-seed"><span class="sx-l">Seed</span><input id="i-s" type="number" min="1" max="999999" value="2026" inputmode="numeric"></label><button type="button" class="sx-btn" id="b-new">New random draw</button><button type="button" class="sx-btn ghost" id="b-reset">Reset</button></div>
+</fieldset>
+</form>
+
+<div class="cx-main" id="sxmain" aria-live="polite">
+<article class="cx-card" id="sx-real" aria-labelledby="sxr-h">
+<p class="cx-k">1 · On the real fields</p>
+<h3 id="sxr-h">Does the rule follow what farmers reported?</h3>
+<p class="cx-sub" id="sx-real-t">Loading the real fields…</p>
+<div class="sx-chart" id="sx-real-c"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="sx-read" id="sx-real-r"></div>
+<p class="sx-try">Try <button type="button" class="sx-chip" data-T="5">5 dB</button> or <button type="button" class="sx-chip" data-T="2">2 dB</button>: the pattern and the number of acres move in different ways.</p>
+</article>
+
+<article class="cx-card" id="sx-sweep" aria-labelledby="sxs-h">
+<p class="cx-k">2 · From a normal year to a flood year</p>
+<h3 id="sxs-h">Where does the rule stop working?</h3>
+<p class="cx-sub" id="sx-sweep-t"></p>
+<div class="seg" role="group" aria-label="Range shown"><button type="button" id="z-full" aria-pressed="true">0⁠–⁠90% unplanted</button><button type="button" id="z-zoom" aria-pressed="false">Zoom in on 0⁠–⁠25%</button></div>
+<div class="sx-chart" id="sx-sweep-c"><svg role="img" aria-label=""></svg><div class="tip" role="status"></div></div>
+<div class="sx-key" id="sx-sweep-k"></div>
+<div class="sx-read" id="sx-sweep-r"></div>
+</article>
+
+<article class="cx-card" id="sx-cell" aria-labelledby="sxc-h">
+<p class="cx-k">3 · One simulated area</p>
+<h3 id="sxc-h">What the rule sees inside one 10&nbsp;km area</h3>
+<p class="cx-sub" id="sx-cell-t"></p>
+<div class="sx-chart" id="sx-cell-c"><svg role="img" aria-label=""></svg></div>
+<div class="sx-read" id="sx-cell-r"></div>
+<p class="sx-try"><button type="button" class="sx-btn" id="b-cell">Draw another area</button></p>
+</article>
+
+<article class="cx-card sx3d" id="sx-3d" aria-labelledby="sx3-h">
+<p class="cx-k">4 · How the model is built</p>
+<h3 id="sx3-h">The model’s parts, and the one tree the sliders change</h3>
+<p class="cx-sub" id="sx3-t">A diagram of the real model next to the one-question rule this page runs.</p>
+<div class="sx3d-note" role="note"><p><b>Read this first.</b> None of the sliders changes the real model. The trained XGBoost model (400 trees, each up to five questions deep, over 107 radar inputs) was trained once on all 12 counties and is frozen: this page does not retrain it and does not run it. The diagram’s grey panel, The real model, is drawn from its saved file: how much each input is used, and the first three levels of tree 1 with their real thresholds and leaf values.</p>
+<p>The blue panel is the simple rule this page does run. It is also a decision tree, with a single question: <i>is this field’s July echo more than T dB below the median of its area?</i> It is the only part that moves with the sliders. Positions are schematic; the numbers are real.</p></div>
+<div class="sx3d-scroll"><div class="sx3d-stage"><canvas class="sx3d-c" role="img" aria-label="Diagram of the model. The real model: the eight most used radar inputs, as bars, and the first three levels of tree 1 of 400, each box an input and a threshold with yes and no branches, then the real leaf values of its subtrees; thin lines join each input to the questions that use it. The rule this page runs: one question, with its two answers and their field counts."></canvas><div class="sx3d-tip" role="status"></div></div></div>
+<p class="sx3d-nogl">Your browser could not start the diagram. The numbers it shows are in the paragraph above and on the model page.</p>
+<p class="sx3d-hint">Hover or tap a part for details; hover an input to light up the questions that use it. With a mouse, drag to tilt the diagram.</p>
+<dl class="sx3d-leg">
+<div><dt>Input and its bar</dt><dd>One radar measurement per field, such as the leaf echo compared with the neighbors on a date. The bar is its share of the model’s total gain: how much its questions improved the model.</dd></div>
+<div><dt>Question, threshold, branches</dt><dd>A box asks “is this input below the threshold?”. Yes goes left, no goes right. A thin line joins each input to every question that uses it.</dd></div>
+<div><dt>Leaf value</dt><dd>Each tree ends in leaves holding a small number. A field lands in one leaf per tree; the 400 numbers are added to the starting score and turned into a chance.</dd></div>
+<div><dt>What the sliders change</dt><dd>Only the rule in the blue panel: Threshold sets its question, Truly unplanted and Fields in the area change what lands in its two boxes, Area differences shift the fixed-level rule’s question, Whose fields picks the fields.</dd></div>
+</dl>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sx-read" aria-labelledby="sxn-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow">How to read it</p>
+<h2 class="t-head" id="sxn-h" data-reveal>What the simulation is, and is not.</h2>
+<div class="cx-notes" data-reveal>
+<div><h3>The rule</h3><p>Each corn or soybean field’s radar echo in July (HV, in decibels) is compared with the median of the fields within its own 10&nbsp;km area. A field far below that median looks bare or sparse. The share of an area’s acres flagged is the estimate.</p></div>
+<div><h3>Real fields, simulated areas</h3><p>Every field in a simulated area is a real 2026 field from the 12 counties, with its real echo and acres. “Unplanted” fields are the ones the Sentinel-2 photos showed behind their neighbors; they are a stand-in for the truth, because FSA reports only county totals.</p></div>
+<div><h3>Four regimes</h3><p>In a normal year the rule works; its flags are mostly false alarms that cancel out. Past roughly a tenth of fields unplanted, the neighbors themselves are unplanted and the rule stops rising. Near half, the median flips. Past most of the area, nothing is left to compare with.</p></div>
+<div><h3>What it does not test</h3><p>This is the simple rule, not the full field model, which learns from photo examples. In the 2019 flood tests that model still worked when it had that year’s examples, and it under-corrected without them. The simulation is the simple rule’s own stress test. The 3&nbsp;dB threshold is the project’s published choice, not a law: the first chart shows how the score moves with it.</p></div>
+</div>
+<p class="cap">The engine is <code>js/simcore.js</code>; the real fields it samples are written by <code>scripts/60_sim_assets.py</code> in the <a href="https://github.com/willkhinz/si-challenge-prevented-planting" target="_blank" rel="noopener">repository</a>, which also holds the tests. The model itself is on <a href="model.html">Inside the model</a>; every county’s result is on <a href="counties.html">Counties</a>.</p>
+</div>
+</section>
+
+</main>
+<!-- the two big closing lines: each page's own words and its own symbol (scripts/62_build_site_v2.py, MQ) -->
+<section class="bigmq" aria-hidden="true">
+<p class="mq" aria-hidden="true"><span>Change the rule<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12h18.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="4.6" fill="currentColor"/></svg>Watch where it breaks<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12h18.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="4.6" fill="currentColor"/></svg></span></p>
+<p class="mq r" aria-hidden="true"><span>Every setting is yours to change<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12h18.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="4.6" fill="currentColor"/></svg>A normal year to a flood year<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12h18.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="4.6" fill="currentColor"/></svg></span></p>
+</section>
+<!-- Will, Dec 4: "instead of having the black bit at the bottom we need a full page button" to the next page, and
+     "either the button takes them there or they scroll down and it says the title and it expands across their page and
+     then they are on that next page" (site.js, end) -->
+<section class="dive nextp" aria-label="Next: Beyond 2026">
+<a href="beyond.html"><span class="k" data-reveal>Next</span><span class="t" data-reveal>Beyond 2026</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="go" aria-hidden="true">Keep scrolling<i></i></span></a>
+</section>
+
+<script>window.PPV = 'aeaa09aa';</script>
+<script src="assets/sim/data.js?v=aeaa09aa"></script>
+<script src="js/simcore.js?v=aeaa09aa"></script>
+<script src="js/simulate.js?v=aeaa09aa"></script>
+<script type="module" src="js/3d/simtree.js?v=aeaa09aa" onerror="document.getElementById('sx-3d')&&document.getElementById('sx-3d').classList.add('no3d')"></script>
+</body>

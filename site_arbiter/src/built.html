@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-page="built">
+<head>
+{{HEAD:Unsown · How it’s built|How Unsown is built: the satellite data it reads, the pipeline of scripts, the model, how every county was checked, what it’s built with, and what comes next.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<!-- Arbiter Hacks V1 chapter (scripts/80_build_site_arbiter.py). Every number here is one the rest of the site already shows
+     (Tech Specs, the story, inside the model, results, every county); every library named is imported by the pipeline's code
+     (src/ppdetect, scripts/). Its pictures are its own, shown nowhere else (Will, Dec 17: "they need to be unique"):
+     the layer stack (scripts/built_scene, a real 10 km square of Sargent County), the held-out counties (assets/built/loco.js)
+     and the season ahead (scripts/built_scene). -->
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="white">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>7</b> of 7</p>
+<h1 class="cho-t" id="cho-h">How it’s built</h1>
+<p class="cho-q">The data, the pipeline, the model, how it was checked, what it’s built with, and what comes next.</p>
+<nav class="jr" data-cur="built" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
+<section class="sec hero opener" id="built" aria-labelledby="built-h" data-ground="white" data-ch="How it’s built">
+<p class="eyebrow">Under the hood</p>
+<h2 class="t-hero" id="built-h">Every step is a script.</h2>
+<p class="copy">Numbered Python scripts, run in order on one laptop, take NISAR’s radar from NASA’s servers to one number per county. Every chart on this site is drawn from the result tables they write. Data in, estimates out.</p>
+</section>
+
+<section class="sec" id="hb-data" aria-labelledby="hbd-h" data-ground="grey">
+<div class="wrap">
+<p class="eyebrow b">Data sources</p>
+<h2 class="t-head" id="hbd-h" data-reveal>NISAR makes the estimate.<br>Other data teach it, check it and test it.</h2>
+<p class="copy" data-reveal>The model only ever sees NISAR’s radar. A camera satellite and the USDA’s field maps are used to teach it, and the numbers farmers report to the USDA are the answer key it is graded against.</p>
+<div class="hb-src" data-reveal>
+<div class="hb-role"><h3>Makes the estimate</h3>
+<div class="hb-s"><b>NISAR radar</b><span>NASA and ISRO’s new L-band satellite, 24 cm waves which see through clouds. 18 passes, Mar 12 to Oct 14, 2026: a leaf echo (HV) and a soil echo (HH) on each.</span></div>
+</div>
+<div class="hb-role"><h3>Teaches it</h3>
+<div class="hb-s"><b>Sentinel-2 camera</b><span>EU Copernicus. Greenness on Jun 30, one of the clearest days, picks the examples of “unplanted”.</span></div>
+<div class="hb-s"><b>USDA field outlines</b><span>NASS Crop Sequence Boundaries: the outline of every farmed field, so the radar can be averaged field by field.</span></div>
+</div>
+<div class="hb-role"><h3>Checks it</h3>
+<div class="hb-s"><b>USDA FSA acreage data</b><span>The acres farmers reported as never planted, county by county, 2015 to 2026.</span></div>
+<div class="hb-s"><b>USDA Cropland Data Layer</b><span>Fallow and idle fields in 2019 and 2020, for the flood-year test.</span></div>
+</div>
+<div class="hb-role"><h3>Tests beyond 2026</h3>
+<div class="hb-s"><b>Sentinel-1 radar</b><span>OPERA backscatter, C-band, for the 2019 flood year and across years.</span></div>
+<div class="hb-s"><b>NASA SMAP and GPM IMERG</b><span>Soil moisture and rainfall since 2015, for the forecast.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scn dark hb-stack" id="hb-steps" data-scn="stack" aria-label="The pipeline, layer by layer, on one 10 km square of Sargent County, North Dakota" data-ground="grey">
+<div class="scn-stage" aria-hidden="true"><div class="scn-art"><canvas class="hb-cv" width="1080" height="1000"></canvas><div class="hb-tags"></div></div></div>
+<div class="scn-steps">
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 1 Download</p><h2 class="t-sub">18 passes, read straight from NASA.</h2><p>Each NISAR file is about 7&nbsp;GB. The pipeline logs in to NASA Earthdata and reads only the chunks over the study area: <b>about 6 GB kept</b> for all 18 passes, each put on one grid of 20&nbsp;m squares.</p><p>This is one 10&nbsp;km square of it, in <b>Sargent County, North Dakota</b>.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 2 Fields</p><h2 class="t-sub">Average over each real field.</h2><p>The USDA maps the outline of every farmed field. Averaging the radar inside each outline smooths out noisy pixels and gives each corn and soybean field <b>one value per pass</b>.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 3 Neighbors</p><h2 class="t-sub">Compare each field with its neighbors.</h2><p>Each field is compared with the typical field in its 10&nbsp;km square, this one. Neighbors share the rain, the soil and the satellite’s view, so the comparison cancels most of what has nothing to do with planting. <b>Cyan:</b> a July leaf echo below the neighbors’.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 4 Examples</p><h2 class="t-sub">Teach it with one clear photo.</h2><p>On Jun 30 the Sentinel-2 camera showed some fields far less green than the fields around them. Those became the examples of “unplanted”, <b>in purple</b>: 3,092 of 53,335 fields in all.<sup><a href="#fn3">3</a></sup> The photo only teaches. The model itself only ever sees radar.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 5 Model</p><h2 class="t-sub">400 trees give each field a chance.</h2><p>Gradient-boosted decision trees (XGBoost) turn each field’s 107 radar numbers into the chance it was never planted: <b>the brighter the blue, the likelier</b>. These chances come from the version of the model which never saw Sargent County’s answers.</p></div></div>
+<div class="scn-step"><div class="scn-card"><p class="eyebrow">Pipeline · 6 County</p><h2 class="t-sub">Add it up, then check it.</h2><p>The chances add up to one share per county, checked against what farmers reported to the USDA.</p><b class="big b">8.4%</b><p>estimated for Sargent County’s corn and soybean acres, against <b>11.8%</b> reported. <a class="chev" href="counties.html?c=38081">Sargent County up close</a></p></div></div>
+</div>
+</section>
+
+<section class="sec" id="hb-model" aria-labelledby="hbm-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow p">Model</p>
+<h2 class="t-head" id="hbm-h" data-reveal>Small trees, many of them.</h2>
+<p class="copy" data-reveal>The field model is gradient-boosted decision trees: each of 400 trees asks up to five yes-or-no questions about a field’s radar numbers and nudges its score up or down. Added together, the nudges become the chance it was never planted. <a class="chev" href="model.html">Follow one field through the trees</a></p>
+<div class="hb-cards" data-reveal>
+<div class="hb-card"><h3>Field model</h3><p>XGBoost: 400 trees, depth 5, learning rate 0.05, 80% of rows and columns sampled for each tree.</p><p>107 radar inputs: the leaf and soil echo on all 18 passes, raw and minus the median field of their 10&nbsp;km square, plus monthly and season summaries. 70% of what it learned comes from the comparisons with neighbors.</p></div>
+<div class="hb-card"><h3>County model</h3><p>For the 97-county test, a model trained so that its field chances add up to other counties’ FSA shares (learning from label proportions), instead of from photo examples.</p></div>
+<div class="hb-card"><h3>Across years and ahead</h3><p>Moving a model from one year to another: an EM prior-shift correction (Saerens et al., 2002). The forecast: a county pattern from soil moisture and rainfall, trained only on earlier years. <a class="chev" href="beyond.html">Beyond 2026</a></p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="hb-check" aria-labelledby="hbc-h" data-ground="grey">
+<div class="wrap">
+<p class="eyebrow b">Validation</p>
+<h2 class="t-head" id="hbc-h" data-reveal>Checked on counties it never saw.</h2>
+<p class="copy" data-reveal>A model can always fit what it has already seen, so every score here is on counties held out. In the first test one county is hidden at a time: the model learns from the other 11, estimates the hidden one, and only then is it compared with FSA’s number.<sup><a href="#fn1">1</a></sup></p>
+<div class="split hb-loco-w">
+<figure class="hb-loco panel" data-reveal aria-labelledby="hbl-c">
+<svg class="hb-map" viewBox="0 0 400 300" role="img" aria-label="The 12 counties of the first test. One at a time, a county is hidden while the model learns from the other 11, then its estimate is compared with the share farmers reported"></svg>
+<div class="hb-read" aria-live="off"><span class="k">Hidden</span><b class="n">–</b><span class="v">–</span></div>
+<figcaption class="cap" id="hbl-c">Each county’s estimate comes from the field model which learned only from the other 11.</figcaption>
+</figure>
+<div class="stats hb-st" data-reveal>
+<div><b>0.90</b><span>correlation with FSA’s county numbers, first 12 counties (likely range 0.69–0.98)</span></div>
+<div><b>0.77</b><span>across 97 counties in three states, with whole groups of counties held out (0.61–0.90)</span></div>
+<div><b>0.86</b><span>with radar only up to Jun 29, first 12 counties</span></div>
+</div>
+</div>
+<div class="hb-honest" data-reveal>
+<h3>And where it falls short</h3>
+<ul>
+<li>Holding out a whole NISAR image area drops the 97-county correlation from 0.77 to <b>0.48</b>.</li>
+<li>Last year’s FSA shares alone also reach <b>0.77</b>; combined with the radar estimate, 0.82–0.84.<sup><a href="#fn12">12</a></sup></li>
+<li>The field model gets the pattern right but counts too few acres: <b>185k vs 255k</b> in the first 12 counties.</li>
+<li>Uncertainty: 95% bootstrap intervals and 5 random seeds. <a class="chev" href="specs.html#validation">How everything was tested</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" id="hb-tools" aria-labelledby="hbt-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow g">Built with</p>
+<h2 class="t-head" id="hbt-h" data-reveal>What it’s built with.</h2>
+<div class="hb-tools" data-reveal>
+<div class="hb-tg"><h3>Languages</h3><ul><li>Python 3.12, managed with uv</li><li>HTML, CSS and JavaScript</li></ul></div>
+<div class="hb-tg"><h3>Satellite data</h3><ul><li>earthaccess and h5py: NISAR, read in chunks over the internet</li><li>pystac-client and odc-stac: Sentinel-2</li><li>NASA Earthdata · Copernicus</li></ul></div>
+<div class="hb-tg"><h3>Maps and fields</h3><ul><li>rasterio</li><li>geopandas</li><li>shapely</li><li>pyproj</li><li>xarray</li></ul></div>
+<div class="hb-tg"><h3>Analysis and models</h3><ul><li>numpy</li><li>pandas</li><li>scipy</li><li>scikit-learn</li><li>XGBoost</li><li>matplotlib</li></ul></div>
+<div class="hb-tg"><h3>This site</h3><ul><li>Charts drawn from the result tables</li><li>MapLibre GL JS over Esri World Imagery</li><li>Three.js</li><li>Blender (Cycles), with Poly Haven textures</li><li>Lenis smooth scrolling</li><li>Playwright page checks · ffmpeg video loops</li></ul></div>
+<div class="hb-tg"><h3>Hosting and tools</h3><ul><li>Cloudflare Workers</li><li>One laptop</li><li>Claude Code (Anthropic), Gemini in Google Antigravity and OpenCode, as AI assistants <a class="chev" href="specs.html#ai">How I used AI</a></li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="sec dark hb-next" id="hb-next" aria-labelledby="hbn-h" data-ground="grey">
+<div class="wrap">
+<p class="eyebrow b">What’s next</p>
+<h2 class="t-head" id="hbn-h" data-reveal>What comes next.</h2>
+<p class="copy" data-reveal>One season of NISAR is a start. Here is what it takes to make the estimate useful while it still matters.</p>
+<figure class="hb-ahead" data-reveal>
+<div class="hb-scroll"><div class="hb-road"><img decoding="async" loading="lazy" src="assets/built/ahead.webp" alt="A road of days from March 2026 into the 2027 season. Blue posts stand for NISAR's 18 passes in 2026. Marks show Jun 29, when the signal is there; Jul 20, when an estimate could be made; Aug 10 to 12, when the spring radar files came out and FSA gave its first count; and early 2027, FSA's final numbers and USDA's crop map. Dim posts stand for the next season's passes." width="1800" height="820"><div class="hb-pins" aria-hidden="true"></div></div></div>
+<figcaption class="cap">Blue posts: NISAR’s 18 passes of 2026. Dim posts: the next season’s, every 12 days. Purple: in 2026, the wait from the day an estimate could have been made to the day the spring radar files came out. The months between seasons are drawn shorter.</figcaption>
+</figure>
+<ul class="hb-nx" data-reveal>
+<li><b>Check against the final count.</b><span>FSA finalizes its 2026 numbers in January 2027, and USDA’s 2026 crop map follows in early 2027.<sup><a href="#fn5">5</a></sup></span></li>
+<li><b>Run it during the season.</b><span>With photos up to Jul 19, an estimate could be made around Jul 20, weeks before FSA’s first release on Aug 12. In 2026 the spring NISAR files were only produced on Aug 10, so it needs the data within days.</span></li>
+<li><b>More seasons of NISAR.</b><span>One season so far, and NASA still labels 2026 NISAR data “provisional”. Every new season is another test of the same method.</span></li>
+<li><b>Get the level right in extreme years.</b><span>Without that year’s photo examples the total is not solved yet: the forecast was too low in 2019, and it has only 7 test years.<sup><a href="#fn13">13</a></sup></span></li>
+</ul>
+</div>
+</section>
+
+</main>
+{{FOOT}}
+<script src="assets/built/loco.js"></script>
+<script src="js/built.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-page="counties">
+<head>
+{{HEAD:Unsown · Every county|Pick any of the 97 counties: what farmers reported, what every model estimated without seeing that report, the radar, soil moisture and rain that went in, and every field the model scored.}}
+</head>
+<body>
+{{NAV}}
+<main id="main">
+<section class="cho" id="cho" aria-labelledby="cho-h" data-ground="grey">
+<div class="cho-in">
+<p class="cho-k">Chapter <b>4</b> of 7</p>
+<h1 class="cho-t" id="cho-h">Every county</h1>
+<p class="cho-q">Pick any of the 97 counties: every model's estimate against the official number, the radar, soil moisture and rain that went in, and every field the model scored.</p>
+<nav class="jr" data-cur="counties" aria-label="Chapters"></nav>
+<p class="cho-cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+<!-- Will, Dec 10: "build out like an actual interactive page linked to each part where you can go and look at the
+     individual counties and the model estimates versus the actual data, and then see the inputs, outputs, and
+     everything." Data: assets/cx/ (scripts/59_county_explorer.py, read back from the result tables; nothing re-modelled),
+     county shapes from assets/atlas.js. Built by js/counties.js. A county opens from counties.html?c=<FIPS>. -->
+
+<section class="sec hero opener" id="counties" aria-labelledby="cx-h" data-ground="grey" data-ch="Every county">
+<p class="eyebrow">Every county</p>
+<h2 class="t-hero" id="cx-h">Pick a county.<br>See all of it.</h2>
+<p class="copy">All 97 counties I ran NISAR on. For each one: what farmers <b>reported</b> to the USDA Farm Service Agency, what every model <b>estimated</b> without seeing that report, the <b>radar, soil moisture and rain</b> that went in, and <b>every field</b> the model scored.</p>
+</section>
+
+<section class="sec cx" id="explore" aria-labelledby="cx2-h" data-ground="grey">
+<h2 class="vh" id="cx2-h">County explorer</h2>
+<div class="cx-grid">
+<div class="cx-pick" role="search" aria-label="Choose a county">
+<label class="cx-search"><span class="vh">Find a county</span><input id="cxq" type="search" list="cxl" placeholder="Find a county" autocomplete="off" enterkeyhint="go"><datalist id="cxl"></datalist></label>
+<div class="cx-quick" id="cxquick" aria-label="Suggestions"></div>
+<div class="cx-map">
+<div class="seg" role="group" aria-label="Shade the map by"><button id="sh-f" aria-pressed="true">FSA reported</button><button id="sh-e" aria-pressed="false">NISAR estimate</button><button id="sh-m" aria-pressed="false">Miss</button></div>
+<div class="cx-mapw"><svg id="cxmap" role="img" aria-label="Map of North Dakota, South Dakota and Minnesota counties; the 97 tested counties are shaded and can be chosen"></svg><div class="tip" id="cxtip" role="status"></div></div>
+<div class="mlegend" id="cxleg"></div>
+</div>
+<details class="cx-list" id="cxlist"><summary>All 97 counties</summary>
+<div class="clist-ctl"><label>Sort <select id="cxsort"><option value="fsa">Largest reported share</option><option value="miss">Biggest miss</option><option value="name">Name</option></select></label></div>
+<table class="ctable"><thead><tr><th>County</th><th class="n">FSA</th><th class="n">NISAR</th></tr></thead><tbody id="cxtb"></tbody></table>
+</details>
+</div>
+<div class="cx-main" id="cxmain" aria-live="polite"><p class="empty">Loading the counties…</p></div>
+</div>
+</section>
+
+<section class="sec" id="cx-read" aria-labelledby="cxr-h" data-ground="white">
+<div class="wrap">
+<p class="eyebrow">How to read it</p>
+<h2 class="t-head" id="cxr-h" data-reveal>Where every number comes from.</h2>
+<div class="cx-notes" data-reveal>
+<div><h3>Never seen</h3><p>No estimate here used its own county's 2026 report. The 97 counties were split into 10 groups, and each group was estimated by models trained on the other nine. In the first 12 counties, each was estimated by a model trained on the other 11.<sup><a href="#fn5">5</a></sup></p></div>
+<div><h3>From fields to one number</h3><p>The model gives every corn and soybean field a chance it was never planted. The county's share is the acres times the chance, added up, over all the acres scored. Acres are that share times FSA's corn and soybean acres for the county.</p></div>
+<div><h3>What went in</h3><p>NISAR's radar on every pass over the county, which the radar models learned from; NASA's SMAP soil moisture (how wet the soil was compared with normal for the date), used by the SMAP models and the forecast; and GPM rainfall, used by the forecast. NOAA's snowpack is shown for context. The first NISAR area was imaged from March; the others only from late June.</p></div>
+<div><h3>Past years</h3><p>FSA's yearly numbers since 2015, and a forecast for each year made only from earlier years' soil moisture, rain and history, with data up to July 5 (one model run). Its county picks are its weak point (correlation 0.48).</p></div>
+</div>
+<p class="cap">The data behind this page: <code>scripts/59_county_explorer.py</code>, which reads the project's result tables back and checks its totals against them. The map, the methods and the overall scores are on the <a href="results.html#map">Results</a> page.</p>
+</div>
+</section>
+
+</main>
+{{FOOT}}
+<script>window.PPV = '{{V}}';</script>
+<script src="assets/atlas.js"></script>
+<script src="assets/cx/index.js"></script>
+<script src="js/counties.js"></script>
+</body>
+</html>

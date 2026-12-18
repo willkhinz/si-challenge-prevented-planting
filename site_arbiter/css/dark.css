@@ -1,0 +1,115 @@
+/* Unsown, dark (Will, Dec 16 night: the whole site in the opening's black, "All dark, like the opening"). Loaded last on
+   every page, after site.css and story.css; it changes colours only, never layout or motion. Screens only: the print /
+   save-as-PDF style in site.css stays a light document.
+   Apple's dark palette, no red:
+     ground #000 · cards #1d1d1f (deeper #161617) · text #f5f5f7 · secondary #a1a1a6 · tertiary #86868b
+     hairlines rgba(255,255,255,.14) · links and eyebrows #2997ff · buttons #0071e3 · blue #0a84ff, light blue #64d2ff
+     purple #bf5af2 · tooltips rgba(44,44,46,.94) */
+@media screen{
+:root{
+  --off:#000;--white:#000;--ink:#f5f5f7;--grey:#a1a1a6;--grey-d:#86868b;--rule:rgba(255,255,255,.14);
+  --link:#2997ff;--link-d:#2997ff;--s1:#2997ff;--s2:#bf5af2;
+  --card:#1d1d1f;--card2:#161617;--well:rgba(255,255,255,.06);--hair:rgba(255,255,255,.1);--tipbg:rgba(44,44,46,.94);
+  --est:#64d2ff;
+  color-scheme:dark;
+}
+html{background:#000}
+body{background:#000}
+:focus-visible{outline-color:#2997ff}
+::selection{background:rgba(41,151,255,.38);color:#fff}
+
+/* cards: one dark card colour everywhere (they all stood off a white or grey ground before) */
+[data-ground=white]:not(.dark) :is(.tile:not(.blk),.duel .col,.mapcard,.acard,.panel,details.clist){background:var(--card)}
+:is(.panel,.dark .panel,.tile,.dark .tile,.duel .col,.acard,details.clist,.ch-card,.cx-card,.cx-map,details.cx-list,.sx-ctl){background:var(--card);color:var(--ink)}
+.tile.blk,.ch-card.blk{background:linear-gradient(160deg,#1d1d1f 0%,#0c0c0d 70%);color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.tile::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.09),transparent 55%)}
+.tile.tilt{box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
+.panel .cap,.dark .panel .cap{color:var(--grey)}
+
+/* top bar: Apple's dark frosted bar */
+.lnav{background:rgba(22,22,23,.8);border-bottom-color:rgba(255,255,255,.08)}
+.lnav nav a{color:#d2d2d7}
+.lnav nav a:hover{color:#2997ff}
+.lnav nav a[aria-current=page]{color:#86868b}
+@media(max-width:833px){
+  .lnav nav{background:rgba(22,22,23,.97);border-bottom-color:rgba(255,255,255,.08)}
+  .lnav nav a{border-bottom-color:rgba(255,255,255,.08)}
+}
+.lnav .rp{background:#2997ff}
+
+/* type */
+.eyebrow,.eyebrow.b{color:#2997ff}.eyebrow.p{color:#bf5af2}
+.copy{color:var(--grey)}
+.dir a{color:var(--grey)}
+.spec-b ul.lim li,.spec .body{color:var(--grey)}
+.statement{color:#6e6e73}
+
+/* controls */
+.tip{background:var(--tipbg);color:#f5f5f7;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.5)}
+.dtable th,.dtable td{border-bottom-color:rgba(255,255,255,.12)}
+.ctable th,.ctable td{border-bottom-color:var(--hair)}
+.ctable tbody tr:hover,.ctable tbody tr.on{background:var(--well)}
+.fn li:target{background:rgba(41,151,255,.18)}
+.foot{background:#000}
+.switch span{background:#39393d}
+.sw{background:repeating-linear-gradient(45deg,#2c2c2e 0 3px,#48484a 3px 4px)}
+.knob::before{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 14px rgba(255,255,255,.25)}
+.knob span{box-shadow:0 2px 14px rgba(0,0,0,.6);color:#1d1d1f}
+.dot.f,.track .p.f,.legend i.ring{background:#000;border-color:#f5f5f7}
+.dot.e,.track .p.e{background:var(--est)}
+.cpair b.e,.cx-pair b.e,.cx-steps>div.r b{color:var(--est)}
+.cx-steps>div.r{border-top-color:var(--est)}
+.track::before{background:rgba(255,255,255,.14)}
+.track .ln{background:#6e6e73}
+.cmp-pick .cmp-in{background:rgba(29,29,31,.72);border-color:rgba(255,255,255,.08)}
+.cmp-cell{border-bottom-color:var(--hair)}
+.cmp-cell .na{color:#48484a}
+/* menus: dark fields, light chevrons */
+:is(.clist-ctl select,.pk select){background:#2c2c2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f5f5f7' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/11px 8px;border-color:rgba(255,255,255,.12);color:#f5f5f7}
+.pk select{background-position:right 14px center;background-size:12px 8px}
+@media(max-width:600px){.pk select{background-position:right 9px center}}
+@media(hover:hover){:is(.clist-ctl select,.pk select):hover{border-color:#86868b}}
+.cx-search input{background:#1d1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='5' fill='none' stroke='%23a1a1a6' stroke-width='1.6'/%3E%3Cpath d='M10.5 10.5 15 15' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 14px 50%/16px no-repeat;border-color:rgba(255,255,255,.12)}
+.cx-search input::placeholder{color:#86868b}
+.cx-quick button,.sx-pre button,.sx-chip{background:#1d1d1f;border-color:rgba(255,255,255,.12)}
+@media(hover:hover){.cx-quick button:hover{border-color:#a1a1a6}}
+.sx-f select,.sx-seed input{background:#2c2c2e;border-color:rgba(255,255,255,.12);color:#f5f5f7}
+.sx-btn.ghost{background:#2c2c2e;color:#f5f5f7}.sx-btn.ghost:hover{background:#3a3a3c}
+.sx-live{background:#2c2c2e}
+.sx3d-note{background:var(--well)}
+.sx3d-tip{background:var(--tipbg);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.cx-er.main{background:var(--well)}
+.cx-hb i{background:rgba(255,255,255,.08)}
+.cx-fmap{background:#0b0b0c}
+.cx-zoom button{background:rgba(44,44,46,.92);color:#f5f5f7;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* how it works: the pinned step figures and the satellite studio */
+.vis-stick figure>svg,.step .mob svg,html:not(.js) .step .mob svg{background:var(--card)}
+.studio-stage{background:radial-gradient(120% 90% at 50% 34%,#26262a 0,#101012 48%,#000 100%)}
+.studio-stage::after{background:radial-gradient(closest-side,rgba(100,210,255,.10),transparent)}
+
+/* chapter openers and the route */
+.cho-k b,.jr .cur .n{color:#2997ff}
+.jr ol::before{background:rgba(255,255,255,.22)}
+.jr .d,.jr .cur .d{background:#000;border-color:rgba(255,255,255,.3)}
+.jr a{color:var(--grey-d)}.jr .cur a,.jr a:hover{color:#f5f5f7}
+.jr .cur .d{border-color:#2997ff;box-shadow:0 0 0 6px rgba(41,151,255,.18)}
+.jr .done .d,.jr .cur .d::after{background:#2997ff;border-color:#2997ff}
+.jr ol::after{background:#2997ff}
+.route .jr .d{border-color:#2997ff}html.mo .route:not(.lit) .jr .d{border-color:rgba(255,255,255,.3)}
+html.mo .route .jr ol::after{background:#2997ff}
+
+/* pinned scenes: glass cards over the pictures */
+.scn-card,[data-ground=white] .scn-card{background:rgba(29,29,31,.78);color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.scn-card .big.b{color:#2997ff}.scn-card .big.p{color:#bf5af2}
+.art-bg,[data-ground=grey] .art-bg{fill:#0f0f10}
+.scn .tipv{background:var(--tipbg);color:#f5f5f7}
+.early-read .c1 b{color:#2997ff}.early-read .c2 b{color:#bf5af2}
+
+/* crossing ribbons: a light band over a blue one, so both read on black */
+.rb-a{background:#f5f5f7;color:#1d1d1f}
+.rb-a svg{color:#0071e3}
+
+/* simulation: the model diagram's stage (js/3d/simtree.js draws it dark too) */
+.sx3d-stage{background:#161617}
+}

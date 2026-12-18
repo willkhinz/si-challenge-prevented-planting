@@ -1,0 +1,271 @@
+/* Unsown, storytelling version (site_v2, Will, Dec 16: "keep the apple design, keep the colors, fonts, etc, and the general
+   layout, however ... make it even more into the storytelling/scrolldown thing where you walk the user through the site, the
+   model, the research"). Loaded after site.css; adds, never restyles what is there:
+     .cho   chapter openers: "Chapter n of 6", the chapter's name and its question, held on screen while you scroll
+     .jr    the route: every chapter as a stop on one line, this one highlighted, the ones behind you filled in
+     .scn   pinned scenes: a picture holds still while the story's steps scroll past it on cards and change it
+     .pt    tabs which follow the scroll (the flood-year regions), still clickable
+   Same palette as site.css (Apple only, no red), same ease (--osmo), same fonts. Motion only under html.mo; without it, or
+   without JavaScript, everything is shown finished and in reading order. */
+
+@property --jf{syntax:'<number>';inherits:true;initial-value:0}
+
+/* ---------- chapter openers ---------- */
+.cho{position:relative;height:150vh}
+.cho-in{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;overflow:hidden}
+.cho-k{font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:.011em;color:var(--grey);margin:0 0 14px}
+.cho-k b{color:#0066cc;font-weight:600}
+.cho-t{font-size:clamp(58px,11.5vw,176px);line-height:.96;font-weight:700;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.cho-q{font-size:clamp(19px,1.9vw,24px);line-height:1.36;font-weight:500;letter-spacing:.006em;color:var(--grey);max-width:36ch;margin:clamp(18px,2.6vh,28px) auto 0;text-wrap:pretty}
+.cho-cue{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,48px);margin:0;font-size:13px;color:var(--grey);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cho-cue::after{content:"";width:1.5px;height:34px;background:linear-gradient(var(--grey),transparent);transform-origin:top}
+html.mo .cho-cue::after{animation:cue 1.8s var(--osmo) infinite}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.cho.dk{background:#000;color:#f5f5f7}.cho.dk :is(.cho-k,.cho-q,.cho-cue){color:var(--grey-d)}.cho.dk .cho-k b{color:var(--link-d)}
+/* scroll: the name settles back and up while the route fills in, then the whole card lifts away as the chapter starts */
+html.mo .cho-t{transform:scale(calc(1 - var(--cp,0) * .14));transform-origin:50% 50%}
+html.mo .cho-in{translate:0 calc(var(--cp,0) * -4vh)}
+html.mo .cho-in>*{opacity:calc(1 - max(0, var(--cp,0) - .45) * 1.25)}
+html.mo .cho-cue{opacity:calc(1 - var(--cp,0) * 6)!important}
+/* entrance (once, after the page or the arrival cover is shown) */
+html.mo .cho:not(.in) :is(.cho-k,.cho-q,.jr,.cho-cue){opacity:0;translate:0 26px}
+html.mo .cho:not(.in) .cho-t .wi{transform:translateY(118%) rotate(3deg)}
+html.mo .cho :is(.cho-k,.cho-q,.jr,.cho-cue){transition:opacity 1s var(--osmo),translate 1.2s var(--osmo)}
+html.mo .cho.done :is(.cho-k,.cho-q,.jr,.cho-cue){transition:none}
+html.mo .cho .cho-q{transition-delay:.35s}html.mo .cho .jr{transition-delay:.5s}html.mo .cho .cho-cue{transition-delay:.9s}
+.cho-t .w{display:inline-block;overflow:clip;padding:.06em .04em .16em;margin:-.06em -.04em -.16em;vertical-align:baseline}
+.cho-t .wi{display:inline-block;transform-origin:0 100%;transition:transform 1.25s var(--osmo) calc(.1s + var(--i,0) * .07s)}
+
+/* ---------- the route: every chapter on one line ---------- */
+.jr{width:min(940px,100%);margin:clamp(30px,6vh,64px) auto 0;--jf:0}
+.jr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--jn,7),minmax(0,1fr));position:relative}
+.jr ol::before,.jr ol::after{content:"";position:absolute;top:8px;left:calc(50% / var(--jn,7));height:2px;border-radius:2px}
+.jr ol::before{right:calc(50% / var(--jn,7));background:var(--rule)}
+.jr ol::after{width:calc((100% - 100% / var(--jn,7)) * var(--jf));background:var(--btn)}
+.jr li{display:flex;justify-content:center}
+.jr a{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--grey);font-size:12.5px;line-height:1.25;font-weight:500;text-align:center;padding:0 4px;border-radius:10px}
+.jr a:hover{text-decoration:none;color:var(--ink)}
+.jr .d{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--rule);position:relative;z-index:1;transition:background-color .5s var(--osmo),border-color .5s var(--osmo),transform .5s var(--osmo)}
+.jr a:hover .d{transform:scale(1.18)}
+.jr .done .d{background:var(--btn);border-color:var(--btn)}
+.jr .done .d::after{content:"";position:absolute;inset:3px 3px 4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(.62) translate(1px,-1px)}
+.jr .cur .d{border-color:var(--btn);background:#fff;box-shadow:0 0 0 6px rgba(0,113,227,.16)}
+.jr .cur .d::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--btn)}
+.jr .cur a{color:var(--ink);font-weight:600}
+.jr .n{font-size:11px;font-weight:600;color:var(--grey);letter-spacing:.02em}.jr .ns{display:none}
+.jr .cur .n{color:#0066cc}
+.dk .jr ol::before{background:rgba(255,255,255,.22)}.dk .jr .d{background:#000;border-color:rgba(255,255,255,.3)}.dk .jr a{color:var(--grey-d)}.dk .jr .cur a{color:#f5f5f7}.dk .jr .cur .d{background:#000;border-color:var(--link-d)}.dk .jr .done .d,.dk .jr .cur .d::after{background:var(--link-d);border-color:var(--link-d)}.dk .jr ol::after{background:var(--link-d)}.dk .jr .cur .n{color:var(--link-d)}
+@media(max-width:700px){
+  .jr a{font-size:11px;gap:7px}.jr li:not(.cur) .t{display:none}
+  .jr .cur .t,.jr .cur .n{white-space:nowrap}
+  .jr li:not(.cur) .nw{display:none}.jr li:not(.cur) .ns{display:inline}
+}
+/* the route on the overview and the Dive deeper page: a quiet block in the flow */
+.route{margin:clamp(48px,7vw,88px) auto 0;max-width:980px;text-align:center}
+.route .eyebrow{margin-bottom:0}
+.route .jr{margin-top:clamp(22px,3vw,34px)}
+html.mo .route.dim .jr .d{transform:scale(0)}
+html.mo .route .jr .d{transition:transform .8s var(--osmo) calc(var(--k,0) * .09s),background-color .5s,border-color .5s var(--osmo) calc(.25s + var(--k,0) * .24s)}
+.route .jr .d{border-color:var(--btn)}html.mo .route:not(.lit) .jr .d{border-color:var(--rule)}
+html.mo .route.lit .jr .d{transform:none}
+html.mo .route .jr{transition:--jf 1.8s var(--osmo) .1s}
+html.mo .route.lit .jr{--jf:1}
+.route .jr ol::after{background:var(--rule);opacity:0}html.mo .route .jr ol::after{background:var(--btn);opacity:.9}
+
+/* ---------- pinned scenes ---------- */
+.scn{position:relative;--sp:0}
+.scn-stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));display:flex;align-items:center;justify-content:flex-end;padding:0 max(22px,calc((100vw - 1200px) / 2));z-index:0;overflow:hidden}
+.scn-art{position:relative;width:min(60%,720px);height:min(84%,660px);display:flex;flex-direction:column;justify-content:center}
+.scn-art>svg{display:block;width:100%;height:100%;overflow:visible}
+.scn-steps{position:relative;z-index:1;margin-top:calc((100vh - var(--navh)) * -1);margin-top:calc((100svh - var(--navh)) * -1);padding:0 max(22px,calc((100vw - 1200px) / 2)) 34vh;pointer-events:none}
+.scn-step{min-height:92vh;display:flex;align-items:center}
+.scn-step:first-child{min-height:calc(100svh - var(--navh))}
+.scn-card{pointer-events:auto;width:min(410px,36%);background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-radius:24px;padding:clamp(22px,2.4vw,32px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px rgba(0,0,0,.07)}
+[data-ground=white] .scn-card{background:rgba(245,245,247,.9)}
+.scn-card .eyebrow{font-size:17px;margin-bottom:8px}
+.scn-card .t-head{font-size:clamp(30px,3.1vw,42px);margin-bottom:14px}
+.scn-card .t-sub{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.scn-card p{font-size:17px;line-height:1.47;color:var(--grey);margin:0 0 .8em;letter-spacing:-.01em}
+.scn-card p:last-child{margin-bottom:0}
+.scn-card p b{color:var(--ink);font-weight:600}
+.scn-card .big{display:block;font-size:clamp(44px,5vw,68px);line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.scn-card .big.b{color:#0066cc}.scn-card .big.p{color:#8944ab}
+.scn-card .chev{font-size:17px}
+html.mo .scn-card{opacity:.28;transform:translateY(18px) scale(.98);transition:opacity .7s var(--osmo),transform .9s var(--osmo)}
+html.mo .scn-step.on .scn-card{opacity:1;transform:none}
+.scn.dark{background:#000;color:#f5f5f7}
+.scn.dark .scn-card{background:rgba(29,29,31,.82);color:#f5f5f7;box-shadow:none}
+.scn.dark .scn-card p{color:var(--grey-d)}.scn.dark .scn-card p b,.scn.dark .scn-card .big{color:#f5f5f7}
+/* the step counter on the picture: where you are in the scene */
+.scn-dots{position:absolute;right:0;bottom:-6px;display:flex;gap:6px;transform:translateY(100%)}
+.scn-dots i{width:6px;height:6px;border-radius:3px;background:var(--rule);transition:width .6s var(--osmo),background-color .6s var(--osmo)}
+.scn-dots i.on{width:22px;background:var(--ink)}
+.scn.dark .scn-dots i{background:rgba(255,255,255,.25)}.scn.dark .scn-dots i.on{background:#f5f5f7}
+@media(max-width:833px){
+  .scn-stage{align-items:flex-start;justify-content:center;padding:14px 16px 0}
+  .scn-art{width:100%;height:56%;max-height:none}
+  .scn-step{min-height:100svh;align-items:flex-end;padding-bottom:5svh}
+  .scn-step:first-child{min-height:calc(100svh - var(--navh))}
+  .scn-card{width:100%;max-height:41svh;overflow:auto;padding:20px 20px 22px;border-radius:20px}
+  .scn-card .t-head{font-size:clamp(26px,7vw,32px);margin-bottom:10px}
+  .scn-card p{font-size:16px}
+  .scn-card .big{font-size:clamp(38px,11vw,52px)}
+  .scn-dots{right:auto;left:50%;translate:-50% 0;bottom:-2px}
+}
+/* without JavaScript: the steps as a plain list, no picture (there is nothing to draw it) */
+html:not(.js) .scn-stage{display:none}
+html:not(.js) .scn-steps{margin-top:0;padding-top:40px;padding-bottom:40px}
+html:not(.js) .scn-step{min-height:0;padding:12px 0}
+html:not(.js) .scn-card{width:min(720px,100%);margin:0 auto}
+/* reduced motion: the scene still follows the steps, but every change is instant */
+html.js:not(.mo) .scn *{transition:none!important;animation:none!important}
+
+/* the art: light illustration panels in the site's card style */
+.art-bg{fill:#fff}[data-ground=grey] .art-bg{fill:#fff}
+.scn text{font-family:var(--sf);letter-spacing:-.01em}
+.scn .ax text,.scn .lbl{font-size:12px;fill:var(--grey)}
+.scn .ttl{font-size:14px;font-weight:600;fill:var(--ink)}
+
+/* scene: wet springs are cloudy springs */
+.rad .sat{transition:opacity .7s var(--osmo)}
+.rad[data-s] .sat{opacity:.32}
+.rad[data-s="1"] .sat.s0,.rad[data-s="2"] .sat.s1,.rad[data-s="3"] .sat.s2{opacity:1}
+.rad[data-s="0"] .sat{opacity:.6}
+.rad .bm{opacity:0;transition:opacity .6s var(--osmo)}
+.rad[data-s="1"] .bm.b0,.rad[data-s="2"] .bm.b1,.rad[data-s="3"] .bm.b2{opacity:1}
+.rad[data-s="2"] .bm.b0,.rad[data-s="3"] .bm.b0,.rad[data-s="3"] .bm.b1{opacity:.18}
+.rad .bm .go{transition:stroke-dashoffset 1.3s var(--osmo)}
+.rad .bm .flow{stroke-dasharray:3 15;opacity:.9}
+html.mo .rad .bm .flow{animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.rad .cl{transition:transform 1.4s var(--osmo),opacity 1.2s var(--osmo)}
+.rad:not(.go) .cl{transform:translateY(-60px);opacity:0}
+html.mo .rad .drift{animation:drift 26s linear infinite}
+@keyframes drift{to{transform:translateX(-300px)}}
+.rad .rain line{stroke-dasharray:7 11}
+html.mo .rad .rain line{animation:rain .8s linear infinite}
+@keyframes rain{to{stroke-dashoffset:-18}}
+.rad .note{font-size:13px;font-weight:600}
+.rad .tag{opacity:0;transition:opacity .6s var(--osmo) .5s}
+.rad[data-s="1"] .tag.t0,.rad[data-s="2"] .tag.t1,.rad[data-s="3"] .tag.t2{opacity:1}
+
+/* scene: the numbers */
+.nums .sq{transition:fill .5s var(--osmo),opacity .5s var(--osmo)}
+.nums .grid{transition:opacity .8s var(--osmo),transform 1s var(--osmo);transform-box:fill-box;transform-origin:50% 40%}
+.nums .cal{opacity:0;transition:opacity .8s var(--osmo) .15s}
+.nums[data-s="2"] .grid{opacity:0;transform:translateY(-24px) scale(.94)}
+.nums[data-s="2"] .cal{opacity:1}
+.nums .cap{transition:opacity .5s var(--osmo)}
+
+/* scene: the surprise (signatures) */
+.sig .hl{opacity:0;transition:opacity .7s var(--osmo)}
+.sig[data-s="1"] .hl.h1,.sig[data-s="2"] .hl.h2,.sig[data-s="3"] .hl.h3{opacity:1}
+.sig .pane{transition:opacity .7s var(--osmo)}
+.sig[data-s="1"] .pane.g,.sig[data-s="2"] .pane.g{opacity:.3}
+.sig[data-s="3"] .pane.r{opacity:.3}
+.sig .hair{pointer-events:none}
+.scn .tipv{position:absolute;pointer-events:none;opacity:0;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:9px;transform:translate(-50%,calc(-100% - 10px));white-space:nowrap;transition:opacity .15s;z-index:3}
+
+/* scene: the signal comes early (results) */
+.early-read{display:flex;gap:clamp(18px,3vw,40px);align-items:flex-end;margin:0 0 14px;flex-wrap:wrap}
+.early-read div{display:flex;flex-direction:column;gap:2px}
+.early-read span{font-size:13px;color:var(--grey);font-weight:500}
+.early-read b{font-size:clamp(30px,3.4vw,46px);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.early-read .c1 b{color:#0066cc}.early-read .c2 b{color:#8944ab}
+.scn-early .scn-art{justify-content:center}
+.scn-early .scn-art .chart{margin:0;width:100%}
+.v2-fog rect{transition:none}
+@media(max-width:833px){.early-read{gap:14px 22px;margin-bottom:8px}.early-read b{font-size:28px}}
+
+/* ---------- tabs which follow the scroll (flood-year regions) ---------- */
+.pt.pinned{height:calc(var(--n,3) * 62vh + var(--h,600px))}
+.pt.pinned .pt-in{position:sticky;top:calc(var(--navh) + max(16px, (100vh - var(--navh) - var(--h,600px)) / 2))}
+.pt-bar{display:none;height:2px;background:rgba(255,255,255,.18);border-radius:2px;margin:6px 0 16px;overflow:hidden}
+.pt.pinned .pt-bar{display:block}
+.pt-bar i{display:block;height:100%;background:var(--link-d);transform-origin:left;transform:scaleX(var(--pp,0))}
+
+/* ---------- Dive deeper: chapter cards rise in, then settle back as you pass them ---------- */
+html.mo .ch-card{transform:translateY(calc((1 - var(--ce,1)) * 70px)) scale(calc((.95 + var(--ce,1) * .05) * (1 - var(--cx,0) * .05)));opacity:calc(var(--ce,1) * (1 - var(--cx,0) * .45));transform-origin:50% 0;will-change:transform}
+
+/* the original picture stays for readers without JavaScript; the numbers table after the timing scene */
+html.js .scn-nojs{display:none}
+.scn-nojs{padding:0 22px 40px}
+.scn-after{padding:0 22px clamp(48px,6vw,90px);max-width:980px;margin:0 auto}
+.scn-after details.nums{margin-top:0}
+
+/* reading progress under the top bar (chapter pages) */
+.lnav .rp{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--btn);transform-origin:0 50%;transform:scaleX(var(--rp,0));pointer-events:none}
+@media print{.lnav .rp{display:none}
+  html.mo .ch-card{transform:none!important;opacity:1!important}   /* the hub's cards fade in by scroll: on paper every card shows */
+  .ch-pic img{background:#1d1d1f}}   /* the hub pictures (step 69) are drawn for the dark card; paper cards are white */
+
+/* ---------- overview opening (js/3d/intro.js): the splash's black carries straight on into space ---------- */
+html.has3d .h3d{height:660vh}
+.h3d-stick{background:#000}
+.h3d-win{clip-path:none}
+#h3dm,#h3dm canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3d-cap.c0{mix-blend-mode:normal;top:clamp(56px,10vh,112px)}
+.h3d-cap.c0 .copy{color:#a1a1a6;max-width:640px}
+.h3d-cap.c0 h1,.h3d-cap.c0 .copy{text-shadow:0 2px 32px rgba(0,0,0,.85)}
+.h3d-labels{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.h3d-labels span{position:absolute;left:0;top:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.8);white-space:nowrap;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.95);will-change:transform,opacity}
+.h3d-labels span.k{color:#2997ff;letter-spacing:.1em}
+.h3d-labels span.v{font-size:15px;letter-spacing:0;text-transform:none;color:#f5f5f7}
+.h3d-labels span.v.f{color:#a1a1a6;font-weight:500}
+.h3d-credit{position:absolute;z-index:2;right:max(22px,calc((100vw - 1180px)/2 + 22px));bottom:14px;margin:0;font-size:11px;letter-spacing:.01em;color:#6e6e73}
+@media(max-width:833px){.h3d-credit{left:22px;right:22px;text-align:center;bottom:8px;font-size:10px}}
+.h3d-legend i{background:linear-gradient(90deg,#1d3b5c,#1d64b8,#0a84ff,#3ea8ff,#64d2ff)}
+.h3d-labels span.v{font-size:19px}
+.h3d-credit{left:max(22px,calc((100vw - 1180px)/2 + 22px));right:auto}
+.h3d-tip{position:absolute;z-index:3;left:0;top:0;padding:9px 12px;border-radius:10px;background:rgba(29,29,31,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#d2d2d7;font-size:13px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.h3d-tip.on{opacity:1}
+.h3d-tip b{color:#64d2ff;font-weight:600;font-size:15px;margin-right:2px}
+.h3d-labels span.co{padding-left:46px}
+.h3d-labels span.co::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#2997ff;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.h3d-labels span.co::after{content:"";position:absolute;left:9px;top:50%;width:29px;height:1px;background:rgba(245,245,247,.6)}
+.h3d-labels span.co.f{color:#d2d2d7}
+.h3d-labels span.co.f::before{background:#f5f5f7}
+.h3d-labels span.co.l{padding-left:0;padding-right:46px}
+.h3d-labels span.co.l::before{left:auto;right:-4px}
+.h3d-labels span.co.l::after{left:auto;right:9px}
+
+/* ---------- 3D scenes drawn with js/3d/stage.js (Dec 16 night, the whole site "like the opening"): labels on the ground,
+   a quiet credit saying what is drawn rather than measured ---------- */
+.st-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.st-labels span{position:absolute;left:0;top:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.82);white-space:nowrap;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.95);will-change:transform,opacity}
+.st-credit{position:absolute;left:max(22px,calc((100vw - 1180px)/2 + 22px));bottom:12px;margin:0;font-size:11px;letter-spacing:.01em;color:#6e6e73;z-index:3;pointer-events:none}
+.c3d .c3m{overflow:hidden}
+
+/* the picture inside the "Why radar" pinned scene (js/radar.js, rendered frames): the canvas fills the stage behind the cards; the drawing it
+   replaces is hidden once the first frame is in (its step dots stay) */
+.scn .st3d{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scn .st3d canvas{opacity:0;transition:opacity 1s var(--osmo)}.scn.on3d .st3d canvas{opacity:1}
+.scn-art>svg{transition:opacity .6s}.scn.on3d .scn-art>svg{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.rd-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.rdq canvas{display:block;position:absolute;left:0;top:0}   /* js/radar.js: the rendered frames */
+.rdq{overflow:hidden}
+.rd-v{position:absolute;left:0;top:0;display:block;object-fit:fill;opacity:0;transition:opacity .5s ease;pointer-events:none}   /* the loops */
+.rd-v.on{opacity:1}
+.rd-l{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;font-size:12px;line-height:1.35;color:#a1a1a6;text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8);will-change:transform,opacity}
+.rd-l>*{display:block}
+.rd-l b{font-size:15px;font-weight:600;color:#f5f5f7;letter-spacing:-.01em}
+.rd-l .b{color:#2997ff;font-weight:600}
+.rd-l b.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.rd-l.c{text-align:center}.rd-l.r{text-align:right}
+.rd-l.note{font-size:13px;font-weight:600;color:#f5f5f7}
+.rd-l.gnd{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.75)}
+
+/* How it works (js/3d/funnel.js): the names of the four parts beside them */
+.fn-labs{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.fn-labs span{position:absolute;left:0;top:0;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,247,.72);white-space:pre;text-shadow:0 1px 12px #000,0 0 3px #000;will-change:transform}
+.studio .sat3d.grab{cursor:grabbing}
+.studio .sat3d canvas{opacity:0;transition:opacity 1.2s var(--osmo)}.has3ds .studio .sat3d canvas{opacity:1}
+
+/* the five pipeline steps in 3D (js/3d/pipe3d.js): the view fills the sticky column; each step's own picture is hidden,
+   its caption stays */
+.pipe3d{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pipe3d canvas{opacity:0;transition:opacity 1s var(--osmo)}html.pipe3d .pipe3d canvas{opacity:1}
+html.pipe3d .vis-stick figure>svg,html.pipe3d .vis-stick figure>img{visibility:hidden}
+html.pipe3d .vis-stick figure{z-index:1;pointer-events:none}
+.pp-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.pp-labs span{position:absolute;left:0;top:0;font-size:12px;font-weight:600;color:#f5f5f7;white-space:nowrap;opacity:0;text-shadow:0 1px 12px #000,0 0 3px #000;will-change:transform,opacity}
